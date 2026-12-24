@@ -1,0 +1,92 @@
+{
+  "datasets": [
+    {
+      "name": "High-Precision Landslide Images (HPLI)",
+      "description": "The input imagery comprises 109 high-precision aerial images: 50 high-definition landslide images obtained through a Google search engine and 59 images from a publicly available Sichuan-area dataset. The authors augmented the imagery to 1,090 images and randomly split the resulting data 9:1 into 981 training and 109 test images. The reported image size is 512 × 512. The paper does not provide a retrieval link for the authors’ complete prepared image set; the printed DOI below is for the cited public source dataset, not the full prepared set.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the 59-image source dataset is from Zeng et al. (2022)",
+      "derived_from": [
+        "free high-definition landslide image data obtained through Google search engine",
+        "High-precision aerial imagery and interpretation dataset of landslide and debris flow disaster in Sichuan and surrounding areas"
+      ],
+      "link": "https://doi.org/10.11922/sciencedb.j00001.00222",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.11922/sciencedb.j00001.00222",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.scidb.cn/en/detail?dataSetId=803952485596135424",
+          "note": null,
+          "name": "High-Precision Landslide Images (HPLI)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The DOI resolved to a Science Data Bank dataset-detail page, but the page returned no readable content when inspected. I could not verify what the record contains or whether it provides the paper’s HPLI dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared HPLI artifact. The DOI link, https://doi.org/10.11922/sciencedb.j00001.00222, resolves to a Science Data Bank detail page, but the checked link assessment says its contents could not be read and it could not be verified as providing HPLI; the DOI is identified as the cited 59-image source dataset, not the authors’ complete prepared set. The paper identifies 50 additional images only as high-definition landslide images obtained through Google search, without individual image records, acquisition dates, providers, or precise locations. It names the 59-image source as Zeng et al. (2022), but does not make the Google-sourced images or the complete 109-image set retrievable. It says the 109 images were augmented to 1,090 and randomly split 9:1, but does not specify the augmentation procedure or provide the resulting samples and exact split. The link and paper therefore do not pin down or rebuild the input dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the DOI link https://doi.org/10.11922/sciencedb.j00001.00222 resolves, but its check is NOT_ACCESSIBLE with UNDETERMINED relevance and provides no verified artifact; the DOI is identified as the 59-image source, not the complete prepared HPLI set. Researched route: dataset_access is null, and no route to the complete HPLI set is given."
+    },
+    {
+      "name": "VOC dataset",
+      "description": "The authors manually interpreted landslide boundaries in the 109 original HPLIs using Labelme to create reference labels. The labels were used with the augmented data and divided with the images into 981 training and 109 test samples. No separate validation set is reported.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "High-Precision Landslide Images (HPLI)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the labels, image-label pairs, or split data. The paper says that landslide boundaries were manually interpreted in Labelme from the 109 HPLIs, then the data were augmented and randomly divided into 981 training and 109 test samples. Naming Labelme and describing interpretation cues does not reproduce the hand-drawn boundaries; the paper provides neither those labels nor sufficient records to recreate them. The procedure and settings for augmentation are also not stated, and the exact source HPLIs are not obtainable as a complete set from the checked DOI link. The paper reports no validation set and gives no exact split membership. Thus the hand-labelled dataset cannot be rebuilt from the description and sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link provides the manually interpreted labels, image-label pairs, or splits. Researched route: dataset_access is null, and no route to the VOC dataset is given."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CBAM-U-net",
+      "description": "The authors introduce a Convolutional Block Attention Module (CBAM), comprising channel and spatial attention modules, at each down-sampling stage of U-net. The resulting network takes high-precision aerial imagery as input and makes the landslide-boundary segmentation decision. U-net, FCN and DeepLabv3+ are comparison models, not separate contributions.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the workflow must be judged from the paper. The paper describes the U-net encoder/decoder and says it adds channel and spatial attention (CBAM) at each down-sampling stage, but its placement wording varies between “in the maximum pooling” and “for each down-sampling process,” and it does not fully specify the implementation settings for the added module. Table 1 gives the class count, batch size (25), 500 epochs, learning rate (0.0001), weight decay (0.0001), and image size (512 × 512). However, the optimizer is not stated; augmentation is mentioned without operations or settings; and the loss description conflicts, naming dice loss as the models’ loss while later giving a binary cross-entropy train-loss equation. The paper also does not provide the code for its data processing. These omissions leave key workflow and training choices unresolved, so an equivalent implementation is not sufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication links are listed, and the method has no link; thus no accessible OWN_ARTIFACT link provides the authors’ code, weights, or configuration. No researched published implementation route is identified for this authors’ method."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither required main-experiment dataset (High-Precision Landslide Images (HPLI) and VOC dataset) nor the CBAM-U-net implementation is available or assessed as likely to be reconstructed. The HPLI DOI link is not accessible for verification and does not establish availability of the prepared set; no other deciding artifact links are provided."
+}

@@ -1,0 +1,73 @@
+{
+  "datasets": [
+    {
+      "name": "landslide polygons in Experimental Area 1",
+      "description": "The Rio de Janeiro reference inventory contains nearly a thousand labeled landslides. It provides ground truth for fitting and evaluating the model using the training and held-out test regions. The paper reports no validation set and gives no retrieval link or further provenance for this inventory.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access is provided for these author-created polygons. The paper’s Section 2.1 says nearly a thousand landslides were labeled and Fig. 2 depicts the area and two test regions, but it does not provide the polygon records, a retrievable inventory, or enough information to redraw the hand-labeled boundaries. The Data availability statement says only that data will be made available on request. Thus the study area and approximate inventory size are described, but the actual labels and their exact spatial and sample contents cannot be obtained or rebuilt from the source found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "paper links: none are listed or checked for this dataset; the statement that data will be made available on request does not provide the artifact. researched route: none is identified, and the assessment says the exact polygons cannot be obtained or rebuilt from the information found."
+    },
+    {
+      "name": "merged influencing factors for Experimental Area 1",
+      "description": "Input for the Rio de Janeiro, Brazil, experiment: RapidEye optical imagery acquired on August 28, 2011, with five bands (blue, green, red, red-edge, and NIR), together with NDVI, the HR ALOS-PALSAR RTC DEM, aspect, slope, and hill shade. The DEM was bilinearly resampled to match the optical image; the factors were merged into one TIFF and normalized across channels. The images were divided into 128 × 128 patches with 20% overlap. The paper reports 1,885 training patches and 225 test patches across two test regions. The paper says data will be made available on request; it gives no retrieval URL.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye satellite image acquired on August 28, 2011",
+        "HR ALOS-PALSAR RTC DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the merged TIFF or its patches; the Data availability statement says data will be made available on request. Section 2.1 identifies the RapidEye acquisition date (August 28, 2011) and Rio de Janeiro study area, and Section 2.2 names the HR ALOS-PALSAR RTC DEM from the Alaska Satellite Facility. It also describes the processing: bilinear DEM resampling, NDVI/aspect/slope/hillshade derivation, merging and channel normalization, then 128 × 128 patches with 20% overlap. However, no source link or exact image records are supplied, and the normalization procedure, exact patch selection and membership, and precise boundaries of the training and test regions are not specified sufficiently to reconstruct the authors’ prepared inputs. The paper reports 1,885 training and 225 test patches, but not their locations or exact split. The stated input sources and general processing are therefore insufficient to obtain the dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "paper links: none are listed or checked for the merged TIFF or patches; the statement that data will be made available on request does not provide them. researched route: none is identified; the named input sources and processing description do not provide the prepared data or enough detail to reconstruct it as used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MFFSP",
+      "description": "MFFSP predicts pixel-wise landslide labels from merged optical and topographic inputs. Its encoder combines convolution-based VGM and RLM modules for low- and mid-level local features with a self-attention TRM for global dependencies; its decoder uses TRM and VGM to fuse features across scales. The network is optimized with Dice and binary cross-entropy losses. The CNN-only and Transformer-only versions are ablation comparisons, not separate proposed methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the overall encoder-decoder and names its VGM, RLM, and TRM components; it gives convolution/normalization/activation descriptions and equations for some blocks, the Dice-plus-BCE loss (with α = 0.5), and training settings including AdamW, weight decay 0.0001, learning rate 0.00008, 100 epochs, and batch size 16. It also gives the general input and patching procedure. But the architecture is not specified in enough detail to rebuild an equivalent network: key Transformer configuration details such as patch size, embedding dimensions, and number of attention heads are absent, and the module and feature-scale specifications and decoder fusion details remain underspecified. The training and data protocol also lacks augmentation details and exact split/region membership. These missing architecture and workflow specifications make the method difficult to reproduce from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides MFFSP code, weights, or configuration; the link is null and the link checks are empty. No published implementation route is identified, and the workflow assessment says key architecture and protocol details are insufficient for reconstruction."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets, landslide polygons in Experimental Area 1 and merged influencing factors for Experimental Area 1, are not clearly obtainable and are assessed UNLIKELY to be reconstructed. MFFSP is also not clearly obtainable and is assessed UNLIKELY to be reproduced; no checked links provide the deciding artifacts."
+}

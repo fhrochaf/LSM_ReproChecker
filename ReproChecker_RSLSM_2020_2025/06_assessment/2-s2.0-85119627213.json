@@ -1,0 +1,136 @@
+{
+  "datasets": [
+    {
+      "name": "ZY-3 HSR data",
+      "description": "The model input includes the four spectral layers, ZY-3 HSR data Band1–4. The authors prepared 19×19 patches for the pixel-based models. The imagery is used alone in the RS-images variants and together with CFs in the combined-input variants.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ZY-3 HSR data are high-resolution satellite imagery from China’s Ziyuan-3 mission, distributed through China’s resource-satellite data system.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "A provider description identifies the China Centre for Resources Satellite Data and Application as the archive and distributor, with users registering for membership and receiving approval before querying and downloading ZY-3 data. The search did not establish access to the paper’s particular scenes without that registration step.",
+        "source_url": "https://geodata.pku.edu.cn/index.php?c=content&a=show&id=493"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the imagery used. The dataset_access link, https://geodata.pku.edu.cn/index.php?c=content&a=show&id=493, describes a registration and approval route to the China Centre for Resources Satellite Data and Application archive; it is not a record or download of the paper’s scenes. The paper identifies ZY-3 HSR Bands 1–4, the study area (110.50°–110.61°E, 30.95°–31.03°N), and 5.8 m resolution, but the supplied text does not identify acquisition dates or individual scenes. The archive route therefore does not pin down the temporal or sample records needed to obtain the imagery as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the imagery. Researched route: https://geodata.pku.edu.cn/index.php?c=content&a=show&id=493 describes the archive and registration route, but does not identify or provide the particular scenes used; the required imagery is therefore not clearly obtainable as used."
+    },
+    {
+      "name": "rasterized landslide inventory",
+      "description": "The authors visually interpreted the landslide inventory from 1:10 000-scale color aerial photographs and used field surveys to correct landslide positions and boundaries. They rasterized the inventory at 5.8 m, then randomly divided the data into 70% training and 30% test sets. The paper reports 77,830 landslide pixels and 1,888,044 non-landslide pixels; the model receives 19×19 patches around the pixels.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "1:10 000-scale color aerial photographs",
+        "field surveys"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset_access route gives this study-created inventory. The paper says it was visually interpreted from 1:10,000-scale color aerial photographs, corrected through field surveys, rasterized at 5.8 m, and randomly divided into 70% training and 30% test data; it also reports 77,830 landslide pixels and 1,888,044 non-landslide pixels. But it does not identify the aerial-photo provider, flight or acquisition dates, or share the hand-interpreted and field-corrected labels. The rasterization and split description cannot rebuild those labels. The paper’s inventory description and absence of an inventory link decide this assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the inventory. Researched route: none is given; the paper’s description of visual interpretation, field correction, rasterization, and splitting does not provide the study-created labels."
+    },
+    {
+      "name": "conditioning factors (CFs)",
+      "description": "The authors derive 15 factors from topographical and geological data: 11 morphological factors (elevation, slope, aspect, curvature, plain curvature, profile curvature, Earth’s surface incision, elevation variation index, relief amplitude, surface roughness and topographic position index), two hydrological factors (topographic water index and distance to river), and two geological factors (lithology and bedding structure). They resampled the data to 5.8 m and used these factors with the four spectral factors in one input configuration. The models receive 19×19 pixel-centred patches.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "DEM",
+        "geological map with a resolution of 1:50 000"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the prepared CF layers. The dataset_access link, https://registry.opendata.aws/copernicus-dem, offers Copernicus GLO-30, but the paper says its DEM was provided by the Geological Disaster Prevention Headquarters of the TGR Area and had a resolution of 1:10,000; it does not say Copernicus GLO-30 was used. The paper identifies a 1:50,000 geological map from Hubei Geological Survey, the study area, the 15 factors, and resampling to 5.8 m. However, no checked link supplies the stated DEM, geological map, or prepared factors, and the paper does not give enough derivation detail to reconstruct all the layers from those sources. The Copernicus link does not provide the DEM artifact the paper says it used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the prepared CF layers. Researched route: https://registry.opendata.aws/copernicus-dem offers Copernicus GLO-30, not the DEM the paper says it used or the geological map and prepared factors, so it does not provide the CF artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CNN",
+      "description": "The authors build a 10-layer CNN in TensorFlow-Keras. It classifies 19×19 pixel-centred patches using either the four ZY-3 spectral bands alone or those bands together with conditioning factors (CFs); convolutional, batch-normalization and ReLU layers extract features, followed by dropout and a fully connected classification layer.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration. The paper describes a 10-layer TensorFlow-Keras CNN, a Conv2D(128, 3×3) layer, batch normalization, ReLU, dropout (0.6), and a fully connected classifier. It specifies 19×19 inputs with either four spectral bands or those bands plus CFs, a random 70%/30% pixel split, 50 epochs, cross-entropy loss, and Adam. But the supplied text does not give the complete sequence and settings of the CNN layers, or training details such as batch size, learning rate, and augmentation. The referenced Table III is not present with parameter values in the supplied text. The architecture and training protocol are therefore insufficient to rebuild the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides the authors’ CNN code, weights, or configuration, and the link checks contain no links. No researched published implementation route is given; the workflow assessment says the described architecture and training details are insufficient to rebuild it."
+    },
+    {
+      "name": "ResNet50",
+      "description": "The authors use ResNet50, with an initial convolution, four residual blocks and a fully connected classification layer. Like the CNN, it is evaluated with either the four ZY-3 spectral bands alone or those bands with CFs, in 19×19 pixel-centred patches; the network classifies each patch as landslide or non-landslide.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet [47]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration. The paper names ResNet50 and describes an initial convolution, four residual blocks, and a fully connected classification layer; it specifies the 19×19 inputs and the two spectral/CF input configurations. It also gives a random 70%/30% pixel split, 50 epochs, cross-entropy loss, and Adam. However, the supplied text does not specify the adapted network’s full configuration, or training details such as batch size, learning rate, and augmentation. The public ResNet50 name does not settle those study-specific choices, and the referenced Table III’s parameter values are not included in the supplied text. The description is not sufficient to rebuild an equivalent workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides the authors’ ResNet50 code, weights, or configuration, and the link checks contain no links. ResNet [47] is cited as the base method, but no researched route to the study-specific adapted implementation is given."
+    },
+    {
+      "name": "DenseNet",
+      "description": "The authors adapt DenseNet into a 41-layer network with three DenseBlocks, two Transition structures and global pooling followed by a dense classification layer. It classifies 19×19 pixel-centred patches using either the four ZY-3 spectral bands alone or those bands with CFs.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DenseNet [48]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration. The paper describes a 41-layer network with three DenseBlocks, two Transition structures, global pooling, and a dense classifier; it also specifies 1×1 convolutions, six dense-connected layers, and dilation rates of 5, 2, and 1 across the blocks. It gives 19×19 inputs, a random 70%/30% pixel split, 50 epochs, cross-entropy loss, and Adam. But the supplied text does not specify the full layer configuration and settings needed to implement the adapted network, or training details such as batch size, learning rate, and augmentation. The referenced Table III’s parameter values are not included in the supplied text, leaving the description insufficient to rebuild the workflow equivalently.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides the authors’ DenseNet code, weights, or configuration, and the link checks contain no links. DenseNet [48] is cited as the base method, but no researched route to the study-specific adapted implementation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required main-experiment datasets—ZY-3 HSR data, rasterized landslide inventory, and conditioning factors (CFs)—are not available and are assessed as unlikely to be obtained or rebuilt. The CNN, ResNet50, and DenseNet artifacts are also not clearly obtainable, and each workflow is assessed as unlikely to be rebuilt."
+}

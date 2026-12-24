@@ -1,0 +1,186 @@
+{
+  "datasets": [
+    {
+      "name": "Dataset 1 SAR features",
+      "description": "Authors’ post-event SAR input features for Dataset 1: VV and VH amplitude, entropy (H), anisotropy (A), alpha angle (a), DpRVI, and interferometric coherence (γ), used in the corresponding RGB-plus-feature U-Net configurations. Sentinel-1 imagery was processed to derive these bands; the paper says the selected SAR bands correspond to available image products close to the event. Data are stated to be available on special request to the corresponding author.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Sentinel-1 data obtained from the Alaska Satellite Facility",
+      "derived_from": [
+        "Sentinel-1 GRD images",
+        "Sentinel-1 Single Look Complex (SLC) images"
+      ],
+      "link": "https://www.asf.alaska.edu",
+      "link_assessment": [
+        {
+          "url": "https://www.asf.alaska.edu",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://asf.alaska.edu/",
+          "note": null,
+          "name": "Alaska Satellite Facility (ASF)",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the Alaska Satellite Facility home page, describing ASF’s SAR data collection, processing, archiving, and distribution services, and linking to data discovery tools. It is a third-party provider portal, not a dataset record or download page, so it does not provide “Dataset 1 SAR features” or “Sentinel-1 interferometric coherence.”",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1 Level-1 Single Look Complex (SLC) data: These are ESA Sentinel-1 Level-1 SLC radar scenes, distributed for the paper’s acquisitions through NASA’s Alaska Satellite Facility (ASF) DAAC.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1 Level-1 Single Look Complex (SLC) data: ASF provides Sentinel-1 SLC data through Vertex and requires a free Earthdata Login to download. NASA also reports Sentinel-1 SLC availability through ASF; the cited orbit and acquisition counts do not alter the access route.",
+        "source_url": "https://www.earthdata.nasa.gov/learn/webinars/access-sentinel-1-sar-data-nasa-asf-daacs-vertex"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the prepared SAR feature bands: the ASF link resolves to the Alaska Satellite Facility home page, which provides data-discovery services but is not a dataset record or download page. The access information gives a route to Sentinel-1 SLC scenes through ASF/Vertex with free Earthdata registration, but not the prepared features. The paper names the feature types and says 26 Sentinel-1 images were downloaded; it describes generic GRD preprocessing and polarimetric processing, and says the selected SAR bands are products close to the event. However, the exact input scenes and the selection of scenes for the feature stack are not pinned down in the supplied text (the supplementary image tables are referenced but their contents are not provided here). The paper also says data are available only on special request. Thus the raw-data route does not establish the specific inputs used to create these features.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible ASF home page (https://www.asf.alaska.edu) is a provider portal and provides no dataset artifact. Researched route: ASF/Vertex offers source Sentinel-1 SLC scenes with free registration, but not the prepared SAR features; the paper says the features are available on special request."
+    },
+    {
+      "name": "Slope gradient and curvature",
+      "description": "Slope and curvature bands used as additional inputs in M2. The authors derived them from a 12.5-m spatial-resolution Digital Terrain Model (DTM) from ALOS PALSAR data. The paper states that derived lithological data and soil depth were also considered as conditioning factors, but does not identify them as inputs in the evaluated U-Net configurations.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Alaska Satellite Facility",
+      "derived_from": [
+        "12.5-m spatial resolution Digital Terrain Model (DTM) from ALOS PALSAR data"
+      ],
+      "link": "https://asf.alaska.edu/data-sets/sar-data-sets/alos-palsar",
+      "link_assessment": [
+        {
+          "url": "https://asf.alaska.edu/data-sets/sar-data-sets/alos-palsar",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.earthdata.nasa.gov/data/instruments/palsar",
+          "note": null,
+          "name": "ALOS PALSAR data",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to a NASA Earthdata page describing the PALSAR instrument and its general applications. This is third-party documentation, not a dataset record or download page, so it does not provide the 12.5-m DTM used to derive the paper’s slope and curvature bands or specify which DTM data were used.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked ALOS PALSAR link redirects to a NASA Earthdata page describing the instrument, not a data record or download page, and dataset_access is not specified. The paper identifies a 12.5-m DTM from ALOS PALSAR, the study area, and the derived slope and curvature; it also names ArcGIS Desktop 10.5 and SAGA GIS 7.7 as processing software. But it does not identify the specific DTM product or version, and the checked page does not specify which DTM to retrieve. The terrain derivatives are therefore not pinned to a reproducible source dataset.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible ALOS PALSAR link redirects to NASA instrument documentation and provides no DTM or derived bands. Researched route: no dataset access route is specified, and the specific DTM product is not identified."
+    },
+    {
+      "name": "Landslide masks",
+      "description": "The authors converted the La Liboriana landslide inventory documented in Aristizábal-Giraldo and Ruiz-Vásquez (2023) into masks with landslide label 1 and non-landslide label 0. They describe a 70% training and 30% testing split and 96 × 96-pixel patches. The masks are reference labels for the main La Liboriana experiment; data are stated to be available on special request to the corresponding author.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "landslide inventory in the La Liboriana basin documented in Aristizábal-Giraldo and Ruiz-Vásquez (2023)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access route provides the masks or their source inventory. The paper identifies the La Liboriana inventory documented in Aristizábal-Giraldo and Ruiz-Vásquez (2023), describes converting it to binary labels, using 96 × 96-pixel patches, and splitting the data 70%/30%. But the inventory itself is not supplied by a checked source in the inputs, and the paper states that data are available on special request. The paper also does not specify the patch-selection and split procedure sufficiently to reconstruct the exact derived dataset from the cited inventory. The citation names the source, but no accessible checked link supplies it.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are provided or checked for the masks or their source inventory. Researched route: none is specified; the paper says the data are available only on special request."
+    },
+    {
+      "name": "Sentinel-1 interferometric coherence",
+      "description": "Author-derived coherence (γ) is tested as an input with RGB imagery, including a pre/post-event difference configuration. The paper describes deriving coherence from Sentinel-1 SLC images in IW mode and identifies the co-event interferogram pairs as 05/07/2015–05/31/2015 (descending) and 05/12/2015–06/05/2015 (ascending).",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors processed Sentinel-1 data obtained from the Alaska Satellite Facility.",
+      "derived_from": [
+        "Sentinel-1 Single Look Complex (SLC) images in interferometric wide (IW) acquisition mode"
+      ],
+      "link": "https://www.asf.alaska.edu",
+      "link_assessment": [
+        {
+          "url": "https://www.asf.alaska.edu",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://asf.alaska.edu/",
+          "note": null,
+          "name": "Alaska Satellite Facility (ASF)",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the Alaska Satellite Facility home page, describing ASF’s SAR data collection, processing, archiving, and distribution services, and linking to data discovery tools. It is a third-party provider portal, not a dataset record or download page, so it does not provide “Dataset 1 SAR features” or “Sentinel-1 interferometric coherence.”",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1 Level-1 Single Look Complex (SLC) data: These are ESA Sentinel-1 Level-1 SLC radar scenes, distributed for the paper’s acquisitions through NASA’s Alaska Satellite Facility (ASF) DAAC.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1 Level-1 Single Look Complex (SLC) data: ASF provides Sentinel-1 SLC data through Vertex and requires a free Earthdata Login to download. NASA also reports Sentinel-1 SLC availability through ASF; the cited orbit and acquisition counts do not alter the access route.",
+        "source_url": "https://www.earthdata.nasa.gov/learn/webinars/access-sentinel-1-sar-data-nasa-asf-daacs-vertex"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the derived coherence bands: the ASF home page is a provider portal, not a coherence dataset record. However, the access information gives an open-registration route to Sentinel-1 SLC scenes through ASF/Vertex. The paper pins down the co-event pairs (05/07/2015–05/31/2015, descending; 05/12/2015–06/05/2015, ascending), the IW acquisition mode, the La Liboriana study area, SNAP processing, and cites the Braun and Veci (2021) workflow for interferogram generation and phase unwrapping. These details make the source scenes identifiable and provide a basis for rebuilding the coherence layer; some detailed processing settings are not stated, but the source records and main workflow are specified.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible ASF home page (https://www.asf.alaska.edu) is a provider portal and does not provide the derived coherence artifact. Researched route: Sentinel-1 SLC source scenes are available through ASF/Vertex with free registration, but are not the derived coherence layer; the supplied assessment finds the specified scenes and workflow make that layer likely to be rebuilt."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net model",
+      "description": "The authors implemented a U-Net semantic-segmentation model in Keras with a TensorFlow backend. It takes RapidEye RGB imagery as input, with tested configurations adding slope and curvature, Sentinel-1 backscatter or polarimetric features, interferometric coherence, or pre/post-event differences in SAR features. Configurations M1–M14 vary these inputs; the trained U-Net makes the pixel-level landslide/non-landslide decision. La Liboriana is the training and testing area; the separate La Argelia transfer experiment is not part of the main experiment’s data listing.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "The authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes a U-Net encoder/decoder, convolution and pooling operations, ReLU, upsampling, and concatenation in general terms. It also gives the Keras/TensorFlow implementation context, Dice loss, Adam, 150 epochs, 96 × 96 patches, a 70%/30% split, and per-configuration filter, learning-rate, and batch-size values in Tables 1, 5, and 6. However, it does not specify the complete layer-by-layer architecture and settings needed to reproduce the implemented network, nor the exact data split and patch-selection procedure. The inputs also depend on source imagery and derived features whose records or processing are not fully pinned down (notably Dataset 1 SAR features). These omissions prevent rebuilding an equivalent full workflow from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No publication link is provided or checked for the authors’ code, weights, or configuration; the link checks are empty. No researched route to the authors’ implementation is identified, and the supplied assessment finds the paper’s description insufficient to rebuild the full workflow."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The U-Net model is not clearly obtainable and is assessed as unlikely to be rebuilt; Dataset 1 SAR features, Slope gradient and curvature, and Landslide masks are also assessed as unlikely to be obtained or reconstructed. Sentinel-1 interferometric coherence is likely to be rebuilt from the identified SLC source-scene route and workflow, so some required data are likely."
+}

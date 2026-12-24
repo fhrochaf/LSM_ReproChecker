@@ -1,0 +1,131 @@
+{
+  "datasets": [
+    {
+      "name": "ALOS2 PALSAR2",
+      "description": "A stack of 17 ascending-orbit, left-looking, Ultra-Fine-Beam L-band scenes acquired from 11 January to 6 September 2018. The scenes have HH polarization, approximately 43° incidence angles, and 3 m range and azimuth resolution; only the final image was acquired after the landslides. The authors radiometrically calibrated and co-registered the scenes using ISCE. Intensity was obtained by 16 × 16 multilooking; coherence and intensity correlation were computed using 16 × 16 windows. These SAR-derived measurements are the detection methods’ inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "JAXA; the authors calibrated and co-registered the scenes",
+      "derived_from": [
+        "ALOS2 PALSAR2"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the imagery. The paper says the original ALOS-2 data were supplied under JAXA ALOS Research Announcement RA6 and describes 17 ascending, left-looking Ultra-Fine-Beam HH scenes acquired from 11 January to 6 September 2018, with only the final scene post-event. It also gives calibration and co-registration with ISCE and the 16 × 16 multilooking/window processing. However, it does not identify the individual acquisition dates or provide a checked download record for the stack; the RA6 acknowledgement does not establish that a reader can obtain these same scenes. This is the UNLIKELY case: the input records are not pinned down and no route to the data used is found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none of the checked links provides the ALOS2 PALSAR2 imagery; the landing page has no links, and the dataset has no link field. Researched route: none was found for the specific stack; the RA6 acknowledgement does not establish access to the same scenes, whose individual acquisition dates are not pinned down."
+    },
+    {
+      "name": "Shuttle Radar Topography Mission (SRTM) DEM",
+      "description": "Used with satellite orbits to estimate the topographic and flat-earth phase for coherence estimation. The paper also states that it generated a shadow/layover map from SRTM 30 m data and found no such effects in the area of interest.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Van Zyl (2001), “The Shuttle Radar Topography Mission (SRTM): A breakthrough in remote sensing of topography.”",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Global elevation data acquired by the Shuttle Radar Topography Mission and distributed by the U.S. Geological Survey and NASA data services.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "USGS identifies SRTM 1 Arc-Second Global (30 m) as openly distributed and provides it through EarthExplorer; NASA Earthdata is another distribution route. Free user registration is used for download access, and no paid or restricted route was found for the standard global product.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link directly provides the DEM. The dataset_access source is the USGS SRTM archive page (https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm), which identifies SRTM 1 Arc-Second Global (30 m) as openly distributed through EarthExplorer with free registration. The paper names SRTM, cites Van Zyl (2001), and specifies SRTM 30 m for the shadow/layover map; it uses the DEM with satellite orbits for topographic and flat-earth phase estimation over the stated study area. The named product and study area make the relevant subset identifiable. This is the LIKELY case for a named global product with an open route and sufficient product/area identification.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the DEM; the dataset has no link field. Researched route: the USGS SRTM archive page (https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm) identifies the SRTM 1 Arc-Second Global (30 m) product as available through EarthExplorer with free registration, and the paper specifies the 30 m product and study area."
+    },
+    {
+      "name": "landslide area polygons",
+      "description": "Landslide polygons manually extracted by GSI through visual inspection of aerial photos acquired over the affected area on 6, 11, and 12 September 2018. The authors use the polygons as reference labels to evaluate detection performance, including ROC/AUC and accuracy comparisons.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Geospatial Information Authority of Japan (GSI)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "A Geospatial Information Authority of Japan (GSI) mapping of landslide and sediment-deposition areas interpreted from aerial photographs after the 2018 Hokkaido Eastern Iburi earthquake.",
+        "access": "OPEN",
+        "access_notes": "GSI’s official earthquake information page provides public access to its landslide/distribution mapping, including downloadable map products. I did not find a definitive public download of the original GIS polygon files, so access to the exact vector representation is unconfirmed; the publicly available map products are the confirmed route.",
+        "source_url": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the original vector polygons. The GSI earthquake information page in dataset_access (https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html) confirms public map products, but the access notes say a definitive download of the original GIS polygon files was not found. The paper says GSI manually interpreted landslide polygons from aerial photographs acquired on 6, 11, and 12 September 2018 and released the polygon product on its website. It identifies the event, source, and image dates, but the checked route confirms maps rather than the exact vector representation used for evaluation. Since these labels were manually interpreted, they cannot be reconstructed exactly from the description. This is the UNLIKELY case: the exact labels used are not confirmed as obtainable or rebuildable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the original vector polygons; the dataset has no link field. Researched route: the GSI earthquake information page (https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html) provides public map products, but the access assessment does not confirm a download of the exact GIS polygon files used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Multi-temporal coherence method",
+      "description": "Uses pre-event coherence measurements as a reference group and coherence measurements pairing pre-event acquisitions with the post-event acquisition as an event group. It estimates a temporal decorrelation model from the reference observations and identifies event-related anomalies against that historical behavior. The temporal decorrelation model is based on the approach described by Jung et al. (2016), but the paper presents this landslide-detection method as one of its developed multi-temporal methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation. The paper describes reference and event groups, gives the temporal decorrelation model in Equation (5), identifies its ground/volume and temporally random terms, and says parameters are estimated by least regression. It also explains the anomaly-probability interpretation and states that the reference and event groups contain 120 and 16 measurements. However, it does not specify the complete parameter-estimation procedure or the precise rule for converting model residuals and the reference/event distributions into the anomaly possibility map. These are decision-defining steps for this rule-based method. This is the UNLIKELY case: necessary method steps and values are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides this method’s authors’ implementation: the method has no link field and the accessible landing page has no links. No published implementation route for this developed method was identified; the described Jung et al. model basis does not provide the authors’ implementation."
+    },
+    {
+      "name": "multi-temporal intensity correlation method",
+      "description": "Forms a reference group from pre-event intensity correlations and an event group from correlations pairing pre-event scenes with the post-event scene. It estimates the reference distribution using kernel density estimation, converts it to a cumulative distribution, and scores event-group observations according to their positions in that distribution; it averages the resulting possibility maps over time.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation. The paper specifies the pre-event reference and post-event event groups, describes estimating a reference density with KDE, converting it to a CDF, scoring event observations by their CDF positions, and averaging possibility maps over time; it also gives the 120-reference/16-event group sizes and the 16 × 16 correlation window. But it does not state the KDE kernel or bandwidth/settings, or a precise numerical rule for converting CDF positions into event possibility scores. Those choices affect the decision component. This is the UNLIKELY case: necessary method settings and steps are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides this method’s authors’ implementation: the method has no link field and the accessible landing page has no links. No published implementation route for this developed method was identified."
+    },
+    {
+      "name": "time-series intensity method",
+      "description": "Uses the multi-temporal intensity sequence, models seasonal harmonic variation and a linear trend using pre-event images, and then applies a gamma-distribution generalized likelihood-ratio test to assess whether the post-event intensity is anomalous. Unlike the other multi-temporal methods, it tests changes in intensity values themselves.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation. The paper gives the order of operations, the harmonic-plus-linear-trend model, a practical choice of k = 3, linear regression for estimating coefficients, and the gamma-distribution GLRT equations (7)–(13). It also identifies 16 pre-event images and one post-event image. However, it gives only the overall acquisition period for the 17-scene stack, not the dates of all scenes. Those dates are temporal inputs to the time-series fit, and no checked source pins them down. The equations alone therefore do not let a reader rebuild the workflow using the data as described. This is the UNLIKELY case: a necessary input detail for the temporal model is missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides this method’s authors’ implementation: the method has no link field and the accessible landing page has no links. No published implementation route for this developed method was identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The methods are not made available and are assessed UNLIKELY to reconstruct; ALOS2 PALSAR2 and the exact landslide area polygons are also UNLIKELY. The SRTM DEM is obtainable through the researched USGS route and is assessed LIKELY, so some required data may be obtained, but no method or required dataset artifact is made available by the publication."
+}

@@ -1,0 +1,54 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4Sense",
+      "description": "Input image patches used to train and test SFNet. Each 128 × 128 patch has 14 channels: the first 12 are multispectral data from Sentinel-2, the 13th is slope information from Sentinel-2, and the 14th is DEM information from ALOS PALSAR. The paper reports 3,799 training patches and 800 test patches.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ghorbanzadeh et al. (2022), reference [15]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Landslide4Sense is a multisensor landslide-detection benchmark dataset released by the Landslide4Sense research team.",
+        "access": "OPEN",
+        "access_notes": "The dataset is available for download from its Zenodo record, which describes the 3,799 training, 245 validation, and 800 test patches and their 14 bands.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked dataset link is listed, so the dataset artifact was not given by a checked link. The dataset_access information identifies an open Zenodo record (https://zenodo.org/records/10463239) and says it describes the 3,799 training, 245 validation, and 800 test patches with 14 bands. The paper names Landslide4Sense and cites reference [15], specifies 128 × 128 patches and their 14 channels, and states it uses all 3,799 training patches and 800 test patches. It does not describe a further sample selection or re-split. The benchmark name and the paper’s counts and partitions, alongside the Zenodo source identified in dataset_access, are enough to identify the data used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is listed, so the paper does not directly provide the artifact. Researched route: dataset_access identifies the open Zenodo record https://zenodo.org/records/10463239 for Landslide4Sense, making the dataset obtainable."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Synergistic Fusion Network (SFNet)",
+      "description": "SFNet is an encoder–decoder network for landslide segmentation. It reads 14-channel Landslide4Sense patches: 12 Sentinel-2 multispectral channels, a slope channel, and a DEM channel. ResNet50 extracts multispectral features, while separate ResNet18 branches extract slope and DEM features. Channel attention, Multi-source Fusion Modules (MSFM), and Reverse Feature Refinement Modules (RFRM) fuse and refine representations, with skip connections feeding features to a Res-Unet-style decoder. The neural network makes the pixel-level landslide decision. The ablation configurations evaluate SFNet components and are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the method must be judged from the paper. The paper describes the encoder–decoder workflow, ResNet50 multispectral branch, ResNet18 slope and DEM branches, removal of the second downsampling layer, skip connections, and the CAM, MSFM, GCFM, SAFM, and RFRM mechanisms, including equations. It also specifies the input dataset, cross-entropy loss, Adam optimizer, weight decay, initial learning rate, batch size, epoch count, warm-up, and a decreasing learning-rate schedule. The decoder is identified as the Res-Unet decoder [5], so its published base is not by itself an unspecified contribution. However, key settings for the authors’ own modules are not pinned down: the reduction ratio r appears in the equations but is not assigned a value, and other implementation details needed to instantiate their convolutional modules are not fully specified. The paper also does not specify input normalization or augmentation, and its learning-rate decay is described only generally. These omissions leave the contributed fusion/refinement implementation underdetermined. This is the case of a described method with missing settings for its own components.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper links were checked, and no accessible link provides SFNet code, weights, or configuration. No researched published implementation is identified; the workflow assessment also says key implementation settings are missing and assesses reconstruction as unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required Landslide4Sense data is obtainable through its Zenodo record and is assessed as likely to be obtained, but was not made available by a paper link. SFNet has no provided or identified implementation and is assessed as unlikely to be reconstructed; the likely obtainable data determines this level."
+}

@@ -1,0 +1,4 @@
+{
+  "reviewer_reproducibility_status": "LEVEL_3B",
+  "reviewer_reproducibility_assessment": "Data availability statement with links for dataset (https://github.com/Abbott-max/dataset), but nothing in the repository relates it to the publication (no README file, no comments in the files, no possible association). No shared implementation."
+}

@@ -1,0 +1,74 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie City landslide samples",
+      "description": "The 770 Bijie City landslide image samples used as SCDnn input. The paper says they were identified from TripleSat satellite images taken from May to August 2018 and that the dataset was constructed by Ji S et al. (2020). The samples were divided into training and test sets. Section 4.1 states 30% training and 70% test, but the paper elsewhere reports 231 test images out of 770, which corresponds to 30%; the split proportions are therefore inconsistent in the text.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji S et al. (2020), “Landslide detection from an open satellite imagery and digital elevation model dataset using attention boosted convolutional neural networks”",
+      "derived_from": [
+        "dataset constructed by Ji S et al. (2020)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or dataset-access route is provided, and the checked-links list is empty, so no accessible artifact supplies the samples. The paper identifies the source as the dataset constructed by Ji et al. (2020), describes 770 samples identified from TripleSat imagery acquired from May to August 2018, and locates them in Bijie City. This gives a broad period and area, but not the individual image/acquisition records or a procedure for selecting the 770 samples from the source. The split is also inconsistent: Section 4.1 says 30% training and 70% test, while the reported 231 test images imply 30% test. The citation to Ji et al. and the figures showing sample images do not provide an accessible record or download in the checked sources. The images as used therefore cannot be pinned down from the available information.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none—the landing page has no links and the checked-links list is empty, so no link provides the samples. Researched route: dataset access is null and no provider page, catalogue entry, or other route is identified."
+    },
+    {
+      "name": "Landslide form mask images",
+      "description": "The paired shape masks for the Bijie City landslide samples, used as pixel-level reference labels to train and test SCDnn. The paper describes the same inconsistent train/test proportions as for the image samples: it states 30% training and 70% test, while reporting 231 test images out of 770.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji S et al. (2020), “Landslide detection from an open satellite imagery and digital elevation model dataset using attention boosted convolutional neural networks”",
+      "derived_from": [
+        "dataset constructed by Ji S et al. (2020)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or dataset-access route is provided, and the checked-links list is empty, so no accessible artifact supplies the masks. The paper describes paired shape masks for the Ji et al. (2020) Bijie samples and shows examples in figures, but gives no accessible mask record or download and does not describe how the masks were made or refined. The same 30%/70% versus 231-of-770 split inconsistency also leaves the partition unclear. The cited Ji et al. source and figure examples do not make the exact paired masks and their train/test membership obtainable from the checked sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none—the landing page has no links and the checked-links list is empty, so no link provides the masks. Researched route: dataset access is null and no provider page, catalogue entry, or other route is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Skip Connection DeepLab neural network (SCDnn)",
+      "description": "The authors build a semantic-segmentation network based on the DeepLab v3+ framework. Its encoder uses mixed residual downsampling blocks, and its Atrous Spatial Pyramid Convolutional Block (ASPC)—with 1×1 and dilated 3×3 convolution branches at rates 6, 12, and 18—replaces the ASPP pooling branch. A decoder combines features using skip connections and transposed-convolution upsampling to produce pixel-level landslide masks. The trained network makes the landslide/background decisions. The other networks reported are comparison models, not separate contributions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DeepLab v3+ framework (Chen LC et al., 2018)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives a substantial architecture description: DeepLab v3+ basis; mixed-residual downsampling blocks; ASPC branches using a 1×1 convolution and 3×3 atrous convolutions at rates 6, 12, and 18; skip connections; and transposed-convolution upsampling. It also specifies Adam and its usual parameter values, including a 0.001 step size. However, the loss function is not specified, nor are key training details such as batch size, number of epochs or a stopping rule, input size, augmentation, and the image preprocessing/normalization. The training/test split description is contradictory, and the input samples and masks are not accessible as used. Although the architecture is explained in detail, these omissions prevent rebuilding the training workflow as described; the missing loss alone is a key method detail.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper has no links and the checked-links list is empty; therefore no accessible link provides SCDnn code, weights, or configuration. The cited DeepLab v3+ framework is the base method, not a route to the authors’ SCDnn implementation, and no published implementation of SCDnn is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets, Bijie City landslide samples and Landslide form mask images, are not clearly obtainable and are assessed UNLIKELY to be reconstructed; the SCDnn implementation is likewise not clearly obtainable and is assessed UNLIKELY to be rebuilt. No publication link supplies an artifact, and no dataset route or published SCDnn implementation is identified."
+}

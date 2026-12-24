@@ -1,0 +1,134 @@
+{
+  "datasets": [
+    {
+      "name": "landslide datasets",
+      "description": "The authors combined and preprocessed remote-sensing images from Bijie, Ludian, and Beichuan. They manually selected 950 valid, clear images, then augmented 250 selected images using geometric transformations and noise processing, for 1,200 RGB images total. The images were split into 900 training, 100 validation, and 200 test images and used as model inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie open-source database",
+        "remote sensing images of Ludian and Beichuan obtained by 91 wemap software"
+      ],
+      "link": "https://github.com/Abbott-max/dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Abbott-max/dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Abbott-max/dataset",
+          "note": null,
+          "name": "GitHub dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "landslide datasets"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The public GitHub repository is titled “dataset” and lists five ZIP archives: annotations.zip and images1.zip through images4.zip; it has no README or description. The file listing matches the paper’s linked landslide dataset, but does not show the image selection, split, or other dataset details.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible checked GitHub link, https://github.com/Abbott-max/dataset, provides the dataset artifact: the repository lists annotations.zip and images1.zip through images4.zip. Because the artifact is given, the likelihood is null; the repository’s lack of a README or split details does not change that judgment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, OWN_ARTIFACT link https://github.com/Abbott-max/dataset provides the landslide datasets, listing annotations.zip and images1.zip through images4.zip. Researched route: none needed; no separate dataset-access route is listed."
+    },
+    {
+      "name": "VOC2007 dataset",
+      "description": "The model weights were initialized from a pretrained model on the VOC2007 dataset. The paper gives no further details about that pretrained model or a retrieval link for the dataset.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "VOC2007 is the PASCAL Visual Object Classes image and annotation benchmark released by the PASCAL VOC challenge team.",
+        "access": "OPEN",
+        "access_notes": "The Oxford-hosted PASCAL VOC site provides the VOC2007 dataset archives for download without an account.",
+        "source_url": "https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2007"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies the pretraining source as VOC2007 but gives no more specific subset or model-checkpoint details. The dataset_access information names the Oxford-hosted PASCAL VOC site (https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2007) as an open route to its archives. No accessible checked link is listed as providing the dataset artifact, so the artifact was not given under the checked-link rule. The named, fixed benchmark and open download route identify the dataset sufficiently for retrieval; the paper does not need to specify study-area or acquisition dates for this benchmark.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the VOC2007 dataset. Researched route: dataset access names the open Oxford-hosted VOC2007 site, https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2007, which provides the benchmark archives."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Dynahead-Yolo",
+      "description": "The authors adapt the YOLOv3 framework, using Darknet-53 for feature extraction and a feature-fusion neck, then replace its detection head with a dynamic head combining task-aware, spatial-aware, and scale-aware attention. They evaluate different cascade orders and report task-aware → space-aware → scale-aware as the best order; these are variants of the proposed method, not separate methods. The network detects and localizes landslide bounding boxes from three-channel RGB images, followed by non-maximum suppression.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv3 framework; Dynamic Head (Dai et al., 2021)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration, so the workflow must be judged from the paper. The paper gives the broad order and structure: YOLOv3 with Darknet-53, a feature-fusion neck, a three-branch detection head using task-, spatial- and scale-aware attention, and non-maximum suppression; it also reports the selected attention order. It provides some attention-block operations and training values, including 200 epochs, a 100-epoch freeze phase, Adam, the initial learning rate and decay. But the task-aware block’s hyperfunction and activation details are deferred to another work, and the paper does not fully specify the adapted head’s implementation settings or the training loss. It also omits batch and input sizes and does not identify the precise VOC2007-pretrained checkpoint. These missing method-defining and training details prevent an equivalent workflow from being rebuilt from the description alone. This is the case of an adapted public base whose changes are not specified sufficiently.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides code, weights, or configuration for Dynahead-Yolo; the accessible https://github.com/Abbott-max/dataset link provides DATA for the landslide datasets, not a method artifact. The cited YOLOv3 framework and Dynamic Head are bases for the authors’ adaptation, not a published implementation of Dynahead-Yolo, and no alternate route to that adapted implementation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "GitHub dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://github.com/Abbott-max/dataset"
+      },
+      {
+        "name": "doi:10.4121/20401740",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "The datasets presented in this study can be found in online repositories. The names of the repository/repositories and accession number(s) can be found below: https://github.com/Abbott-max/dataset; doi:10.4121/20401740."
+  },
+  "links": [
+    {
+      "url": "https://github.com/Abbott-max/dataset",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/Abbott-max/dataset",
+      "note": null,
+      "name": "GitHub dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "landslide datasets"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The public GitHub repository is titled “dataset” and lists five ZIP archives: annotations.zip and images1.zip through images4.zip; it has no README or description. The file listing matches the paper’s linked landslide dataset, but does not show the image selection, split, or other dataset details.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required MAIN input, landslide datasets, is available through the paper’s GitHub link; VOC2007 is pretraining-only and is not required. Dynahead-Yolo’s implementation is not clearly obtainable and is assessed as unlikely to be reconstructed, so the available required data, but not the method artifact, determines the level."
+}

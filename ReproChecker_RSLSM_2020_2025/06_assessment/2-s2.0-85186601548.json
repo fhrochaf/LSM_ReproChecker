@@ -1,0 +1,172 @@
+{
+  "datasets": [
+    {
+      "name": "IARAI dataset",
+      "description": "The main experiment uses the IARAI Landslide4Sense 2022 dataset: 3,799 patches of 128 × 128 pixels, each with 14 layers. The paper identifies B1–B12 as Sentinel-2 imagery resampled to 10 m, with slope and elevation from ALOS-PALSAR-derived topographical data. These patches provide the imagery inputs; DvD uses Sentinel-2-derived NDVI and BSI and the slope layer. For DvD, the paper reports selecting 25% of samples randomly and testing on the remaining data. The BSS-UNET training/validation split is not specified.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "IARAI (Institute of Advance Research in Artificial Intelligence), Landslide4Sense 2022 challenge",
+      "derived_from": null,
+      "link": "https://www.iarai.ac.at/landslide4sense/challenge/",
+      "link_assessment": [
+        {
+          "url": "https://www.iarai.ac.at/landslide4sense/challenge/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Landslide4Sense 2022 challenge",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was unchecked because the request failed with a ConnectError, so its page and contents could not be inspected. It was not accessible; this does not establish whether the dataset or other artifacts are still available.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "The IARAI Landslide4Sense 2022 dataset is a landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence, combining Sentinel-2 and ALOS PALSAR-derived layers.",
+        "access": "OPEN",
+        "access_notes": "IARAI’s public competition repository describes the dataset and provides download links for its training and validation data. The benchmark dataset is also available through an open Zenodo record.",
+        "source_url": "https://github.com/iarai/Landslide4Sense-2022"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Landslide4Sense challenge URL cited in the data availability statement was unchecked because the request failed, so it is not an accessible checked artifact. The dataset_access information identifies the IARAI Landslide4Sense repository and an open Zenodo record as download routes. The paper names the benchmark and specifies 3,799 patches of 128 × 128 pixels, 14 layers, the four contributing countries, and the Sentinel-2 and ALOS-PALSAR-derived inputs. The named benchmark pins down the released records; individual acquisition dates or exact random sample membership are not needed to retrieve the benchmark. The paper reports that DvD randomly selected 25% of samples and tested on the remainder, so an equivalent split procedure can be made, although BSS-UNET’s split is not specified.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the cited Landslide4Sense challenge link (https://www.iarai.ac.at/landslide4sense/challenge/) was UNCHECKED and NOT_ACCESSIBLE, so it does not directly provide the dataset. Researched route: the open IARAI repository at https://github.com/iarai/Landslide4Sense-2022 and an open Zenodo record are identified as download routes for the benchmark dataset."
+    },
+    {
+      "name": "IARAI landslide masks",
+      "description": "Binary landslide/non-landslide reference masks supplied with the IARAI dataset. The paper uses the masks to train and validate BSS-UNET and to assess its performance. It also uses IARAI masks in the empirical threshold analysis for DvD and compares DvD results against the reference data. The exact sample assignments for BSS-UNET and the DvD threshold-selection subset are not specified beyond the reported random 25% selection for DvD.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "IARAI (Institute of Advance Research in Artificial Intelligence), Landslide4Sense 2022 challenge",
+      "derived_from": null,
+      "link": "https://www.iarai.ac.at/landslide4sense/challenge/",
+      "link_assessment": [
+        {
+          "url": "https://www.iarai.ac.at/landslide4sense/challenge/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Landslide4Sense 2022 challenge",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was unchecked because the request failed with a ConnectError, so its page and contents could not be inspected. It was not accessible; this does not establish whether the dataset or other artifacts are still available.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "These are the pixel-wise landslide reference labels in the Landslide4Sense benchmark, maintained by IARAI.",
+        "access": "OPEN",
+        "access_notes": "The IARAI GitHub repository provides download links for the training and validation data, which contain the reference masks; the search results did not identify an account requirement for those links. The masks are not available for the benchmark test split.",
+        "source_url": "https://github.com/iarai/landslide4sense-2022"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The challenge URL cited in the paper is unchecked and does not provide an accessible checked artifact. The dataset_access information identifies the open IARAI repository as a route to masks in its training and validation downloads, but explicitly says masks are unavailable for the benchmark test split. The paper uses IARAI masks for training and assessment, and describes DvD as selecting 25% of samples and testing on the remainder; it does not specify that its held-out samples are confined to the accessible labeled training/validation records or otherwise identify a route to labels for all samples used in evaluation. Thus, the repository route does not establish that the reference masks can be obtained for the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the cited challenge link (https://www.iarai.ac.at/landslide4sense/challenge/) was UNCHECKED and NOT_ACCESSIBLE, so no checked paper link provides the masks. Researched route: https://github.com/iarai/landslide4sense-2022 provides masks in training and validation downloads, but not for the benchmark test split; this does not establish access to the masks for all samples used in the paper."
+    },
+    {
+      "name": "Sentinel-2 imagery",
+      "description": "B1–B12 imagery in the IARAI dataset, resampled to 10 m and provided in 128 × 128 patches. The patches are part of the 3,799-image, 14-layer dataset. BSS-UNET uses the IARAI images; DvD uses Sentinel-2-derived indices. For DvD, the authors randomly selected 25% of samples for empirical threshold development and tested on the remainder.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Institute of Advance Research in Artificial Intelligence (IARAI), Landslide4Sense 2022 challenge",
+      "derived_from": null,
+      "link": "https://www.iarai.ac.at/landslide4sense/challenge/",
+      "link_assessment": [
+        {
+          "url": "https://www.iarai.ac.at/landslide4sense/challenge/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Landslide4Sense 2022 challenge",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was unchecked because the request failed with a ConnectError, so its page and contents could not be inspected. It was not accessible; this does not establish whether the dataset or other artifacts are still available.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "These are the Sentinel-2 multispectral patches included in Landslide4Sense, a benchmark dataset maintained by IARAI.",
+        "access": "OPEN",
+        "access_notes": "The IARAI GitHub repository provides download links for the Landslide4Sense training and validation data, including the Sentinel-2 bands in the 128 × 128, 14-layer patches; the search results did not identify an account requirement for those links.",
+        "source_url": "https://github.com/iarai/landslide4sense-2022"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Landslide4Sense challenge URL in the paper is unchecked and is not an accessible checked artifact. The dataset_access information identifies the open IARAI repository as a route to the benchmark patches. The paper specifies B1–B12 Sentinel-2 imagery resampled to 10 m in the 3,799 fixed 128 × 128 benchmark patches. Although the individual acquisition dates are not stated, the named benchmark release pins down the imagery records as used. The DvD sample-selection procedure is given as a random 25% selection, with the remainder tested, though not the exact random membership.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the cited Landslide4Sense challenge link (https://www.iarai.ac.at/landslide4sense/challenge/) was UNCHECKED and NOT_ACCESSIBLE, so it does not directly provide the imagery. Researched route: https://github.com/iarai/landslide4sense-2022 is identified as an open route to the Landslide4Sense training and validation patches containing the Sentinel-2 bands."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DvD",
+      "description": "The authors’ empirical method derives NDVI and BSI from Sentinel-2 bands and uses slope. It converts these to conditional layers using NDVI < 0.005, BSI > 0.097, and the stated slope ranges (45°–80° and 100°–135°), multiplies the layers, applies a 6 × 6 average filter, and thresholds the result at 0.4 to produce a landslide map. The thresholds were selected empirically; the paper describes using IARAI samples and masks for this process. DvD is compared with BSS-UNET on the IARAI dataset. The separate application to Rudraprayag and Mandi is not a separate method entry.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link provides code, configuration or weights. The paper gives the principal steps and thresholds: create conditional NDVI, BSI and slope layers using NDVI < 0.005, BSI > 0.097, and stated slope ranges of 45°–80° and 100°–135°; multiply the layers; apply a 6 × 6 average filter; and threshold the result at 0.4. It identifies Sentinel-2 and slope inputs and says thresholds were selected empirically using IARAI samples and masks. But the stated slope range up to 135° is ambiguous for a slope layer, and the paper does not resolve that ambiguity. The empirical threshold-development procedure is also not fully specified. Since a defining decision rule cannot be unambiguously reconstructed, the workflow is unlikely to be reproduced as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides DvD code, configuration, or weights; the landing page is NOT_ACCESSIBLE and the link checks are empty. DvD is NEW_CODE by the authors, and no published implementation route is identified; the method’s described steps and settings are not themselves an implementation artifact."
+    },
+    {
+      "name": "BSS-UNET",
+      "description": "A binary semantic-segmentation U-Net that reads the image patches and predicts landslide versus non-landslide pixels. Its encoder uses repeated convolution/ReLU and max-pooling operations; the decoder upsamples and combines features through skip connections before producing the binary segmentation. The authors train and evaluate it using the IARAI patches and masks. The paper does not report a separate implementation link.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link provides code, weights or configuration. The paper describes a conventional U-Net encoder–decoder: repeated 3 × 3 convolutions and ReLU, stride-2 max pooling, channel doubling, up-convolution, skip connections and a binary output; Figure 1 also depicts the architecture. However, key training details are absent, including the loss, optimiser, learning rate, epochs or stopping rule, batch size, augmentation and input normalization. The paper says it uses the 3,799 IARAI images and masks but does not specify the training/validation split or how it was formed. These omissions prevent a practitioner from rebuilding an equivalent trained workflow from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides BSS-UNET code, configuration, or weights; the landing page is NOT_ACCESSIBLE and the link checks are empty. BSS-UNET is NEW_CODE by the authors, and no published implementation route is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The IARAI dataset and Sentinel-2 imagery are likely obtainable through the researched benchmark route, but their artifacts were not provided directly; the masks are unlikely to be obtainable for all samples used. DvD and BSS-UNET implementations are not clearly obtainable and are assessed as unlikely to be reconstructed, while some required data are likely."
+}

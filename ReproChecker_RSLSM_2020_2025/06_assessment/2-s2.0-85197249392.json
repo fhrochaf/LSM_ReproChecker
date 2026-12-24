@@ -1,0 +1,115 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4Sense dataset",
+      "description": "The paper uses the benchmark’s multisource image patches as model inputs. It identifies multispectral Sentinel-2 imagery and DEM-derived elevation and slope as inputs, and reports using 3,799 image patches for training. It does not give the split details or state whether any additional input preparation was performed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ghorbanzadeh et al. (2022), Reference 44; the paper also acknowledges IARAI for sharing the landslide and remote-sensing data.",
+      "derived_from": null,
+      "link": "https://github.com/iarai/Landslide4Sense-2022",
+      "link_assessment": [
+        {
+          "url": "https://github.com/iarai/Landslide4Sense-2022",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/iarai/Landslide4Sense-2022",
+          "note": null,
+          "name": "Landslide4Sense dataset",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Landslide4Sense dataset"
+          ],
+          "specifies": [
+            "Landslide4Sense dataset"
+          ],
+          "found_links": [
+            "https://cloud.iarai.ac.at/index.php/s/KrwKngeXN7KjkFm",
+            "https://cloud.iarai.ac.at/index.php/s/N6TacGsfr5nRNWr"
+          ],
+          "evidence": "The repository describes the Landslide4Sense benchmark dataset and provides training and validation download links, as well as split counts (3,799 training, 245 validation, 800 test patches) and the 14-band composition. It also contains baseline U-Net code, but not the publication’s SBConv methods; the benchmark dataset is a third-party resource attributed to the earlier Landslide4Sense work.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Landslide4Sense is a multisource landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence (IARAI), with Sentinel-2 and ALOS PALSAR-derived inputs.",
+        "access": "OPEN",
+        "access_notes": "The benchmark data are publicly downloadable from the dataset’s Zenodo record; IARAI also provides the benchmark description and baseline materials on GitHub.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The artifact is given by the accessible checked Landslide4Sense GitHub repository, https://github.com/iarai/Landslide4Sense-2022, which provides benchmark download links and identifies its 3,799 training, 245 validation, and 800 test patches. The dataset_access entry also identifies the open Zenodo record, https://zenodo.org/records/10463239. Since the dataset artifact is provided, its likelihood is null; no judgment of how fully the paper describes the shared data is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible third-party link https://github.com/iarai/Landslide4Sense-2022 provides the Landslide4Sense dataset and download links. Researched route: dataset access identifies the open Zenodo record, https://zenodo.org/records/10463239."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SBConvU-Net",
+      "description": "The authors integrate SBConv into U-Net by replacing the usual feature-extraction unit with an Improved DoubleConv Unit. SBConv applies the Spatial Refined Unit (SRU) followed by the Band Refined Unit (BRU) to refine spatial and band features. The network uses multispectral imagery and DEM-derived elevation and slope inputs to produce pixel-wise landslide predictions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "The authors’ implementation, which the paper says refers to the ScConv code; the paper describes its SBConv module as based on ESBConv (Reference 47).",
+      "link": "https://github.com/cheng-haha/ScConv/tree/main",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation: https://github.com/cheng-haha/ScConv/tree/main is an accessible third-party SCConv implementation, not SBConvU-Net or its configuration. The paper describes the U-Net adaptation and gives substantial detail and equations for SRU and BRU, including the SRU threshold (0.5), BRU squeeze ratio (r=2), and group size (g=2). But the BRU split ratio α is not assigned a value, and the paper does not specify the loss actually used (the U-Net discussion mentions cross-entropy or other suitable losses generally), optimizer, learning rate, batch size, or augmentation. It gives 5,000 epochs and identifies 3,799 training patches; the benchmark link identifies fixed dataset partitions, but the paper does not say which held-out partition was used for the reported evaluation. These omissions leave the added module and training/evaluation workflow insufficiently specified. This is the case of an added component with missing settings and an incomplete deep-learning training protocol; likelihood is UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible paper link https://github.com/cheng-haha/ScConv/tree/main is a third-party SCConv implementation, not SBConvU-Net or the authors’ code or configuration. No researched route to the authors’ implementation is given, and its stated likelihood of reconstruction is UNLIKELY."
+    },
+    {
+      "name": "SBConvResU-Net",
+      "description": "This is the ResU-Net variant of the proposed method: it incorporates the same sequential SRU-and-BRU SBConv feature-refinement module into ResU-Net rather than U-Net. It uses multispectral imagery and DEM-derived elevation and slope inputs to produce pixel-wise landslide predictions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "The authors’ implementation, which the paper says refers to the ScConv code; the paper describes its SBConv module as based on ESBConv (Reference 47).",
+      "link": "https://github.com/cheng-haha/ScConv/tree/main",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation: https://github.com/cheng-haha/ScConv/tree/main is an accessible third-party SCConv implementation, not SBConvResU-Net or its configuration. The paper describes the ResU-Net base in general terms and provides substantial detail and equations for the shared SRU-and-BRU module, including the SRU threshold (0.5), BRU squeeze ratio (r=2), and group size (g=2). However, it does not give the BRU split ratio α, the loss actually used, optimizer, learning rate, batch size, or augmentation. It states 5,000 epochs and 3,799 training patches; the benchmark link identifies fixed dataset partitions, but the paper does not identify which held-out partition produced the reported evaluation. These gaps prevent rebuilding the authors’ variant and its training/evaluation workflow. This is the case of an added component with missing settings and an incomplete deep-learning training protocol; likelihood is UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible paper link https://github.com/cheng-haha/ScConv/tree/main is a third-party SCConv implementation, not SBConvResU-Net or the authors’ code or configuration. No researched route to the authors’ implementation is given, and its stated likelihood of reconstruction is UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/cheng-haha/ScConv/tree/main",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/cheng-haha/ScConv/tree/main",
+      "note": null,
+      "name": "ScConv repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The repository README describes this as an unofficial implementation of SCConv for spatial and channel reconstruction, and its file listing contains ScConv.py implementing SRU and CRU. It is a third-party base implementation, not the publication’s SBConvU-Net or SBConvResU-Net code; it does not provide those methods or show their specific architecture or settings.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required Landslide4Sense dataset artifact is provided through the checked IARAI GitHub link. The authors’ implementations of SBConvU-Net and SBConvResU-Net are not provided and are assessed as unlikely to be reconstructed; the available required data determines the verdict."
+}

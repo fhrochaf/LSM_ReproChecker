@@ -1,0 +1,107 @@
+{
+  "datasets": [
+    {
+      "name": "RapidEye images",
+      "description": "RapidEye images captured on 26 May 2013 for the Lushan earthquake area. The authors used the RGB imagery with the corresponding DEM; training images were cropped into 256 × 256-pixel patches.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye images captured on 26 May 2013"
+      ],
+      "link": "https://pan.baidu.com/s/12XCG9T4r2gj1Ld5vA60-lQ",
+      "link_assessment": [
+        {
+          "url": "https://pan.baidu.com/s/12XCG9T4r2gj1Ld5vA60-lQ",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://pan.baidu.com/s/12XCG9T4r2gj1Ld5vA60-lQ",
+          "note": null,
+          "name": "Baidu Netdisk share",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Baidu page loaded, but it shows a sign-in prompt and the message “链接失效申诉” (appeal for an invalid link), with no files or dataset details available. It therefore does not provide the cited RapidEye images or Lushan earthquake-triggered landslide dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery. The Baidu Netdisk share at https://pan.baidu.com/s/12XCG9T4r2gj1Ld5vA60-lQ loads but shows a sign-in prompt and an invalid-link appeal, with no files or dataset details. Section 2.2.2 identifies RapidEye images captured on 26 May 2013 covering most of the Lushan earthquake area; it says RGB imagery was used with a corresponding DEM and cropped into 256 × 256-pixel training patches. The paper gives the sensor, date, broad area, and patch size, but not identifiable image records or an exact extent, and the checked link does not provide them. This is the case where a free or possible acquisition route alone is insufficient because the records used are not pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Baidu Netdisk share at https://pan.baidu.com/s/12XCG9T4r2gj1Ld5vA60-lQ is ACCESSIBLE but UNRELATED; it shows a sign-in prompt and invalid-link appeal, with no imagery. Researched route: dataset_access is null, and no route to the specific images is given."
+    },
+    {
+      "name": "Lushan earthquake-triggered landslide dataset",
+      "description": "The reference inventory proposed by Xu et al. [36] was restricted to the area covered by the imagery and visually adjusted to correspond to it. The resulting masks were cropped into 256 × 256-pixel training patches and used to fit the model.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; inventory from Xu et al. [36]",
+      "derived_from": [
+        "landslide inventory dataset proposed by Xu et al. [36] for the Lushan earthquake"
+      ],
+      "link": "https://pan.baidu.com/s/12XCG9T4r2gj1Ld5vA60-lQ",
+      "link_assessment": [
+        {
+          "url": "https://pan.baidu.com/s/12XCG9T4r2gj1Ld5vA60-lQ",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://pan.baidu.com/s/12XCG9T4r2gj1Ld5vA60-lQ",
+          "note": null,
+          "name": "Baidu Netdisk share",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Baidu page loaded, but it shows a sign-in prompt and the message “链接失效申诉” (appeal for an invalid link), with no files or dataset details available. It therefore does not provide the cited RapidEye images or Lushan earthquake-triggered landslide dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset. The Baidu Netdisk share at https://pan.baidu.com/s/12XCG9T4r2gj1Ld5vA60-lQ provides no files or dataset details. Section 2.2.2 says the authors started from the inventory constructed by Xu et al. [36], removed records outside the RapidEye coverage, and visually adjusted the inventory to match those images; the resulting masks were cropped into 256 × 256-pixel patches. Table 2 reports 11,366 landslides, and Section 3.1 identifies this dataset as training data. The source inventory and broad preparation steps are identified, but the exact records removed and the hand-adjusted labels are not. This is the case of an authors’ derived dataset with unshared, hand-refined labels that cannot be rebuilt from the described procedure.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Baidu Netdisk share at https://pan.baidu.com/s/12XCG9T4r2gj1Ld5vA60-lQ is ACCESSIBLE but UNRELATED; it provides no dataset files or details. Researched route: dataset_access is null, and no route to the authors’ restricted and visually adjusted inventory is given."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DeenNet",
+      "description": "The authors’ decoder–encoder semantic-segmentation network takes concatenated RGB imagery and DEM as four-channel input. It decodes intermediate feature maps to a larger scale before encoding them, uses residual learning based on Res2Net to learn multi-scale features, and generates a binary landslide mask through convolutional layers. The authors implement the proposed network in PyTorch. U-net, SegNet, DeepLabv3, and their residual-module variants are comparison methods, not separate contributed methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides DeenNet’s code, weights, or configuration; the checked method links list is empty, and the paper only states that the models were implemented in PyTorch. Sections 2.1 and Figures 1–4 describe the decoder–encoder structure, four-channel RGB-plus-DEM input, 256 × 256 patches, convolution and deconvolution operations, and the Res2Net-style residual module. Section 3.2 specifies SGD, BCELoss, an initial learning rate of 0.01, momentum 0.9, weight decay 0.0001, and convergence at epoch 126. But the layer-by-layer configuration and some training details are not fully specified, including batch size and augmentation; the paper also does not give a complete account of patch selection. This is the case where a described new network has important implementation and training details missing, so a practitioner cannot confidently rebuild an equivalent workflow from the description alone. U-net, SegNet, DeepLabv3, and their residual-module variants are comparison methods, not separate contributed methods.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked method links list and landing-page links are empty, so no accessible paper link provides DeenNet code, weights, or configuration; the paper’s PyTorch description is not an implementation artifact. No published implementation route is identified for this new method."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets, RapidEye images and Lushan earthquake-triggered landslide dataset, are not clearly obtainable and are assessed UNLIKELY to reconstruct; DeenNet is likewise not clearly obtainable and assessed UNLIKELY to rebuild. Thus neither the method nor the required data is available or likely to be obtained or rebuilt."
+}

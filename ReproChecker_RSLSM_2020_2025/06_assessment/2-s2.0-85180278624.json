@@ -1,0 +1,52 @@
+{
+  "datasets": [
+    {
+      "name": "landslide inventory map",
+      "description": "Reference labels for the UAV image samples. The authors’ Institute of Mountain Hazards and Environment, Chinese Academy of Sciences, visually interpreted the imagery and conducted field inspections to validate the inventory, identifying 434 landslides covering 1.49 km². The inventory was represented for the 512 × 512 pixel samples and split with the samples into 70% training and 30% testing; no separate validation set is described.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors (Institute of Mountain Hazards and Environment, Chinese Academy of Sciences)",
+      "derived_from": [
+        "UAV imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or dataset-access route is provided. The paper says the Sichuan Geographic Information Bureau collected UAV imagery on September 6, 2022, at 0.2 m resolution, and that the authors’ institute visually interpreted it and used field inspections to validate 434 landslides covering 1.49 km². It gives the study area as Wandong Village in Detuo Town, with coordinates spanning 102.05°–102.26° E and 29.33°–29.70° N. It also says the imagery was tiled into 512 × 512 pixel samples, augmented by rotation, flipping and mirroring, and randomly split 70%/30% into training and test sets. These details help identify the imagery and the general preparation, but the manually interpreted and field-validated labels are not shared and cannot be reconstructed from the description. The exact sample membership and split are also not specified. The paper’s Dataset section and the absence of any checked source determine the assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked, and the landing page is NOT_ACCESSIBLE, so no paper link provides the inventory. Researched route: no dataset-access route is provided; the assessment says the interpreted, field-validated labels are not shared and cannot be reconstructed from the description."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MAST",
+      "description": "MAST combines a modified Swin-Transformer (SWT) model with morphological edge detection. The SWT, trained with the paper's hybrid loss, predicts landslide regions from UAV image samples; morphological operations then refine the SWT-derived boundaries to reduce fragmentation, fill gaps, and smooth irregular edges. The paper reports MAST as its method; SWT and FCN are comparison models, not separate contributions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Z. Liu et al., “Swin transformer: Hierarchical vision transformer using shifted windows” [38]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ code, weights or configuration. The paper describes a Swin-Transformer with a hybrid loss (cross-entropy and region-contrast terms weighted 0.7 and 0.3), 10 transformer layers, 8 attention heads, a 15 × 15 SW-MSA window and Adam optimizer. It also gives an ordered outline of morphological processing, including 5 × 5 debris removal, nearest-neighbor attribution of small fragments, expansion, erosion, boundary extraction and boundary optimization. However, it does not fully specify the model architecture or the change from the public Swin Transformer, and key implementation choices for the morphological operations are missing, including the structural element’s shape and extent, the nearest-neighbor attribution settings, and the smoothing/optimization procedure. The training description gives augmentation types and a random 70%/30% split, but not the learning rate, epochs or stopping rule, batch size, or a complete input/preprocessing configuration. The description therefore does not enable an equivalent workflow to be rebuilt. The Methods section and the absence of checked implementation links decide this assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links are listed, and the landing page is NOT_ACCESSIBLE; therefore no link provides MAST’s code, weights, or configuration. No published implementation route is identified, and the workflow assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required landslide inventory map and MAST have no available artifacts or identified alternative routes, and both are assessed as UNLIKELY to obtain or rebuild. Thus neither required data nor the method is available or likely to be reconstructed."
+}

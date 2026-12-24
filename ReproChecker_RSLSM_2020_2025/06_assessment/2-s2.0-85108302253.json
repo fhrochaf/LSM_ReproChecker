@@ -1,0 +1,138 @@
+{
+  "datasets": [
+    {
+      "name": "RGB TripleSat-satellite images",
+      "description": "The authors randomly split the RGB images from the open-access dataset provided by Ji et al. into 700 training images and 70 testing images. The images cover Bijie city and were captured from May to August 2018; the paper reports 0.8 m resolution. They are input to the RGB Faster R-CNN.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji et al. [8]",
+      "derived_from": [
+        "open-access dataset provided by Ji et al."
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link provides these images. The deciding source is the paper’s Section 4, which identifies the source as the open-access dataset provided by Ji et al. [8], gives Bijie city, May–August 2018, 0.8 m resolution, and states that the dataset has 770 images. It also says the authors randomly split them into 700 training and 70 testing images. The cited release identifies the image set, and the stated split sizes and procedure allow an equivalent split, even though the exact random membership or seed is not given. The paper does not specify a precise study boundary or individual image identifiers, but the named cited dataset and acquisition period make the records identifiable.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the dataset link is null, so no checked paper link provides these images. Researched route: dataset_access is null; the obtainability assessment names Ji et al. [8] and assesses the images as likely reconstructable, but supplies no provider page or catalogue entry."
+    },
+    {
+      "name": "grayscale images that represent the digital elevation models (DEM)",
+      "description": "The authors randomly split the grayscale DEM images corresponding to the RGB images into 700 training images and 70 testing images. The paper reports an elevation accuracy of 2 m. They are input to the second Faster R-CNN.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji et al. [8]",
+      "derived_from": [
+        "open-access dataset provided by Ji et al."
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link provides these images. Section 4 says the open-access dataset provided by Ji et al. [8] also includes grayscale DEM images corresponding to the RGB images; it gives the same 770-image set and dates, and reports 2 m elevation accuracy. The 700/70 random split is stated, so an equivalent split can be made, although the exact random membership or seed is not given. The cited dataset and its stated correspondence to the RGB images identify the DEM records; no additional processing is described that would need to be reconstructed.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the dataset link is null, so no checked paper link provides these images. Researched route: dataset_access is null; the obtainability assessment identifies the DEM images as part of the Ji et al. [8] dataset and assesses them as likely reconstructable, but supplies no provider page or catalogue entry."
+    },
+    {
+      "name": "ground-truth images",
+      "description": "Ground-truth images from the Ji et al. dataset were split with the RGB and DEM images into training and testing sets (700 and 70, respectively). Ground-truth boxes train the Faster R-CNNs and are used to assign decision-tree training classes by comparing candidate-box IoUs; test ground truth is used to assess detection results.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji et al. [8]",
+      "derived_from": [
+        "open-access dataset provided by Ji et al."
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link provides the labels. Section 4 states that the ground-truth images are included in the open-access dataset provided by Ji et al. [8], alongside the RGB and DEM images. The paper says the same 700/70 random split was applied, but does not give the exact random membership or seed; the stated procedure permits an equivalent split. The cited dataset identifies the labels and their image correspondence, and the paper does not report separately redrawing or refining them.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the dataset link is null, so no checked paper link provides these labels. Researched route: dataset_access is null; the obtainability assessment says they are included in the Ji et al. [8] dataset and assesses them as likely reconstructable, but supplies no provider page or catalogue entry."
+    },
+    {
+      "name": "ImageNet database",
+      "description": "The ResNet-50 used as the Faster R-CNN convolutional network is pretrained on the ImageNet database.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Stanford Vision Lab, Stanford University, and Princeton University",
+      "derived_from": null,
+      "link": "https://image-net.org",
+      "link_assessment": [
+        {
+          "url": "https://image-net.org",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "ImageNet database",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was unchecked because the connection timed out, so its content could not be inspected. It was not accessible at the time of checking; this does not establish that the artifact is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "ImageNet is a large-scale image database maintained by the ImageNet project, associated with Stanford Vision Lab and Princeton University.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet portal requires users to register and obtain download access under its terms; the search found no account-free route for the database.",
+        "source_url": "https://www.image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked ImageNet link, https://image-net.org, was not accessible at checking (connection timeout), so it does not provide the artifact. The paper identifies ImageNet by name as the database used to pretrain ResNet-50 (Section 2.1 and reference [12]); dataset access reports an open-registration route through the ImageNet download portal. The named database and stated use identify the pretraining source, though the paper does not specify a particular release or subset.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://image-net.org was UNCHECKED and NOT_ACCESSIBLE after a connection timeout, so it does not directly provide the database. Researched route: https://www.image-net.org/download.php is the OPEN_REGISTRATION route identified in dataset_access."
+    }
+  ],
+  "methods": [
+    {
+      "name": "combining two Faster R-CNN models with a classification decision tree",
+      "description": "The authors implement two Faster R-CNN detectors with the same structure: one reads RGB satellite images and the other reads corresponding grayscale DEM images. Their predicted boxes and confidence scores form a four-component feature vector for a classification decision tree, which selects one of four outputs: the RGB box, the DEM box, their intersection, or the smallest box containing their union. The tree is trained using the candidate boxes’ IoU with ground-truth boxes; the Faster R-CNNs use a ResNet-50 pretrained on ImageNet.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the main sequence: train two Faster R-CNNs on corresponding RGB and grayscale DEM images, construct four features from their boxes and confidence scores (Eq. 2), and use a tree to choose among the RGB box, DEM box, intersection, and smallest box containing their union. It also gives ResNet-50, input dimensions, anchor sizes, SGD with momentum, initial learning rate, minibatch size, epochs, and the rule for assigning tree training classes from IoU with ground truth (Section 4). However, the tree’s actual construction settings or learned splits are not given, nor are key Faster R-CNN implementation/training details such as the loss and momentum value. Preprocessing and how the grayscale DEM is presented to the three-channel ResNet input are also unspecified. These missing method-specific settings prevent rebuilding an equivalent workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no method link is supplied, and the accessible landing page has no links; no checked link provides code, weights, or configuration for this method. Researched route: no published implementation is identified, and the workflow assessment considers reconstruction unlikely because key implementation and training details are missing."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required RGB TripleSat-satellite images, grayscale images that represent the digital elevation models (DEM), and ground-truth images are each assessed as LIKELY to reconstruct, though none is available through a supplied artifact or provider route. The method combining two Faster R-CNN models with a classification decision tree is assessed as UNLIKELY to reconstruct; the ImageNet database is PRETRAINING-only and excluded."
+}

@@ -1,0 +1,51 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset",
+      "description": "Optical image samples used as model input for the main Bijie experiment. The paper reports three spectral channels (R, G, B), 0.8 m spatial resolution, image sizes ranging from 128 × 128 to 1024 × 1024, and 770 landslide and 2100 nonlandslide images. The authors augment the landslide samples and divide the data into 80% training and 20% testing, with 10% of the training portion used for validation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji et al. [16]",
+      "derived_from": [
+        "Bijie landslide dataset published by Ji et al. [16]"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route is provided for the dataset. Section II names the source as the Bijie landslide dataset published by Ji et al. [16] and says it can be downloaded, but the checked links list is empty, so there is no checked download page to provide the artifact. The paper reports RGB imagery at 0.8 m resolution, image sizes from 128 × 128 to 1024 × 1024, and 770 landslide and 2100 nonlandslide images. It also says the landslide samples were augmented and the data split 80%/20%, with 10% of the training portion used for validation. The split proportions are stated, but the augmentation procedure is not; therefore the author-prepared data used in the experiment cannot be reconstructed from the cited release. The text also does not state exact image acquisition dates or a precise extent for these samples. The cited Ji et al. release identifies the underlying source, but not the derived, augmented dataset as used here.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are listed and the dataset link is null, so none gives this dataset. Researched route: dataset_access is null; although Ji et al. [16] is cited as the underlying source, the assessment says it does not identify the derived, augmented dataset used here, and no route to that dataset was found."
+    }
+  ],
+  "methods": [
+    {
+      "name": "LA-YOLO-LLL",
+      "description": "The method uses YOLOv4 with MobileNetv3 as its backbone and the authors’ light-pyramid feature reuse fusion (LPFRF) attention mechanism to detect landslides in optical images. It adds a level set layer to the YOLO head: predicted bounding boxes initialize the level set, which evolves using image-intensity information to produce individual landslide boundaries. The LPFRF mechanism is the proposed attention component; the backbone comparisons and attention-mechanism comparisons are not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": true,
+      "source": "YOLOv4 [36]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. From the paper alone, the broad workflow is described: YOLOv4 uses MobileNetv3 as backbone, LPFRF is added at the backbone end, and predicted boxes initialize a level-set process over a domain twice the box size. The paper gives LPFRF channel/spatial operations and equations, level-set evolution equations, a time-step of 15 and Gaussian scale of 3, as well as some training settings (Adam, batch size 64, 300 epochs and initial learning rate 10⁻⁴). However, it does not specify the training loss, input size or augmentation procedure; the data augmentation is also not reproducibly described. For the level-set component, it says the evolution term is normalized but does not state the normalization procedure or a stopping rule/number of evolution iterations. These missing details affect the authors’ added components and training workflow, so the method cannot be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links are listed, and the method link is null, so no link provides the authors' code, weights, or configuration. No published implementation of the authors' LA-YOLO-LLL adaptation is identified as a researched route; YOLOv4 [36] is the base method, not the authors' implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required Bijie landslide dataset (MAIN, INPUT) and LA-YOLO-LLL have no available artifacts, and their supplied likelihood assessments are both UNLIKELY. The landing page is NOT_ACCESSIBLE with no links, so it adds no route that changes this assessment."
+}

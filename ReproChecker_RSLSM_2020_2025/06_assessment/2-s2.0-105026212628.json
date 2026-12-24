@@ -1,0 +1,523 @@
+{
+  "datasets": [
+    {
+      "name": "HR-GLDD",
+      "description": "Used to initially train both models. The paper describes 1,758 manually digitized landslides from 10 physiographic regions, with post-event, four-band PlanetScope imagery and corresponding binary masks. It is available in NumPy array format.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Meena et al., “HR-GLDD: A globally distributed high resolution landslide dataset”",
+      "derived_from": null,
+      "link": "https://zenodo.org/records/7189381#.Y0a2UHZBxD9",
+      "link_assessment": [
+        {
+          "url": "https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS",
+          "note": null,
+          "name": "Study dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "temporal difference dataset",
+            "444 samples from the study area",
+            "HR-GLDD"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Google Drive folder listing was inspectable and showed folders named “Digitized,” “Digitized_200,” and “HR-GLDD,” plus Diff_raster.tif, Img_N.tif, and Img_Y.tif. These contents match the study’s local digitized samples and temporal-difference data, and the HR-GLDD folder also provides access to that dataset; the listing does not show specific sample records or splits.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/7189381#.Y0a2UHZBxD9",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/7189381#.Y0a2UHZBxD9",
+          "note": null,
+          "name": "HR-GLDD",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "HR-GLDD"
+          ],
+          "specifies": [
+            "HR-GLDD"
+          ],
+          "found_links": [],
+          "evidence": "The accessible Zenodo record is titled “HR-GLDD: A globally distributed high resolution landslide dataset,” credits Meena and other creators, and provides the dataset as NumPy files, including train/validation/test inputs and labels. It is the HR-GLDD dataset used in the paper, but is a dataset from an earlier publication rather than an artifact produced for this study.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.7189381",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/7189381",
+          "note": null,
+          "name": "HR-GLDD dataset DOI",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "HR-GLDD"
+          ],
+          "specifies": [
+            "HR-GLDD"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/7189381/files/trainX.npy?download=1",
+            "https://zenodo.org/records/7189381/files/valY.npy?download=1",
+            "https://zenodo.org/records/7189381/files/testX.npy?download=1",
+            "https://zenodo.org/records/7189381/files/testY.npy?download=1",
+            "https://zenodo.org/records/7189381/files/valX.npy?download=1",
+            "https://zenodo.org/records/7189381/files/trainY.npy?download=1"
+          ],
+          "evidence": "The accessible Zenodo record is titled “HR-GLDD: A globally distributed high resolution landslide dataset,” identifies the creators and open dataset files, and lists train, validation, and test input/label arrays. It is the externally published HR-GLDD dataset used by the paper, not an artifact produced for this study.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/7189381/files/trainX.npy?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/7189381/files/trainX.npy?download=1",
+          "note": null,
+          "name": "HR-GLDD trainX.npy",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "HR-GLDD"
+          ],
+          "specifies": [
+            "HR-GLDD"
+          ],
+          "found_links": [],
+          "evidence": "The URL resolves to a 293 MB application/octet-stream file named trainX.npy in Zenodo record 7189381; it is a data file, though its contents were not inspected. The publication identifies that record as HR-GLDD, a dataset from an earlier publication, so this is third-party data; no further links are printed on the file response.",
+          "found_on": "https://doi.org/10.5281/zenodo.7189381"
+        },
+        {
+          "url": "https://zenodo.org/records/7189381/files/valY.npy?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/7189381/files/valY.npy?download=1",
+          "note": null,
+          "name": "valY.npy",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "HR-GLDD"
+          ],
+          "specifies": [
+            "HR-GLDD"
+          ],
+          "found_links": null,
+          "evidence": "The direct link resolves to an 18.6 MB NumPy data file. Its Zenodo record identifies it as one of the files in the open dataset “HR-GLDD: A globally distributed high resolution landslide dataset,” created by Meena and colleagues; the file listing includes train, validation, and test arrays. This is a component of the third-party dataset the paper says it used, not an artifact produced for this study.",
+          "found_on": "https://doi.org/10.5281/zenodo.7189381"
+        },
+        {
+          "url": "https://zenodo.org/records/7189381/files/testX.npy?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/7189381/files/testX.npy?download=1",
+          "note": null,
+          "name": "HR-GLDD testX.npy",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "HR-GLDD"
+          ],
+          "specifies": [
+            "HR-GLDD"
+          ],
+          "found_links": null,
+          "evidence": "The link resolves to the 93 MB NumPy file testX.npy. The Zenodo record identifies it as one of the train/validation/test arrays in HR-GLDD, a dataset created by researchers other than this paper’s authors; it provides a component of the dataset, not code or model weights.",
+          "found_on": "https://doi.org/10.5281/zenodo.7189381"
+        },
+        {
+          "url": "https://zenodo.org/records/7189381/files/testY.npy?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/7189381/files/testY.npy?download=1",
+          "note": null,
+          "name": "HR-GLDD testY.npy",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "HR-GLDD"
+          ],
+          "specifies": [
+            "HR-GLDD"
+          ],
+          "found_links": [],
+          "evidence": "The link resolves to a 23,265,408-byte binary file; the Zenodo record identifies it as testY.npy, one of the HR-GLDD dataset files. The record describes HR-GLDD as a dataset and credits other researchers, so this is a test-label component of the third-party dataset used by the publication, not an artifact produced for this study.",
+          "found_on": "https://doi.org/10.5281/zenodo.7189381"
+        },
+        {
+          "url": "https://zenodo.org/records/7189381/files/valX.npy?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/7189381/files/valX.npy?download=1",
+          "note": null,
+          "name": "valX.npy",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "HR-GLDD"
+          ],
+          "specifies": [
+            "HR-GLDD"
+          ],
+          "found_links": [],
+          "evidence": "The URL resolves to a downloadable NumPy file named valX.npy, so it provides data rather than code or model weights. The publication identifies the linked Zenodo record as HR-GLDD, an external dataset from Meena et al.; the filename indicates a validation-input array, but the file page does not expose further records or split details.",
+          "found_on": "https://doi.org/10.5281/zenodo.7189381"
+        },
+        {
+          "url": "https://zenodo.org/records/7189381/files/trainY.npy?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/7189381/files/trainY.npy?download=1",
+          "note": null,
+          "name": "trainY.npy",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "HR-GLDD"
+          ],
+          "specifies": [
+            "HR-GLDD"
+          ],
+          "found_links": [],
+          "evidence": "The file URL resolves to an accessible binary NumPy file (73,334,912 bytes). Its Zenodo record identifies the files as part of the open dataset “HR-GLDD: A globally distributed high resolution landslide dataset,” including trainY.npy alongside training, validation, and test arrays; the record’s authors are not the publication authors, so this is a third-party dataset used by the study.",
+          "found_on": "https://doi.org/10.5281/zenodo.7189381"
+        }
+      ],
+      "dataset_access": {
+        "summary": "HR-GLDD is a high-resolution global landslide dataset created by Meena and colleagues, with PlanetScope image patches and landslide masks, hosted on Zenodo.",
+        "access": "OPEN",
+        "access_notes": "Download the dataset files from its open Zenodo record; the record identifies the dataset as open.",
+        "source_url": "https://zenodo.org/records/7189381"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://zenodo.org/records/7189381 provides the HR-GLDD NumPy dataset, including train, validation, and test inputs and labels. The paper identifies this as the Meena et al. dataset used for initial training. The dataset artifact is therefore given by this checked link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://zenodo.org/records/7189381 and DOI https://doi.org/10.5281/zenodo.7189381 provide HR-GLDD as NumPy files; the accessible study Google Drive folder also lists an HR-GLDD folder. Researched route: dataset access identifies the same open Zenodo record, https://zenodo.org/records/7189381."
+    },
+    {
+      "name": "temporal difference dataset",
+      "description": "The authors extracted 128 × 128 tiles from corresponding pre-event and post-event imagery and generated four-band inputs by band-wise subtraction. The dataset comprises 444 local samples; pixel values were normalized to 0–1, and rotations and horizontal and vertical flips were used for augmentation. The authors report a split of 332 training and 112 test samples, expanded by augmentation to 1,992 and 672, respectively. These inputs are used for fine-tuning and evaluation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; imagery acquired from Planet Labs Inc.",
+      "derived_from": [
+        "PlanetScope imagery, pre-event and post-event acquisitions, 2018–2025"
+      ],
+      "link": "https:/drive.google.com/drive/folders/1nLNEj359p8GwagwibpBM - rkElLl8ZhdPS? usp=drive_link",
+      "link_assessment": [
+        {
+          "url": "https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS",
+          "note": null,
+          "name": "Study dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "temporal difference dataset",
+            "444 samples from the study area",
+            "HR-GLDD"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Google Drive folder listing was inspectable and showed folders named “Digitized,” “Digitized_200,” and “HR-GLDD,” plus Diff_raster.tif, Img_N.tif, and Img_Y.tif. These contents match the study’s local digitized samples and temporal-difference data, and the HR-GLDD folder also provides access to that dataset; the listing does not show specific sample records or splits.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Google Drive folder at https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS is checked as providing the temporal difference dataset; its listing includes files matching the study’s local temporal-difference data. The dataset artifact is therefore given by this checked link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible study Google Drive folder, https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS, is checked as providing the temporal difference dataset. Researched route: none is listed in dataset access."
+    },
+    {
+      "name": "444 samples from the study area",
+      "description": "The authors digitized 444 features in ArcGIS Pro and saved them in GeoJSON format: 222 landslide and 222 non-landslide samples. These local reference samples are split for fine-tuning and testing; the paper reports 332 training and 112 test samples before augmentation.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope imagery, pre-event and post-event acquisitions, 2018–2025"
+      ],
+      "link": "https:/drive.google.com/drive/folders/1nLNEj359p8GwagwibpBM - rkElLl8ZhdPS? usp=drive_link",
+      "link_assessment": [
+        {
+          "url": "https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS",
+          "note": null,
+          "name": "Study dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "temporal difference dataset",
+            "444 samples from the study area",
+            "HR-GLDD"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Google Drive folder listing was inspectable and showed folders named “Digitized,” “Digitized_200,” and “HR-GLDD,” plus Diff_raster.tif, Img_N.tif, and Img_Y.tif. These contents match the study’s local digitized samples and temporal-difference data, and the HR-GLDD folder also provides access to that dataset; the listing does not show specific sample records or splits.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Google Drive folder at https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS is checked as providing the 444 study-area samples, with listing contents matching the authors’ digitized samples. The dataset artifact is therefore given by this checked link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible study Google Drive folder, https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS, is checked as providing the 444 study-area samples. Researched route: none is listed in dataset access."
+    }
+  ],
+  "methods": [
+    {
+      "name": "simple multiscale U-Net",
+      "description": "This study-designed multiscale U-Net takes four-band temporal-difference tiles as input and predicts a binary landslide mask. Its encoder-decoder has four encoder-decoder blocks and a bottleneck, integrating features from downscaled inputs at multiple spatial scales through concatenation and skip connections; its convolution layers use batch normalization and ReLU. The model is initially trained on HR-GLDD, then its initial layers are frozen and the remaining layers are fine-tuned on the local temporal-difference dataset. Its reported best configuration uses 32 filters, batch size 32, and learning rate 1e-3.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net",
+      "link": "https://drive.google.com/drive/folders/10Af7fvUl2lnD-7imm04WAlZhtNtXvHI1?usp=sharing",
+      "workflow_assessment": {
+        "reasoning": "The accessible Google Drive folder at https://drive.google.com/drive/folders/10Af7fvUl2lnD-7imm04WAlZhtNtXvHI1 contains the authors’ implementation scripts and notebook, including Model_Architectures.py, Model_Training.py, Landslide_UNet_Demo.ipynb, and a user guide. It is checked as providing this method’s implementation, so the method artifact is given by this link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible author code folder, https://drive.google.com/drive/folders/10Af7fvUl2lnD-7imm04WAlZhtNtXvHI1?usp=sharing, has OWN_ARTIFACT relevance and provides this method’s implementation scripts and notebook."
+    },
+    {
+      "name": "attention multiscale U-Net",
+      "description": "This variant uses the multiscale encoder-decoder workflow and four-band temporal-difference tiles of the simple multiscale U-Net, with attention gates added to weight encoder features so the network emphasizes relevant regions and suppresses irrelevant features. It is initially trained on HR-GLDD, then its initial layers are frozen and the remaining layers are fine-tuned on the local temporal-difference dataset. Its reported best configuration uses 16 filters, batch size 8, and learning rate 1e-3.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net",
+      "link": "https://drive.google.com/drive/folders/10Af7fvUl2lnD-7imm04WAlZhtNtXvHI1?usp=sharing",
+      "workflow_assessment": {
+        "reasoning": "The accessible Google Drive folder at https://drive.google.com/drive/folders/10Af7fvUl2lnD-7imm04WAlZhtNtXvHI1 contains the authors’ implementation scripts and notebook, including Model_Architectures.py, Model_Training.py, Landslide_UNet_Demo.ipynb, and a user guide. It is checked as providing this method’s implementation, so the method artifact is given by this link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible author code folder, https://drive.google.com/drive/folders/10Af7fvUl2lnD-7imm04WAlZhtNtXvHI1?usp=sharing, has OWN_ARTIFACT relevance and provides this method’s implementation scripts and notebook."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Dataset used in the study",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https:/drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS? usp=drive_link"
+      },
+      {
+        "name": "HR-GLDD (High Resolution Global Landslide Detector Database)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https:/zenodo.org/records/7189381"
+      },
+      {
+        "name": "HR-GLDD: A globally distributed high resolution landslide dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.7189381"
+      },
+      {
+        "name": "Code for the implementation performed in this paper",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": "https://drive.google.com/drive/folders/10Af7fvUl2lnD-7imm04WAlZhtNtXvHI1?usp=sharing"
+      }
+    ],
+    "author_statement": "Data availability: “The dataset used in the study is available at” the linked Google Drive folder. The page identifies HR-GLDD as the source dataset and gives its Zenodo link. Code Availability: “Code for the implementation performed in this paper is available at” the linked Google Drive folder."
+  },
+  "links": [
+    {
+      "url": "https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/drive/folders/1nLNEj359p8GwagwibpBMrkElLl8ZhdPS",
+      "note": null,
+      "name": "Study dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "temporal difference dataset",
+        "444 samples from the study area",
+        "HR-GLDD"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The Google Drive folder listing was inspectable and showed folders named “Digitized,” “Digitized_200,” and “HR-GLDD,” plus Diff_raster.tif, Img_N.tif, and Img_Y.tif. These contents match the study’s local digitized samples and temporal-difference data, and the HR-GLDD folder also provides access to that dataset; the listing does not show specific sample records or splits.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/7189381#.Y0a2UHZBxD9",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/7189381#.Y0a2UHZBxD9",
+      "note": null,
+      "name": "HR-GLDD",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "HR-GLDD"
+      ],
+      "specifies": [
+        "HR-GLDD"
+      ],
+      "found_links": [],
+      "evidence": "The accessible Zenodo record is titled “HR-GLDD: A globally distributed high resolution landslide dataset,” credits Meena and other creators, and provides the dataset as NumPy files, including train/validation/test inputs and labels. It is the HR-GLDD dataset used in the paper, but is a dataset from an earlier publication rather than an artifact produced for this study.",
+      "found_on": null
+    },
+    {
+      "url": "https://drive.google.com/drive/folders/10Af7fvUl2lnD-7imm04WAlZhtNtXvHI1?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/drive/folders/10Af7fvUl2lnD-7imm04WAlZhtNtXvHI1?usp=sharing",
+      "note": null,
+      "name": "Code for the implementation performed in this paper",
+      "artifact_kind": [
+        "CODE",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "simple multiscale U-Net",
+        "attention multiscale U-Net"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible Google Drive folder lists paper-related scripts and a notebook, including Model_Architectures.py, Model_Training.py, and Landslide_UNet_Demo.ipynb, plus Code_Userguide.txt. This supports that it contains the authors’ implementation code and user documentation for both named methods; the listing does not expose exact settings or architecture details, nor does it list datasets or model weights.",
+      "found_on": null
+    },
+    {
+      "url": "https://bhukosh.gsi.gov.in/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectTimeout",
+      "name": "BHUKOSH",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked: the request failed with a connection timeout. The page could not be inspected, so its contents and relevance to the publication could not be determined.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.17026/dans-x",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://doi.org/10.17026/dans-x",
+      "note": null,
+      "name": "Landslide Inventory of the 2018 Monsoon Rainfall in Kerala, India",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link returned a 404 error and was not accessible, so its contents could not be inspected.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.7189381",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/7189381",
+      "note": null,
+      "name": "HR-GLDD dataset DOI",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "HR-GLDD"
+      ],
+      "specifies": [
+        "HR-GLDD"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/7189381/files/trainX.npy?download=1",
+        "https://zenodo.org/records/7189381/files/valY.npy?download=1",
+        "https://zenodo.org/records/7189381/files/testX.npy?download=1",
+        "https://zenodo.org/records/7189381/files/testY.npy?download=1",
+        "https://zenodo.org/records/7189381/files/valX.npy?download=1",
+        "https://zenodo.org/records/7189381/files/trainY.npy?download=1"
+      ],
+      "evidence": "The accessible Zenodo record is titled “HR-GLDD: A globally distributed high resolution landslide dataset,” identifies the creators and open dataset files, and lists train, validation, and test input/label arrays. It is the externally published HR-GLDD dataset used by the paper, not an artifact produced for this study.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The publication provides artifacts for both methods and all three main-experiment datasets: HR-GLDD, the temporal difference dataset, and 444 samples from the study area. Thus, the available artifacts cover the methods and required data."
+}

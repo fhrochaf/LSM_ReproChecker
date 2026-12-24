@@ -1,0 +1,179 @@
+{
+  "datasets": [
+    {
+      "name": "low-quality images",
+      "description": "For GAN training, the authors created paired degraded versions of the 3,538 tiles: low-light images using randomly selected brightness factors of 0.1–0.4; overexposed images using brightness factors of 2.0–3.5 and contrast factors of 1.0–1.5; and cloud-covered images using Perlin noise (scale 300, 4 octaves, persistence 0.3, lacunarity 2.5, and cloud intensity 0.4). Each condition has an 80/10/10 training/validation/testing split. The degraded images are also inputs to the segmentation variants for the reported low-quality-image results.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "landslide image dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides these images. The Dataset Preparation section says the authors generated low-light versions using randomly selected brightness factors of 0.1–0.4, overexposed versions using brightness factors of 2.0–3.5 and contrast factors of 1.0–1.5, and cloud-covered versions using Perlin noise with scale 300, 4 octaves, persistence 0.3, lacunarity 2.5, and intensity 0.4. Table 1 and the text give the 80/10/10 split and counts (2,830/354/354), and the paper says the split was random. But the source UAV tiles are not shared or retrievable from the paper, and the per-image random degradation choices and exact split membership are not provided. The Data availability statement says no datasets were generated or analysed and provides no route. Thus the degradation recipe alone cannot recover the images as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed, the landing page is NOT_ACCESSIBLE, and there are no checked links. Researched route: no dataset-access route is given; the supplied assessment says the source tiles and exact degradation choices and split membership cannot be recovered."
+    },
+    {
+      "name": "generated images",
+      "description": "GAN-enhanced versions of the low-light, overexposed, and cloud-covered tiles are used as inputs to the segmentation variants. Results are reported on the enhanced-image testing partitions (354 images for each condition). These are outputs of the authors’ enhancement workflow, not a separately released dataset.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "low-quality images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these GAN outputs. The paper says they are enhanced versions of the low-light, overexposed, and cloud-covered tiles and reports 354 testing images per condition. The source tiles are not obtainable from the paper, and it gives no generated outputs, trained weights, or implementation. Thus the test counts and workflow description do not pin down or allow retrieval of the specific generated images. The Data availability statement supplies no alternative route.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed, the landing page is NOT_ACCESSIBLE, and there are no checked links. Researched route: no dataset-access route is given; the supplied assessment says the specific GAN outputs cannot be retrieved or reconstructed from the provided information."
+    },
+    {
+      "name": "UAV-captured landslide images",
+      "description": "The authors acquired RGB imagery of landslides in Nam Khanh, Bac Ha District, Lao Cai Province, Vietnam, using a DJI Phantom 4 RTK drone with a 20 MP RGB camera. They tiled the imagery into 3,538 tiles of 256 × 256 pixels. Normal image tiles serve as GAN target images and are also used as image inputs in the segmentation experiments. The image data were split into 2,830 training, 354 validation, and 354 testing tiles.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV imagery captured using a DJI Phantom 4 RTK drone equipped with a 20 MP RGB camera"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the imagery. The Dataset Preparation section identifies the study area (Nam Khanh, Bac Ha District, Lao Cai Province, Vietnam), the DJI Phantom 4 RTK with a 20 MP RGB camera, and 3,538 tiles of 256 × 256 pixels. It says the tiles were made by systematically scanning a 256 × 256 window over the original imagery, then randomly split into 2,830 training, 354 validation, and 354 testing tiles. However, it does not give acquisition dates or flight records, the original images, exact image coverage, or enough detail to identify the individual tiles (including the window stride). The stated sensor, area, and tiling description do not provide a route to the particular imagery used. The Data availability statement gives no route.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed, the landing page is NOT_ACCESSIBLE, and there are no checked links. Researched route: no dataset-access route is given; the supplied assessment says the acquisition details do not identify or provide the particular imagery and tiles used."
+    },
+    {
+      "name": "Landslide area annotations",
+      "description": "The authors manually created landslide-area annotations in Labelme for all 3,538 image tiles. These masks are the segmentation reference labels, split into 2,830 training, 354 validation, and 354 testing pairs with the corresponding images.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV-captured landslide images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the masks. The Dataset Preparation section says the authors manually created Labelme annotations for all 3,538 tiles and split the image-label pairs randomly into 2,830 training, 354 validation, and 354 testing pairs. The paper does not share the masks or specify individual split membership. Because the labels were drawn manually, they cannot be reconstructed mechanically from the imagery description; moreover, the source imagery is not available. The Data availability statement gives no route.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed, the landing page is NOT_ACCESSIBLE, and there are no checked links. Researched route: no dataset-access route is given; the supplied assessment says the manually created masks and split membership are not shared and cannot be reconstructed from the description."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Res-Unet",
+      "description": "The workflow first classifies images using brightness thresholds (55.79 and 183.60) and a Laplacian-variance threshold (136.29). A GAN, with a U-Net-like generator and residual discriminator, enhances low-light, overexposed, and cloud-covered images. Res-Unet, using a ResNet backbone, then classifies pixels as landslide or background; results are reported on both low-quality and GAN-enhanced images.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. The paper describes the workflow in order: classify image quality using brightness and Laplacian-variance thresholds, enhance the low-quality image with a GAN, then segment landslide pixels with Res-Unet. It gives thresholds of 55.79, 183.60, and 136.29 and describes a generic U-Net architecture; it also gives GAN architecture and GAN training values, including learning rate, batch size, and epochs. However, it does not specify the ResNet version or how it is integrated into the segmentation U-Net, nor the segmentation loss, optimizer, learning rate, epochs, batch size, or augmentation. The paper gives the random data split and its counts, but the data themselves are unavailable. The missing segmentation architecture details and training settings prevent rebuilding the method as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are available: the method link is null, the landing page is NOT_ACCESSIBLE, and the link-check list is empty, so no code, weights, or configuration is provided. No published implementation route is identified; the supplied assessment rates reconstruction as UNLIKELY."
+    },
+    {
+      "name": "VGG16-Unet",
+      "description": "The workflow first classifies images using brightness thresholds (55.79 and 183.60) and a Laplacian-variance threshold (136.29). A GAN, with a U-Net-like generator and residual discriminator, enhances low-light, overexposed, and cloud-covered images. VGG16-Unet then classifies pixels as landslide or background; results are reported on both low-quality and GAN-enhanced images. This variant uses a VGG16 backbone.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. The paper gives the workflow order, image-quality thresholds, a generic U-Net architecture, and GAN architecture and training details. It names VGG16 as the segmentation backbone but does not explain how it is integrated into U-Net. It also omits the segmentation loss, optimizer, learning rate, epochs, batch size, and augmentation. The random split proportions and counts are stated, but the data are not supplied. The paper’s GAN training values do not specify the segmentation training protocol, so an equivalent implementation cannot be rebuilt from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are available: the method link is null, the landing page is NOT_ACCESSIBLE, and the link-check list is empty, so no code, weights, or configuration is provided. No published implementation route is identified; the supplied assessment rates reconstruction as UNLIKELY."
+    },
+    {
+      "name": "Mobile-Unet",
+      "description": "The workflow first classifies images using brightness thresholds (55.79 and 183.60) and a Laplacian-variance threshold (136.29). A GAN, with a U-Net-like generator and residual discriminator, enhances low-light, overexposed, and cloud-covered images. Mobile-Unet then classifies pixels as landslide or background; results are reported on both low-quality and GAN-enhanced images. This variant uses a MobileNet backbone.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. The paper gives the workflow order, image-quality thresholds, a generic U-Net architecture, and GAN architecture and training details. It names MobileNet as the segmentation backbone but does not identify its version or explain its integration into U-Net. The segmentation loss, optimizer, learning rate, epochs, batch size, and augmentation are not specified. The random split proportions and counts are given, but the data are unavailable. These missing architecture and training details prevent rebuilding the method as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are available: the method link is null, the landing page is NOT_ACCESSIBLE, and the link-check list is empty, so no code, weights, or configuration is provided. No published implementation route is identified; the supplied assessment rates reconstruction as UNLIKELY."
+    },
+    {
+      "name": "Inception-Unet",
+      "description": "The workflow first classifies images using brightness thresholds (55.79 and 183.60) and a Laplacian-variance threshold (136.29). A GAN, with a U-Net-like generator and residual discriminator, enhances low-light, overexposed, and cloud-covered images. Inception-Unet then classifies pixels as landslide or background; results are reported on both low-quality and GAN-enhanced images. This variant uses an Inception backbone.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. The paper describes the workflow order, image-quality thresholds, a generic U-Net architecture, and GAN architecture and training details. It names Inception as the segmentation backbone but does not identify the variant or explain its integration into U-Net. The segmentation loss, optimizer, learning rate, epochs, batch size, and augmentation are also missing. The random split proportions and counts are reported, but not the data. The method is therefore not sufficiently specified for rebuilding.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are available: the method link is null, the landing page is NOT_ACCESSIBLE, and the link-check list is empty, so no code, weights, or configuration is provided. No published implementation route is identified; the supplied assessment rates reconstruction as UNLIKELY."
+    },
+    {
+      "name": "Dense-Unet",
+      "description": "The workflow first classifies images using brightness thresholds (55.79 and 183.60) and a Laplacian-variance threshold (136.29). A GAN, with a U-Net-like generator and residual discriminator, enhances low-light, overexposed, and cloud-covered images. Dense-Unet then classifies pixels as landslide or background; results are reported on both low-quality and GAN-enhanced images. This variant uses a DenseNet backbone.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. The paper describes the workflow order, image-quality thresholds, a generic U-Net architecture, and GAN architecture and training details. It names DenseNet as the segmentation backbone but does not identify its version or explain its integration into U-Net. It omits the segmentation loss, optimizer, learning rate, epochs, batch size, and augmentation. The random split proportions and counts are stated, but the data are unavailable. These missing architecture and training details prevent rebuilding the method as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are available: the method link is null, the landing page is NOT_ACCESSIBLE, and the link-check list is empty, so no code, weights, or configuration is provided. No published implementation route is identified; the supplied assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "None of the five methods has an available implementation or a likely reconstruction, and all four MAIN-experiment datasets are required because no derived dataset is available or likely. Their artifacts are not clearly obtainable and the supplied assessments rate their reconstruction as UNLIKELY."
+}

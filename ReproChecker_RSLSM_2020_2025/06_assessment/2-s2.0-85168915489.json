@@ -1,0 +1,71 @@
+{
+  "datasets": [
+    {
+      "name": "DN dataset",
+      "description": "The authors’ prepared input collection for the main experiment comprises 1940 images: 1440 positive images containing landslides and 500 negative images without landslides. The positive images cover 24 study areas in China and include earthslides and rockslides; the paper says most images have 1 m or 2 m spatial resolution. The collection includes images from Google Earth Engine and positive samples from the 2019 Bijie landslide dataset. Because the Google Earth Engine imagery is stitched from imagery from different satellites, the selected images have differing resolutions and acquisition dates. The authors split the DN data into train, validation, and test portions, with 864/288/288 positive images and 300/100/100 negative images, respectively. The DN data itself has no direct download URL in the paper; the Data Availability Statement says it is available from the corresponding author upon reasonable request. The printed URL below is for the included Bijie dataset, not the complete prepared DN dataset.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the positive samples include the 2019 Bijie landslide dataset produced by Prof. Shunping Ji’s group at Wuhan University",
+      "derived_from": [
+        "Google Earth Engine remote sensing images",
+        "2019 Bijie landslide dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/",
+          "note": null,
+          "name": "DN dataset",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the GPCV at Wuhan University’s dataset catalog. It lists a separate Bijie Landslide Dataset entry, but this URL is a provider portal, not the dataset’s own access page, and it does not identify or provide the paper’s DN dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the DN dataset. The checked GPCV catalog at http://gpcv.whu.edu.cn/data/ lists the separate Bijie Landslide Dataset, but does not provide or identify the paper’s full DN collection. The paper says the 1940 images were selected from Google Earth Engine imagery across 24 Chinese study areas, with most at 1 m or 2 m resolution, and that positive samples include the Bijie dataset. It does not give the individual GEE image records or acquisition dates, exact extents or selection procedure; it also says imagery is stitched from different satellites and dates. Three experts visually interpreted landslides, so those labels cannot be reconstructed from the description. The train/validation/test counts and proportions are given (864/288/288 positive and 300/100/100 negative), but not sample membership. The Data Availability Statement says the data are available from the corresponding author upon reasonable request, which is not an access route. This is the case of authors’ prepared, hand-labelled data not shared in a reproducible form; the source catalog does not fill the gap.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible http://gpcv.whu.edu.cn/data/ is a provider catalog with relevance THIRD_PARTY, but provides no artifact and lists the separate Bijie dataset, not the DN dataset. Researched route: dataset_access is null; the catalog does not provide the DN collection, and the paper’s upon-reasonable-request statement is not an access route."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SE-YOLOv7",
+      "description": "The authors adapt YOLOv7 for landslide object detection in RGB remote-sensing images. They add a squeeze-and-excitation (SE) attention module and replace YOLOv7’s loss function with VariFocal loss; the detector predicts landslide classes and bounding boxes. These are the paper’s combined changes, not separately evaluated method variants.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Wang et al., “YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors” (reference [43])",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the workflow must be judged from the paper. Sections 3.2–3.4 describe YOLOv7 as the base, the general squeeze–excitation operations, and replacement of the loss with VariFocal loss; Section 3.2 also specifies 640×640×3 RGB input. However, the paper does not specify where the SE module is inserted in YOLOv7 or its reduction ratio, and it gives no values for the VariFocal loss hyperparameters α and γ. The paper also omits key training settings such as optimizer, learning rate, epoch or stopping rule, batch size, and augmentation; the split counts are reported in Section 4.1, but not exact membership. The SE module is an authors’ change described without enough implementation settings to rebuild an equivalent, so this is the case of a named public base with an insufficiently specified added component.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The link checks are empty and the method has no publication link; no accessible link provides the authors’ code, weights, or configuration. The cited YOLOv7 work is the base implementation, not a published implementation of the authors’ SE-YOLOv7 changes, so no qualifying researched route is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required DN dataset (MAIN, INPUT) is not available and is assessed UNLIKELY to reconstruct; its catalog link does not provide it. SE-YOLOv7 is also not clearly obtainable, and its workflow is assessed UNLIKELY to rebuild, so neither required data nor the method has a likely route."
+}

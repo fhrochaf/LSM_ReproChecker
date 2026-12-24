@@ -1,0 +1,204 @@
+{
+  "datasets": [
+    {
+      "name": "MRGSLD",
+      "description": "Study-prepared image patches used as model inputs in the main experiment. The nine bands comprise Sentinel-2 B2, B3, B4, and B8; elevation and slope from AW3D30; and NDVI, GNDVI, and brightness derived from the optical bands. Imagery was processed in GEE and ArcGIS, including monthly post-event composites, cloud and shadow removal, water and hill-shadow masking, normalization, and preparation at 10 m resolution. The main dataset was split into training, validation, and test subsets in an 80:10:10 ratio; augmentation variants were also prepared for training and validation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel 2 imagery",
+        "JAXA-ALOS World (AW3D30)"
+      ],
+      "link": "https://zenodo.org/records/14031708?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjVhYjhjNWJmLTU4ZWYtNDdkNS1iM2Y5LWNlNmFlNmQ1ODczNyIsImRhdGEiOnt9LCJyYW5kb20iOiIyMGRhZWEwMmJhZTBmMmVjYTNhMTdhODNmMWQzMWVhZCJ9.LWO6vzxNvWq6Wi7X-KnWIwXZ4VTGvr4RAucbny2OaDY7ctSthkhJWhKK0roPO9FSAEBFYRxkmIkTVs7FNe8i4",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/records/14031708?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjVhYjhjNWJmLTU4ZWYtNDdkNS1iM2Y5LWNlNmFlNmQ1ODczNyIsImRhdGEiOnt9LCJyYW5kb20iOiIyMGRhZWEwMmJhZTBmMmVjYTNhMTdhODNmMWQzMWVhZCJ9.LWO6vzxNvWq6Wi7X-KnWIwXZ4VTGvr4RAucbny2OaDY7ctSthkhJWhKK0roPO9FSAEBFYRxkmIkTVs7FNe8i4",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/14031708?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjVhYjhjNWJmLTU4ZWYtNDdkNS1iM2Y5LWNlNmFlNmQ1ODczNyIsImRhdGEiOnt9LCJyYW5kb20iOiIyMGRhZWEwMmJhZTBmMmVjYTNhMTdhODNmMWQzMWVhZCJ9.LWO6vzxNvWq6Wi7X-KnWIwXZ4VTGvr4RAucbny2OaDY7ctSthkhJWhKK0roPO9FSAEBFYRxkmIkTVs7FNe8i4",
+          "note": null,
+          "name": "MRGSLD dataset repository and MSFAM-ResAttUNet",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "MRGSLD",
+            "MSFAM-ResAttUnet"
+          ],
+          "specifies": [
+            "MSFAM-ResAttUnet"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/14031708/files/MRGSLD%20Dataset.rar?download=1",
+            "https://zenodo.org/records/14031708/files/Codes%20Zenodo.rar?download=1"
+          ],
+          "evidence": "The open Zenodo software record is titled for the publication, cites its DOI, and describes MRGSLD and the proposed MSFAM-ResAttUnet; it lists the corresponding dataset and code archives. The description identifies the model’s feature attention module and multispectral branch, but the archive previews could not be inspected, so no dataset records or splits could be verified.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/14031708/files/MRGSLD%20Dataset.rar?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/14031708/files/MRGSLD%20Dataset.rar?download=1",
+          "note": null,
+          "name": "MRGSLD Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "MRGSLD"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The direct Zenodo download resolves to an octet-stream file named “MRGSLD Dataset.rar” (about 5.21 GB). Its Zenodo record identifies the dataset, describes it as the authors’ global landslide dataset, and cites the publication’s DOI; the archive preview was unavailable, so its internal files and split details could not be inspected.",
+          "found_on": "https://zenodo.org/records/14031708?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjVhYjhjNWJmLTU4ZWYtNDdkNS1iM2Y5LWNlNmFlNmQ1ODczNyIsImRhdGEiOnt9LCJyYW5kb20iOiIyMGRhZWEwMmJhZTBmMmVjYTNhMTdhODNmMWQzMWVhZCJ9.LWO6vzxNvWq6Wi7X-KnWIwXZ4VTGvr4RAucbny2OaDY7ctSthkhJWhKK0roPO9FSAEBFYRxkmIkTVs7FNe8i4"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2 imagery: These are the Sentinel-2 multispectral patches included in Landslide4Sense, a benchmark dataset maintained by IARAI. | ALOS World 3D (AW3D30): AW3D30 is JAXA’s global 30 m digital surface model derived from ALOS PRISM imagery.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2 imagery: The IARAI GitHub repository provides download links for the Landslide4Sense training and validation data, including the Sentinel-2 bands in the 128 × 128, 14-layer patches; the search results did not identify an account requirement for those links. | ALOS World 3D (AW3D30): JAXA distributes AW3D30 free of charge, but its official download instructions require users to create an account before downloading data files.",
+        "source_url": "https://github.com/iarai/landslide4sense-2022"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked direct Zenodo download https://zenodo.org/records/14031708/files/MRGSLD%20Dataset.rar?download=1 resolves to the authors’ approximately 5.21 GB dataset archive. The accessible Zenodo record also identifies MRGSLD as the publication’s dataset. Since its artifact is provided by an accessible checked link, no likelihood assessment is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record at https://zenodo.org/records/14031708 identifies MRGSLD, and its accessible direct download, https://zenodo.org/records/14031708/files/MRGSLD%20Dataset.rar?download=1, provides the dataset archive. Researched route: the stated route points to Sentinel-2 material in Landslide4Sense and JAXA AW3D30, rather than the prepared MRGSLD dataset; the paper links provide MRGSLD itself."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MSFAM-ResAttUnet",
+      "description": "The authors extend ResAttUnet with a features attention module (FAM) and a multispectral dual-branch design. The two branches process B2, B3, B4, and B8, and the full nine-band stack, respectively; the fused features are decoded into a binary landslide segmentation. The paper evaluates the model with different augmentation and training settings; its best reported MRGSLD result uses MOF-SMOTE. These settings are not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResAttUnet architecture; TensorFlow 2.14.0",
+      "link": "https://zenodo.org/records/14031708?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjVhYjhjNWJmLTU4ZWYtNDdkNS1iM2Y5LWNlNmFlNmQ1ODczNyIsImRhdGEiOnt9LCJyYW5kb20iOiIyMGRhZWEwMmJhZTBmMmVjYTNhMTdhODNmMWQzMWVhZCJ9.LWO6vzxNvWq6Wi7X-KnWIwXZ4VTGvr4RAucbny2OaDY7ctSthkhJWhKK0roPO9FSAEBFYRxkmIkTVs7FNe8i4",
+      "workflow_assessment": {
+        "reasoning": "The checked direct Zenodo download https://zenodo.org/records/14031708/files/Codes%20Zenodo.rar?download=1 resolves to the authors’ code archive for MSFAM-ResAttUnet. The accessible Zenodo record identifies it as the implementation associated with the publication. Since its implementation is provided by an accessible checked link, no likelihood assessment is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible Zenodo record at https://zenodo.org/records/14031708 identifies the method, and the accessible own-artifact code archive at https://zenodo.org/records/14031708/files/Codes%20Zenodo.rar?download=1 provides its implementation. The accessible Keras Tuner link is third-party software and provides no artifact for this method."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Electronic Supplementary Material",
+        "artifact_kind": [
+          "OTHER"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://zenodo.org/records/14031708?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjVhYjhjNWJmLTU4ZWYtNDdkNS1iM2Y5LWNlNmFlNmQ1ODczNyIsImRhdGEiOnt9LCJyYW5kb20iOiIyMGRhZWEwMmJhZTBmMmVjYTNhMTdhODNmMWQzMWVhZCJ9.LWO6vzxNvWq6Wi7X-KnWIwXZ4VTGvr4RAucbny2OaDY7ctSthkhJWhKK0roPO9FSAEBFYRxkmIkTVs7FNe8i4",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/14031708?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjVhYjhjNWJmLTU4ZWYtNDdkNS1iM2Y5LWNlNmFlNmQ1ODczNyIsImRhdGEiOnt9LCJyYW5kb20iOiIyMGRhZWEwMmJhZTBmMmVjYTNhMTdhODNmMWQzMWVhZCJ9.LWO6vzxNvWq6Wi7X-KnWIwXZ4VTGvr4RAucbny2OaDY7ctSthkhJWhKK0roPO9FSAEBFYRxkmIkTVs7FNe8i4",
+      "note": null,
+      "name": "MRGSLD dataset repository and MSFAM-ResAttUNet",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "MRGSLD",
+        "MSFAM-ResAttUnet"
+      ],
+      "specifies": [
+        "MSFAM-ResAttUnet"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/14031708/files/MRGSLD%20Dataset.rar?download=1",
+        "https://zenodo.org/records/14031708/files/Codes%20Zenodo.rar?download=1"
+      ],
+      "evidence": "The open Zenodo software record is titled for the publication, cites its DOI, and describes MRGSLD and the proposed MSFAM-ResAttUnet; it lists the corresponding dataset and code archives. The description identifies the model’s feature attention module and multispectral branch, but the archive previews could not be inspected, so no dataset records or splits could be verified.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/keras-team/keras-tuner",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/keras-team/keras-tuner",
+      "note": null,
+      "name": "Keras Tuner",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible GitHub repository is owned by keras-team and its README describes KerasTuner as a general-purpose hyperparameter optimization library, with source files for its tuners and search algorithms. It is third-party software, not code or configuration for the paper’s MRGSLD dataset or MSFAM-ResAttUnet method; the page does not specify their use or link to publication artifacts.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.10294997",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10294997",
+      "note": null,
+      "name": "CAS Landslide Dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "CAS Landslide Dataset"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible Zenodo record is titled “CAS Landslide Dataset: A Large-Scale and Multisensor Dataset for Deep Learning-Based Landslide Detection” and provides dataset archives for multiple regions and sensors. Its creators and cited Scientific Data paper are separate from the publication’s authors, so this is a third-party dataset, not the study-prepared MRGSLD dataset or implementation of MSFAM-ResAttUnet.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/14031708/files/Codes%20Zenodo.rar?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/14031708/files/Codes%20Zenodo.rar?download=1",
+      "note": null,
+      "name": "Codes Zenodo.rar",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "MSFAM-ResAttUnet"
+      ],
+      "specifies": [
+        "MSFAM-ResAttUnet"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/14031708/files/MRGSLD%20Dataset.rar?download=1",
+        "https://zenodo.org/records/14031708/files/Codes%20Zenodo.rar?download=1"
+      ],
+      "evidence": "The Zenodo file resolves as a 2.3 MB archive named “Codes Zenodo.rar”; its record is open-access software by Ghislain Franck Emani and cites the paper. The record describes the MSFAM-ResAttUnet implementation, including its feature-attention and multispectral components; MRGSLD is a separate dataset archive linked on the record, not provided by this code file.",
+      "found_on": "https://zenodo.org/records/14031708?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjVhYjhjNWJmLTU4ZWYtNDdkNS1iM2Y5LWNlNmFlNmQ1ODczNyIsImRhdGEiOnt9LCJyYW5kb20iOiIyMGRhZWEwMmJhZTBmMmVjYTNhMTdhODNmMWQzMWVhZCJ9.LWO6vzxNvWq6Wi7X-KnWIwXZ4VTGvr4RAucbny2OaDY7ctSthkhJWhKK0roPO9FSAEBFYRxkmIkTVs7FNe8i4"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The required MAIN-experiment input dataset MRGSLD and the MSFAM-ResAttUnet implementation are both provided by accessible publication-linked Zenodo artifacts. These artifacts cover the required data and method."
+}

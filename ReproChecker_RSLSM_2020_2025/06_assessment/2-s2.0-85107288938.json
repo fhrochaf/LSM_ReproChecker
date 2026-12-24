@@ -1,0 +1,134 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 Level-1C product",
+      "description": "Input to SLIP. The authors use the green, red, NIR, and SWIR bands at 560, 665, 865, and 2190 nm, respectively, from imagery acquired on 1 January 2016 (pre-event) and 27 October 2016 (post-event). The selected bands were resampled to 20 m and the images co-registered before calculating red-reflectance and mNMDI changes.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 Level-1C product"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Copernicus SciHub",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request timed out (UNCHECKED). Its content could not be inspected, so it is not possible to determine what it provides or whether it belongs to the publication.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the imagery: the Copernicus SciHub link timed out. The paper’s “Availability of data and material” section identifies the Copernicus Open Access Hub as the source, and “Satellite datasets and pre-processing” specifies Level-1C, green/red/NIR/SWIR bands, and cloud-free acquisitions dated 1 January 2016 and 27 October 2016. It also states that the bands were resampled to 20 m and that the images were co-registered. The So-Bhir landslide location and study-area figures give spatial context, and the acquisition dates and product identify the image records sufficiently for retrieval from the named archive; exact scene identifiers are not stated. The paper gives enough processing information to reproduce the input imagery as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Copernicus SciHub link timed out (UNCHECKED/NOT_ACCESSIBLE), so it provides no verified imagery. Researched route: dataset_access is null; although the paper names the Copernicus Open Access Hub, no provider page or catalogue entry was supplied as a researched route."
+    },
+    {
+      "name": "Level-1 GRD Sentinel-1 SAR images",
+      "description": "Input to the SAR amplitude analysis: VV-polarized, C-band Sentinel-1 GRD imagery in IW mode. The paper gives dates of 3 August and 15 August 2016 for the ascending pass and 11 August and 23 August 2016 for the descending pass. The data were preprocessed using Google Earth Engine (including orbit-file application, thermal-noise removal, radiometric calibration, and terrain correction), then processed with GRD border-noise removal and a 7 × 7 adaptive Sigma Lee filter. The images were co-registered and resampled to 20 m; the mapped landslide output uses the ascending-pass pre/post difference.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Level-1 GRD Sentinel-1 SAR images"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Copernicus SciHub",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request timed out (UNCHECKED). Its content could not be inspected, so it is not possible to determine what it provides or whether it belongs to the publication.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the scenes: the Copernicus SciHub link timed out, and the paper’s GEE reference describes preprocessing rather than providing this study’s data. The paper identifies Level-1 GRD Sentinel-1, C-band, IW mode and VV polarization, and Table 1 gives the pre/post dates for ascending and descending passes (3/15 August and 11/23 August 2016). The study location, 20 m resampling, co-registration, GEE preprocessing steps, border-noise removal and 7 × 7 adaptive Sigma Lee filtering are described. The mapped result uses the ascending-pass difference. These dates, sensor specifications and location allow the archive scenes to be identified; scene IDs and exact spatial cutlines are not given but are not needed to retrieve the stated acquisitions.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Copernicus SciHub link timed out (UNCHECKED/NOT_ACCESSIBLE), so it provides no verified scenes. Researched route: dataset_access is null; the Google Earth Engine reference describes preprocessing, not a route to these study scenes."
+    },
+    {
+      "name": "slope derived from SRTM DEM",
+      "description": "Slope derived from SRTM DEM is used to mask slopes of 0°–20° in SLIP and slopes below 20° in the SAR thresholding. The paper also says SRTM 30 m DEM was used for Sentinel-1 terrain correction.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "SRTM DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): SRTM DEM: The Shuttle Radar Topography Mission DEM is a near-global elevation dataset produced through a NASA-led collaboration and distributed by USGS EROS and NASA Earthdata.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "SRTM DEM: The 1-arc-second global product is available at no cost through USGS EarthExplorer; NASA Earthdata Search also catalogs SRTM products. The identified download routes require an account.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The prepared slope layer is not supplied by a checked link. The dataset access information identifies an open, account-required route to SRTM through the USGS EROS SRTM archive (https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1). The paper specifies SRTM 30 m DEM and the study area, and says slope is used to mask 0°–20° slopes in SLIP and slopes below 20° in SAR thresholding; it also names SRTM for Sentinel-1 terrain correction. The standard slope derivation is not described in detail, but the named source, resolution and extent are adequate to retrieve the elevation data and derive the stated layer.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked paper link for this dataset. Researched route: dataset_access identifies the USGS EROS SRTM archive as a route to the source DEM, not to the prepared slope layer itself."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Sudden Landslide Identification Product (SLIP)",
+      "description": "The authors apply the previously published SLIP pixel-thresholding method to pre- and post-event Sentinel-2 imagery. It combines percentage red-reflectance change, change in modified NMDI (mNMDI), and a slope mask derived from SRTM; the land-cover mask is not used. The thresholds identify potential landslide pixels, followed by filtering, smoothing, and generalizing to remove small or isolated regions.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "Fayne et al. (2019)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, configuration or weights, so the workflow must be assessed from the paper. The paper names SLIP and Fayne et al. (2019), specifies its inputs (pre/post Sentinel-2 red reflectance and mNMDI plus SRTM-derived slope), and gives thresholds of >40% red-reflectance change, >0.3 mNMDI change and exclusion of slopes from 0°–20°; it states that the land-cover mask is omitted. It describes the order as thresholding/intersection followed by filtering, smoothing and generalizing, including generalizing regions under 10 pixels. However, it does not identify the specific filtering and smoothing operations or their settings, so a reader cannot rebuild those parts of the rule-based workflow as described with reproducible settings.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links were supplied, and the method has no paper link; therefore no accessible OWN_ARTIFACT link provides SLIP code or configuration. Fayne et al. (2019) is identified as the prior method, but no accessible link to its cited implementation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The method Sudden Landslide Identification Product (SLIP) is assessed UNLIKELY to reconstruct. The required datasets—Sentinel-2 Level-1C product, Level-1 GRD Sentinel-1 SAR images, and slope derived from SRTM DEM—are assessed LIKELY to obtain or rebuild, although none is directly available through the paper’s checked links."
+}

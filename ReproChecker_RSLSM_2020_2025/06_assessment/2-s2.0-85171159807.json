@@ -1,0 +1,814 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2",
+      "description": "L2A bottom-of-atmosphere reflectance imagery used in both study areas. The Tanarello and Arroscia valleys used images from 23 August 2016 (pre-event) and 28 August 2018 (post-event); Gavi used images from 20 June 2019 (pre-event) and 26 June 2020 (post-event). The study downloaded the 10 m visible and near-infrared bands B2, B3, B4 and B8, clipped them to the areas of interest, and used them to calculate NDVI and NDVI variation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Copernicus Open Access Hub",
+      "derived_from": null,
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel-2 imagery (Copernicus Open Access Hub)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was unchecked because the request timed out, so its contents could not be inspected. It was not accessible; this does not establish whether the Copernicus Open Access Hub provides the Sentinel-2 dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN",
+        "access_notes": "The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Copernicus Open Access Hub link timed out and provides no checked artifact. The paper identifies Sentinel-2 L2A bottom-of-atmosphere reflectance, 10 m bands B2, B3, B4 and B8, and gives the pre/post dates in Table 1 and the image discussion. The Gavi dates are reversed between Table 1 and the text/Fig. 9, but they identify the same pair of dates. The study areas are described, and the Zenodo record includes AOI boundary KMLs. The Copernicus Data Space Sentinel-2 page provides an open route. The product, dates and areas allow a reader to identify and retrieve the scenes as used, despite the lack of scene IDs.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu/ timed out and was NOT_ACCESSIBLE, so it provides no verified imagery. Researched route: the open Copernicus Data Space Sentinel-2 collection page, https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2, provides a route to the imagery."
+    },
+    {
+      "name": "NDVI time series",
+      "description": "Sentinel-2 NDVI time series for 2016–2021 processed in Google Earth Engine. Operators used them to help select pre-/post-event imagery and to compare affected and unaffected areas and vegetation recovery; they were not described as direct pixel inputs to the landslide decision.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.8164752",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.8164752",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/8164752",
+          "note": null,
+          "name": "Semi-automatic and manual shallow landslide inventories of two extreme rainfall events",
+          "artifact_kind": [
+            "DATA",
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "NDVI time series",
+            "manual landslides (MLs)"
+          ],
+          "specifies": [
+            "NDVI time series",
+            "manual landslides (MLs)"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/8164752/files/2019_PL.kml?download=1",
+            "https://zenodo.org/records/8164752/files/AOI_2019_large.kml?download=1",
+            "https://zenodo.org/records/8164752/files/2016_PL.kml?download=1",
+            "https://zenodo.org/records/8164752/files/AOI_2019.kml?download=1",
+            "https://zenodo.org/records/8164752/files/GEE_script.pdf?download=1",
+            "https://zenodo.org/records/8164752/files/AOI_2016.kml?download=1",
+            "https://zenodo.org/records/8164752/files/2019_PL_all.kml?download=1",
+            "https://zenodo.org/records/8164752/files/2019_ML.kml?download=1",
+            "https://zenodo.org/records/8164752/files/2016_ML.kml?download=1",
+            "https://code.earthengine.google.com/998af951fcb74519589bf8e722bb30b0?noload=true",
+            "https://code.earthengine.google.com/b622cb64f90771ced78ef73bad9cc50f?noload=true",
+            "https://code.earthengine.google.com/f686c60b78a3dee0b2a2c94a259ccff2?noload=true",
+            "https://code.earthengine.google.com/bfc2e570bb675372c4c482eef682be4a?noload=true",
+            "https://code.earthengine.google.com/89e1c0a1361860cd407b7e6ab8bb95de?noload=true"
+          ],
+          "evidence": "The open Zenodo record is authored by Notti and coauthors, identifies the related NHESS paper, and provides KML files for the 2016 and 2019 potential and manual landslide inventories, plus a PDF listing Google Earth Engine scripts for NDVI time series and averaged NDVI. The KMLs identify the study areas and event-specific inventories, and the script descriptions specify sampled areas and analysis purposes; the record does not provide the full QGIS potential-landslide detection workflow or the Sentinel-2 source imagery.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/8164752/files/GEE_script.pdf?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/8164752/files/GEE_script.pdf?download=1",
+          "note": null,
+          "name": "GEE_script.pdf",
+          "artifact_kind": [
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "NDVI time series",
+            "potential landslide (PL) detection methodology"
+          ],
+          "specifies": [
+            "NDVI time series",
+            "potential landslide (PL) detection methodology"
+          ],
+          "found_links": null,
+          "evidence": "The PDF endpoint resolved with HTTP 200, though the file was returned as binary and its text could not be extracted here. The Zenodo record identifies the attached PDF as GEE scripts for producing NDVI time series and averaged NDVI for the study areas, and the record is by the paper’s authors and cites their publication.",
+          "found_on": "https://doi.org/10.5281/zenodo.8164752"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN",
+        "access_notes": "Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.8164752 provides GEE_script.pdf, which the record describes as scripts for producing NDVI time series and averaged NDVI; it does not provide the time-series data itself. The paper gives the 2016–2021 period, Sentinel-2/GEE source, and the analysis purpose, but says sample polygons were manually drawn and imported as feature collections. The checked evidence says the script descriptions specify sampled areas, but does not establish that the exact sample geometries or resulting series are supplied. The data-access note explicitly says the prepared data is not in the catalogue. Since exact hand-drawn sample locations are not otherwise pinned down, the time series as used cannot be confidently rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://doi.org/10.5281/zenodo.8164752 has DATA/CODE and names NDVI time series in its provides field; its accessible GEE_script.pdf link also names the NDVI time series. Researched route: none needed because the checked paper link names the dataset."
+    },
+    {
+      "name": "manual landslides (MLs)",
+      "description": "Author-drawn landslide polygons used to calibrate the empirical parameters and compare the potential-landslide results. Two operators mapped the inventories using high-resolution imagery and geomorphological criteria. The paper reports about 1,100 MLs for the Tanarello and Arroscia valleys and about 1,180 for Gavi.",
+      "roles": [
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth high-resolution images",
+        "Ortofoto a colori anno 2012 (RGB orthophoto year 2012)",
+        "AGEA 2018 – Ortofoto RGB"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.8164752",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.8164752",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/8164752",
+          "note": null,
+          "name": "Semi-automatic and manual shallow landslide inventories of two extreme rainfall events",
+          "artifact_kind": [
+            "DATA",
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "NDVI time series",
+            "manual landslides (MLs)"
+          ],
+          "specifies": [
+            "NDVI time series",
+            "manual landslides (MLs)"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/8164752/files/2019_PL.kml?download=1",
+            "https://zenodo.org/records/8164752/files/AOI_2019_large.kml?download=1",
+            "https://zenodo.org/records/8164752/files/2016_PL.kml?download=1",
+            "https://zenodo.org/records/8164752/files/AOI_2019.kml?download=1",
+            "https://zenodo.org/records/8164752/files/GEE_script.pdf?download=1",
+            "https://zenodo.org/records/8164752/files/AOI_2016.kml?download=1",
+            "https://zenodo.org/records/8164752/files/2019_PL_all.kml?download=1",
+            "https://zenodo.org/records/8164752/files/2019_ML.kml?download=1",
+            "https://zenodo.org/records/8164752/files/2016_ML.kml?download=1",
+            "https://code.earthengine.google.com/998af951fcb74519589bf8e722bb30b0?noload=true",
+            "https://code.earthengine.google.com/b622cb64f90771ced78ef73bad9cc50f?noload=true",
+            "https://code.earthengine.google.com/f686c60b78a3dee0b2a2c94a259ccff2?noload=true",
+            "https://code.earthengine.google.com/bfc2e570bb675372c4c482eef682be4a?noload=true",
+            "https://code.earthengine.google.com/89e1c0a1361860cd407b7e6ab8bb95de?noload=true"
+          ],
+          "evidence": "The open Zenodo record is authored by Notti and coauthors, identifies the related NHESS paper, and provides KML files for the 2016 and 2019 potential and manual landslide inventories, plus a PDF listing Google Earth Engine scripts for NDVI time series and averaged NDVI. The KMLs identify the study areas and event-specific inventories, and the script descriptions specify sampled areas and analysis purposes; the record does not provide the full QGIS potential-landslide detection workflow or the Sentinel-2 source imagery.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth high-resolution images: These are aerial or satellite images displayed in Google Earth, with imagery supplied by Google and its imagery partners. | Ortofoto a colori anno 2012 (RGB orthophoto year 2012): This is the 2012 national RGB orthophoto service, maintained by Italy’s Ministry of Environment and Energy Security (MASE) through the National Geoportal. | AGEA 2018 – Ortofoto RGB: This is the 2018 RGB orthophoto of Piemonte, acquired for AGEA and catalogued and served by Regione Piemonte.",
+        "access": "OPEN",
+        "access_notes": "Google Earth high-resolution images: Google Earth provides a free historical-imagery viewer, and Google Earth Pro supports saving displayed imagery as still images. This is access to rendered views, not a download of the original imagery files; exact coverage, dates, and resolution vary, and Google’s content-use rules apply. | Ortofoto a colori anno 2012 (RGB orthophoto year 2012): The National Geoportal exposes the orthophoto through a public WMS service, allowing access to rendered map imagery without an account. The found source documents WMS access, not a separate unrestricted download of full source files. | AGEA 2018 – Ortofoto RGB: Regione Piemonte’s Geoportal catalog lists public WMS and WMTS services for the 2018 orthophoto. These provide imagery for viewing/access through the services; the metadata notes that the imagery is copyright-reserved, and the searched result did not establish an unrestricted raw-file download route.",
+        "source_url": "https://newsinitiative.withgoogle.com/resources/trainings/google-historical-imagery-google-earth-maps-and-timelapse"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.8164752 provides the authors’ manual-inventory data, including the 2016_ML.kml and 2019_ML.kml files listed in the record. The artifact is given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible author Zenodo record https://doi.org/10.5281/zenodo.8164752 names manual landslides (MLs) in its provides field and includes the 2016_ML.kml and 2019_ML.kml files. Researched route: none needed because the linked record provides the inventory."
+    },
+    {
+      "name": "Google Earth high-resolution images",
+      "description": "High-resolution imagery used by operators to draw and check the manual inventories. The paper lists pre- and post-event imagery for both study areas, including post-event imagery dated 3 August 2017 for Tanarello and Arroscia and 7 April 2020 and 16 March 2021 for Gavi; it reports 0.3 m spatial resolution for the high-resolution images.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": "https://opensourceoptions.com/blog/how-to-add-google-satellite-imagery-and-google-maps-to-qgis/",
+      "link_assessment": [
+        {
+          "url": "https://opensourceoptions.com/blog/how-to-add-google-satellite-imagery-and-google-maps-to-qgis/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://opensourceoptions.com/how-to-add-google-satellite-imagery-and-google-maps-to-qgis/",
+          "note": null,
+          "name": "Google Earth satellite layer XYZ tiles for QGIS (instructions)",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page is an Open Source Options tutorial explaining how to add Google Maps and Google Satellite XYZ tiles in QGIS; it includes generic tile-service URLs but does not provide the study’s specific historical imagery or a dataset record/download page. The imagery service is third-party, and the tutorial does not identify the dates or scenes used for the paper’s “Google Earth high-resolution images.”",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "These are aerial or satellite images displayed in Google Earth, with imagery supplied by Google and its imagery partners.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides a free historical-imagery viewer, and Google Earth Pro supports saving displayed imagery as still images. This is access to rendered views, not a download of the original imagery files; exact coverage, dates, and resolution vary, and Google’s content-use rules apply.",
+        "source_url": "https://newsinitiative.withgoogle.com/resources/trainings/google-historical-imagery-google-earth-maps-and-timelapse"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Open Source Options link is a generic QGIS imagery tutorial and does not provide the historical imagery. The paper’s Table 2 and text identify the Google Earth imagery dates, study areas and 0.3 m resolution, including 3 August 2017 for Tanarello–Arroscia and 7 April 2020 and 16 March 2021 for Gavi. The Google historical-imagery access source describes a free viewer, and dataset access notes say Google Earth Pro can save rendered views. These details identify the imagery as used, although access is to rendered views rather than original source files.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Open Source Options tutorial, https://opensourceoptions.com/blog/how-to-add-google-satellite-imagery-and-google-maps-to-qgis/, provides no study-specific imagery. Researched route: Google’s historical-imagery access page, https://newsinitiative.withgoogle.com/resources/trainings/google-historical-imagery-google-earth-maps-and-timelapse, describes access through the free viewer; the assessment identifies the imagery as accessible through rendered views."
+    },
+    {
+      "name": "Ortofoto a colori anno 2012 (RGB orthophoto year 2012)",
+      "description": "National Cartographic Portal orthophotos used as pre-event visual imagery while preparing and checking the Tanarello and Arroscia valleys manual inventory.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "MASE – Ministero dell’ambiente e della sicurezza energetica",
+      "derived_from": null,
+      "link": "http://www.pcn.minambiente.it/mattm/servizio-wms/",
+      "link_assessment": [
+        {
+          "url": "http://www.pcn.minambiente.it/mattm/servizio-wms/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://gn.mase.gov.it/portale/home",
+          "note": null,
+          "name": "National Cartographic Portal WMS (2012 orthophotos)",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to the Geoportale Nazionale home page, a generic portal page, rather than the named WMS service or a page for the 2012 orthophotos. The home page describes general catalogue, map viewer, and OGC services, but does not expose the cited orthophoto dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is the 2012 national RGB orthophoto service, maintained by Italy’s Ministry of Environment and Energy Security (MASE) through the National Geoportal.",
+        "access": "OPEN",
+        "access_notes": "The National Geoportal exposes the orthophoto through a public WMS service, allowing access to rendered map imagery without an account. The found source documents WMS access, not a separate unrestricted download of full source files.",
+        "source_url": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&request=GetCapabilities&version=1.3.0"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked paper link redirects to a generic National Geoportal home page rather than the orthophoto record. Dataset access identifies a public WMS for the named 2012 national RGB orthophoto. The paper’s Table 2 and data-availability text identify it as pre-event imagery for the Tanarello–Arroscia area. The product, year, imagery type and study area make the relevant rendered imagery retrievable through the WMS, though an unrestricted raw-file download was not established.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: http://www.pcn.minambiente.it/mattm/servizio-wms/ redirects to a generic portal home page and provides no orthophoto artifact. Researched route: dataset access names the public WMS for the 2012 RGB orthophoto at http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&request=GetCapabilities&version=1.3.0."
+    },
+    {
+      "name": "AGEA 2018 – Ortofoto RGB",
+      "description": "Piemonte regional orthophoto used as pre-event visual imagery while preparing and checking the Gavi manual inventory.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Regione Piemonte",
+      "derived_from": null,
+      "link": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:98fe6c87-2721-4193-a35a-5af883badce7",
+      "link_assessment": [
+        {
+          "url": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:98fe6c87-2721-4193-a35a-5af883badce7",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:98fe6c87-2721-4193-a35a-5af883badce7",
+          "note": null,
+          "name": "Piemonte AGEA 2018 orthophoto",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page is readable, but it shows only the generic Geoportale Piemonte/GeoNetwork landing page and general information about the catalogue; it does not show the AGEA 2018 record or orthophoto data. This is the regional provider’s portal, not the dataset’s own accessible record, so it does not provide the dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is the 2018 RGB orthophoto of Piemonte, acquired for AGEA and catalogued and served by Regione Piemonte.",
+        "access": "OPEN",
+        "access_notes": "Regione Piemonte’s Geoportal catalog lists public WMS and WMTS services for the 2018 orthophoto. These provide imagery for viewing/access through the services; the metadata notes that the imagery is copyright-reserved, and the searched result did not establish an unrestricted raw-file download route.",
+        "source_url": "https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:98fe6c87-2721-4193-a35a-5af883badce7"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Piemonte Geoportal link shows only the generic catalogue landing page, not the dataset record or data. Dataset access identifies public WMS/WMTS services for the named 2018 Piemonte RGB orthophoto. The paper’s Table 2 and data-availability text identify its use as pre-event imagery for the Gavi area. The product, year and region identify the relevant imagery for access through those services; the source notes copyright restrictions and does not establish an unrestricted raw-file download.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the checked Piemonte Geoportal URL, https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:98fe6c87-2721-4193-a35a-5af883badce7, shows only a generic catalogue landing page and provides no dataset. Researched route: dataset access names the record/API route https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:98fe6c87-2721-4193-a35a-5af883badce7 and public WMS/WMTS access."
+    },
+    {
+      "name": "RIPRESA AEREA ICE 2009–2011 – DTM 5",
+      "description": "The Piemonte regional 5 m DTM is used to derive slope for the case-study areas. The slope data are adapted to the Sentinel-2 10 m grid for filtering, and polygon median slopes are calculated for further filtering.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Regione Piemonte",
+      "derived_from": null,
+      "link": "https://www.geoportale.piemonte.it/geonetwork/srv/eng/catalog.search#/metadata/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e",
+      "link_assessment": [
+        {
+          "url": "https://www.geoportale.piemonte.it/geonetwork/srv/eng/catalog.search#/metadata/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.geoportale.piemonte.it/geonetwork/srv/eng/catalog.search#/metadata/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e",
+          "note": null,
+          "name": "Piemonte 5 m DTM",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL loaded, but the inspected page shows only the generic Geoportale Piemonte/GeoNetwork home page, not the linked DTM metadata record or dataset. It therefore provides no data or publication-specific details.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is Regione Piemonte’s 5 m digital terrain model derived from the 2009–2011 ICE aerial/LiDAR survey.",
+        "access": "OPEN",
+        "access_notes": "Regione Piemonte’s Geoportal catalogs the 5 m DTM and provides a download route for its tiled data; the catalog describes regional coverage and 5 m grid spacing. The search found no registration requirement for the download route.",
+        "source_url": "https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Piemonte Geoportal link resolves only to a generic landing page, not the dataset record. Dataset access says the named 5 m DTM is openly downloadable in tiles. The paper identifies the product and its 2009–2011 survey, uses it for the Piemonte study areas, and describes deriving slope and adapting it to the Sentinel-2 10 m grid. The named product, regional route and stated processing identify the elevation data as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the checked Piemonte Geoportal URL, https://www.geoportale.piemonte.it/geonetwork/srv/eng/catalog.search#/metadata/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e, resolves to a generic landing page, not the DTM record or data. Researched route: dataset access names the open provider record/API route https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e and states that the 5 m DTM is downloadable in tiles."
+    },
+    {
+      "name": "DTM – MODELLO DIGITALE DEL TERRENO – LIGURIA ED",
+      "description": "The Liguria regional DTM is used with the Piemonte DTM to derive slope for the Tanarello–Arroscia area. The slope data are adapted to the Sentinel-2 10 m grid for filtering, and polygon median slopes are calculated for further filtering.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Regione Liguria",
+      "derived_from": null,
+      "link": "https://srvcarto.regione.liguria.it/geoservices/apps/viewer/pages/apps/download/index.html?id=2056",
+      "link_assessment": [
+        {
+          "url": "https://srvcarto.regione.liguria.it/geoservices/apps/viewer/pages/apps/download/index.html?id=2056",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://srvcarto.regione.liguria.it/geoservices/apps/viewer/pages/apps/download/index.html?id=2056",
+          "note": null,
+          "name": "Liguria digital terrain model",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL returned HTTP 200, but the page content was empty and could not be inspected. The linked DTM and any files or metadata it may provide therefore could not be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is Regione Liguria’s digital terrain model, distributed through the regional Geoportal and open-data portal.",
+        "access": "OPEN",
+        "access_notes": "Regione Liguria’s open-data portal lists the current Liguria DTM edition, while the regional Geoportal provides its cartographic catalogue and services. The search found a public portal route and no registration requirement; the dataset name in the paper does not specify an edition.",
+        "source_url": "https://www.regione.liguria.it/open-data/item/22047-dtm-modello-digitale-terre-edizione-liguria-2017.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Liguria download page returned no inspectable content. Dataset access points to a public portal and says it lists the current DTM edition, but also notes that the paper’s dataset name does not specify an edition. The paper identifies the Liguria DTM as the slope source for the Tanarello–Arroscia area and describes adapting slope data to the 10 m grid, but does not pin down the edition used. The available route therefore does not identify the exact DTM version as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://srvcarto.regione.liguria.it/geoservices/apps/viewer/pages/apps/download/index.html?id=2056 was NOT_ACCESSIBLE for inspection and does not verify the artifact. Researched route: dataset access names the public Liguria open-data route https://www.regione.liguria.it/open-data/item/22047-dtm-modello-digitale-terre-edizione-liguria-2017.html; the assessment notes that the edition used in the paper is unspecified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "potential landslide (PL) detection methodology",
+      "description": "The workflow selects pre- and post-event Sentinel-2 images, with NDVI time series used to help choose the image pair. It calculates NDVI variation and combines an operator-set empirical NDVI threshold with slope thresholds and optional geomorphological filters to delineate potential-landslide polygons; the polygons are then converted, filtered and smoothed. Manual landslide mapping is used to calibrate parameters and assess the results. The final landslide decision is made by the empirical thresholds and filters, not by a learned classifier.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "QGIS",
+      "link": "https://doi.org/10.5281/zenodo.8164752",
+      "workflow_assessment": {
+        "reasoning": "The accessible Zenodo record links GEE_script.pdf, which provides the authors’ GEE scripts for NDVI time series and averaged NDVI. The checked evidence says it does not provide the full QGIS potential-landslide detection workflow, so the implementation of the main decision process was not given. The paper describes the overall sequence and gives NDVIvar ≤ −0.15, initial slope >15°, and median-slope thresholds of ≥17° for Tanarello–Arroscia and ≥20° for Gavi. However, method-defining settings remain incomplete: shadow filtering is described without its band-threshold values; additional geomorphological filters are case-dependent; and smoothing settings are not specified. Calibration is described as empirical and iterative, without a fully specified reproducible rule. Those missing rule and processing settings prevent a reader from rebuilding an equivalent workflow that behaves as described. This is the rule-based case where thresholds or processing parameters are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible author Zenodo record https://doi.org/10.5281/zenodo.8164752 links to the accessible GEE_script.pdf, https://zenodo.org/records/8164752/files/GEE_script.pdf?download=1. That checked link provides CODE and names the potential landslide (PL) detection methodology; the workflow assessment notes that the full QGIS workflow is not included."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "ML and PL shallow-landslide inventories (KML) and Google Earth Engine scripts (PDF), Zenodo dataset",
+        "artifact_kind": [
+          "DATA",
+          "CODE"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.8164752"
+      },
+      {
+        "name": "Sentinel-2 images, Copernicus Open Access Hub",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://scihub.copernicus.eu/"
+      },
+      {
+        "name": "Google Earth satellite layer XYZ tiles for QGIS (instructions)",
+        "artifact_kind": [
+          "DOCUMENTATION"
+        ],
+        "link": "https://opensourceoptions.com/blog/how-to-add-google-satellite-imagery-and-google-maps-to-qgis/"
+      },
+      {
+        "name": "2012 orthophotos, national cartographic service (PCN) WMS",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://www.pcn.minambiente.it/mattm/servizio-wms/"
+      },
+      {
+        "name": "Piemonte region 2018 orthophoto WMS",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:98fe6c87-2721-4193-a35a-5af883badce7"
+      },
+      {
+        "name": "Piemonte region DTM",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.geoportale.piemonte.it/geonetwork/srv/eng/catalog.search#/metadata/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e"
+      },
+      {
+        "name": "Liguria region DTM",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://srvcarto.regione.liguria.it/geoservices/apps/viewer/pages/apps/download/index.html?id=2056"
+      },
+      {
+        "name": "Other data, including land use, NDVI elaborations, and meteorological data",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "“ML and PL datasets used in this study are available in KML format on the Zenodo platform” at the linked dataset; “all the Google Earth Engine scripts are stored in the same dataset (PDF File) on Zenodo.” “Other data, such as land use, NDVI elaborations and meteorological data, can be obtained from the first/corresponding author upon reasonable request.”"
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.5281/zenodo.8164752",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8164752",
+      "note": null,
+      "name": "Semi-automatic and manual shallow landslide inventories of two extreme rainfall events",
+      "artifact_kind": [
+        "DATA",
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "NDVI time series",
+        "manual landslides (MLs)"
+      ],
+      "specifies": [
+        "NDVI time series",
+        "manual landslides (MLs)"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/8164752/files/2019_PL.kml?download=1",
+        "https://zenodo.org/records/8164752/files/AOI_2019_large.kml?download=1",
+        "https://zenodo.org/records/8164752/files/2016_PL.kml?download=1",
+        "https://zenodo.org/records/8164752/files/AOI_2019.kml?download=1",
+        "https://zenodo.org/records/8164752/files/GEE_script.pdf?download=1",
+        "https://zenodo.org/records/8164752/files/AOI_2016.kml?download=1",
+        "https://zenodo.org/records/8164752/files/2019_PL_all.kml?download=1",
+        "https://zenodo.org/records/8164752/files/2019_ML.kml?download=1",
+        "https://zenodo.org/records/8164752/files/2016_ML.kml?download=1",
+        "https://code.earthengine.google.com/998af951fcb74519589bf8e722bb30b0?noload=true",
+        "https://code.earthengine.google.com/b622cb64f90771ced78ef73bad9cc50f?noload=true",
+        "https://code.earthengine.google.com/f686c60b78a3dee0b2a2c94a259ccff2?noload=true",
+        "https://code.earthengine.google.com/bfc2e570bb675372c4c482eef682be4a?noload=true",
+        "https://code.earthengine.google.com/89e1c0a1361860cd407b7e6ab8bb95de?noload=true"
+      ],
+      "evidence": "The open Zenodo record is authored by Notti and coauthors, identifies the related NHESS paper, and provides KML files for the 2016 and 2019 potential and manual landslide inventories, plus a PDF listing Google Earth Engine scripts for NDVI time series and averaged NDVI. The KMLs identify the study areas and event-specific inventories, and the script descriptions specify sampled areas and analysis purposes; the record does not provide the full QGIS potential-landslide detection workflow or the Sentinel-2 source imagery.",
+      "found_on": null
+    },
+    {
+      "url": "https://scihub.copernicus.eu/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectTimeout",
+      "name": "Sentinel-2 imagery (Copernicus Open Access Hub)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was unchecked because the request timed out, so its contents could not be inspected. It was not accessible; this does not establish whether the Copernicus Open Access Hub provides the Sentinel-2 dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://opensourceoptions.com/blog/how-to-add-google-satellite-imagery-and-google-maps-to-qgis/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://opensourceoptions.com/how-to-add-google-satellite-imagery-and-google-maps-to-qgis/",
+      "note": null,
+      "name": "Google Earth satellite layer XYZ tiles for QGIS (instructions)",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page is an Open Source Options tutorial explaining how to add Google Maps and Google Satellite XYZ tiles in QGIS; it includes generic tile-service URLs but does not provide the study’s specific historical imagery or a dataset record/download page. The imagery service is third-party, and the tutorial does not identify the dates or scenes used for the paper’s “Google Earth high-resolution images.”",
+      "found_on": null
+    },
+    {
+      "url": "http://www.pcn.minambiente.it/mattm/servizio-wms/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://gn.mase.gov.it/portale/home",
+      "note": null,
+      "name": "National Cartographic Portal WMS (2012 orthophotos)",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to the Geoportale Nazionale home page, a generic portal page, rather than the named WMS service or a page for the 2012 orthophotos. The home page describes general catalogue, map viewer, and OGC services, but does not expose the cited orthophoto dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:98fe6c87-2721-4193-a35a-5af883badce7",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:98fe6c87-2721-4193-a35a-5af883badce7",
+      "note": null,
+      "name": "Piemonte AGEA 2018 orthophoto",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page is readable, but it shows only the generic Geoportale Piemonte/GeoNetwork landing page and general information about the catalogue; it does not show the AGEA 2018 record or orthophoto data. This is the regional provider’s portal, not the dataset’s own accessible record, so it does not provide the dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.geoportale.piemonte.it/geonetwork/srv/eng/catalog.search#/metadata/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.geoportale.piemonte.it/geonetwork/srv/eng/catalog.search#/metadata/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e",
+      "note": null,
+      "name": "Piemonte 5 m DTM",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL loaded, but the inspected page shows only the generic Geoportale Piemonte/GeoNetwork home page, not the linked DTM metadata record or dataset. It therefore provides no data or publication-specific details.",
+      "found_on": null
+    },
+    {
+      "url": "https://srvcarto.regione.liguria.it/geoservices/apps/viewer/pages/apps/download/index.html?id=2056",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://srvcarto.regione.liguria.it/geoservices/apps/viewer/pages/apps/download/index.html?id=2056",
+      "note": null,
+      "name": "Liguria digital terrain model",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL returned HTTP 200, but the page content was empty and could not be inspected. The linked DTM and any files or metadata it may provide therefore could not be verified.",
+      "found_on": null
+    },
+    {
+      "url": "https://geetimeseriesexplorer.readthedocs.io/en/latest/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://geetimeseriesexplorer.readthedocs.io/en/latest/",
+      "note": null,
+      "name": "GEE Timeseries Explorer documentation",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible documentation describes the GEE Time Series Explorer as a QGIS plugin for interactively exploring temporal raster data from the Earth Engine Data Catalog; it gives general installation and usage instructions and a Landsat/NDVI example. It credits Andreas Rabe and Philippe Rufin and cites earlier work on the plugin, so this is documentation for a third-party tool, not the paper’s datasets or its landslide-mapping implementation.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:006cb751-4274-4ac3-a5bd-5bb3f1bbd251",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:006cb751-4274-4ac3-a5bd-5bb3f1bbd251",
+      "note": null,
+      "name": "Piemonte land-cover dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Piemonte land-cover dataset"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible Regione Piemonte record describes “Land Cover Piemonte: Classificazione uso del suolo 2010 (vettoriale) - STORICO,” a regional vector land-cover dataset, and includes an access point for downloading it. This is a third-party dataset record, not an artifact produced by the paper’s authors.",
+      "found_on": null
+    },
+    {
+      "url": "https://meteologix.com/it/precipitation/alessandria/calibrated-precipitation-total-6h/20191021-2050z.html",
+      "status": "BLOCKED",
+      "http_status": 403,
+      "final_url": "https://meteologix.com/it/precipitation/alessandria/calibrated-precipitation-total-6h/20191021-2050z.html",
+      "note": null,
+      "name": "Alessandria calibrated precipitation total (6 h)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The automated check was refused with HTTP 403, so the page was not accessible for inspection. This does not establish that the precipitation artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/8164752/files/2019_PL.kml?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8164752/files/2019_PL.kml?download=1",
+      "note": null,
+      "name": "2019_PL.kml",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The file resolves as a KML download, and its Zenodo record identifies 2019_PL as the authors’ inventory of potential shallow landslides for the Gavi test area, produced using Sentinel-2 imagery. The record cites the publication; this is a result map, not the listed manual-inventory or NDVI-time-series dataset, nor code or configuration for the detection method.",
+      "found_on": "https://doi.org/10.5281/zenodo.8164752"
+    },
+    {
+      "url": "https://zenodo.org/records/8164752/files/AOI_2019_large.kml?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8164752/files/AOI_2019_large.kml?download=1",
+      "note": null,
+      "name": "AOI_2019_large",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The link resolves to a readable KML file named “AOI_2019_large” containing coordinates for a polygonal area of interest. Its filename and the paper-linked Zenodo record indicate an author-produced study-area boundary, but the file does not provide any of the named datasets or methods listed in the analysis.",
+      "found_on": "https://doi.org/10.5281/zenodo.8164752"
+    },
+    {
+      "url": "https://zenodo.org/records/8164752/files/2016_PL.kml?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8164752/files/2016_PL.kml?download=1",
+      "note": null,
+      "name": "2016_PL.kml",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The file resolved as a 22 MB KML download. Its Zenodo record, created by the paper’s authors and linked to the paper, identifies 2016_PL.kml as the inventory of potential shallow landslides mapped semi-automatically for the November 2016 event; this is a result map, not one of the named reference datasets or the method’s code/configuration.",
+      "found_on": "https://doi.org/10.5281/zenodo.8164752"
+    },
+    {
+      "url": "https://zenodo.org/records/8164752/files/AOI_2019.kml?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8164752/files/AOI_2019.kml?download=1",
+      "note": null,
+      "name": "AOI_2019.kml",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The link resolves to a KML polygon containing coordinates. The associated Zenodo record identifies AOI_2019 as the Gavi testing area and links the record to the paper, so this is study-produced spatial data; it is an area boundary, not the listed landslide inventories, NDVI time series, or a method implementation.",
+      "found_on": "https://doi.org/10.5281/zenodo.8164752"
+    },
+    {
+      "url": "https://zenodo.org/records/8164752/files/GEE_script.pdf?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8164752/files/GEE_script.pdf?download=1",
+      "note": null,
+      "name": "GEE_script.pdf",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "NDVI time series",
+        "potential landslide (PL) detection methodology"
+      ],
+      "specifies": [
+        "NDVI time series",
+        "potential landslide (PL) detection methodology"
+      ],
+      "found_links": null,
+      "evidence": "The PDF endpoint resolved with HTTP 200, though the file was returned as binary and its text could not be extracted here. The Zenodo record identifies the attached PDF as GEE scripts for producing NDVI time series and averaged NDVI for the study areas, and the record is by the paper’s authors and cites their publication.",
+      "found_on": "https://doi.org/10.5281/zenodo.8164752"
+    },
+    {
+      "url": "https://zenodo.org/records/8164752/files/AOI_2016.kml?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8164752/files/AOI_2016.kml?download=1",
+      "note": null,
+      "name": "AOI_2016",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible KML contains the AOI_2016 boundary coordinates. The Zenodo record identifies it as the study area for the November 2016 event in the Tanarello and Arroscia valleys and links the record to the paper, so it is an author-produced study-area file. This file provides the area boundary, not the paper’s listed NDVI time series, manual landslide polygons, or detection method.",
+      "found_on": "https://doi.org/10.5281/zenodo.8164752"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The accessible GEE_script.pdf link names the potential landslide (PL) detection methodology, while manual landslides (MLs) are directly available from Zenodo. Required inputs Sentinel-2, RIPRESA AEREA ICE 2009–2011 – DTM 5 and DTM – MODELLO DIGITALE DEL TERRENO – LIGURIA ED are not directly supplied by the paper’s checked links, so its artifacts do not cover both method and required data."
+}

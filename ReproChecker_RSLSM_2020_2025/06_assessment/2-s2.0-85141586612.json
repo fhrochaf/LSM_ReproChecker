@@ -1,0 +1,121 @@
+{
+  "datasets": [
+    {
+      "name": "L4S benchmark dataset",
+      "description": "The model inputs are 128×128-pixel patches with 14 layers: Sentinel-2 bands 1–12 and DEM and slope layers derived from ALOS PALSAR. The layers are resized to about 10 m per pixel. The benchmark contains 3,799 training patches, 245 validation patches, and 800 test patches. The first-place and special-prize teams use all 14 layers; the Seek team uses RGB bands. The teams also use unlabeled validation and/or test images to generate pseudolabels. The special-prize team additionally splits the official training data into 3,539 training and 260 internal test patches.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ghorbanzadeh et al. [6]",
+      "derived_from": [
+        "Sentinel-2",
+        "ALOS PALSAR"
+      ],
+      "link": "https://www.iarai.ac.at/landslide4sense/challenge/",
+      "link_assessment": [
+        {
+          "url": "https://www.iarai.ac.at/landslide4sense/challenge/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Landslide benchmark data / Future Development Leaderboard",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the check reported UNCHECKED after a connection error, so the page was not visited and its contents could not be assessed.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "The Landslide4Sense benchmark combines Sentinel-2 bands with ALOS PALSAR-derived elevation and slope layers, and is maintained by the benchmark team at IARAI.",
+        "access": "OPEN",
+        "access_notes": "The official IARAI GitHub repository describes the 128×128-pixel, 14-layer benchmark and provides download links for the data.",
+        "source_url": "https://github.com/iarai/Landslide4Sense-2022"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset artifact. The challenge page at https://www.iarai.ac.at/landslide4sense/challenge/ was unchecked after a connection error. Separately, dataset_access identifies the official Landslide4Sense-2022 GitHub repository (https://github.com/iarai/Landslide4Sense-2022) as open and providing data download links; that is the source that supports obtainability, though it is not an accessible checked artifact link in the supplied link checks. The paper identifies the benchmark by name and describes its 3,799 training, 245 validation, and 800 test patches, their 128×128 size and 14 Sentinel-2/ALOS PALSAR-derived layers, and the four training sites. It does not give exact acquisition dates or detailed locations for validation and test patches, but this is a named public benchmark used as released: its name identifies the fixed release and splits, and dataset_access reports an open download route. LIKELY.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: “Landslide benchmark data / Future Development Leaderboard” (https://www.iarai.ac.at/landslide4sense/challenge/) was UNCHECKED / NOT_ACCESSIBLE, so it did not provide a verified dataset artifact. Researched route: dataset_access names the open official Landslide4Sense-2022 GitHub repository (https://github.com/iarai/Landslide4Sense-2022), which provides dataset download links."
+    }
+  ],
+  "methods": [
+    {
+      "name": "progressive label refinement-based distribution adaptation framework",
+      "description": "The first-place team scales the 128×128 input patches to 512×512, applies augmentation and domain-specific normalization, and trains an ensemble using Swin Transformer, EfficientNetV2, and SegFormer components. It combines the three models’ probability outputs and uses Lovasz loss and online hard-example mining. In successive rounds, it generates and refines pseudolabels for validation or test images and retrains for domain adaptation; the segmentation networks make the pixelwise landslide decisions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Swin Transformer [34], EfficientNetV2 [42], SegFormer [35], and cross-sensor normalization [41]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides this team’s code, weights, or configuration; the checked challenge page is inaccessible, and the paper’s GitHub reference is for the competition baseline rather than this team’s implementation. Section IV describes the broad workflow: scaling 128×128 patches to 512×512, augmentation, domain-specific normalization, an ensemble of three segmentation models, averaging probabilities, and iterative pseudolabel refinement using a 0.7 threshold. It also names Lovasz loss, soft cross-entropy, and online hard-example mining. But the paper does not specify the three models’ architectures and configurations sufficiently to reconstruct the ensemble, including the U-Decoder details, or provide a complete training configuration and round-by-round procedure. In particular, normalization statistics, augmentation settings, and hard-example-mining settings are not pinned down. These missing architecture and procedure details make an equivalent implementation unlikely to be rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked “Landslide benchmark data / Future Development Leaderboard” link (https://www.iarai.ac.at/landslide4sense/challenge/) was UNCHECKED / NOT_ACCESSIBLE. The landing page lists a “Public GitHub repository (L4S baseline),” but gives no URL, and the supplied assessment identifies it as the competition baseline rather than this team’s implementation; no route to this method’s code, weights, or configuration is identified."
+    },
+    {
+      "name": "multispectral U-Net",
+      "description": "The special-prize team introduces a two-branch segmentation model. Its high-resolution branch processes the 10 m bands (bands 2, 3, 4, and 8) using MobileNetV2-inspired inverted residual and linear bottleneck blocks; its general-resolution branch processes all 14 bands using a modified U-Net. The branches’ features are merged for pixelwise prediction. For the competition test phase, the team also adds annotations predicted for the validation images to the training data and retrains the model.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net [30] and MobileNetV2 [52]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides this team’s code, weights, or configuration; the checked challenge page is inaccessible, and no method artifact is linked for this team. Section VII and Fig. 12 describe the two branches, their inputs (10 m bands 2, 3, 4, and 8 for the high-resolution branch; all 14 bands for the general-resolution branch), feature merging, MobileNetV2-inspired blocks, three downsampling operations, residual skip connections, and SMU activation. The paper also reports a 3,539/260 training/internal-test split, batch size 8, Adam, cross-entropy loss, 200 epochs, and some learning-rate schedule settings. However, the branch architectures and layer configurations are not fully specified, and the text does not give the exact split procedure or all preprocessing and training details (including augmentation). These omissions leave essential implementation choices open, so the workflow is unlikely to be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked “Landslide benchmark data / Future Development Leaderboard” link (https://www.iarai.ac.at/landslide4sense/challenge/) was UNCHECKED / NOT_ACCESSIBLE. The landing page lists a “Public GitHub repository (L4S baseline),” but gives no URL, and the supplied assessment identifies it as the competition baseline rather than this team’s implementation; no route to this method’s code, weights, or configuration is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Landslide benchmark data / Future Development Leaderboard",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.iarai.ac.at/landslide4sense/challenge/"
+      },
+      {
+        "name": "Public GitHub repository (L4S baseline)",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "The authors state that the data remain accessible for future evaluation through the Future Development Leaderboard at https://www.iarai.ac.at/landslide4sense/challenge/. They also state that a baseline was provided in a public GitHub repository before the competition."
+  },
+  "links": [
+    {
+      "url": "https://www.iarai.ac.at/landslide4sense/challenge/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "Landslide benchmark data / Future Development Leaderboard",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible: the check reported UNCHECKED after a connection error, so the page was not visited and its contents could not be assessed.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required L4S benchmark dataset has a researched open download route and is assessed LIKELY, but no verified paper link provides it. Neither method’s own implementation is clearly obtainable, and both are assessed UNLIKELY to be reconstructed equivalently; the likely obtainable dataset is what supports this status."
+}

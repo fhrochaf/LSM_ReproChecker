@@ -1,0 +1,828 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 patches",
+      "description": "Study-prepared 128 × 128 pixel patches with 15 temporally sampled images, resampled to 10 m and spatially aligned. The patches contain 10 Sentinel-2 spectral bands (B02–B12), a scene classification layer (SCL), a binary landslide mask, and the DEM. The paper describes the model inputs as Sentinel-2 data; it does not clarify whether SCL is consumed by the models. Sentinel-2 models are trained and evaluated independently, and their predictions are merged post hoc with Sentinel-1 predictions for combined results.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Sentinel-2-L2A imagery was retrieved from the Microsoft Planetary Computer",
+      "derived_from": [
+        "Sentinel-2-L2A"
+      ],
+      "link": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+      "link_assessment": [
+        {
+          "url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+          "note": null,
+          "name": "Sen12Landslides dataset (Hugging Face)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original"
+          ],
+          "specifies": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original"
+          ],
+          "found_links": [],
+          "evidence": "The accessible dataset page identifies Sen12Landslides and links it to the cited paper; its downloadable raw data is described as the original-paper version and includes Sentinel-2 imagery, DEM, and binary masks. The file structure and sample patch details show the contents and modalities, and the page also describes task-specific splits; it mentions a GitHub repository for scripts, but the retrieved page text did not expose its URL.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.57967/hf/5883",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+          "note": null,
+          "name": "Sen12Landslides dataset (Hugging Face DOI)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original",
+            "ConvGRU",
+            "U-ConvLSTM",
+            "3D-UNet",
+            "U-TAE"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://github.com/PaulH97/Sen12Landslides"
+          ],
+          "evidence": "The Hugging Face dataset page identifies itself as Sen12Landslides and links to the Nature paper; it describes the downloadable Sentinel-1/2 patches, DEM, and landslide masks, including a raw version preserving the original paper data. It lists the baseline architectures and directs users to the linked GitHub repository for baselines, scripts, data loaders, and training pipelines; the repository README identifies itself as the official code repository.",
+          "found_on": null
+        },
+        {
+          "url": "https://github.com/PaulH97/Sen12Landslides",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/PaulH97/Sen12Landslides",
+          "note": null,
+          "name": "Sen12Landslides code repository",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original",
+            "ConvGRU",
+            "U-ConvLSTM",
+            "3D-UNet",
+            "U-TAE"
+          ],
+          "specifies": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original",
+            "ConvGRU",
+            "U-ConvLSTM",
+            "3D-UNet",
+            "U-TAE"
+          ],
+          "found_links": [
+            "https://huggingface.co/datasets/paulhoehn/Sen12Landslides"
+          ],
+          "evidence": "The README calls this the official Sen12Landslides code repository and links the Nature paper; the repository includes model implementations, model and dataset configuration files, and experiment split/path files. It also describes the dataset and links its Hugging Face dataset page, so the repository gives access to code/configuration and the paper’s datasets, but shows no trained model weights.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Hugging Face page, https://huggingface.co/datasets/paulhoehn/Sen12Landslides, provides the Sen12Landslides download, including Sentinel-2 imagery in the original-paper dataset version. This is the study-prepared patch artifact, so its presence determines the assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Hugging Face dataset page (https://huggingface.co/datasets/paulhoehn/Sen12Landslides) and the accessible GitHub repository (https://github.com/PaulH97/Sen12Landslides) provide the study-prepared patches. Researched route: no separate dataset_access route is supplied."
+    },
+    {
+      "name": "Copernicus DEM",
+      "description": "The static Copernicus DEM GLO-30 layer was resampled to 10 m, clipped to the common patch extent, and included in the Sen12Landslides patches. It is an input in the experiments comparing modalities and in the DEM ablation; the ablation also evaluates models without DEM.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; accessed via terrabyte, the DLR/LRZ HPDA platform",
+      "derived_from": [
+        "Copernicus DEM GLO-30"
+      ],
+      "link": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+      "link_assessment": [
+        {
+          "url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+          "note": null,
+          "name": "Sen12Landslides dataset (Hugging Face)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original"
+          ],
+          "specifies": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original"
+          ],
+          "found_links": [],
+          "evidence": "The accessible dataset page identifies Sen12Landslides and links it to the cited paper; its downloadable raw data is described as the original-paper version and includes Sentinel-2 imagery, DEM, and binary masks. The file structure and sample patch details show the contents and modalities, and the page also describes task-specific splits; it mentions a GitHub repository for scripts, but the retrieved page text did not expose its URL.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.57967/hf/5883",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+          "note": null,
+          "name": "Sen12Landslides dataset (Hugging Face DOI)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original",
+            "ConvGRU",
+            "U-ConvLSTM",
+            "3D-UNet",
+            "U-TAE"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://github.com/PaulH97/Sen12Landslides"
+          ],
+          "evidence": "The Hugging Face dataset page identifies itself as Sen12Landslides and links to the Nature paper; it describes the downloadable Sentinel-1/2 patches, DEM, and landslide masks, including a raw version preserving the original paper data. It lists the baseline architectures and directs users to the linked GitHub repository for baselines, scripts, data loaders, and training pipelines; the repository README identifies itself as the official code repository.",
+          "found_on": null
+        },
+        {
+          "url": "https://github.com/PaulH97/Sen12Landslides",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/PaulH97/Sen12Landslides",
+          "note": null,
+          "name": "Sen12Landslides code repository",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original",
+            "ConvGRU",
+            "U-ConvLSTM",
+            "3D-UNet",
+            "U-TAE"
+          ],
+          "specifies": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original",
+            "ConvGRU",
+            "U-ConvLSTM",
+            "3D-UNet",
+            "U-TAE"
+          ],
+          "found_links": [
+            "https://huggingface.co/datasets/paulhoehn/Sen12Landslides"
+          ],
+          "evidence": "The README calls this the official Sen12Landslides code repository and links the Nature paper; the repository includes model implementations, model and dataset configuration files, and experiment split/path files. It also describes the dataset and links its Hugging Face dataset page, so the repository gives access to code/configuration and the paper’s datasets, but shows no trained model weights.",
+          "found_on": null
+        },
+        {
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "note": null,
+          "name": "Copernicus DEM",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Copernicus DEM"
+          ],
+          "specifies": [
+            "Copernicus DEM"
+          ],
+          "found_links": [],
+          "evidence": "The accessible Copernicus Data Space page describes the Copernicus DEM collection, lists its GLO-30 product and explains access through the Copernicus Browser and API. It is a provider page for third-party data used in the study; it does not show the study’s selected tiles or the authors’ resampling and clipping, and it is not the authors’ Sen12Landslides patch dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Hugging Face page, https://huggingface.co/datasets/paulhoehn/Sen12Landslides, provides the study’s DEM-containing Sen12Landslides patches. The Copernicus Data Space page also provides a route to the third-party GLO-30 product, but the Hugging Face download is the link that gives the prepared data used here.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Hugging Face dataset page (https://huggingface.co/datasets/paulhoehn/Sen12Landslides) and GitHub repository (https://github.com/PaulH97/Sen12Landslides) provide the DEM-containing study patches; the Copernicus Data Space page (https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) also provides the GLO-30 product. Researched route: no separate dataset_access route is supplied."
+    },
+    {
+      "name": "Sen12Landslides-original",
+      "description": "The authors prepared patches with original landslide annotations converted to binary masks (landslide pixels = 1; unaffected pixels = 0). Experiment 1 trained models on these original-label data and evaluated them on a shared test set. Splits were stratified by patch landslide coverage; the paper reports an 8:2 split, with the training portion further split 8:2 for training and validation.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors.",
+      "derived_from": [
+        "15 landslide inventories listed in Table 1"
+      ],
+      "link": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+      "link_assessment": [
+        {
+          "url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+          "note": null,
+          "name": "Sen12Landslides dataset (Hugging Face)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original"
+          ],
+          "specifies": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original"
+          ],
+          "found_links": [],
+          "evidence": "The accessible dataset page identifies Sen12Landslides and links it to the cited paper; its downloadable raw data is described as the original-paper version and includes Sentinel-2 imagery, DEM, and binary masks. The file structure and sample patch details show the contents and modalities, and the page also describes task-specific splits; it mentions a GitHub repository for scripts, but the retrieved page text did not expose its URL.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.57967/hf/5883",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+          "note": null,
+          "name": "Sen12Landslides dataset (Hugging Face DOI)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original",
+            "ConvGRU",
+            "U-ConvLSTM",
+            "3D-UNet",
+            "U-TAE"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://github.com/PaulH97/Sen12Landslides"
+          ],
+          "evidence": "The Hugging Face dataset page identifies itself as Sen12Landslides and links to the Nature paper; it describes the downloadable Sentinel-1/2 patches, DEM, and landslide masks, including a raw version preserving the original paper data. It lists the baseline architectures and directs users to the linked GitHub repository for baselines, scripts, data loaders, and training pipelines; the repository README identifies itself as the official code repository.",
+          "found_on": null
+        },
+        {
+          "url": "https://github.com/PaulH97/Sen12Landslides",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/PaulH97/Sen12Landslides",
+          "note": null,
+          "name": "Sen12Landslides code repository",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original",
+            "ConvGRU",
+            "U-ConvLSTM",
+            "3D-UNet",
+            "U-TAE"
+          ],
+          "specifies": [
+            "Sentinel-2 patches",
+            "Copernicus DEM",
+            "Sen12Landslides-original",
+            "ConvGRU",
+            "U-ConvLSTM",
+            "3D-UNet",
+            "U-TAE"
+          ],
+          "found_links": [
+            "https://huggingface.co/datasets/paulhoehn/Sen12Landslides"
+          ],
+          "evidence": "The README calls this the official Sen12Landslides code repository and links the Nature paper; the repository includes model implementations, model and dataset configuration files, and experiment split/path files. It also describes the dataset and links its Hugging Face dataset page, so the repository gives access to code/configuration and the paper’s datasets, but shows no trained model weights.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/8102429/files/Emilia_landslides_May2023.kml?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/8102429/files/Emilia_landslides_May2023.kml?download=1",
+          "note": null,
+          "name": "Emilia_landslides_May2023.kml",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Sen12Landslides-original"
+          ],
+          "specifies": [
+            "Sen12Landslides-original"
+          ],
+          "found_links": null,
+          "evidence": "The resolved Zenodo download is identified on its record as the KML file for the open dataset “Inventory of landslides triggered by heavy rainfall in the Emilia-Romagna region (Italy) in May 2023”; the record describes 47,523 manually mapped landslides. The publication includes this Italian inventory among the source inventories for Sen12Landslides-original, so this link gives access to that source annotation data, not the resulting patch dataset; it is a third-party dataset by Ferrario.",
+          "found_on": "https://zenodo.org/records/8102429"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Hugging Face page, https://huggingface.co/datasets/paulhoehn/Sen12Landslides, describes a downloadable raw version preserving the original-paper data, including binary masks. The linked GitHub repository also identifies and provides access to the study dataset. These links provide the study-prepared dataset artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Hugging Face dataset page (https://huggingface.co/datasets/paulhoehn/Sen12Landslides) and GitHub repository (https://github.com/PaulH97/Sen12Landslides) provide the study-prepared original-paper data, including binary masks. Researched route: no separate dataset_access route is supplied; the Emilia-Romagna Zenodo file is a source inventory, not this prepared dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ConvGRU",
+      "description": "Evaluated for semantic segmentation of Sen12Landslides time series, with models trained separately on the available modalities and with original and refined labels in Experiment 1. Sentinel-1 and Sentinel-2 predictions were merged post hoc for combined results. The recurrent neural network produces the landslide segmentation; the paper does not describe a new architecture.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ballas et al. (2015), reference 44; Rußwurm and Körner (2018), reference 45",
+      "link": "https://github.com/PaulH97/Sen12Landslides",
+      "workflow_assessment": {
+        "reasoning": "The accessible Sen12Landslides code repository, https://github.com/PaulH97/Sen12Landslides, provides model implementations and model and dataset configuration files, and is identified as the official code repository. It provides the method implementation artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible paper-linked GitHub repository (https://github.com/PaulH97/Sen12Landslides) provides model implementations and configuration files and names ConvGRU; this qualifies for the cited PRIOR_METHOD implementation. The Hugging Face DOI page names the method but is a DATA link, not the implementation artifact."
+    },
+    {
+      "name": "U-ConvLSTM",
+      "description": "Evaluated for semantic segmentation of Sen12Landslides time series, with models trained separately on the available modalities and with original and refined labels in Experiment 1. Sentinel-1 and Sentinel-2 predictions were merged post hoc for combined results. The U-shaped convolutional recurrent network makes the landslide decision; the paper does not describe a new architecture.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Rustowicz et al. (2019), reference 46",
+      "link": "https://github.com/PaulH97/Sen12Landslides",
+      "workflow_assessment": {
+        "reasoning": "The accessible Sen12Landslides code repository, https://github.com/PaulH97/Sen12Landslides, provides model implementations and model and dataset configuration files, and is identified as the official code repository. It provides the method implementation artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible paper-linked GitHub repository (https://github.com/PaulH97/Sen12Landslides) provides model implementations and configuration files and names U-ConvLSTM; this qualifies for the cited PRIOR_METHOD implementation. The Hugging Face DOI page names the method but is a DATA link, not the implementation artifact."
+    },
+    {
+      "name": "3D-UNet",
+      "description": "Evaluated for semantic segmentation of Sen12Landslides time series, with models trained separately on the available modalities and with original and refined labels in Experiment 1. Sentinel-1 and Sentinel-2 predictions were merged post hoc for combined results. The 3D U-Net makes the landslide decision from time-series inputs. The paper also evaluates it on Sentinel-2 in the separately framed geographic generalizability experiment.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Rustowicz et al. (2019), reference 46",
+      "link": "https://github.com/PaulH97/Sen12Landslides",
+      "workflow_assessment": {
+        "reasoning": "The accessible Sen12Landslides code repository, https://github.com/PaulH97/Sen12Landslides, provides model implementations and model and dataset configuration files, and is identified as the official code repository. It provides the method implementation artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible paper-linked GitHub repository (https://github.com/PaulH97/Sen12Landslides) provides model implementations and configuration files and names 3D-UNet; this qualifies for the cited PRIOR_METHOD implementation. The Hugging Face DOI page names the method but is a DATA link, not the implementation artifact."
+    },
+    {
+      "name": "U-TAE",
+      "description": "Evaluated for semantic segmentation of Sen12Landslides time series, with models trained separately on the available modalities and with original and refined labels in Experiment 1. Sentinel-1 and Sentinel-2 predictions were merged post hoc for combined results. The U-shaped temporal-attention network makes the landslide decision; the paper does not describe a new architecture.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Garnot and Landrieu (2021), reference 47",
+      "link": "https://github.com/PaulH97/Sen12Landslides",
+      "workflow_assessment": {
+        "reasoning": "The accessible Sen12Landslides code repository, https://github.com/PaulH97/Sen12Landslides, provides model implementations and model and dataset configuration files, and is identified as the official code repository. It provides the method implementation artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible paper-linked GitHub repository (https://github.com/PaulH97/Sen12Landslides) provides model implementations and configuration files and names U-TAE; this qualifies for the cited PRIOR_METHOD implementation. The Hugging Face DOI page names the method but is a DATA link, not the implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Sen12Landslides dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides"
+      },
+      {
+        "name": "GitHub repository for code used in this study",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": "https://github.com/PaulH97/Sen12Landslides"
+      }
+    ],
+    "author_statement": "Data availability: “The Sen12Landslides dataset, which is the focus of this study, is publicly available on Hugging Face at: https://huggingface.co/datasets/paulhoehn/Sen12Landslides. The repository includes detailed documentation on its structure and usage, enabling full reproducibility of the experiments described in this paper. In addition to Sen12Landslides, we make use of several previously published datasets. A complete list of these dataset sources, together with accession links and references, is provided in Table 1, ensuring transparency and accessibility of all resources incorporated in this work.” Code availability: “The code used in this study, especially for accessing, processing, and modifying the dataset, will be made publicly available via a dedicated GitHub repository: https://github.com/PaulH97/Sen12Landslides. The repository will include a comprehensive README file to guide users through setup, usage, and potential modifications.”"
+  },
+  "links": [
+    {
+      "url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+      "note": null,
+      "name": "Sen12Landslides dataset (Hugging Face)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Sentinel-2 patches",
+        "Copernicus DEM",
+        "Sen12Landslides-original"
+      ],
+      "specifies": [
+        "Sentinel-2 patches",
+        "Copernicus DEM",
+        "Sen12Landslides-original"
+      ],
+      "found_links": [],
+      "evidence": "The accessible dataset page identifies Sen12Landslides and links it to the cited paper; its downloadable raw data is described as the original-paper version and includes Sentinel-2 imagery, DEM, and binary masks. The file structure and sample patch details show the contents and modalities, and the page also describes task-specific splits; it mentions a GitHub repository for scripts, but the retrieved page text did not expose its URL.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.57967/hf/5883",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://huggingface.co/datasets/paulhoehn/Sen12Landslides",
+      "note": null,
+      "name": "Sen12Landslides dataset (Hugging Face DOI)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Sentinel-2 patches",
+        "Copernicus DEM",
+        "Sen12Landslides-original",
+        "ConvGRU",
+        "U-ConvLSTM",
+        "3D-UNet",
+        "U-TAE"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://github.com/PaulH97/Sen12Landslides"
+      ],
+      "evidence": "The Hugging Face dataset page identifies itself as Sen12Landslides and links to the Nature paper; it describes the downloadable Sentinel-1/2 patches, DEM, and landslide masks, including a raw version preserving the original paper data. It lists the baseline architectures and directs users to the linked GitHub repository for baselines, scripts, data loaders, and training pipelines; the repository README identifies itself as the official code repository.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/PaulH97/Sen12Landslides",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/PaulH97/Sen12Landslides",
+      "note": null,
+      "name": "Sen12Landslides code repository",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Sentinel-2 patches",
+        "Copernicus DEM",
+        "Sen12Landslides-original",
+        "ConvGRU",
+        "U-ConvLSTM",
+        "3D-UNet",
+        "U-TAE"
+      ],
+      "specifies": [
+        "Sentinel-2 patches",
+        "Copernicus DEM",
+        "Sen12Landslides-original",
+        "ConvGRU",
+        "U-ConvLSTM",
+        "3D-UNet",
+        "U-TAE"
+      ],
+      "found_links": [
+        "https://huggingface.co/datasets/paulhoehn/Sen12Landslides"
+      ],
+      "evidence": "The README calls this the official Sen12Landslides code repository and links the Nature paper; the repository includes model implementations, model and dataset configuration files, and experiment split/path files. It also describes the dataset and links its Hugging Face dataset page, so the repository gives access to code/configuration and the paper’s datasets, but shows no trained model weights.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5066/P9FZUX6N",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ReadTimeout",
+      "name": "U.S. landslide inventories (USGS)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked; the request timed out, so its contents could not be inspected. This does not establish that the artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5194/nhess-22-1129-2022-supplement",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://nhess.copernicus.org/articles/22/1129/2022/nhess-22-1129-2022-supplement.zip",
+      "note": null,
+      "name": "Rainfall-induced landslide inventory supplement",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The DOI resolves to a ZIP supplement for Emberson et al., “Insights from the topographic characteristics of a large global catalog of rainfall-induced landslide event inventories”; that article says its study data are provided in the supplement. This is third-party material, not a Sen12Landslides artifact; the accessible page does not show that the ZIP contains any of the datasets or methods named for the Sen12Landslides analysis.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping/tree/main/Multi-Temporal%20Inventories",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping/tree/main/Multi-Temporal%20Inventories",
+      "note": null,
+      "name": "Multi-temporal landslide inventories (GitHub)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The directory contains ZIP files described in its README as predicted multi-temporal inventories for Nepal, China, Papua New Guinea, and New Zealand. It belongs to a different landslide-mapping project and does not provide or specify the paper’s listed datasets or methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "2018 Hokkaido Eastern Iburi earthquake information (GSI Japan)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked (UNCHECKED; the request failed with a connection error), so its content could not be inspected. This does not establish that the page or artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://datapub.gfz-potsdam.de/download/10.5880.GFZ.1.4.2020.002eujeF/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://datapub.gfz-potsdam.de/download/10.5880.GFZ.1.4.2020.002eujeF/",
+      "note": null,
+      "name": "Kyrgyzstan landslide data (GFZ Potsdam)",
+      "artifact_kind": [
+        "DATA",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible GFZ directory lists a landslide-inventory ZIP and an accompanying data-description PDF. These are third-party data, not the paper’s Sen12Landslides dataset itself; the directory does not expose any dataset or method under the names listed for the analysis.",
+      "found_on": null
+    },
+    {
+      "url": "https://catalog.data.gov/dataset/global-landslide-catalog-export",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://catalog.data.gov/dataset/global-landslide-catalog-export",
+      "note": null,
+      "name": "Global Landslide Catalog Export",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible Data.gov record describes a NASA-published, one-time export of the Global Landslide Catalog, current as of March 7, 2016, and lists a downloadable CSV resource. It is a third-party source dataset, not the authors’ Sen12Landslides data or method; the page does not specify which catalog records were used in the paper.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/8102429",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8102429",
+      "note": null,
+      "name": "Emilia-Romagna landslide data (Zenodo record)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [
+        "https://zenodo.org/records/8102429/files/Emilia_riverbank%26agric_fields.kml?download=1",
+        "https://zenodo.org/records/8102429/files/Emilia_landslides_May2023.kml?download=1",
+        "https://zenodo.org/records/8102429/files/Emilia%20landslides%20May2023.zip?download=1"
+      ],
+      "evidence": "The accessible Zenodo record is an open dataset by Maria Francesca Ferrario, describing manually mapped May 2023 Emilia-Romagna landslides and listing KML and ZIP data files. It is a third-party inventory, not one of the named study-prepared datasets or methods; the record does not itself identify a link to those study artifacts.",
+      "found_on": null
+    },
+    {
+      "url": "https://sentiwiki.copernicus.eu/web/s1-products",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://sentiwiki.copernicus.eu/web/s1-products",
+      "note": null,
+      "name": "Sentinel-1 products overview",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible Copernicus Sentinel-1 products page describes product levels, formats, and specifications; it is general third-party documentation, not a page providing the paper’s dataset or methods. It does not give exact records, selections, or settings for the analysis, and the page contains no links to the paper’s data or code.",
+      "found_on": null
+    },
+    {
+      "url": "https://sentiwiki.copernicus.eu/web/s2-mission",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://sentiwiki.copernicus.eu/web/s2-mission",
+      "note": null,
+      "name": "Sentinel-2 mission overview",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page is an accessible Copernicus Sentinel-2 mission overview describing the satellites, MSI instrument, bands, resolutions, and mission performance; it provides documentation, not the paper’s dataset or methods. It is a third-party mission reference, and it does not show the paper’s specific imagery records, selection, or processing settings.",
+      "found_on": null
+    },
+    {
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "note": null,
+      "name": "Copernicus DEM",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Copernicus DEM"
+      ],
+      "specifies": [
+        "Copernicus DEM"
+      ],
+      "found_links": [],
+      "evidence": "The accessible Copernicus Data Space page describes the Copernicus DEM collection, lists its GLO-30 product and explains access through the Copernicus Browser and API. It is a provider page for third-party data used in the study; it does not show the study’s selected tiles or the authors’ resampling and clipping, and it is not the authors’ Sen12Landslides patch dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.7261897",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/7261897",
+      "note": null,
+      "name": "Microsoft Planetary Computer release",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The Zenodo record is an open software release titled “microsoft/PlanetaryComputer: October 2022,” credited to Microsoft Open Source and other Microsoft contributors, with a downloadable software archive. It is third-party Planetary Computer software, not the paper’s data or methods; the record does not provide or specify any of the named datasets or methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://sentinel.esa.int/documents/247904/685211/S2-PDGS-TAS-DI-PSD-V14.9.pdf",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "Sentinel-2 Products Specification Document",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link was marked UNCHECKED because the request failed with a connection error, so the document was not accessible for inspection.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/8102429/files/Emilia_riverbank%26agric_fields.kml?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8102429/files/Emilia_riverbank%26agric_fields.kml?download=1",
+      "note": null,
+      "name": "Emilia_riverbank&agric_fields.kml",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The file is an accessible KML on a Zenodo record by Maria Francesca Ferrario, titled “Inventory of landslides triggered by heavy rainfall in the Emilia-Romagna region (Italy) in May 2023.” The record says these riverbank and agricultural-field polygons are not slope movements, so this file is third-party ancillary data—not the Sen12Landslides dataset or its reference labels.",
+      "found_on": "https://zenodo.org/records/8102429"
+    },
+    {
+      "url": "https://zenodo.org/records/8102429/files/Emilia%20landslides%20May2023.zip?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8102429/files/Emilia%20landslides%20May2023.zip?download=1",
+      "note": null,
+      "name": "Emilia landslides May2023.zip",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The downloadable archive is a third-party landslide inventory; the Zenodo record identifies it as mapped Emilia-Romagna landslides from May 2023 and describes the inventory files. It is a source inventory, not the study-prepared Sen12Landslides dataset or any of the listed methods, so it does not provide those named artifacts.",
+      "found_on": "https://zenodo.org/records/8102429"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "All three MAIN datasets are required and their artifacts are provided by the accessible Hugging Face dataset page and GitHub repository. The same repository provides the implementations for ConvGRU, U-ConvLSTM, 3D-UNet, and U-TAE, so both the required data and methods are directly available."
+}

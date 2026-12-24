@@ -1,0 +1,91 @@
+{
+  "datasets": [
+    {
+      "name": "landslide data (Hokkaido event)",
+      "description": "Reference landslide data for the Hokkaido earthquake, taken from Wang et al. The authors resampled the data to match the 10 × 10 m Sentinel-1 resolution using nearest-neighbor assignment and assigned pixel labels of 1 to landslide areas and 0 to non-landslide areas. The study area was divided into training and validation areas; within the training samples, 80% of patches were used for training and the remaining 20% for evaluation/validation. The trained weights were also applied to the validation area.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Wang et al., “Coseismic landslides triggered by the 2018 Hokkaido, Japan (Mw 6.6), earthquake: Spatial distribution, controlling factors, and possible failure mechanism.”",
+      "derived_from": [
+        "Hokkaido earthquake landslide data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides this study-derived label dataset. Section 3.2 identifies its source as Wang et al., “Coseismic landslides triggered by the 2018 Hokkaido, Japan (Mw 6.6), earthquake,” and says the authors resampled that data by nearest-neighbor assignment and assigned landslide/non-landslide pixel labels. The source citation identifies the inventory the authors prepared their labels from, but the materials provided here do not include the inventory data itself or a download record. The mechanical resampling is described, but without the source labels the derived raster cannot be rebuilt. The paper also does not specify the boundaries of the training and validation areas. This is the case of study-derived data with no artifact or access route: the source is identified, but the prepared data cannot be reconstructed from what is provided.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is provided for this dataset. Researched route: dataset access is null; the Wang et al. citation identifies a source, but no inventory data or download record is provided, and the supplied assessment says the prepared labels cannot be reconstructed from the available information."
+    },
+    {
+      "name": "Sentinel-1A VV and VH backscatter coefficients",
+      "description": "Prepared model inputs for the Hokkaido Mw 6.6 earthquake experiment from Sentinel-1 IW GRD imagery. For Groups 1–3, the paper reports 56 pre-event and 20 post-event ascending images (1 January–6 September 2018; 12 September–30 November 2018) and 62 pre-event and 27 post-event descending images over the corresponding periods. Group 1 uses ascending/descending time-series median changes fused by averaging the track-specific changes; Groups 2 and 3 use the ascending and descending time-series changes separately. Groups 4–6 use ascending observations from 1 September 2018 and 13 September 2018 for pre- and post-event inputs. These groups compare dual-polarization changes and single-polarization pre/post inputs. The imagery was converted to backscatter coefficients and terrain-corrected, then divided into non-overlapping 128 × 128-pixel patches at 10 m resolution.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1 IW GRD"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel-1A VV and VH backscatter coefficients",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the check was UNCHECKED because the request timed out while connecting. Its content could not be inspected, so it is not possible to determine whether it provides the Sentinel-1A backscatter coefficients or is relevant to the publication.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these study-derived input images. The paper’s Section 3.1 names Sentinel-1 IW GRD and the ESA Science Data Center; its cited SciHub link is marked UNCHECKED/NOT_ACCESSIBLE after a connection timeout, so it does not itself provide the data. Sections 2.1 and 3.2 give the study area coordinates, acquisition periods and image counts by orbit for Groups 1–3, and the specific pre/post dates for Groups 4–6. They describe conversion to backscatter coefficients, terrain correction using SRTM 30 m, time-series median/change processing, 10 m resolution and non-overlapping 128 × 128 patches. However, the paper does not give the boundaries of the training and validation areas or their corresponding patch membership. Those omissions prevent a reader from reconstructing the spatially partitioned inputs as used. This is the case of a named satellite archive and described preprocessing, but an underspecified study-specific selection/partition of the derived data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu/ is UNCHECKED and NOT_ACCESSIBLE after a connection timeout, so it does not establish that the data are provided. Researched route: dataset access is null, and no route to the study-specific input data is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DPPA-UNet",
+      "description": "The method converts Sentinel-1 IW GRD imagery to terrain-corrected backscatter coefficients, calculates per-pixel median composites for pre- and post-event time series, derives change images, and averages ascending- and descending-orbit changes for the Group 1 fusion configuration. It uses VV and VH polarization inputs together. The UNet encoder-decoder makes the pixel-level landslide decision; a pixel-wise attention module at each upsampling stage uses convolution and sigmoid layers to weight feature maps, then multiplies and adds the weighted features to the original features. Groups 2–6 test alternative orbit, time-series, and polarization inputs with this method; they are input variants rather than separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The paper describes the SAR preprocessing and time-series median/change fusion, a UNet with four downsampling operations, and the added pixel-wise attention mechanism: Conv2D and sigmoid layers generate weights, which are multiplied with features and added back to the original features at each upsampling stage. It also specifies Dice loss, Adam, horizontal/vertical flips, candidate learning rates, batch sizes and filter quantities, with selected values reported in Tables 3 and 4. But the full network and attention-module specifications—including the convolution structure/settings needed to implement the added component—are not given in enough detail to reproduce an equivalent architecture. The paper also does not specify a training duration or stopping rule, and its training/validation area boundaries are not defined. This is the case of a new method whose added component and workflow are described only partially, so the method cannot be reliably rebuilt from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked accessible publication link provides the authors’ code, weights, or configuration; the method link is null and the landing page lists no links. No published implementation route is identified for this NEW_CODE method."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither required MAIN dataset nor the DPPA-UNet implementation is available, and the supplied assessments rate reconstruction of both datasets and the method as UNLIKELY. The Hokkaido source citation and the inaccessible SciHub link do not provide the study-specific artifacts."
+}

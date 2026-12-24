@@ -1,0 +1,324 @@
+{
+  "datasets": [
+    {
+      "name": "RapidEye Analytic Ortho Tile multispectral image",
+      "description": "RapidEye-5 image collected on August 22, 2014, at 5 m spatial resolution, with five spectral bands (blue, red, green, red edge, and near infrared). The paper states that it was radiometrically and geometrically corrected before being made available. The classifiers use these bands as input; the 6B variants also receive the derived slope input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Planet",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "RapidEye Analytic Ortho Tile is Planet’s radiometrically and geometrically corrected multispectral satellite-image product.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Planet’s Education and Research Program provides eligible university-affiliated researchers free, non-commercial access to RapidEye imagery by application; Planet lists RapidEye imagery as available through the program. This is the most open route found for the Analytic Ortho Tile product.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the image artifact itself. Planet’s Education and Research Program page (https://www.planet.com/industries/education-and-research) offers an access route for eligible researchers, rather than a direct download of this image. The paper pins down the product and acquisition: RapidEye-5, Itaóca, August 22, 2014, five specified bands, 5 m resolution, and radiometric and geometric correction before delivery (Database section; Planet 2020). This is the case of a named commercial product with a stated area and date plus an available route: the used acquisition can be sought from Planet, although access requires application and eligibility.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page lists the image with no link, and no checked paper link provides it. Researched route: Planet’s Education and Research Program page (https://www.planet.com/industries/education-and-research) offers eligible researchers an application-based route to RapidEye imagery, rather than a direct image download."
+    },
+    {
+      "name": "SRTM-derived slope",
+      "description": "Slope angle derived from a DEM from the SRTM mission and used as the sixth input band in the 6B classifications. The paper says the DEM was processed to remove outlier data, resampled to 12.5 m, and distributed by the Alaska Satellite Facility (ASF DAAC).",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; the source DEM was distributed by the Alaska Satellite Facility (ASF DAAC 2020)",
+      "derived_from": [
+        "DEM from the SRTM mission"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the derived slope artifact. The paper identifies an SRTM-mission DEM, says outliers were removed and the DEM resampled to 12.5 m, and names ASF DAAC (2020) as distributor. But it does not specify the exact SRTM product/version or the outlier-removal and slope-calculation procedures. The cited ASF DAAC reference in the bibliography is titled as an ALOS PALSAR radiometric terrain-corrected product, so it does not pin down the stated SRTM input. This is an authors-derived dataset with an incompletely identified source and preparation; the product and processing are not precise enough to obtain or rebuild the slope as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the derived slope. Researched route: none is identified for this slope artifact; although ASF DAAC is named as the DEM distributor, the assessment notes that the cited ASF reference concerns a different product and that the SRTM product and processing are insufficiently specified."
+    },
+    {
+      "name": "Training samples",
+      "description": "Samples were collected manually and randomly for supervised classification. Landslide samples were selected using the stated visual criteria of absence of vegetation and an elliptical or conical slope-feature shape. The classifications mapped landslides, hydrography, vegetation, pastures, and clouds; a separate binary classification used landslide and non-landslide classes.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "RapidEye Analytic Ortho Tile multispectral image"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): RapidEye Analytic Ortho Tile multispectral image: RapidEye Analytic Ortho Tile is Planet’s radiometrically and geometrically corrected multispectral satellite-image product.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "RapidEye Analytic Ortho Tile multispectral image: Planet’s Education and Research Program provides eligible university-affiliated researchers free, non-commercial access to RapidEye imagery by application; Planet lists RapidEye imagery as available through the program. This is the most open route found for the Analytic Ortho Tile product.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared samples. Planet’s Education and Research Program page (https://www.planet.com/industries/education-and-research) gives a route to source imagery only. The paper says samples were selected manually and randomly and gives visual criteria for landslides (absence of vegetation and an elliptical or conical slope-feature shape), as well as the classes. It does not provide sample counts, locations, class-specific selection details, or a procedure that reconstructs the sample set. This is the case of author-selected, manually interpreted training data that are not shared: the source image and general criteria do not reproduce the samples.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared samples. Researched route: Planet’s Education and Research Program page (https://www.planet.com/industries/education-and-research) is only a route to source imagery, not the samples; the paper’s general selection criteria do not supply the sample set."
+    },
+    {
+      "name": "502 random points",
+      "description": "Random points used to validate the classifications, including assessment using the Kappa index and F1 score. The paper does not describe how reference class labels at these points were established.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the validation points or their labels. The paper reports 502 random points and describes the validation metrics, but does not specify the points’ locations, the sampling extent or procedure, or how reference labels were assigned. This is the case of an unshared study-specific validation sample whose membership and reference labels cannot be recovered from the stated count and method alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the validation points or labels. Researched route: none is identified; the reported count and metrics do not specify the point locations, sampling procedure, or reference labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Maximum Likelihood (5B)",
+      "description": "A supervised pixel-based classification using the five spectral bands of the RapidEye image to assign pixels to the mapped classes. This variant does not include slope.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "SCP plugin (Luca 2016), run in QGIS 3.14",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, code, weights, or configuration. The paper names the SCP plugin and QGIS 3.14 and specifies the five RapidEye bands and mapped classes. The QGIS page is a platform page, and the Figure 4–7 links provide result images, not method artifacts. The paper gives only a general description of maximum likelihood; it does not give the training-sample counts or locations or sufficient classifier and processing settings to rebuild this study’s workflow. The sample-selection and validation-label gaps also affect reconstruction. This is the case where a named classifier and software are not enough because important study settings and samples are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides this method’s implementation or configuration: the accessible QGIS page (https://qgis.org/) is a third-party platform page, while the accessible Figure 4–7 image links provide result figures, not method artifacts. No separate published implementation route is identified for the SCP-based method."
+    },
+    {
+      "name": "Random Forest (5B)",
+      "description": "A supervised pixel-based classification using the five spectral bands of the RapidEye image. The Random Forest classifier assigns pixels to the mapped classes; this variant does not include slope.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Dzetsaka plugin (Karasiak 2016), run in QGIS 3.14",
+      "link": "https://doi.org/10.5281/zenodo.2552284",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation or study configuration. The Dzetsaka Zenodo link (https://doi.org/10.5281/zenodo.2552284, resolving to Zenodo record 3463523) provides third-party plugin code and documentation for Random Forest and SVM, not the study’s settings or prepared samples; it therefore does not make the likelihood null. The paper identifies the five bands, classes, plugin, and broad sample criteria, but does not report the Random Forest hyperparameters, sample counts or locations, or a reproducible sampling and validation-label procedure. This is the case of an identified public classifier whose study-specific settings and samples are not sufficiently described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Dzetsaka Zenodo link (https://doi.org/10.5281/zenodo.2552284; record 3463523) provides third-party plugin code and documentation, not the authors’ own implementation or study configuration; it does not qualify as their method artifact. The accessible QGIS page (https://qgis.org/) is a platform page, and the Figure 4–7 links are result images."
+    },
+    {
+      "name": "Support Vector Machines (SVM) (5B)",
+      "description": "A supervised pixel-based classification using the five spectral bands of the RapidEye image. The SVM classifier assigns pixels to the mapped classes; this variant does not include slope.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Dzetsaka plugin (Karasiak 2016), run in QGIS 3.14",
+      "link": "https://doi.org/10.5281/zenodo.2552284",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation or study configuration. The Dzetsaka Zenodo link (https://doi.org/10.5281/zenodo.2552284, resolving to Zenodo record 3463523) supplies third-party plugin code and documentation, not this study’s SVM settings or data. The paper identifies the five bands, mapped classes, plugin, and general training-sample criteria, but does not specify the SVM kernel or parameters, the sample counts or locations, or how the validation reference labels were established. This is the case of a named public classifier with missing study-specific settings and sample details, so the workflow cannot be rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Dzetsaka Zenodo link (https://doi.org/10.5281/zenodo.2552284; record 3463523) provides third-party plugin code and documentation, not the authors’ own implementation or study configuration; it does not qualify as their method artifact. The accessible QGIS page (https://qgis.org/) is a platform page, and the Figure 4–7 links are result images."
+    },
+    {
+      "name": "Maximum Likelihood (Binary classification) - 6B",
+      "description": "A binary supervised pixel-based classification using the five RapidEye spectral bands plus SRTM-derived slope. In contrast to the five-class classifications, it assigns pixels only to landslides or non-landslides using Maximum Likelihood.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "SCP plugin (Luca 2016), run in QGIS 3.14",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation or configuration. The paper says this is a binary landslide/non-landslide classification using the five RapidEye bands plus SRTM-derived slope, and names the SCP plugin and QGIS 3.14. The checked QGIS page and result-figure links do not supply the study’s method artifacts. The paper does not provide reproducible training-sample counts or locations, details of how non-landslide samples were selected, or the reference labels for the 502 validation points; the SRTM-derived slope is also incompletely specified. This is the case where the classifier and broad inputs are named, but key data-preparation and sample details needed to rebuild the described workflow are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides this method’s implementation or configuration: the accessible QGIS page (https://qgis.org/) is a third-party platform page, while the accessible Figure 4–7 image links provide result figures, not method artifacts. No separate published implementation route is identified for the SCP-based method."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "RapidEye Analytic Ortho Tile multispectral image (RapidEye-5, collected August 22, 2014)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "SRTM digital elevation model (DEM)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "Figure 4: Classifications generated by the three classifiers",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/ad5875c35171b2c52289eb09e9e851771cd63a75.png"
+      },
+      {
+        "name": "Figure 5: Classifications of shallow landslides in Sector 1",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/50965fa9824f988ebb3a4402fc07032fba9c7aa7.png"
+      },
+      {
+        "name": "Figure 6: Classifications of shallow landslides in Sector 2",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/c720496c80390b0d9e6e17558a512fb55b9144d1.png"
+      },
+      {
+        "name": "Figure 7: Classifications of shallow landslides in Sector 3",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/73e2153500031d650748100664513399d6363f83.png"
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.5281/zenodo.2552284",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/3463523",
+      "note": null,
+      "name": "Dzetsaka QGIS Classification plugin",
+      "artifact_kind": [
+        "CODE",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Random Forest (5B)",
+        "Support Vector Machines (SVM) (5B)"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The DOI resolves to a Zenodo record for Dzetsaka v3.5.1 by Nicolas Karasiak, described as a software bug-fix release; its archive contains plugin source files and a README. The README identifies Dzetsaka as a QGIS classification plugin supporting Random Forest and SVM, so it provides code for the cited methods, but it is an existing third-party tool and does not show this study’s data or classifier settings. The record links the archive at https://zenodo.org/records/3463523/files/lennepkade/dzetsaka-v3.5.1.zip?download=1 and the related repository at https://github.com/lennepkade/dzetsaka/tree/v3.5.1.",
+      "found_on": null
+    },
+    {
+      "url": "http://qgis.org",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://qgis.org/",
+      "note": null,
+      "name": "QGIS Geographic Information System",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page is the official QGIS site and describes QGIS as free and open-source GIS software. QGIS is a third-party platform the paper says it used, but this page does not provide the study’s classifier implementations, datasets, or method-specific settings.",
+      "found_on": null
+    },
+    {
+      "url": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/ad5875c35171b2c52289eb09e9e851771cd63a75.png",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/ad5875c35171b2c52289eb09e9e851771cd63a75.png",
+      "note": null,
+      "name": "Figure 4: Classifications generated by the three classifiers",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The URL resolves to a PNG image, and the cited landing-page label identifies it as Figure 4, showing classifications generated by the three classifiers. It is a study result map produced for the publication, not the input/reference datasets or code, model weights, or configuration for reproducing the methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/50965fa9824f988ebb3a4402fc07032fba9c7aa7.png",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/50965fa9824f988ebb3a4402fc07032fba9c7aa7.png",
+      "note": null,
+      "name": "Figure 5: Classifications of shallow landslides in Sector 1",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The URL resolves to a PNG image, identified by the publication’s landing page as Figure 5, showing classifications of shallow landslides in Sector 1. It is a publication result image, not the reference dataset or an artifact giving access to the listed input datasets or methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/c720496c80390b0d9e6e17558a512fb55b9144d1.png",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/c720496c80390b0d9e6e17558a512fb55b9144d1.png",
+      "note": null,
+      "name": "Figure 6: Classifications of shallow landslides in Sector 2",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The resolved URL serves a PNG image, identified by the publication landing page as Figure 6 showing classifications of shallow landslides in Sector 2. It is a publication result figure, not a reference dataset or access to code, weights, or configuration; the image itself does not provide exact dataset records or method settings.",
+      "found_on": null
+    },
+    {
+      "url": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/73e2153500031d650748100664513399d6363f83.png",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://minio.scielo.br/documentstore/2317-4692/Y6s5whm57BV9cgrMDWcJvgp/73e2153500031d650748100664513399d6363f83.png",
+      "note": null,
+      "name": "Figure 7: Classifications of shallow landslides in Sector 3",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The URL resolves to a PNG image, identified by the citing landing-page label as the publication’s Figure 7 showing shallow-landslide classifications in Sector 3. This is a result map, not a reference dataset, and the image itself does not provide code, model weights, configuration, or exact dataset-selection details.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Maximum Likelihood (5B), Random Forest (5B), Support Vector Machines (SVM) (5B), and Maximum Likelihood (Binary classification) - 6B are not made available and each has UNLIKELY reconstruction. SRTM-derived slope, Training samples, and 502 random points are also UNLIKELY; RapidEye is required and LIKELY obtainable through Planet’s application-based route, so some required data may be obtained."
+}

@@ -1,0 +1,105 @@
+{
+  "datasets": [
+    {
+      "name": "landslide labels",
+      "description": "Expert-drawn boundaries of confirmed landslides, used as segmentation ground truth. Experts searched for potential landslides using DEM and HRSI morphology, distinguished candidates using three-dimensional Google Earth imagery, and labeled confirmed landslide boundaries on the two-dimensional HRSI. The prepared samples were split into training, validation, and test sets in a 6:2:2 ratio.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Institute of Remote Sensing and Digital Earth, Chinese Academy of Sciences (the paper says the dataset was constructed by a professional institution and identifies the institute in a footnote)",
+      "derived_from": [
+        "HRSIs",
+        "DEM data",
+        "Google Earth"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth: Google Earth provides a viewer for historical satellite and aerial imagery from multiple imagery providers, including the named commercial sources.",
+        "access": "OPEN",
+        "access_notes": "Google Earth: Google Earth’s historical-imagery viewer lets users inspect available historical imagery at no charge. This is viewer access; it does not provide unrestricted downloads of the original CNES/Airbus, DigitalGlobe, or SPOT scene files.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared labels. The paper’s Experimental Dataset section says the Institute of Remote Sensing and Digital Earth constructed the dataset and experts manually labeled confirmed landslide boundaries after consulting DEM and HRSI morphology and three-dimensional Google Earth imagery. It describes cropping positive samples containing landslides and randomly cropping negative samples, resizing to 512 × 512, and splitting the samples 6:2:2. But it does not share the hand-drawn labels or provide enough information to recreate them. The study area is described broadly as northwest China and the transition zone between the western Qinling Mountains and the Longxi Loess Plateau; HRSI acquisitions, dates, and exact extent are not pinned down. The Google Earth historical-imagery viewer route in dataset_access is not the prepared dataset, does not identify the imagery records used, and does not provide unrestricted downloads of the original scene files. The split ratio is given, but the inputs, selection process, and resulting samples are not reproducible; the hand-drawn labels cannot be mechanically rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and no checked link provides the prepared labels. Researched route: the Google Earth historical-imagery viewer is a route to imagery, not to the hand-drawn labels; the assessment says the labels cannot be reconstructed from the available details."
+    },
+    {
+      "name": "DEM",
+      "description": "DEM data used by experts to search for potential landslides based on morphology while preparing the reference labels. The paper does not identify a particular DEM product or state that the model reads it.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Institute of Remote Sensing and Digital Earth, Chinese Academy of Sciences",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the DEM. In the Experimental Dataset section, the paper says experts searched for potential landslides using DEM and HRSI morphology, but does not name a DEM product, version, resolution, acquisition, or extent. The Institute of Remote Sensing and Digital Earth is identified as the dataset-construction institution, not as an accessible DEM record. The DEM used for label preparation therefore cannot be identified from the paper or sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides a DEM product. Researched route: none is specified; the paper does not identify the DEM product, and the institute named as dataset constructor is not a DEM record."
+    },
+    {
+      "name": "Google Earth",
+      "description": "Experts consulted three-dimensional imagery in Google Earth to distinguish potential landslides before labeling confirmed landslide boundaries on the two-dimensional HRSI. The paper gives no imagery dates or retrieval link; this is support for label preparation, not a model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth provides a viewer for historical satellite and aerial imagery from multiple imagery providers, including the named commercial sources.",
+        "access": "OPEN",
+        "access_notes": "Google Earth’s historical-imagery viewer lets users inspect available historical imagery at no charge. This is viewer access; it does not provide unrestricted downloads of the original CNES/Airbus, DigitalGlobe, or SPOT scene files.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery records consulted by the experts. The Experimental Dataset section says experts distinguished candidate landslides using three profiles of high-resolution 3-D images on Google Earth, but gives no imagery dates or specific viewed records. The Google Earth historical-imagery viewer route in dataset_access allows inspection but does not identify which acquisitions were used or provide unrestricted downloads of the original scene files. The study-area description is broad, so the imagery used for label preparation cannot be pinned down as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the imagery records consulted by the experts. Researched route: the OPEN historical-imagery viewer at https://developers.google.com/maps/documentation/earth/historical-imagery allows imagery inspection, but does not identify the acquisitions used or provide the original scene files; the consulted imagery therefore is not clearly obtainable."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MRIFE",
+      "description": "MRIFE takes RGB high-resolution remote sensing image samples and uses a segmentation branch and a feature-enhancement branch. The feature extractors use ResNet101, ASPP, and SE modules; the enhancement branch applies masked feature modeling (MFM) and semantic feature contrast enhancement (SFCE) in a teacher–student self-distillation framework. The branch features are added point-to-point and passed to a decoder, which makes the pixel-level landslide/nonlandslide segmentation decision. The ablations and tested settings are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so this is judged from the paper’s description alone. The paper describes the two branches, ResNet101/ASPP/SE feature extraction, MFM and SFCE tasks in a teacher–student framework, point-to-point feature addition, a decoder, and the loss components. It also gives the 8 × 8 masking blocks, block categories, teacher EMA coefficient (0.996), 512 × 512 sample size, augmentation types, and a 6:2:2 data split. It states SGD and comparison-model settings (learning rate 0.007, momentum 0.9, weight decay 0.0005). However, the decoder is only identified as the same decoder as in prior work [41], rather than fully specified here. The loss weights α, β, and γ and contrastive temperature τ are not stated. The supplied text shows a Table II heading for training hyperparameters but not its values, so settings such as batch size and training duration cannot be recovered from the provided material. The data and exact HRSI records are also not available as used. These missing method-specific values and details prevent a reader from rebuilding an equivalent workflow from this description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is NOT_ACCESSIBLE and the checked-link list is empty, so no paper link provides MRIFE code, weights, or configuration. No published implementation route was found for this authors’ NEW_CODE method; the paper’s description is not itself an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN dataset, landslide labels, is not clearly obtainable and is assessed UNLIKELY to be reconstructed; MRIFE’s implementation is also not clearly obtainable and is assessed UNLIKELY. The Google Earth viewer route does not supply the labels, while DEM and Google Earth are SUPPORT datasets and do not affect the status."
+}

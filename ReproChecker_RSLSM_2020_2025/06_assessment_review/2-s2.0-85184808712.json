@@ -1,0 +1,4 @@
+{
+  "reviewer_reproducibility_status": "LEVEL_3A",
+  "reviewer_reproducibility_assessment": "The publication provides the implementation for the Yolo model (https://github.com/wenjieo/LS-YOLO). The BAIDU page linked on the repository, which potentially provides the datasets, frequently blocks non-Chinese phone numbers."
+}

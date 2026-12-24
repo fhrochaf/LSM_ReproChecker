@@ -1,0 +1,148 @@
+{
+  "datasets": [
+    {
+      "name": "11 features",
+      "description": "The authors prepared an input stack for two approximately 6 km² areas in the Rolante River Catchment. Its 11 features are Sentinel-2A Level-2A 10 m bands B02, B03, B04 and B08; NDVI and EVI; variance textures of NDVI and EVI; the SRTM DEM; slope derived from the DEM; and a 3×3 high-pass filter applied to slope. The 30 m SRTM DEM was resampled to 10 m using nearest neighbour. The Sentinel scenes were dated 30 March 2020 for Area 1 and 9 February 2019 for Area 2. Classifiers were tested with all 11 features and the paper’s stated reduced-feature combinations.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2A Level-2A",
+        "SRTM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): SRTM: The 1-arc-second Shuttle Radar Topography Mission elevation product is maintained and distributed by the USGS EROS archive.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "SRTM: USGS describes the product as openly distributed and directs users to search and download it through EarthExplorer; download access is through the USGS portal.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ prepared feature stack. The paper identifies Sentinel-2A Level-2A imagery at 10 m and the acquisition dates (30 March 2020 for Area 1; 9 February 2019 for Area 2), and describes two approximately 6 km² areas and the 11 features. However, the only dataset-access route provided is the USGS EROS SRTM page, which gives access to the source DEM, not the stack; no checked link or access route is provided for the Sentinel-2A scenes. The paper also does not precisely specify the area boundaries or the variance-texture calculation settings. Consequently, the described inputs and processing do not suffice to obtain or rebuild the feature stack as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared feature stack. Researched route: the USGS EROS SRTM page provides access to the source DEM, not the stack; no route is provided for the specified Sentinel-2A scenes, and the prepared stack is not made available."
+    },
+    {
+      "name": "training and testing samples",
+      "description": "Author-selected reference samples for Forest, Shadowed Forest, Grass, Bare Soil and Landslide. The paper reports 200 training and 60 testing samples per class, using a holdout evaluation. The samples’ exact annotation procedure and spatial distribution are not specified; the authors say visual interpretation of imagery helped identify the classes.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link or dataset-access route provides these author-prepared samples. The paper reports a holdout evaluation with 200 training and 60 testing samples per class for Forest, Shadowed Forest, Grass, Bare Soil, and Landslide. It says Google Earth imagery from different dates was consulted and visual interpretation helped identify the classes, but does not give the annotation procedure, exact sample locations, or a reproducible sampling and partition procedure. The reported counts do not identify or rebuild the reference data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the author-selected samples. Researched route: no dataset-access route is identified; the paper’s counts and visual-interpretation description do not provide the sample locations or samples themselves."
+    },
+    {
+      "name": "Google Earth high spatial resolution imagery from different dates",
+      "description": "The authors consulted this imagery and visually interpreted it to help identify the main classes in the study areas. No specific imagery dates or retrieval link are stated; the paper does not describe it as an input read by the classifiers.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is multi-source satellite and aerial imagery displayed in Google Earth, which is maintained by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth and Google Earth Pro provide free access to imagery, including historical imagery where available. This is access for viewing and visual interpretation; the search did not establish a route to download the underlying original image scenes.",
+        "source_url": "https://earth.google.com/intl/en_us/versions"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery used. The Google Earth versions page (https://earth.google.com/intl/en_us/versions) provides access to the viewing service, not the underlying image scenes. The paper says only that imagery from different dates was consulted to support visual interpretation; it gives no acquisition dates or specific image records. Because the imagery shown for a location can vary by date, the service page and study-area description do not identify the imagery as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the imagery. Researched route: the Google Earth versions page provides access to a viewing service, not the underlying imagery used, which is not identified by date or image record."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Artificial Neural Network (ANN)",
+      "description": "A supervised feed-forward neural network with error backpropagation classifies the five classes, including Landslide, using the authors’ engineered feature stack. The paper reports results with all 11 features and reduced-input variants: the five highest-ranked features from Weka CAE, the five from RF GINI, and B03 plus NDVI variance.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "RUMELHART; HINTON; WILLIAMS (1986)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the checked methods and landing-page link list is empty. The paper describes supervised feed-forward classification with error backpropagation and reports the input-feature variants, but does not specify the network architecture, such as layer sizes, or training settings. It gives class-wise sample counts but not sample locations or a reproducible way to select and split them. The general description of a typical multi-layer network does not determine the implementation, so the workflow cannot be rebuilt equivalently from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but lists no links, and the checked-link list is empty; no link provides an implementation. Although Rumelhart, Hinton, and Williams (1986) are cited, no route to a published implementation is identified."
+    },
+    {
+      "name": "Maximum Likelihood (ML)",
+      "description": "The Gaussian maximum-likelihood classifier assigns pixels to the five user-defined classes, including Landslide, using the authors’ engineered feature stack. The paper reports results with all 11 features and reduced-input variants: the five highest-ranked features from Weka CAE, the five from RF GINI, and B03 plus NDVI variance.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "PAWLUSZEK; BORKOWSKI; TAROLLI (2018)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides an implementation or configuration; the checked methods and landing-page link list is empty. The paper identifies a Gaussian maximum-likelihood classifier, its five classes, the feature-stack variants, and the holdout sample counts. However, it does not give the sample locations or a reproducible sampling and split procedure. The feature inputs also cannot be exactly rebuilt from the paper, which omits the variance-texture settings and has no supplied Sentinel-2A access route. These gaps prevent reproducing the classification workflow as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but lists no links, and the checked-link list is empty; no link provides an implementation. Although Pawluszek, Borkowski, and Tarolli (2018) are cited, no route to a published implementation is identified."
+    },
+    {
+      "name": "Random Forest (RF)",
+      "description": "The classifier combines decision-tree predictions and assigns the most frequent class among them. It uses the authors’ engineered feature stack; the paper reports all-feature and reduced-input variants (the five highest-ranked features from Weka CAE, the five from RF GINI, and B03 plus NDVI variance). RF GINI importance also provides one of the feature rankings used to prepare a reduced-input variant.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "BREIMAN (2001)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code or configuration; the checked methods and landing-page link list is empty. The paper describes bootstrap aggregation, decision trees, majority voting, and RF GINI feature ranking, but says the user must define the number of trees and number of features without giving their values. Although it reports the feature rankings, input variants, and holdout sample counts, it does not give sample locations or a reproducible sample-selection and split procedure. These omissions prevent rebuilding the workflow as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but lists no links, and the checked-link list is empty; no link provides an implementation. Although Breiman (2001) is cited, no route to a published implementation is identified."
+    },
+    {
+      "name": "Support Vector Machine (SVM)",
+      "description": "The SVM uses a radial basis function kernel to classify the five classes, including Landslide, from the authors’ engineered feature stack. The paper reports all-feature and reduced-input variants: the five highest-ranked features from Weka CAE, the five from RF GINI, and B03 plus NDVI variance.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "VAPNIK (1998)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides an implementation or configuration; the checked methods and landing-page link list is empty. The paper identifies an RBF kernel and the feature variants, but gives no SVM hyperparameter values, such as the penalty or kernel-width setting. It also gives no sample locations or reproducible sampling and split procedure, and the feature stack cannot be exactly rebuilt from the described texture processing and absent Sentinel-2A access route. These omissions prevent rebuilding the classifier as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but lists no links, and the checked-link list is empty; no link provides an implementation. Although Vapnik (1998) is cited, no route to a published implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets, “11 features” and “training and testing samples,” are not available and have UNLIKELY reconstruction assessments. None of the four methods has an available or identified obtainable implementation, and each is assessed UNLIKELY; the accessible landing page has no links."
+}

@@ -1,0 +1,226 @@
+{
+  "datasets": [
+    {
+      "name": "Google Earth pre-event/postevent image pairs",
+      "description": "The authors examined historical imagery in Google Earth around dated USGS landslide point records with confidence level at least five, selected the two highest-quality pre-event and postevent images closest to each event, and excluded images with heavy cloud cover or low quality. They collected 496 georeferenced pairs covering 1,918 identified landslide points across ETF, MWCF, NAD, and NWFM. Images were resized to 512 × 512, normalized to [0,1], and training images were augmented; test sets contained five pairs per ecoregion. The pairs provide the six-channel model input. The paper says the dataset is available in the repository.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery",
+        "USGS landslide inventory"
+      ],
+      "link": "https://github.com/deepLDB/landslide-detection",
+      "link_assessment": [
+        {
+          "url": "https://github.com/deepLDB/landslide-detection",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/deepLDB/landslide-detection",
+          "note": null,
+          "name": "Landslide detection GitHub repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Task-Specific Model Updates (TSMU)"
+          ],
+          "specifies": [
+            "Task-Specific Model Updates (TSMU)",
+            "Google Earth pre-event/postevent image pairs",
+            "ground truth binary masks"
+          ],
+          "found_links": [
+            "https://github.com/deepLDB/landslide-detection/blob/main/data/Coordinates%20for%20images%20used%20in%20figures.xlsx"
+          ],
+          "evidence": "The README calls this the official code and data for the cited paper; the repository includes TSMU training scripts, inventory and coordinate spreadsheets, and data-acquisition and labeling tutorials. The scripts describe paired pre/post inputs and label processing, but the file listing contains no image pairs or mask files, so those datasets are specified but not provided here. The README links the coordinates spreadsheet for images used in figures.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Landslide detection GitHub repository (https://github.com/deepLDB/landslide-detection) is accessible and describes the data, but its file listing does not provide the image pairs; the linked coordinates spreadsheet is for images used in figures, and its inspected page does not establish the full set of image records. The paper identifies Google Earth, four ecoregions, and the general selection procedure: choose the two highest-quality pre-event and postevent images closest to each event, excluding heavy cloud or low-quality images. It reports 496 pairs and 1,918 identified landslide points, but does not give exact acquisition dates or a verifiable record-by-record mapping to the selected image pairs. The Google Earth historical imagery source provides viewing access, not a verified download route, and image dates and availability vary. The USGS landslide inventory DOI (https://doi.org/10.5066/P9E2A37P) provides an inventory source but cannot identify which Google Earth acquisitions were selected. Thus the paper’s selection description and available sources do not pin down the actual pairs as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Landslide detection GitHub repository (https://github.com/deepLDB/landslide-detection) specifies the pairs but provides only TSMU; its linked coordinates spreadsheet (https://github.com/deepLDB/landslide-detection/blob/main/data/Coordinates%20for%20images%20used%20in%20figures.xlsx) does not establish the selected pairs. Researched route: the Google Earth historical imagery page (https://developers.google.com/maps/documentation/earth/historical-imagery) offers viewing, not a verified route to the selected image files; the assessed likelihood is UNLIKELY."
+    },
+    {
+      "name": "ground truth binary masks",
+      "description": "The authors visually examined pre-event/postevent pairs and manually annotated landslide areas. Labels were stored as JSON, parsed into pixel-level binary masks, and stored as grayscale images with values 0 (background) and 1 (landslide), reshaped to 512 × 512. The masks serve as reference labels for training, validation, and test evaluation. Test pairs were held out before training augmentation; the validation set was constructed from training data using additional augmentations and was not used to report accuracy metrics.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth pre-event/postevent image pairs"
+      ],
+      "link": "https://github.com/deepLDB/landslide-detection",
+      "link_assessment": [
+        {
+          "url": "https://github.com/deepLDB/landslide-detection",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/deepLDB/landslide-detection",
+          "note": null,
+          "name": "Landslide detection GitHub repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Task-Specific Model Updates (TSMU)"
+          ],
+          "specifies": [
+            "Task-Specific Model Updates (TSMU)",
+            "Google Earth pre-event/postevent image pairs",
+            "ground truth binary masks"
+          ],
+          "found_links": [
+            "https://github.com/deepLDB/landslide-detection/blob/main/data/Coordinates%20for%20images%20used%20in%20figures.xlsx"
+          ],
+          "evidence": "The README calls this the official code and data for the cited paper; the repository includes TSMU training scripts, inventory and coordinate spreadsheets, and data-acquisition and labeling tutorials. The scripts describe paired pre/post inputs and label processing, but the file listing contains no image pairs or mask files, so those datasets are specified but not provided here. The README links the coordinates spreadsheet for images used in figures.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Landslide detection GitHub repository (https://github.com/deepLDB/landslide-detection) documents label processing but, according to its checked link assessment, contains no mask files. The paper says annotators visually examined image pairs and manually delineated landslide areas, then parsed JSON labels into 512 × 512 binary masks. The mechanical JSON-to-mask conversion is described, but the hand-drawn annotations themselves are not provided, and the paper does not specify a reproducible rule that would recover the same delineations. The paper describes five randomly selected test pairs per ecoregion and training augmentation, but without the image/mask artifacts or an identified complete set of selected pairs, the exact labels and partitions cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Landslide detection GitHub repository (https://github.com/deepLDB/landslide-detection) specifies the masks but its checked file listing contains no mask files; the linked coordinates spreadsheet (https://github.com/deepLDB/landslide-detection/blob/main/data/Coordinates%20for%20images%20used%20in%20figures.xlsx) does not provide them. Researched route: none is given for the annotated masks, and the assessed likelihood is UNLIKELY."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Task-Specific Model Updates (TSMU)",
+      "description": "TSMU takes pre-event/postevent RGB image pairs and learns a shared ResNet-34 encoder with a separate modified U-Net decoder for each ecoregion. On a new ecoregion, it first trains the new decoder while freezing existing parameters, then jointly fine-tunes the model using soft Dice loss for the new task and knowledge-distillation loss to preserve prior decoder outputs. At test time, autoencoder gates use reconstruction errors to select the ecoregion-specific decoder. Spatial-holdout and sequential experiments evaluate this same method; they are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/deepLDB/landslide-detection",
+      "workflow_assessment": {
+        "reasoning": "The accessible Landslide detection GitHub repository (https://github.com/deepLDB/landslide-detection) is identified as the official code and data repository and contains TSMU training scripts. The checked link assessment therefore finds the method implementation artifact; under the instructions, its likelihood is null rather than an assessment of the paper’s description.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, OWN_ARTIFACT Landslide detection GitHub repository (https://github.com/deepLDB/landslide-detection) provides TSMU training scripts, so the authors’ implementation is available directly."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/deepLDB/landslide-detection",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/deepLDB/landslide-detection",
+      "note": null,
+      "name": "Landslide detection GitHub repository",
+      "artifact_kind": [
+        "CODE",
+        "DATA",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Task-Specific Model Updates (TSMU)"
+      ],
+      "specifies": [
+        "Task-Specific Model Updates (TSMU)",
+        "Google Earth pre-event/postevent image pairs",
+        "ground truth binary masks"
+      ],
+      "found_links": [
+        "https://github.com/deepLDB/landslide-detection/blob/main/data/Coordinates%20for%20images%20used%20in%20figures.xlsx"
+      ],
+      "evidence": "The README calls this the official code and data for the cited paper; the repository includes TSMU training scripts, inventory and coordinate spreadsheets, and data-acquisition and labeling tutorials. The scripts describe paired pre/post inputs and label processing, but the file listing contains no image pairs or mask files, so those datasets are specified but not provided here. The README links the coordinates spreadsheet for images used in figures.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5066/P9E2A37P",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.sciencebase.gov/catalog/item/5c7065b4e4b0fe48cb43fbd7",
+      "note": null,
+      "name": "USGS landslide inventory",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "USGS landslide inventory"
+      ],
+      "specifies": [
+        "USGS landslide inventory"
+      ],
+      "found_links": [],
+      "evidence": "The DOI resolves to a readable USGS ScienceBase record titled “Landslide Inventories across the United States,” with an attached inventory ZIP and metadata describing national coverage from 1900 to 2019. This is a USGS data release used as the paper’s landslide inventory, not an artifact produced by the paper’s authors; the page notes it has been superseded by version 2.0.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.epa.gov/eco-research/ecoregions-north-america",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.epa.gov/eco-research/ecoregions-north-america",
+      "note": null,
+      "name": "Ecoregions of North America",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The EPA page describes North American ecological regions and offers maps and GIS data for Levels I–III, so it provides access to third-party ecoregion data, not an artifact produced for this publication. The page does not show that it provides any of the datasets or methods named in the paper’s lists.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/deepLDB/landslide-detection/blob/main/data/Coordinates%20for%20images%20used%20in%20figures.xlsx",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/deepLDB/landslide-detection/blob/main/data/Coordinates%20for%20images%20used%20in%20figures.xlsx",
+      "note": null,
+      "name": "Coordinates for images used in figures.xlsx",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The GitHub page resolves to a 12.8 KB spreadsheet in the publication-linked deepLDB/landslide-detection repository, titled “Coordinates for images used in figures.xlsx.” It is publication-related data, but the inspected page exposes only the file title and metadata—not the spreadsheet contents—so it does not establish that the file provides either named dataset or specifies particular records.",
+      "found_on": "https://github.com/deepLDB/landslide-detection"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The TSMU implementation is directly available from the linked repository, satisfying the method-artifact criterion. The required Google Earth pre-event/postevent image pairs and ground truth binary masks are not provided and are assessed UNLIKELY to be reconstructed, so the data do not meet the available-artifact criterion."
+}

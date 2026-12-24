@@ -1,0 +1,171 @@
+{
+  "datasets": [
+    {
+      "name": "landslide image in Bijie City",
+      "description": "Visible satellite imagery used as detector input in the main experiment. The authors selected more than 200 high-quality landslide images and expanded the image data to more than 2,000 images using left-right transformations, vertical flips, optical transformations, Gaussian blur, affine transformations, and bounding-box transformations. The paper says the images were taken by TripleSat satellites. The expanded set was split 8:2 into training and test sets; the training portion was split 9:1 into training and validation sets.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the source imagery is cited to Ji et al. [6]",
+      "derived_from": [
+        "open satellite imagery and digital elevation model dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery: the checked PASCAL VOC link is a third-party documentation portal, not a download of these images, and the authors’ GitHub repository has no dataset files or data links. The paper says the images are TripleSat imagery and cites Ji et al. [6], but it gives no acquisition dates, exact image records, or precise extent for the selected samples. It states that more than 200 high-quality images were selected, but not how that selection was made or which images were chosen. The listed augmentations and 8:2 train/test and 9:1 training/validation proportions describe preparation in broad terms, but do not identify the source samples or exact partition membership. The source citation and paper description therefore do not pin down the authors’ prepared image set.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the PASCAL VOC link is an accessible third-party documentation portal, not these images, and the authors’ GitHub repository shows no dataset files or data links. Researched route: no dataset access or provider record is given; although the paper cites TripleSat imagery and Ji et al. [6], the selected samples are not identified, and obtainability is assessed as UNLIKELY."
+    },
+    {
+      "name": "landslide annotations in PASCAL VOC format",
+      "description": "The authors used Labelimg to annotate the selected Bijie City landslide images in PASCAL VOC format. The labels were expanded with the images, including bounding-box transformations, and divided into training, validation, and test portions using the stated splits. They serve as the detector’s reference boxes.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "landslide image in Bijie City"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ annotations. The checked PASCAL VOC homepage is documentation for the VOC challenges, not the Bijie landslide boxes; the authors’ GitHub repository contains no dataset files or data links. The paper says the authors annotated the selected images using Labelimg and expanded the labels along with the images, including bounding-box transformations. The image source and exact selected samples are not pinned down, and the hand-drawn boxes cannot be reconstructed from the described Labelimg workflow alone. The stated split proportions do not identify the exact data or partition membership. Thus the PASCAL VOC format does not make the study’s labels obtainable as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the PASCAL VOC homepage is documentation, not the authors’ Bijie landslide annotations, and the authors’ GitHub repository shows no dataset files or data links. Researched route: no dataset access or provider record is given; the described Labelimg workflow and splits do not identify or reproduce the hand-drawn boxes, and obtainability is assessed as UNLIKELY."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Faster R-CNN+ERCA",
+      "description": "The authors add their Efficient Residual Channel Attention Mechanism (ERCA) to a Faster R-CNN backbone, evaluating ResNet34, ResNet50, and ResNet101 backbones. ERCA uses global average pooling and 1D convolution for channel attention, applies an adaptive soft threshold, and adds the result through a residual connection. Faster R-CNN’s RPN proposes regions, and its detection head classifies regions and regresses bounding boxes.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Faster R-CNN",
+      "link": "https://github.com/fluoritess/Efficient-residual-channel-attention-mechanism-network-and-Faster-R-CNN",
+      "workflow_assessment": {
+        "reasoning": "The accessible checked GitHub link, https://github.com/fluoritess/Efficient-residual-channel-attention-mechanism-network-and-Faster-R-CNN, redirects to the authors’ repository, identifies itself as the official implementation, and includes training and Faster R-CNN code with the ERCA module. This is an accessible method artifact, so the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible OWN_ARTIFACT link, “Efficient residual channel attention mechanism network and Faster R-CNN” (https://github.com/fluoritess/Efficient-residual-channel-attention-mechanism-network-and-Faster-R-CNN), resolves to the authors’ official repository and provides code for this method. The ECA-Net and SENet links are third-party implementations and do not provide this named method."
+    },
+    {
+      "name": "Faster R-CNN + ERCAMA",
+      "description": "This variant replaces ERCA’s single average-pooling operation with parallel maximum- and average-pooling outputs using the same convolution parameters. It is evaluated with ResNet34, ResNet50, and ResNet101 backbones in Faster R-CNN; the RPN proposes regions, and the detection head classifies regions and regresses bounding boxes.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Faster R-CNN",
+      "link": "https://github.com/fluoritess/Efficient-residual-channel-attention-mechanism-network-and-Faster-R-CNN",
+      "workflow_assessment": {
+        "reasoning": "The accessible checked GitHub link, https://github.com/fluoritess/Efficient-residual-channel-attention-mechanism-network-and-Faster-R-CNN, redirects to the authors’ repository, identifies itself as the official implementation, and includes training and Faster R-CNN code whose ERCA module implements ERCAMA as well. This is an accessible method artifact, so the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible OWN_ARTIFACT link, “Efficient residual channel attention mechanism network and Faster R-CNN” (https://github.com/fluoritess/Efficient-residual-channel-attention-mechanism-network-and-Faster-R-CNN), resolves to the authors’ official repository, whose code includes the ERCAMA layer. The ECA-Net and SENet links are third-party implementations and do not provide this named method."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "http://host.robots.ox.ac.uk/pascal/VOC/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/",
+      "note": null,
+      "name": "PASCAL VOC",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The link resolves to the PASCAL VOC project homepage, which describes the VOC challenges and links to their dataset pages; it is a third-party portal, not a dataset download or record. It does not provide the paper’s Bijie City imagery or its landslide annotations, nor code or configuration for either method.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/BangguWu/ECANet",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/BangguWu/ECANet",
+      "note": null,
+      "name": "ECA-Net source code (GitHub repository)",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The repository README identifies this as Banggu Wu’s implementation of ECA-Net: Efficient Channel Attention for Deep Convolutional Neural Networks (CVPR 2020), not as code for the landslide publication. It contains ECA model source files and links to pretrained ECA-Net model weights, but does not provide the publication’s named methods or datasets.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/moskomule/senet.pytorch",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/moskomule/senet.pytorch",
+      "note": null,
+      "name": "SENet PyTorch source code (GitHub repository)",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible GitHub repository describes itself as a PyTorch implementation of SENet and lists SE-ResNet and SE-Inception code, plus a pretrained SE-ResNet50 weight file in its releases. It implements a third-party SENet model, not either of the paper’s named methods, Faster R-CNN+ERCA or Faster R-CNN + ERCAMA, and does not provide the paper’s datasets or their annotations.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/fluoritess/Efficient-residual-channel-attention-mechanism-network-and-Faster-R-CNN",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/wangshanwen001/Efficient-residual-channel-attention-mechanism-network-and-Faster-R-CNN",
+      "note": null,
+      "name": "Efficient residual channel attention mechanism network and Faster R-CNN",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Faster R-CNN+ERCA",
+        "Faster R-CNN + ERCAMA"
+      ],
+      "specifies": [
+        "Faster R-CNN+ERCA",
+        "Faster R-CNN + ERCAMA"
+      ],
+      "found_links": null,
+      "evidence": "The link resolves to the GitHub repository owned by wangshanwen001. Its README calls it the official implementation of the paper, and the file listing includes training and Faster R-CNN code; nets/erca_module.py implements both ERCA and ERCAMA layers. The code gives method details, but the repository listing shows no dataset files or releases, and no links to data or weights.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The official accessible GitHub repository provides both named method implementations, while neither required main-experiment dataset—the Bijie imagery nor its annotations—is provided by the checked paper links or a researched route, and both are assessed as unlikely to be reconstructed. Thus method artifacts are available, but the required data are not."
+}

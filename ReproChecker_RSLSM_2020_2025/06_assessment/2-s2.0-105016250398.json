@@ -1,0 +1,143 @@
+{
+  "datasets": [
+    {
+      "name": "GF-2 imagery",
+      "description": "Gaofen-2 imagery with 1 m panchromatic and 4 m multispectral resolution. After radiometric calibration and atmospheric correction, the multispectral imagery was resampled to 1 m and stacked with the panchromatic image as a 5-channel composite. It was tiled into non-overlapping 256 × 256 pixel samples with the other data and used as model input, including for contrastive pretraining on all samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Gaofen-2 (GF-2) imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides these images. Section 2.2.1 names Gaofen-2 and its 1 m panchromatic and 4 m multispectral resolutions, and describes radiometric calibration, atmospheric correction, resampling to 1 m, and stacking. But the paper gives no acquisition dates, scene identifiers, or imagery source that pins down the particular images used. Section 2.1 identifies the seven-county study area, but not the exact imagery or period. This is the case of named imagery without enough acquisition information to identify the records; the GF-2 input as used cannot be reliably retrieved.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for this dataset. Researched route: dataset access is null; the given assessment says the acquisition dates, scene identifiers, and imagery source are insufficient to identify the imagery used."
+    },
+    {
+      "name": "Sentinel-1A SLC data",
+      "description": "The authors selected the Sentinel-1A Single Look Complex (SLC) product acquired closest in time to the GF-2 imagery. The SAR data were multilooked, registered, geocoded and resampled by bicubic convolution to align with the optical imagery. The processed SAR data were combined with the resampled DEM as the 2-channel SAR-DEM input, then tiled into non-overlapping 256 × 256 pixel samples. The input was used for training and contrastive pretraining on all samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1A Single Look Complex (SLC) product"
+      ],
+      "link": "https://search.asf.alaska.edu/#/",
+      "link_assessment": [
+        {
+          "url": "https://search.asf.alaska.edu/#/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://search.asf.alaska.edu/#/",
+          "note": null,
+          "name": "ASF search portal",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to the Alaska Satellite Facility search portal, a third-party provider portal, not a dataset-specific record or download page. The retrieved page exposed no readable text or product selection, so it does not provide or specify the paper’s “Sentinel-1A SLC data” dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1 Level-1 Single Look Complex (SLC) data: These are ESA Sentinel-1 Level-1 SLC radar scenes, distributed for the paper’s acquisitions through NASA’s Alaska Satellite Facility (ASF) DAAC.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1 Level-1 Single Look Complex (SLC) data: ASF provides Sentinel-1 SLC data through Vertex and requires a free Earthdata Login to download. NASA also reports Sentinel-1 SLC availability through ASF; the cited orbit and acquisition counts do not alter the access route.",
+        "source_url": "https://www.earthdata.nasa.gov/learn/webinars/access-sentinel-1-sar-data-nasa-asf-daacs-vertex"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked ASF search portal link (https://search.asf.alaska.edu/#/) is accessible but is a general portal, not a dataset-specific record or download page; it does not provide or specify the scenes used. Dataset access gives an open-registration route through ASF, but not the acquisitions. Section 2.2.2 identifies Sentinel-1A SLC and says the product acquired closest in time to the GF-2 imagery was selected. Because the paper gives no GF-2 acquisition dates or Sentinel-1 scene identifiers/dates, that selection rule does not pin down the records. Processing is described (multilooking, registration, geocoding, and resampling), but the input scenes remain unidentified. This is the case of an available archive route without enough temporal precision to identify the records used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://search.asf.alaska.edu/#/ is ACCESSIBLE but is a general ASF portal and provides or specifies no scenes for this dataset. Researched route: dataset access identifies Sentinel-1 Level-1 SLC data distributed through ASF with OPEN_REGISTRATION access, although the missing acquisition dates and scene identifiers leave the particular scenes used unidentified."
+    },
+    {
+      "name": "Copernicus DEM GLO-30",
+      "description": "The elevation model was resampled to 1 m by bicubic convolution and combined with processed SAR data as the 2-channel SAR-DEM input. The combined data were tiled into non-overlapping 256 × 256 pixel samples and used as model input, including for contrastive pretraining on all samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Copernicus DEM GLO-30"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the DEM artifact. Section 2.2.2 names the global product and version, Copernicus DEM GLO-30, and says it was resampled to 1 m by bicubic convolution. Section 2.1 specifies the study area as seven named counties, which identifies the area to subset. Under the global-product case, the named product/version and study area are sufficient to retrieve the relevant elevation data; a particular tile need not be specified. The described resampling is a standard mechanical preparation step, so this dataset is likely obtainable as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for this dataset. Researched route: dataset access is null, so no provider page or catalogue entry is identified; separately, the given assessment finds the named product/version and study area sufficient to make the data likely obtainable."
+    },
+    {
+      "name": "reference occurred landslide inventory",
+      "description": "The authors created the reference inventory by visually interpreting GF-2 imagery, augmenting it with historical landslide records and reports from local geological disaster monitoring authorities, and checking interpretation accuracy through field investigations. The inputs and reference data were partitioned into non-overlapping 256 × 256 pixel samples; the dataset comprised 226 landslide samples and 891 non-landslide samples. Five percent of each sample class was selected for training, while the remaining 95% was described as reserved for validation and then held out for testing. All samples were used during label-free contrastive pretraining, but the inventory labels were used for fine-tuning and evaluation.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GF-2 imagery",
+        "historical landslide records and reports from local geological disaster monitoring authorities"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides the authors’ inventory. Section 2.2.3 says it was created by visual interpretation of GF-2 imagery, supplemented with historical landslide records and local geological-disaster-monitoring authority reports, and checked by field investigations. The paper does not identify the source records or provide the hand-interpreted and field-checked labels, which cannot be rebuilt from the description. It gives 226 landslide and 891 non-landslide samples and says 5% of each class was randomly selected for training. It describes the remaining 95% as reserved for validation and then held out for testing, without specifying a separate validation/test partition. Exact random split membership is not the decisive gap here: this is the authors’ own hand-labelled inventory case, and its labels and source records are not available or reproducible from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for this dataset. Researched route: dataset access is null, and the given assessment says the paper does not provide the authors’ hand-interpreted and field-checked labels or identify the source records needed to rebuild them."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Landslide identification method based on optical and SAR data fusion and contrastive learning",
+      "description": "The method feeds 5-channel GF-2 optical imagery and 2-channel SAR-DEM data to a SwinUnet-based network with separate optical and SAR-DEM encoder branches and a shared single decoder. The encoder branches share Swin Transformer weights and use two-step cross-attention fusion. The encoders are contrastively pretrained using corresponding spatial features from all available samples; the full network is then fine-tuned on the labelled training samples, and the decoder produces the landslide segmentation. The paper reports results both without and with contrastive pretraining; these are versions of the same proposed method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Swin-Unet (Cao et al. 2022)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the methods link list is empty. Sections 3.1–3.4 describe the workflow and its key contributions: separate optical and SAR-DEM encoder branches with shared Swin Transformer weights, two-step cross-attention fusion, a single decoder, contrastive pretraining with InfoNCE, and fine-tuning with cross-entropy. Section 4.1 supplies Adam, learning rate 0.001, batch size 16, and 100 epochs; Section 5.1 reports a selected window size of 8. However, the description does not fully specify the network and added-module configuration needed to implement an equivalent model (including detailed Swin/decoder and cross-attention settings), and it defines but does not give the InfoNCE temperature value. It also gives no augmentation settings. The paper describes the broad architecture and training protocol, but key settings for its own fusion and contrastive components are missing. This is the case of an adapted deep-learning method whose distinctive implementation details are not specified, so an equivalent workflow cannot be confidently rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No method links are listed or checked; the landing page is NOT_ACCESSIBLE and lists no links. The cited Swin-Unet is a base method, not the authors’ adapted implementation, and the given assessment says key implementation settings are missing, making this method unlikely to be rebuilt confidently."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The Landslide identification method based on optical and SAR data fusion and contrastive learning, GF-2 imagery, Sentinel-1A SLC data, and the reference occurred landslide inventory are assessed as unlikely to be reproduced. Copernicus DEM GLO-30 is likely obtainable, but no required dataset or method artifact was directly provided by the publication."
+}

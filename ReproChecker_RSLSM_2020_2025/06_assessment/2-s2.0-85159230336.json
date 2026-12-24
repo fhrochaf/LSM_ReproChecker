@@ -1,0 +1,76 @@
+{
+  "datasets": [
+    {
+      "name": "Sanming dataset",
+      "description": "RGB UAV imagery acquired on 12 June 2019 after the 5 June 2019 heavy-rainfall landslide event in Sanming. The original imagery is reported as 0.1 m resolution with three bands (red, green, blue). The authors cropped the imagery into 256 × 256 samples and split them 6:2:2: 1,050 training, 300 validation, and 300 test samples. Training samples were augmented by flipping, yielding 4,050 samples for training. These are the image inputs to the model.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV data acquired on 12 June 2019"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No data link or dataset-access route is provided. Sections 3.1–3.2 specify UAV imagery acquired on 12 June 2019 after the 5 June event, 0.1 m resolution, RGB bands, and a Sanming study area shown in Figure 6. They do not provide the UAV provider or flight/source records, exact image footprint, or the image files. The paper says experts visually interpreted and field-verified 241 landslides, but those hand-drawn labels are not shared and cannot be reconstructed from the description. It gives the 256 × 256 crop size, 6:2:2 split, sample counts, and flipping augmentation, but not the exact crop selection or split membership. The paper’s Data Availability Statement says “Not applicable”; no alternative checked source provides the data. The lack of identifiable imagery and unreleased manual labels means the prepared dataset cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for this dataset. Researched route: no dataset-access route is provided, and the assessment says the imagery and manual labels are not shared and cannot be obtained as used."
+    },
+    {
+      "name": "COCO2017",
+      "description": "The paper states that it uses Mask R-CNN pretraining weights obtained on the official COCO2017 dataset for transfer learning. The weights are used to initialize the model before task-specific training.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Lin et al., cited as [48]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "COCO 2017 is the Common Objects in Context image-and-annotation dataset maintained by the COCO project.",
+        "access": "OPEN",
+        "access_notes": "The official COCO download page provides 2017 image and annotation archives for direct download without an account.",
+        "source_url": "https://cocodataset.org/dataset/download.htm"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked dataset artifact is listed in the dataset’s link fields. However, the dataset-access entry identifies the official COCO download page (https://cocodataset.org/dataset/download.htm), states that the 2017 image and annotation archives are directly downloadable without an account, and the paper names the official COCO2017 dataset in Section 3.3 and citation [48]. The named release pins down the dataset records; no study-specific selection or relabelling is reported. This is the case of a named public dataset with an open route, so the dataset can be obtained as identified. This assessment is for COCO2017 data, not for the pretrained model weights.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed as providing the dataset. Researched route: the dataset-access entry names the official COCO download page (https://cocodataset.org/dataset/download.htm), where the 2017 archives are open for direct download."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Our Improved Mask R-CNN",
+      "description": "The authors adapt Mask R-CNN for instance segmentation of landslides in 256 × 256 RGB UAV image patches. The model uses a ResNet50 backbone with CBAM attention, an FPN augmented with a bottom-up path, and GA-RPN in place of the standard RPN; the network’s learned detection and mask branches produce the landslide predictions. The paper reports this fused model as its proposed method. The single-module models are ablation comparisons, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "MMDetection v2.19.0 (OpenMMLab), cited as [47]; the authors adapt the Mask R-CNN implementation.",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ code, weights, or configuration; the checked-links list is empty. The paper identifies Mask R-CNN with a ResNet50 backbone, CBAM attention, a bottom-up FPN path, and GA-RPN. It gives a bottom-up FPN operation and describes the CBAM and GA-RPN components, citing their publications, and Section 3.3 reports MMDetection v2.19.0, 50 epochs, initial learning rate 0.005 with reductions after epochs 30 and 40, weight decay 0.0001, momentum 0.9, 256 × 256 inputs, and flipping augmentation. But the GA-RPN loss weights λ1 and λ2 are not specified, and key implementation/training settings such as optimizer and batch size are absent. The exact data split membership is also not given, and the prepared Sanming data are unavailable. Because essential settings for the adapted network and its training are missing, the paper alone does not support rebuilding an equivalent workflow. The cited MMDetection implementation [47] is a public base, not the authors’ implementation or configuration.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-links list is empty, so no paper link provides the authors’ code, weights, or configuration. The cited MMDetection v2.19.0 implementation [47] is the base software, not the authors’ adapted implementation, and no route to that implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required Sanming dataset and the authors’ adapted method are both not clearly obtainable, and both are assessed as UNLIKELY to be reconstructed. COCO2017 is pretraining-only, so it is excluded from the required-data determination."
+}

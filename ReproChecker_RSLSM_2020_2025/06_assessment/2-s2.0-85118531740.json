@@ -1,0 +1,74 @@
+{
+  "datasets": [
+    {
+      "name": "PlanetScope L3B images",
+      "description": "Cloud-free, pre- and post-event 3 m PlanetScope L3B images for Kodagu, India, acquired on March 24, 2018 and September 20, 2018, respectively. The method uses the red and NIR bands; the images are described as geometrically, radiometrically, and atmospherically corrected. The paper says PlanetScope images can be obtained through Planet Laboratories’ Education and Research Program, but provides no retrieval URL.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Planet Laboratories’ Education and Research Program",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "PlanetScope L3B scene imagery is a Planet Labs product, with the specified scenes described in the paper as obtained through Planet’s Education and Research Program.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Planet’s Education and Research Program offers limited, non-commercial PlanetScope imagery to university-affiliated students, faculty, and researchers who apply. Planet documents Level 3B PlanetScope products; the program’s availability is limited and subject to its terms.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the image files. The paper’s Data and Event section identifies PlanetScope L3B, 3 m, cloud-free pre- and post-event scenes for Kodagu, acquired March 24 and September 20, 2018, and says the imagery was geometrically, radiometrically, and atmospherically corrected; it specifies the red and NIR bands. Planet’s Education and Research Program page (https://www.planet.com/industries/education-and-research) offers a route to apply for limited imagery, but is not the dataset itself. The sensor/product, study area, acquisition dates, and bands give a reader a strong basis to identify the scenes; exact scene identifiers and geographic bounds are not stated, and access is conditional on program eligibility and availability. The stated date-and-area details are sufficient to make the records identifiable through the described route.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the image files; the paper identifies the scenes and says they were obtained through Planet’s Education and Research Program, but gives no retrieval URL. Researched route: Planet’s Education and Research Program (https://www.planet.com/industries/education-and-research) offers an application route for the specified imagery, with access conditional on eligibility and availability."
+    },
+    {
+      "name": "ground-truth map",
+      "description": "Reference landslide map for the Kodagu event, obtained by manual digitization. It is compared with the mapped landslides to assess completeness, correctness, and the Kappa coefficient.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides this study-specific reference map. The Results section says the ground truth was obtained by manual digitization, but the paper gives no source imagery or precise digitization procedure, and does not share the labels. The map cannot be recreated as used from the description alone: hand-drawn landslide boundaries are not mechanically recoverable from the reported assessment metrics or figures.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the map. Researched route: none is identified; the paper describes manual digitization but does not share the labels or give a route to them."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ICA-based RLSE",
+      "description": "A variant of the proposed change-detection-based region-based level set evolution (RLSE) workflow. It uses pre- and post-event PlanetScope red and NIR bands, applies ICA and selects component ICA-1, then thresholds the change detection image and uses morphology area opening to generate initial zero-level curves. RLSE evolves those curves toward landslide boundaries to produce the final map.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The Methodology section describes the broad order: ICA change detection on pre/post-event PlanetScope red and NIR data, selection of ICA-1, thresholding and morphology area opening to form initial zero-level curves, then RLSE refinement. It also gives the RLSE equations and the region-based data term. However, it does not specify the CDI threshold, area-opening parameter, ICA implementation/settings, or key RLSE settings such as the Gaussian-kernel standard deviation, time step, iteration/stopping rule, initial-region/curve construction details, and C0. These missing decision values and settings prevent a reader from rebuilding an equivalent workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides the authors’ code, weights, or configuration, and no published implementation route is identified. The paper describes the workflow but leaves key settings unspecified, and the workflow assessment judges reconstruction unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method artifact or required dataset is available directly from the publication. PlanetScope L3B images are likely obtainable through Planet’s Education and Research Program, while the ground-truth map and ICA-based RLSE are assessed as unlikely to be reconstructed."
+}

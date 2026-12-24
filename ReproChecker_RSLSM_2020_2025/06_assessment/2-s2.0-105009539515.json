@@ -1,0 +1,325 @@
+{
+  "datasets": [
+    {
+      "name": "final baseline dataset",
+      "description": "Prepared image inputs for the main experiment, made by merging the Bijie landslide dataset, GVLM dataset, and SCLM dataset. The study reports 8,673 sample units. Large GVLM images were cropped into 300 × 300 units; SCLM samples were downsampled at 2× and 4×; and the samples were standardized to the model's 224 × 224 input size. Oversized training samples were randomly cropped and undersized samples randomly padded; validation samples were center-cropped or center-padded.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset",
+        "GVLM dataset",
+        "SCLM dataset"
+      ],
+      "link": "https://github.com/venjiehu/CALandDet",
+      "link_assessment": [
+        {
+          "url": "https://github.com/venjiehu/CALandDet",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/venjiehu/CALandDet",
+          "note": null,
+          "name": "CALandDet code and experimental dataset",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "final baseline dataset",
+            "Cross-Attention Landslide Detector (CALandDet)"
+          ],
+          "specifies": [
+            "final baseline dataset",
+            "Cross-Attention Landslide Detector (CALandDet)"
+          ],
+          "found_links": [
+            "https://drive.google.com/file/d/1YpIN08Ou2w3GJLVgq-Ts7Xf4UV6fGV8v/view?usp=sharing",
+            "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+            "https://www.scidb.cn/en/detail?dataSetId=803952485596135424#p2",
+            "https://github.com/zxk688/GVLM"
+          ],
+          "evidence": "The README identifies this repository with the paper, includes implementation scripts and configuration files, and links the baseline dataset on Google Drive; its file listing contains no trained weights. The README names Bijie, Sichuan-area aerial imagery, and GVLM as dataset sources, while the dataset code and configs show 224 × 224 processing and CALandDet's Swin-based model setup.",
+          "found_on": null
+        },
+        {
+          "url": "https://drive.google.com/file/d/1YpIN08Ou2w3GJLVgq-Ts7Xf4UV6fGV8v/view?usp=sharing",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/file/d/1YpIN08Ou2w3GJLVgq-Ts7Xf4UV6fGV8v/view?usp=sharing",
+          "note": null,
+          "name": "Baseline dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "final baseline dataset"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link points to a specific Google Drive file and prompts for sign-in; a free Google account is the public-platform login needed to open it. The linked CALandDet repository identifies this file as its Baseline dataset, which corresponds to the paper’s author-prepared final baseline dataset.",
+          "found_on": "https://github.com/venjiehu/CALandDet"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible CALandDet repository (https://github.com/venjiehu/CALandDet) links to the specific Google Drive file identified as its Baseline dataset (https://drive.google.com/file/d/1YpIN08Ou2w3GJLVgq-Ts7Xf4UV6fGV8v/view?usp=sharing). The checked Drive link provides the authors’ prepared final baseline dataset, so its artifact is given and no obtainability likelihood is assigned.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible CALandDet repository (https://github.com/venjiehu/CALandDet) names the final baseline dataset, and its specific Google Drive file (https://drive.google.com/file/d/1YpIN08Ou2w3GJLVgq-Ts7Xf4UV6fGV8v/view?usp=sharing) provides it; the free-account sign-in is permitted. Researched route: the Bijie GPCV page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) provides access to a source dataset, not the prepared final baseline dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Cross-Attention Landslide Detector (CALandDet)",
+      "description": "CALandDet takes 224 × 224 true-color image samples. Its Swin Transformer encoder-decoder extracts hierarchical features; an MLP Head produces a global landslide feature vector and relevance score, and Cross-Attention Blocks use these to recalibrate local feature maps. A segmentation head fuses decoder features to predict landslide pixels. The reported Baseline, Baseline + MLP Head, and Baseline + MLP Head + CAB results are ablation configurations, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/venjiehu/CALandDet",
+      "workflow_assessment": {
+        "reasoning": "The accessible CALandDet repository (https://github.com/venjiehu/CALandDet) provides the authors’ implementation scripts and configuration files. The method artifact is given by this checked link, so no likelihood judgment based on the paper’s description is assigned.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible paper-linked repository, https://github.com/venjiehu/CALandDet, is an OWN_ARTIFACT link that provides the method’s implementation scripts and configuration files."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "CALandDet code and experimental dataset",
+        "artifact_kind": [
+          "CODE",
+          "DATA"
+        ],
+        "link": "https://github.com/venjiehu/CALandDet"
+      },
+      {
+        "name": "Bijie landslide dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      {
+        "name": "GVLM dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://github.com/zxk688/GVLM"
+      },
+      {
+        "name": "SCLM dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.scidb.cn/en/detail?dataSetId=803952485596135424"
+      }
+    ],
+    "author_statement": "The code used in the paper and the experimental dataset can be obtained from https://github.com/venjiehu/CALandDet."
+  },
+  "links": [
+    {
+      "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "note": null,
+      "name": "Bijie landslide dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Bijie landslide dataset"
+      ],
+      "specifies": [
+        "Bijie landslide dataset"
+      ],
+      "found_links": [],
+      "evidence": "The page describes the Bijie landslide dataset and says it contains 770 landslide images and 2,003 non-landslide images cropped from TripleSat imagery captured from May to August 2018, with associated masks, DEMs, and boundary coordinates. It cites a 2020 paper for the dataset, so this is a third-party dataset reused by the publication; no usable dataset download link was visible on the page.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/zxk688/GVLM",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/zxk688/GVLM",
+      "note": null,
+      "name": "GVLM dataset",
+      "artifact_kind": [
+        "DATA",
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "GVLM dataset"
+      ],
+      "specifies": [
+        "GVLM dataset"
+      ],
+      "found_links": [
+        "https://pan.baidu.com/s/1GYlY16k1zIEf07puGl8l_w?pwd=wsss",
+        "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing",
+        "https://drive.google.com/file/d/1bz4BEMWjqeZ8X9ABIEctLejurbiRpqKg/view?usp=drive_link",
+        "https://pan.baidu.com/s/1P4Qk1o6LsgpcUo53TajSqw?pwd=7u8u",
+        "https://drive.google.com/file/d/1DzeMZQuTVC5xJF00B0i1Jv8xXYXwIX7P/view?usp=sharing"
+      ],
+      "evidence": "The README describes GVLM as a landslide-mapping dataset, provides download links for versions 1.0 and 1.1, and includes demo and data-preparation scripts. The repository identifies and cites an earlier GVLM publication, so it provides the dataset reused by this paper but is third-party; its demo code is not identified as the paper’s CALandDet implementation.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.scidb.cn/en/detail?dataSetId=803952485596135424",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.scidb.cn/en/detail?dataSetId=803952485596135424",
+      "note": null,
+      "name": "SCLM dataset",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL resolved with HTTP 200, but the page returned no readable content, so its dataset details could not be inspected.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/venjiehu/CALandDet",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/venjiehu/CALandDet",
+      "note": null,
+      "name": "CALandDet code and experimental dataset",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "final baseline dataset",
+        "Cross-Attention Landslide Detector (CALandDet)"
+      ],
+      "specifies": [
+        "final baseline dataset",
+        "Cross-Attention Landslide Detector (CALandDet)"
+      ],
+      "found_links": [
+        "https://drive.google.com/file/d/1YpIN08Ou2w3GJLVgq-Ts7Xf4UV6fGV8v/view?usp=sharing",
+        "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+        "https://www.scidb.cn/en/detail?dataSetId=803952485596135424#p2",
+        "https://github.com/zxk688/GVLM"
+      ],
+      "evidence": "The README identifies this repository with the paper, includes implementation scripts and configuration files, and links the baseline dataset on Google Drive; its file listing contains no trained weights. The README names Bijie, Sichuan-area aerial imagery, and GVLM as dataset sources, while the dataset code and configs show 224 × 224 processing and CALandDet's Swin-based model setup.",
+      "found_on": null
+    },
+    {
+      "url": "https://pan.baidu.com/s/1GYlY16k1zIEf07puGl8l_w?pwd=wsss",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pan.baidu.com/share/init?surl=GYlY16k1zIEf07puGl8l_w&pwd=wsss",
+      "note": null,
+      "name": "Baidu Pan shared files",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Baidu Pan share page loaded, but it says the recipient must provide verification information before the files can be viewed. The shared contents could not be inspected, so their artifact type and relation to the publication are undetermined.",
+      "found_on": "https://github.com/zxk688/GVLM"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing",
+      "note": null,
+      "name": "GVLM dataset v1.0 (Google Drive)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "GVLM dataset"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The linked GVLM repository README labels this exact Google Drive URL as the “GVLM Dataset” V1.0 download; the paper’s final baseline dataset is described as derived in part from the GVLM dataset. The Drive page requests sign-in, but it points to a specific file on Google Drive, which a free account can access; the dataset was produced by others, so it is THIRD_PARTY.",
+      "found_on": "https://github.com/zxk688/GVLM"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1bz4BEMWjqeZ8X9ABIEctLejurbiRpqKg/view?usp=drive_link",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/1bz4BEMWjqeZ8X9ABIEctLejurbiRpqKg/view?usp=drive_link",
+      "note": null,
+      "name": "Google Drive file",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL resolved, but the page displayed a Google sign-in prompt rather than the file or its description, so the artifact could not be inspected. Its contents and relation to the publication therefore remain undetermined.",
+      "found_on": "https://github.com/zxk688/GVLM"
+    },
+    {
+      "url": "https://pan.baidu.com/s/1P4Qk1o6LsgpcUo53TajSqw?pwd=7u8u",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pan.baidu.com/share/init?surl=P4Qk1o6LsgpcUo53TajSqw&pwd=7u8u",
+      "note": null,
+      "name": "GVLM_1.1_8bit.zip",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The GVLM repository identifies this Baidu link as the download for GVLM_1.1_8bit.zip, a dataset archive. The Baidu page itself shows a masked account and says verification information is required; it exposes no file listing or dataset contents, so it does not provide the paper’s prepared “final baseline dataset.”",
+      "found_on": "https://github.com/zxk688/GVLM"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1DzeMZQuTVC5xJF00B0i1Jv8xXYXwIX7P/view?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/1DzeMZQuTVC5xJF00B0i1Jv8xXYXwIX7P/view?usp=sharing",
+      "note": null,
+      "name": "Google Drive file",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Google Drive URL resolved to a sign-in page, and the file contents could not be inspected; its artifact type and relation to the publication could not be determined.",
+      "found_on": "https://github.com/zxk688/GVLM"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The top level applies: the required final baseline dataset and the authors’ Cross-Attention Landslide Detector (CALandDet) implementation are both directly provided by the accessible CALandDet repository and its linked dataset file."
+}

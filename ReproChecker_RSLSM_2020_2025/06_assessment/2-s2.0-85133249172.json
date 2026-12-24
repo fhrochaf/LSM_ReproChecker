@@ -1,0 +1,161 @@
+{
+  "datasets": [
+    {
+      "name": "open-source dataset",
+      "description": "The 770-sample dataset used to train and validate the proposed method. It provides optical imagery, DSM, manually delineated landslide labels, and patch boundaries. The authors augment the samples, prepare 256 × 256 patches, derive GGLI, slope, and aspect from the imagery and DSM, and divide the samples into 75% training and 25% validation portions. This entry represents the prepared model-input patches and derived layers.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared these inputs from the open-source dataset released by Ji et al., “Landslide detection from an open satellite imagery and digital elevation model dataset using attention boosted convolutional neural networks.”",
+      "derived_from": [
+        "open-source dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "open-source dataset"
+          ],
+          "specifies": [
+            "open-source dataset"
+          ],
+          "found_links": null,
+          "evidence": "The page describes the Bijie landslide dataset from an earlier publication and lists optical images, landslide masks and boundaries, and corresponding DEMs; it reports 770 landslide images and 2,003 non-landslide images cropped from TripleSat imagery captured May–August 2018. This provides the cited source dataset, but the page does not show the authors’ derived GGLI, slope, or aspect layers, or their prepared training/validation patches. No data or code links were visible in the inspected page text.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Bijie dataset page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the earlier source dataset: optical imagery, masks, boundaries and DEMs, including 770 landslide images and 2,003 non-landslide images from TripleSat imagery captured May–August 2018. It does not provide the authors’ prepared patches or derived inputs, so the artifact for this entry was not given. The paper identifies the source and says the samples were augmented, converted to 256 × 256 patches, and divided 75%/25% for training and validation. It does not specify the augmentation procedure or exact patching and split procedure, so the prepared data as used cannot be reliably reconstructed from the source page and paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Bijie landslide dataset page (http://gpcv.whu.edu.cn/data/Bijie_pages.html; THIRD_PARTY, DATA) names “open-source dataset” in provides. Researched route: none is specified (dataset_access is null)."
+    },
+    {
+      "name": "UAV-photogrammetry-derived DOM",
+      "description": "RGB DOM input for the Danba County (Meilong gully) test. The authors acquired UAV imagery in July 2020 and processed it photogrammetrically to produce the DOM; test data were cropped into 256 × 256-pixel patches.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "UAV images acquired in Meilong gully in July 2020"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the DOM or the UAV imagery from which it was made. The paper identifies Meilong gully in Danba County and a July 2020 UAV acquisition, and names the DJI Phantom 4 RTK, approximate flight height and speed, and acquisition conditions. It describes photogrammetric processing and says test data were cropped into 256 × 256 patches. However, the imagery and resulting DOM are not shared, and the paper does not identify the exact flight records or provide the data needed to reconstruct the DOM and patches. The paper’s data availability statement says data are available upon request, which provides no access by itself.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the DOM or source UAV imagery. Researched route: none is specified (dataset_access is null), and the data-available-upon-request statement does not provide access."
+    },
+    {
+      "name": "GGLI, slope, and aspect for training and validation",
+      "description": "The authors computed GGLI from the optical image data and slope and aspect from the DSM, then used these as additional model-input layers alongside the imagery and DSM in the prepared training and validation samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "optical images and DSM in the 770-sample open-source dataset [21]"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "open-source dataset"
+          ],
+          "specifies": [
+            "open-source dataset"
+          ],
+          "found_links": null,
+          "evidence": "The page describes the Bijie landslide dataset from an earlier publication and lists optical images, landslide masks and boundaries, and corresponding DEMs; it reports 770 landslide images and 2,003 non-landslide images cropped from TripleSat imagery captured May–August 2018. This provides the cited source dataset, but the page does not show the authors’ derived GGLI, slope, or aspect layers, or their prepared training/validation patches. No data or code links were visible in the inspected page text.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Bijie dataset page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the source optical imagery and DEM, but not the authors’ derived layers, so this artifact was not given. The paper provides formulas for GGLI, slope and aspect and identifies the input imagery and DSM. However, it does not state the gamma value for GGLI, and does not fully specify how the derived layers were generated and prepared for the patches. The paper also does not provide the authors’ derived layers or the prepared training and validation patches. Thus, the source can be retrieved, but the exact layers as used cannot be pinned down from the paper and source page.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Bijie page (http://gpcv.whu.edu.cn/data/Bijie_pages.html; THIRD_PARTY, DATA) provides “open-source dataset,” not these derived layers. Researched route: none is specified (dataset_access is null); the assessment says the exact layers cannot be pinned down from the source and paper."
+    },
+    {
+      "name": "ground-truth landslides",
+      "description": "Reference landslide boundaries for the Danba County test. The authors report conducting on-site investigations and delineating the ground truth by manual visual interpretation using ArcGIS software.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these reference boundaries. The paper says the authors conducted on-site investigations and manually delineated landslides by visual interpretation in ArcGIS for the Danba County test. It identifies the study area and July 2020 UAV acquisition, but does not share the interpreted boundaries or give a mechanical procedure that could recreate hand-drawn labels. The data availability statement says data are available upon request; no accessible route to the labels is provided.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the manually interpreted test boundaries. Researched route: none is specified (dataset_access is null); the data-available-upon-request statement supplies no accessible route."
+    }
+  ],
+  "methods": [
+    {
+      "name": "proposed adversarial nets",
+      "description": "The end-to-end, semi-supervised network fuses RGB imagery and GGLI with topographic inputs (DSM, slope, and aspect). A pix2pix-like generator is used in adversarial training, while an improved DeepLabv3+-based discriminator combines spectral and topographic features using a topographic CNN branch and multilevel skip connections with upsampling to preserve boundary information. The reported multisource-input method is the contribution; single-source input and different topographic-CNN layer counts are ablations, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "pix2pix [30] and DeepLabv3+ [33]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the paper description alone decides this assessment. It gives the broad workflow and components: a pix2pix-like generator, an improved DeepLabv3+-based discriminator, a topographic CNN branch, multilevel skip connections and upsampling, loss-function formulas, and training details including Adam, initial learning rate 0.001, 200 epochs, 256 × 256 inputs, normalization, and a 75%/25% split. But key method-specific details are missing or unresolved: the values of λ and β and the final T_semi are not reported; the added discriminator and topographic-CNN architecture and fusion/upsampling details are not specified sufficiently in text to reconstruct an equivalent implementation; and augmentation and the selection of unlabeled training data are not fully described. The paper’s procedure for choosing loss weights does not give their resulting values. These omissions prevent a reliable rebuild of the proposed workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides the authors’ code, weights, or configuration, and no researched route to a published implementation of this proposed method is given. The cited pix2pix and DeepLabv3+ bases do not provide the authors’ adapted implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment data—UAV-photogrammetry-derived DOM, GGLI, slope, and aspect for training and validation, and ground-truth landslides—and the proposed adversarial nets have no available artifacts and are assessed UNLIKELY to be reconstructed. The available open-source dataset is a source dataset, not one of those required artifacts."
+}

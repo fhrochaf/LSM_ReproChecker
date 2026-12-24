@@ -1,0 +1,184 @@
+{
+  "datasets": [
+    {
+      "name": "ship4landslide",
+      "description": "Shipborne photogrammetry image samples used as model inputs: 127 landslide samples and 767 non-landslide samples. Images were normalized and resized to 224 × 224 pixels. The training samples were augmented; test samples were not.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": "https://doi.org/10.6084/m9.figshare.21626339.v1",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.6084/m9.figshare.21626339.v1",
+          "status": "RESOLVES",
+          "http_status": 202,
+          "final_url": "https://figshare.com/articles/dataset/ship4landslide/21626339/1",
+          "note": null,
+          "name": "ship4landslide",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "ship4landslide"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Figshare dataset page names the item “ship4landslide,” credits the publication’s authors, and says it is the sample dataset used in the cited Landslides paper; it is licensed CC BY 4.0. It provides the ship4landslide dataset, but the inspected page text does not show exact sample records or selection details.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Figshare DOI, https://doi.org/10.6084/m9.figshare.21626339.v1, resolves to an accessible record that names ship4landslide, credits the paper’s authors, and identifies it as the sample dataset used in the paper. The record provides the dataset under CC BY 4.0, so its artifact is given by that checked link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Figshare DOI https://doi.org/10.6084/m9.figshare.21626339.v1 provides the authors’ ship4landslide dataset. Researched route: no separate route is specified; the same Figshare record is the checked paper link."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The pretrained weights used to initialize the five classifiers before transfer learning on the shipborne samples. The paper specifies ImageNet-trained weights but does not identify a particular ImageNet release.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ImageNet",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the ImageNet data or the specific pretrained checkpoint used. The dataset_access source, ImageNet’s download page at https://image-net.org/download.php, describes a route to the image database after login or an access request and acceptance of its terms; it does not provide the pretrained weights. The paper’s “Models adopted” section says ImageNet-trained weights are used, but does not specify a particular ImageNet release or checkpoint. Thus the available source does not pin down the pretraining artifact as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides ImageNet or the specific pretrained checkpoint. Researched route: the dataset access names ImageNet’s download page, https://image-net.org/download.php, which offers the image database after login or an access request; it does not identify the particular checkpoint used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "VGG19",
+      "description": "A VGG19 image classifier is trained for landslide/non-landslide classification using shipborne image samples resized to 224 × 224 pixels and normalized to (0, 1). It uses weights trained on ImageNet as feature extractors and makes its classification decision with the trained classifier.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Simonyan and Zisserman (2014)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked Figshare link provides ship4landslide data only. The paper describes VGG generally and gives the input size and normalization, a 7:3 train/test split with 20% of the training portion used for validation, Adam with initial learning rate 0.001, and cross-entropy loss. It does not specify the classifier-head adaptation or clearly state how the pretrained feature extractor is used. Batch size, epoch limit, early-stopping threshold, and augmentation settings are also missing. The split proportions are stated, but the assignment procedure is not fully specified. These gaps prevent rebuilding the adapted workflow equivalently.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ VGG19 code, weights, or configuration; the accessible Figshare DOI https://doi.org/10.6084/m9.figshare.21626339.v1 provides ship4landslide data only. No route to the authors’ adapted implementation is given."
+    },
+    {
+      "name": "DenseNet121",
+      "description": "A DenseNet121 image classifier is trained for landslide/non-landslide classification using shipborne image samples resized to 224 × 224 pixels and normalized to (0, 1). It uses weights trained on ImageNet as feature extractors and makes its classification decision with the trained classifier.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Huang et al. (2017)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked Figshare link provides data only. The paper describes DenseNet’s dense connections and gives common preprocessing, split proportions, Adam with initial learning rate 0.001, and cross-entropy loss. It does not specify the classifier-head adaptation or clearly state how the pretrained feature extractor is used. Batch size, epoch limit, early-stopping threshold, and augmentation settings are missing; the sample assignment procedure is not fully specified either. These omissions prevent an equivalent rebuild of the adapted workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ DenseNet121 code, weights, or configuration; the accessible Figshare DOI https://doi.org/10.6084/m9.figshare.21626339.v1 provides ship4landslide data only. No route to the authors’ adapted implementation is given."
+    },
+    {
+      "name": "EfficientNetB0",
+      "description": "An EfficientNetB0 image classifier is trained for landslide/non-landslide classification using shipborne image samples resized to 224 × 224 pixels and normalized to (0, 1). It uses weights trained on ImageNet as feature extractors and makes its classification decision with the trained classifier.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Tan and Le (2019)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked Figshare link provides ship4landslide data only. The paper names EfficientNetB0 and gives common preprocessing, split proportions, Adam with initial learning rate 0.001, and cross-entropy loss. It does not detail the classifier-head adaptation or clearly state how the pretrained feature extractor is used. Batch size, epoch limit, early-stopping threshold, and augmentation settings are not given, and the sample assignment procedure is not fully specified. These gaps prevent an equivalent rebuild of the adapted workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ EfficientNetB0 code, weights, or configuration; the accessible Figshare DOI https://doi.org/10.6084/m9.figshare.21626339.v1 provides ship4landslide data only. No route to the authors’ adapted implementation is given."
+    },
+    {
+      "name": "SEResNet50",
+      "description": "A SEResNet50 image classifier is trained for landslide/non-landslide classification using shipborne image samples resized to 224 × 224 pixels and normalized to (0, 1). It uses weights trained on ImageNet as feature extractors and makes its classification decision with the trained classifier.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": null,
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked Figshare link provides data only. The paper discusses the SE block generally and names SENet among the models, but does not give a detailed SEResNet50 specification or describe the classifier-head adaptation and pretrained-feature-extractor setup. It gives common preprocessing, split proportions, Adam learning rate, and cross-entropy loss, but omits batch size, epoch limit, early-stopping threshold, and augmentation settings. The sample assignment procedure is not fully specified. These omissions prevent an equivalent rebuild.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ SEResNet50 code, weights, or configuration; the accessible Figshare DOI https://doi.org/10.6084/m9.figshare.21626339.v1 provides ship4landslide data only. No route to the authors’ adapted implementation is given."
+    },
+    {
+      "name": "ViT",
+      "description": "A vision transformer (ViT) image classifier is trained for landslide/non-landslide classification using shipborne image samples resized to 224 × 224 pixels and normalized to (0, 1). It uses weights trained on ImageNet as feature extractors and makes its classification decision with the trained classifier.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Dosovitskiy et al. (2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked Figshare link provides ship4landslide data only. The paper describes ViT generally and gives common preprocessing, split proportions, Adam with initial learning rate 0.001, and cross-entropy loss. It does not identify the specific ViT architecture/configuration or explain the classifier-head adaptation and pretrained-feature-extractor setup. Batch size, epoch limit, early-stopping threshold, and augmentation settings are missing; the sample assignment procedure is not fully specified. These omissions make an equivalent rebuild unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ ViT code, weights, or configuration; the accessible Figshare DOI https://doi.org/10.6084/m9.figshare.21626339.v1 provides ship4landslide data only. No route to the authors’ adapted implementation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "ship4landslide sample dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.6084/m9.figshare.21626339.v1"
+      }
+    ],
+    "author_statement": "The sample dataset in this paper, ship4landslide, is publicly available at figshare."
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.6084/m9.figshare.21626339.v1",
+      "status": "RESOLVES",
+      "http_status": 202,
+      "final_url": "https://figshare.com/articles/dataset/ship4landslide/21626339/1",
+      "note": null,
+      "name": "ship4landslide",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "ship4landslide"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The Figshare dataset page names the item “ship4landslide,” credits the publication’s authors, and says it is the sample dataset used in the cited Landslides paper; it is licensed CC BY 4.0. It provides the ship4landslide dataset, but the inspected page text does not show exact sample records or selection details.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required MAIN input dataset, ship4landslide, is provided through the accessible Figshare link. None of the five methods’ adapted implementations is provided, and each is assessed UNLIKELY to be rebuilt equivalently; ImageNet is PRETRAINING-only and excluded from required data."
+}

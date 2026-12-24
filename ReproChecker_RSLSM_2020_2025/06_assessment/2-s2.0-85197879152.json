@@ -1,0 +1,204 @@
+{
+  "datasets": [
+    {
+      "name": "RGBS band combination",
+      "description": "Study-prepared input for the main landslide and sinkhole experiments: UAV-derived optical imagery combined with a slope layer, described as three multispectral bands plus slope. UAV imagery was collected with a Sensefly eBee x and Sensefly Aeria X camera; the orthomosaic pixel size was 5.0 cm. The paper reports patch preparation inconsistently: it describes dividing a 512 × 512 tile into 6,508 non-overlapping patches, then describes extracting 256 × 256 patches and using nearly 4,000 patches for training/evaluation. Patches were standardized; data availability says the data will be made available on reasonable request to the corresponding author.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV imagery acquired with a Sensefly eBee x and Sensefly Aeria X camera",
+        "UAV-generated DSM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access provides the prepared RGBS patches. The paper’s Section 3.1 identifies the Sensefly eBee x and Aeria X camera, 5 cm orthomosaic pixels, flight overlap and height, Pix4Dmapper, and the study area; Section 3.2 says the inputs combine three multispectral bands with a slope layer derived from the UAV data. But it gives no acquisition date or exact tile/scene records, and does not provide enough detail to rebuild the UAV imagery and DSM processing. The patch account is inconsistent (6,508 non-overlapping 512 × 512 patches versus nearly 4,000 extracted 256 × 256 patches), and the standardization descriptions differ. The data statement says it will be made available only on reasonable request. The source and preparation details therefore do not identify or reproduce the exact input as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is provided, and the landing page is inaccessible with no links. Researched route: no dataset access route is given; the paper says the data will be made available only on reasonable request."
+    },
+    {
+      "name": "Landslide masks",
+      "description": "Study-prepared reference masks for landslide segmentation, based on landslide locations identified through the field survey and image interpretation. The paper reports 2,064,288 landslide pixels and 487,868,622 background pixels in the landslide dataset. Patches containing at least one target pixel were retained and randomly shuffled before splitting. It states that 70% of patches were allocated to training and the rest to evaluation, but does not specify the separate proportions for training, validation, and test; it nevertheless refers to an unseen test set. Data are available on reasonable request to the corresponding author.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the paper says the field survey was done by Kariminejad et al. (2022)",
+      "derived_from": [
+        "field-surveyed landslide locations in the study area"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the masks. Section 3.1 reports the study area and field-survey attribution to Kariminejad et al. (2022), class pixel totals, target-containing patch selection, random shuffling, and a 70% training allocation. It does not provide the inventory record or the hand-interpreted labels, which cannot be reconstructed from those counts or the cited survey attribution alone. It also gives inconsistent patch counts (6,508 512 × 512 patches versus nearly 4,000 256 × 256 patches) and does not specify distinct training, validation, and test proportions despite referring to an unseen test set. The data statement offers access only on reasonable request. These gaps prevent obtaining or rebuilding the masks and partitions as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is provided, and the landing page is inaccessible with no links. Researched route: no dataset access route is given; the paper says access is available only on reasonable request."
+    },
+    {
+      "name": "sinkhole dataset",
+      "description": "Authors-prepared sinkhole reference masks paired with the image patches. The paper describes making a composite image and corresponding mask, tiling them into non-overlapping 512 × 512-pixel patches, and extracting 256 × 256-pixel patches for the models. It reports 203 sinkhole-containing images in its patch description. Patches were shuffled and allocated 70% to training, with the remainder for evaluation; the paper also refers to training, validation, and test sets but does not provide their separate proportions. The labels are based on the study-area field-survey inventory. Data will be made available on reasonable request to the corresponding author.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the field survey is attributed to Kariminejad et al. (2022)",
+      "derived_from": [
+        "field-surveyed sinkhole inventory of the study area"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ sinkhole masks or paired patches. Section 3.1 describes the study-area field survey, target-containing patch selection, random shuffling, and a 70% training allocation, and reports 203 sinkhole-containing images. It does not supply the hand-prepared labels or a specific inventory record from which they can be rebuilt. The paper also gives inconsistent patch descriptions (6,508 512 × 512 tiles versus nearly 4,000 256 × 256 patches) and omits separate training, validation, and test proportions despite referring to all three sets. The data statement says access is only on reasonable request. The source and preparation description do not pin down the dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is provided, and the landing page is inaccessible with no links. Researched route: no dataset access route is given; the paper says the data will be made available only on reasonable request."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DeepLab-v3+",
+      "description": "The model takes the paper’s study-prepared UAV-derived RGBS inputs—three multispectral bands plus a slope layer—organized into image patches and standardized, and predicts pixel-level target labels through its trained segmentation network. It was trained from scratch using the paper’s common training setup.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segmentation models Pytorch library",
+      "link": "https://github.com/qubvel/segmentation_models.pytorch",
+      "workflow_assessment": {
+        "reasoning": "The checked Segmentation Models Pytorch GitHub link is accessible and provides third-party library code for DeepLabV3Plus, but it is not an author implementation, weights, or configuration, so it does not provide this method’s artifact. The paper names DeepLab-v3+, describes its encoder-decoder and atrous separable convolutions, and specifies the shared setup: ResNet50 backbone, four input channels, softmax activation, focal loss, Adam at 0.001, batch size 32, 400 epochs, flips, and standardization. A named public architecture and these settings make an equivalent workflow rebuildable. The paper’s 70/30 training/evaluation description is not reconciled with its references to validation and an unseen test set, so the exact evaluation partition is unclear, but the main training split is given.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible link https://github.com/qubvel/segmentation_models.pytorch provides third-party library code for DeepLab-v3+, not the authors’ adapted code, weights, or configuration. No route to the authors’ implementation artifact is given."
+    },
+    {
+      "name": "LinkNet",
+      "description": "The model takes the same study-prepared UAV-derived RGBS patches as the other evaluated models and predicts pixel-level target labels through its trained segmentation network. It was trained from scratch using the paper’s common training setup.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segmentation models Pytorch library",
+      "link": "https://github.com/qubvel/segmentation_models.pytorch",
+      "workflow_assessment": {
+        "reasoning": "The checked Segmentation Models Pytorch GitHub link provides third-party LinkNet library code, not author code, weights, or configuration; therefore the method’s artifact was not given. The paper identifies LinkNet and describes its encoder-to-decoder spatial information links. It also specifies the shared ResNet50 backbone, four input channels, softmax activation, focal loss, Adam and learning rate, batch size, epochs, flips, and standardization. The named public architecture and described setup are enough to rebuild an equivalent workflow. The paper’s 70/30 training/evaluation split is unclear about the separate validation and unseen test sets, leaving the exact evaluation partition unspecified.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible link https://github.com/qubvel/segmentation_models.pytorch provides third-party LinkNet library code, not the authors’ adapted code, weights, or configuration. No route to the authors’ implementation artifact is given."
+    },
+    {
+      "name": "MANet",
+      "description": "The model takes the same study-prepared UAV-derived RGBS patches as the other evaluated models and predicts pixel-level target labels through its multi-scale attention segmentation network. It was trained from scratch using the paper’s common training setup.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segmentation models Pytorch library",
+      "link": "https://github.com/qubvel/segmentation_models.pytorch",
+      "workflow_assessment": {
+        "reasoning": "The checked Segmentation Models Pytorch GitHub link is accessible and lists the third-party MAnet architecture, but does not provide an author implementation, weights, or configuration. The paper names MANet and describes multiscale analysis and attention, while specifying the shared ResNet50 backbone, four input channels, softmax activation, focal loss, Adam at 0.001, batch size 32, 400 epochs, flips, and standardization. The named public architecture and the stated common configuration allow an equivalent workflow to be rebuilt. The paper does not clearly resolve the 70/30 training/evaluation description against its references to separate validation and unseen test sets, so the precise evaluation partition is missing.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible link https://github.com/qubvel/segmentation_models.pytorch provides third-party MAnet library code, not the authors’ adapted code, weights, or configuration. No route to the authors’ implementation artifact is given."
+    },
+    {
+      "name": "PSPNet",
+      "description": "The model takes the same study-prepared UAV-derived RGBS patches as the other evaluated models and predicts pixel-level target labels through its pyramid-pooling segmentation network. It was trained from scratch using the paper’s common training setup.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segmentation models Pytorch library",
+      "link": "https://github.com/qubvel/segmentation_models.pytorch",
+      "workflow_assessment": {
+        "reasoning": "The checked Segmentation Models Pytorch GitHub link is accessible and provides third-party PSPNet library code, not an author implementation, weights, or configuration. The paper names PSPNet and describes its pyramid-pooling, multiscale context approach. It specifies the shared ResNet50 backbone, four input channels, softmax activation, focal loss, Adam and learning rate, batch size, epochs, flips, and standardization. The named public architecture and these settings are sufficient to rebuild an equivalent workflow. The paper’s 70/30 training/evaluation account is not reconciled with its references to validation and an unseen test set, so the exact evaluation partition is not pinned down.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible link https://github.com/qubvel/segmentation_models.pytorch provides third-party PSPNet library code, not the authors’ adapted code, weights, or configuration. No route to the authors’ implementation artifact is given."
+    },
+    {
+      "name": "ResU-Net",
+      "description": "The model takes the same study-prepared UAV-derived RGBS patches as the other evaluated models and predicts pixel-level target labels through its residual U-Net segmentation network. It was trained from scratch using the paper’s common training setup and reports the strongest landslide F1-Score.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segmentation models Pytorch library",
+      "link": "https://github.com/qubvel/segmentation_models.pytorch",
+      "workflow_assessment": {
+        "reasoning": "The checked Segmentation Models Pytorch GitHub link does not list ResU-Net and provides no author implementation, weights, or configuration. The paper names ResU-Net, cites Zhang et al. (2018), and describes residual learning blocks and skip connections, but it does not give enough architectural detail to determine the specific block/stage structure and settings used in this study, particularly alongside the statement that ResNet50 was the backbone for all models. The shared training values are reported (four-channel inputs, softmax, focal loss, Adam at 0.001, batch size 32, 400 epochs, flips, and standardization), but those do not resolve the missing architecture. The split description also leaves the validation/test partition unclear. The missing architecture detail prevents rebuilding the method as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible link https://github.com/qubvel/segmentation_models.pytorch does not list ResU-Net and provides no author implementation, weights, or configuration. No other link or researched route to its implementation artifact is given."
+    },
+    {
+      "name": "SQNet",
+      "description": "The model takes the same study-prepared UAV-derived RGBS patches as the other evaluated models and predicts pixel-level target labels through its segmentation network, which the paper describes as using parallel dilated convolutions. It was trained from scratch using the paper’s common training setup.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segmentation models Pytorch library",
+      "link": "https://github.com/qubvel/segmentation_models.pytorch",
+      "workflow_assessment": {
+        "reasoning": "The checked Segmentation Models Pytorch GitHub link does not list SQNet and supplies no author implementation, weights, or configuration. The paper describes an SqueezeNet-like encoder, ELU activation, parallel dilated convolutions, and SharpMask-like refinement, but does not specify the dilation settings or enough architecture detail to reconstruct the model. It also says ResNet50 was the backbone for all models, which conflicts with its SqueezeNet-like SQNet description. The common training settings are given, but do not settle that architectural inconsistency; the 70/30 split is also not reconciled with the references to validation and an unseen test set. The architecture and backbone ambiguity make an equivalent implementation uncertain.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible link https://github.com/qubvel/segmentation_models.pytorch does not list SQNet and provides no author implementation, weights, or configuration. No other link or researched route to its implementation artifact is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/qubvel/segmentation_models.pytorch",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/qubvel-org/segmentation_models.pytorch",
+      "note": null,
+      "name": "Segmentation Models Pytorch library",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "DeepLab-v3+",
+        "LinkNet",
+        "MANet",
+        "PSPNet"
+      ],
+      "specifies": [
+        "DeepLab-v3+",
+        "LinkNet",
+        "MANet",
+        "PSPNet"
+      ],
+      "found_links": null,
+      "evidence": "The public GitHub repository contains source code for the general-purpose Segmentation Models Pytorch library and identifies Pavel Iakubovskii’s library citation; it is not code produced for this paper. Its README and exported architecture list include DeepLabV3Plus, Linknet, MAnet, and PSPNet, matching four cited methods, but do not list ResU-Net or SQNet.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required main-experiment datasets—RGBS band combination, Landslide masks, and sinkhole dataset—are not available and are assessed as unlikely to be rebuilt. No method artifact is available; DeepLab-v3+, LinkNet, MANet, and PSPNet are assessed as likely to be rebuilt from the described architectures and settings, while ResU-Net and SQNet are unlikely."
+}

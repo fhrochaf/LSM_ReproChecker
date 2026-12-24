@@ -1,0 +1,106 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4Sense images",
+      "description": "Input images from the Landslide4Sense dataset. The paper reports 1385 training, 396 validation, and 199 test samples and says input images were uniformly adjusted to 256 × 256 pixels. It does not state the sensor or bands used in these samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared these inputs from Landslide4Sense, released by Ghorbanzadeh et al. (reference 34).",
+      "derived_from": [
+        "Landslide4Sense"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense: Landslide4Sense is a multisensor landslide-detection benchmark dataset released by the Landslide4Sense research team.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense: The dataset is available for download from its Zenodo record, which describes the 3,799 training, 245 validation, and 800 test patches and their 14 bands.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the authors’ prepared images. The dataset_access source, the Landslide4Sense Zenodo record (https://zenodo.org/records/10463239), provides the source benchmark, not this study’s prepared subset. The paper names Landslide4Sense and reports 1,385/396/199 samples and resizing to 256 × 256, but those counts differ from the record’s 3,799/245/800 patches. It does not identify which source records were selected, how they were assigned to the study’s splits, or which input bands were used. The benchmark can be retrieved, but the paper does not provide enough selection and partition detail to reproduce the images as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed or checked, and the dataset link is null. Researched route: https://zenodo.org/records/10463239 provides the Landslide4Sense source benchmark, not the authors’ prepared images; the reported study counts and unspecified bands and selection do not identify the data as used."
+    },
+    {
+      "name": "Bijie dataset",
+      "description": "Public dataset samples and ground-truth masks from Bijie County, used to train, validate, and test MCFI-Net. The paper reports 464 training, 153 validation, and 153 test images. Input images were adjusted to 256 × 256 pixels for the experiments; the paper does not provide a retrieval URL.",
+      "roles": [
+        "INPUT",
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset_access route supplies the data. The paper names the Bijie dataset, cites Ji et al. [35], and reports 770 samples split into 464/153/153, with inputs resized to 256 × 256. It does not give a retrieval URL or identify the individual images, acquisition details, or selection procedure. The cited publication identifies the dataset’s source, but the sources provided here do not establish an accessible download route for the samples and masks. The paper therefore does not pin down how to obtain the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed or checked, and the dataset link is null. Researched route: no dataset_access route is given; the cited source does not establish an accessible download route for the samples and masks."
+    },
+    {
+      "name": "EORSSD dataset",
+      "description": "The paper reports using this public dataset’s 2000 optical remote-sensing images and masks, with 1200 training, 400 validation, and 400 test images; input images were adjusted to 256 × 256 pixels. This is a separate evaluation, not the main landslide experiment. The paper describes the evaluated target as ship regions, so these masks are not landslide reference labels.",
+      "roles": [
+        "INPUT",
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "EORSSD dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset_access route supplies the data. The paper names EORSSD, cites Zhang et al. [36], and reports 2,000 images split into 1,200/400/400, with inputs resized to 256 × 256. However, it provides no retrieval URL, and the checked sources do not establish an accessible download route. Although the data availability statement says the public datasets’ links are mentioned, the paper text supplied here gives a citation rather than a dataset link. The paper describes this evaluation as ship-region segmentation, not landslide mapping; that does not change the access judgment. Without an established route, the data as used cannot be obtained from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed or checked, and the dataset link is null. Researched route: no dataset_access route is given, and the supplied sources do not establish an accessible download route."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MCFI-Net",
+      "description": "MCFI-Net uses an encoder–decoder architecture. Its encoder applies multi-branch dynamic convolution blocks (MDCB), and receptive field blocks (RFB) process encoder features in the skip pathways. The decoder upsamples and combines those features with decoder features, then reconstructs the segmentation; a final Sigmoid produces pixel-wise target probabilities. The paper’s ablations vary or remove modules within MCFI-Net, so they are not separate method entries.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the encoder–decoder workflow, MDCB branches and a general dynamic-convolution mechanism, RFB branches and dilation rates, decoder fusion, and the final Sigmoid. It gives Dice loss, 200 epochs, batch size 32, Adam settings, no augmentation, and 256 × 256 inputs. However, it does not fully specify the architecture, including layer/channel dimensions and the number and setup of candidate kernels in the dynamic convolutions. It also says cross-layer features are weighted and combined without specifying how those weights are calculated or applied. The paper reports dataset split counts but not how samples were assigned to those splits; for Landslide4Sense, the reported counts also do not match the source record’s split counts. These gaps in the authors’ architecture and data protocol prevent a reader from rebuilding an equivalent workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The method link is null and there are no checked links providing MCFI-Net code, weights, or configuration; the landing page also lists no links. No published implementation route is identified, and the workflow assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN data, Landslide4Sense images and Bijie dataset, are not made available and are assessed as UNLIKELY to reproduce; the additional EORSSD dataset does not determine the level. MCFI-Net has no provided implementation and is also assessed as UNLIKELY to reconstruct."
+}

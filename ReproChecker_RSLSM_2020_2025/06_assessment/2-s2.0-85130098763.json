@@ -1,0 +1,253 @@
+{
+  "datasets": [
+    {
+      "name": "Dataset 1",
+      "description": "Five RapidEye bands (blue, green, red, red-edge, and near-infrared), normalized to a 0–1 range, are used as input. The authors sample the images on regular grids in 32×32, 64×64, 128×128, and 256×256-pixel patches, selecting samples intersecting landslide polygons. Random rotations and horizontal and vertical flips are used to augment the 64×64, 128×128, and 256×256 samples to equalize sample sizes. The data cover the Nova Friburgo training area and test areas TA1 (Nova Friburgo), TA2 (Teresópolis), and TA3 (Rolante). RapidEye acquisition dates are 10 January 2011 for the training area and TA1, 20 January 2011 for TA2, and 13 March 2017 for TA3.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; imagery acquired from the Planet Explorer website",
+      "derived_from": [
+        "RapidEye 3A"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the RapidEye imagery or prepared patches. The paper identifies RapidEye 3A and gives the acquisition dates for the training area and TA1 (10 January 2011), TA2 (20 January 2011) and TA3 (20 January 2011), and TA3 (13 March 2017), with the locations described in the study-area section and Figure 1. It also describes 5 m imagery, 0–1 normalization, regular-grid patch sizes and augmentation. However, the Planet API link resolves to general documentation, not imagery or a specific dataset download. The paper does not provide image scene identifiers or exact spatial extents from which the specific Planet Explorer records and patches can be pinned down. The Planet Explorer acquisition statement therefore does not make this dataset obtainable as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Planet API link (https://api.planet.com) is accessible but resolves to general documentation and provides no RapidEye imagery or specific download. Researched route: no dataset-access route is given; the API documentation does not identify the imagery records or provide the prepared patches."
+    },
+    {
+      "name": "Google Earth Pro version 7.3 imagery",
+      "description": "Used by the authors alongside RapidEye imagery to interpret and validate landslide polygons; it is not described as model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth Pro",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is satellite and aerial imagery displayed in Google Earth Pro, with imagery supplied by Google and third-party providers.",
+        "access": "OPEN",
+        "access_notes": "Google Earth Pro is free and provides historical imagery for viewing. The imagery is accessed in the application; this is not a route to download the original imagery scenes, which may be subject to provider rights and attribution requirements.",
+        "source_url": "https://earth.google.com/intl/earth/versions"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Google Earth Pro versions page is a free route to view historical imagery, but it is not the imagery itself or a route to download the original scenes. The paper says the authors used this imagery to interpret and validate landslide polygons, but does not identify the Google Earth image dates or specific imagery records for the study areas. Because the imagery displayed for a place can vary by date and provider, the page and paper do not let a reader identify the imagery used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the specific imagery used. Researched route: the Google Earth Pro versions page (https://earth.google.com/intl/earth/versions) offers free viewing of historical imagery, but not the original scenes or a way to identify the particular imagery used in the study."
+    },
+    {
+      "name": "binary landslide masks",
+      "description": "The authors interpreted landslide polygons for the Nova Friburgo training area and the three test areas from RapidEye and Google Earth Pro version 7.3 imagery, checking interpretations against references [10] and [75]. They rasterized the polygons into binary masks (1 = landslide, 0 = background) and sampled them with the input patches. Training-area masks were split so that 30% of each dataset served as validation data; the test-area masks were used to assess predictions in TA1 (Nova Friburgo), TA2 (Teresópolis), and TA3 (Rolante).",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye 3A product",
+        "Google Earth Pro version 7.3 imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth Pro version 7.3 imagery: This is satellite and aerial imagery displayed in Google Earth Pro, with imagery supplied by Google and third-party providers.",
+        "access": "OPEN",
+        "access_notes": "Google Earth Pro version 7.3 imagery: Google Earth Pro is free and provides historical imagery for viewing. The imagery is accessed in the application; this is not a route to download the original imagery scenes, which may be subject to provider rights and attribution requirements.",
+        "source_url": "https://earth.google.com/intl/earth/versions"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the masks or the interpreted polygons. The paper says the authors interpreted polygons from RapidEye and Google Earth Pro version 7.3 imagery, checked interpretations against references [10] and [75], rasterized them into binary masks, and used 30% of each training dataset for validation. Table 1 gives polygon counts by scene, but the paper does not provide the polygon geometries, exact Google Earth imagery records, or a reproducible procedure for the authors’ manual interpretation. The Google Earth Pro versions page provides a viewing route, not the prepared labels. These hand-interpreted masks cannot be rebuilt as used from the sources and description given.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the masks or polygon geometries; the accessible supplementary Table S1 link (https://www.mdpi.com/article/10.3390/rs14092237/s1) provides post-processing results, not labels. Researched route: the Google Earth Pro versions page (https://earth.google.com/intl/earth/versions) is a viewing route, not a route to the interpreted polygons or masks."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The authors implement and train a U-Net for pixel-wise landslide segmentation. They evaluate three input combinations—five RapidEye bands alone, those bands plus SRTM elevation, and those bands plus an NDVI channel—and patch sizes of 32×32, 64×64, 128×128, and 256×256 pixels. Patches are sampled on regular grids, with samples selected by location to intersect landslide polygons; random rotations and horizontal and vertical flips are applied to the 64×64, 128×128, and 256×256 samples to equalize sample sizes. The encoder–decoder network predicts a landslide mask. Binary opening, closing, dilation, and erosion are evaluated as post-processing of those predictions, not as separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/SPAMLab/data_sharing/tree/main/Landslide_Segmentation_with_Deep_Learning_Evaluating_Model_Generalization_in_Rainfall-Induced_Landslides_in_Brazil",
+      "workflow_assessment": {
+        "reasoning": "The checked GitHub Research code repository is accessible and is listed as providing U-Net, so the method artifact was given and its likelihood is null. The checked evidence says the repository points to Codeberg, whose linked subdirectory could not be meaningfully inspected; the accessible supplementary-material link is Table S1 of post-processing results, not the implementation.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible Research code repository link (https://github.com/SPAMLab/data_sharing/tree/main/Landslide_Segmentation_with_Deep_Learning_Evaluating_Model_Generalization_in_Rainfall-Induced_Landslides_in_Brazil) is OWN_ARTIFACT, provides U-Net, and is listed as code. Its linked Codeberg repository was blocked (https://codeberg.org/SPAMLab_USP/data_sharing), but that does not negate the accessible checked link; the supplementary Table S1 link provides results data, not implementation code."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Code used in this research",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": "https://github.com/SPAMLab/data_sharing/tree/main/Landslide_Segmentation_with_Deep_Learning_Evaluating_Model_Generalization_in_Rainfall-Induced_Landslides_in_Brazil"
+      },
+      {
+        "name": "Supplementary Material Table S1: Post-processing operation results",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.mdpi.com/article/10.3390/rs14092237/s1"
+      }
+    ],
+    "author_statement": "The code used in this research is available at the following link: https://github.com/SPAMLab/data_sharing/tree/main/Landslide_Segmentation_with_Deep_Learning_Evaluating_Model_Generalization_in_Rainfall-Induced_Landslides_in_Brazil (accessed on 1 May 2021). The following supporting information can be downloaded at: https://www.mdpi.com/article/10.3390/rs14092237/s1, Table S1: Post-processing operation results."
+  },
+  "links": [
+    {
+      "url": "https://github.com/SPAMLab/data_sharing/tree/main/Landslide_Segmentation_with_Deep_Learning_Evaluating_Model_Generalization_in_Rainfall-Induced_Landslides_in_Brazil",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/SPAMLab/data_sharing/tree/main/Landslide_Segmentation_with_Deep_Learning_Evaluating_Model_Generalization_in_Rainfall-Induced_Landslides_in_Brazil",
+      "note": null,
+      "name": "Research code repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "U-Net"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://codeberg.org/SPAMLab_USP/data_sharing"
+      ],
+      "evidence": "The GitHub directory contains a README stating that its data was moved to Codeberg and linking to the Codeberg repository. That repository’s README identifies “Landslide_Segmentation_with_DL” as code for the cited 2022 paper; the linked subdirectory page could not be meaningfully inspected, so I found no evidence that this link provides datasets or shows implementation settings.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.emdat.be/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.emdat.be/",
+      "note": null,
+      "name": "EM-DAT: International Emergency Events Database",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible EM-DAT homepage describes the disaster database and links to a separate “Access the data” page. This is the provider’s portal, not the database’s own data page, so it does not itself provide the dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://api.planet.com",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://docs.planet.com/",
+      "note": null,
+      "name": "Planet API",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The link resolves to Planet’s general documentation site, which describes its platform and APIs; it does not provide the paper’s RapidEye imagery or a specific dataset download. This is Planet’s documentation portal, so it is third-party rather than a publication artifact.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/rasterio/rasterio",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/rasterio/rasterio",
+      "note": null,
+      "name": "Rasterio",
+      "artifact_kind": [
+        "CODE",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible repository is owned by the rasterio organization, and its README describes Rasterio as a Python library for reading and writing geospatial raster data; the repository contains its source code and documentation. It is a third-party tool, not code or data produced for this publication, and the page does not provide or specify any of the paper’s listed datasets or methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://keras.io/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://keras.io/",
+      "note": null,
+      "name": "Keras",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page describes Keras as a general-purpose machine-learning API and provides guides, API documentation, and generic code examples. It is third-party documentation for a framework used by the paper, not code or configuration for the paper’s U-Net method; it does not provide publication datasets or method artifacts.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.mdpi.com/article/10.3390/rs14092237/s1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.mdpi.com/2072-4292/14/9/2237/s1",
+      "note": null,
+      "name": "Supplementary Material Table S1: Post-processing operation results",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "U-Net"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The resolved MDPI supplement endpoint returned an application/octet-stream attachment that could not be read by the available tool. The article identifies it as Table S1, containing post-processing operation results for this study’s segmentation experiments, so it is study-produced results data for U-Net—not the input imagery or reference masks.",
+      "found_on": null
+    },
+    {
+      "url": "https://codeberg.org/SPAMLab_USP/data_sharing",
+      "status": "BLOCKED",
+      "http_status": 403,
+      "final_url": "https://codeberg.org/SPAMLab_USP/data_sharing",
+      "note": null,
+      "name": "data_sharing",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was blocked with HTTP 403 during the automated check, so its contents could not be inspected. This is not evidence that the artifact is gone.",
+      "found_on": "https://github.com/SPAMLab/data_sharing/tree/main/Landslide_Segmentation_with_Deep_Learning_Evaluating_Model_Generalization_in_Rainfall-Induced_Landslides_in_Brazil"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The U-Net implementation is provided by the accessible research-code link. The required RapidEye input and binary landslide masks are not clearly obtainable and are assessed as unlikely to be reconstructed; the support-only Google Earth imagery is not a required dataset, so method availability alone determines the verdict."
+}

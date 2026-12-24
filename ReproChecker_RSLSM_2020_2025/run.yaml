@@ -1,0 +1,49 @@
+end_to_end: true
+files:
+  agents: agents.yaml
+  definitions: definitions.yaml
+  domain_reference: domain_reference.md
+gates:
+  build_query: review
+  scopus_search: review
+  screen_abstracts: review
+  acquire_fulltext: review
+  analyze_papers: auto
+  research_datasets: review
+  assess_description: auto
+  assess_papers: review
+  export: auto
+llm:
+  default_model: openai:gpt-6-luna
+  temperature: null
+  max_parse_retries: 2
+  timeout_s: 300.0
+  reflect_rounds: 1
+scopus:
+  api_key_env: SCOPUS_API_KEY
+  insttoken_env: SCOPUS_INSTTOKEN
+  view: COMPLETE
+  page_size: 25
+  max_results: null
+  timeout_s: 60.0
+papers:
+  multi_run_count: 3
+  max_retries_per_paper: 3
+  min_votes: 2
+  method_merge: votes
+  verbatim_max_retries: 3
+  verbatim_min_score: 80
+  concurrency: 5
+  max_text_chars: 400000
+fulltext:
+  pdf_dir: D:\Flávio Rocha USER\OneDrive\University of Twente\MSc 2025-2027\Thesis_LAReprod\LSM_ReproChecker\publications
+  elsevier_api: true
+  unpaywall_email_env: UNPAYWALL_EMAIL
+  timeout_s: 60.0
+links:
+  max_links_per_paper: 15
+  max_followed_links_per_paper: 6
+  timeout_s: 20.0
+tracing:
+  enabled: true
+  log_prompts: false

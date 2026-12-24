@@ -1,0 +1,71 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie Landslide Image Open Dataset",
+      "description": "The model input consists of RGB satellite image samples from the dataset. The paper identifies the source imagery as TripleSat images captured from May to August 2018, with 0.8 m ground resolution. The samples were resized to 640×640 and divided into training and testing sets at a 7:3 ratio. The paper mentions DEMs as part of the dataset, but does not describe them as model inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, prepared from the dataset released by Qin et al. (2021)",
+      "derived_from": [
+        "Bijie Landslide Image Open Dataset",
+        "TripleSat satellite images"
+      ],
+      "link": "https://www.mdpi.com/2072-4292/13/17/3383",
+      "link_assessment": [
+        {
+          "url": "https://www.mdpi.com/2072-4292/13/17/3383",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.mdpi.com/2072-4292/13/17/3383",
+          "note": null,
+          "name": "Bijie Landslide Image Open Dataset",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible page is a 2021 MDPI article about distant-domain transfer learning, not a dataset download or page for the 2024 EMA-Net study. It describes the Bijie landslide dataset and says it is available via http://gpcv.whu.edu.cn/data/, but that is a provider portal rather than the dataset’s own access page; this article itself provides documentation only.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ prepared dataset. The checked link, https://www.mdpi.com/2072-4292/13/17/3383, is Qin et al. (2021), which documents the named source benchmark and points to a provider portal, but the checked link itself provides documentation rather than the data; dataset_access is null. The paper identifies the source benchmark, Bijie City, TripleSat RGB imagery from May–August 2018 at 0.8 m resolution, 770 landslide samples and 2,003 negative samples, and resizing to 640×640. It states that all samples were split 7:3, which gives a split procedure and proportion. However, the paper also says Make Sense was used to annotate the samples, while it does not provide those annotations or a reproducible procedure for creating them. Although it mentions source landslide-boundary shapefiles, it does not establish how those were converted into the bounding-box labels used by the detector. The paper’s data-availability statement says supporting data are within the paper, but the paper and checked link do not provide the prepared images and labels as used. This is the case of derived data whose label preparation is not shared or sufficiently specified; the named source benchmark and stated split do not resolve that gap.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.mdpi.com/2072-4292/13/17/3383 is accessible but provides documentation only, not the dataset or the authors’ prepared images and labels. Researched route: dataset_access is null, so no dataset-specific route was found; the paper’s mention of a provider portal does not itself provide the dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "EMA-Net",
+      "description": "A one-stage object detector for landslide bounding boxes. The paper describes a Backbone, Neck, and Head: RGB images are resized to 640×640; Backbone C3 blocks extract features, EMA attention models channel and spatial information, and SimSPPF performs multi-scale feature extraction. The Neck fuses features across scales and uses CoordConv layers to add positional information. The Head predicts bounding boxes and applies non-maximum suppression; SIoU is used as the loss. EMA-only, CoordConv-only, and alternate-loss results are ablations or comparisons, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked-method-links list is empty. The paper describes the Backbone/Neck/Head flow, the 640×640 RGB input, C3 feature extraction, EMA attention, SimSPPF, CoordConv in the early Neck, bounding-box prediction with NMS, and SIoU loss. It also gives batch size 16, learning rate 0.01, 300 iterations per training session, and a 7:3 training/testing ratio. However, important details needed to rebuild the contributed implementation remain unspecified: the EMA group setting (G) and some exact module/layer settings are not fixed, and the paper does not state the optimizer, augmentation settings, or a clear epoch/stopping protocol. It says hyperparameters were adjusted by trial and error and that a warm-up strategy was used, but does not give the warm-up schedule or the resulting configuration. It also does not specify how the train/test samples were assigned. The paper gives a substantial architectural outline, but these missing implementation and training choices leave the workflow underdetermined. This is the case of a deep-learning method with missing architecture-specific settings and training values.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides EMA-Net code, weights, or configuration; the checked-method-links list is empty, and the landing page is inaccessible with no links. No published implementation route was identified for this authors’ NEW_CODE method."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN INPUT dataset, Bijie Landslide Image Open Dataset, is not clearly obtainable and is assessed UNLIKELY to reconstruct because its prepared labels and their creation procedure are missing. EMA-Net’s implementation is also not clearly obtainable and is assessed UNLIKELY to reconstruct given unspecified architecture and training details."
+}

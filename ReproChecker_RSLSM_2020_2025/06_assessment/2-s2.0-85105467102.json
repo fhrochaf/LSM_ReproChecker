@@ -1,0 +1,240 @@
+{
+  "datasets": [
+    {
+      "name": "inventory from study area B",
+      "description": "The New Zealand event inventory contains 547 mapped landslides and was created for this study. The authors rasterized it into binary masks for training and evaluation at the selected base resolutions and used the A–D training/holdout and validation arrangements.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors.",
+      "derived_from": [
+        "pre- and post-event imagery used to map study area B"
+      ],
+      "link": "https://github.com/nprksh/landslide-mapping-with-cnn",
+      "link_assessment": [
+        {
+          "url": "https://github.com/nprksh/landslide-mapping-with-cnn",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/nprksh/landslide-mapping-with-cnn",
+          "note": null,
+          "name": "Landslide mapping with CNN repository",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "combined learning approach"
+          ],
+          "specifies": [
+            "combined learning approach"
+          ],
+          "found_links": [],
+          "evidence": "The README identifies this as the repository for the paper, and the notebook and Utils files provide code and show settings for inference, including 6 m resolution, 224-pixel tiles and 50% overlap. The repository contains AOI E input rasters, test boundaries and result maps, but the listed files do not include the claimed inventory from study area B; M_ALL_006.hdf5 is only a Git LFS pointer, not the 250,991,304-byte model weights.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.17603/DS2508W",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.designsafe-ci.org/data/browser/public/designsafe.storage.published/PRJ-1699",
+          "note": null,
+          "name": "Kaikoura Earthquake Landslide Inventory",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "inventory from study area B"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The DOI resolves to a specific DesignSafe data-browser project (PRJ-1699), and the publication identifies the link as the Kaikoura Earthquake Landslide Inventory; the paper describes its New Zealand inventory as created for this study. The page inspected shows DesignSafe login and registration links but no dataset details or further artifact links; access to the specific public-platform item requires a free account.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked DOI link https://doi.org/10.17603/DS2508W resolves to the DesignSafe project PRJ-1699 and is identified as the Kaikoura Earthquake Landslide Inventory; the link assessment says it provides this inventory. Although the page requires a free account and displays no dataset details during inspection, the checked link is ACCESSIBLE and provides the dataset artifact, so the artifact decides the assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the GitHub repository is accessible but its checked contents do not include this inventory; the accessible DOI link, https://doi.org/10.17603/DS2508W, resolves to the specific DesignSafe project identified as the Kaikoura Earthquake Landslide Inventory and provides it through a free account. Researched route: none is specified in dataset_access."
+    },
+    {
+      "name": "AW3D30-derived topographic inputs",
+      "description": "For study areas A–D, the authors used the ALOS Global Digital Surface Model at 30 m and derived slope and hillshade inputs. The topographic data were prepared and resampled to the tested base resolutions; slope and hillshade were generated after geometric augmentation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "AW3D30"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): ALOS World 3D (AW3D30): AW3D30 is JAXA’s global 30 m digital surface model derived from ALOS PRISM imagery.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ALOS World 3D (AW3D30): JAXA distributes AW3D30 free of charge, but its official download instructions require users to create an account before downloading data files.",
+        "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the prepared inputs. The JAXA AW3D30 source at https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30 provides an open-registration route to the 30 m global DSM. The paper identifies AW3D30 and says it was used for all study areas A–G; the areas and events are described in the study-area section and Figure 1. It also describes deriving slope and hillshade, resampling inputs to the tested base resolutions, and generating those terrain layers after geometric augmentation. Exact resampling and some extent details are not specified, but the named product, study areas, and stated processing are sufficient to retrieve the source and rebuild the derived inputs. This fits the case of a named global product subset to the study area and period.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked publication link provides these prepared inputs. Researched route: the JAXA AW3D30 page (https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30) offers the source DSM with open registration, from which the inputs are likely to be rebuilt, but it does not provide the prepared derived inputs themselves."
+    }
+  ],
+  "methods": [
+    {
+      "name": "combined learning approach",
+      "description": "The authors train the modified U-Net semantic-segmentation CNN on combined landslide inventories from study areas A–D, then evaluate it on landslides in unseen areas E–G. The CNN receives pre- and post-event optical imagery and topographic inputs (hillshade and slope derived from AW3D30); images are masked, resampled to the tested base resolutions, tiled, and augmented. The network uses residual blocks, skip connections, dropout, L2 regularization, and deep supervision; its sigmoid output is thresholded at 0.5 for the landslide mask. Resolution settings are experimental variants of this combined-training method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "The authors’ modified U-Net; the paper cites U-Net (Ronneberger et al., reference 14) and residual networks (He et al., reference 13), and says the implementation uses Keras and TensorFlow.",
+      "link": "https://github.com/nprksh/landslide-mapping-with-cnn",
+      "workflow_assessment": {
+        "reasoning": "The checked GitHub repository, https://github.com/nprksh/landslide-mapping-with-cnn, is identified as the paper’s repository and provides code and configuration for the combined learning approach, including a notebook and utility files. The checked link notes that the model-weight file is only a Git LFS pointer, but the repository does provide the method implementation artifact, so the artifact decides the assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible GitHub repository, https://github.com/nprksh/landslide-mapping-with-cnn, provides code and configuration for the combined learning approach. Its model-weights file is only a Git LFS pointer, but the code/configuration is available; the Keras link is general framework documentation, the supplementary PDF is documentation, and the D-SDA link is blocked."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "GitHub repository (CNN model weights, network architecture, Jupyter Notebook, and four new event-landslide inventories)",
+        "artifact_kind": [
+          "CODE",
+          "MODEL_WEIGHTS",
+          "CONFIGURATION",
+          "DATA"
+        ],
+        "link": "https://github.com/nprksh/landslide-mapping-with-cnn"
+      },
+      {
+        "name": "Supplementary Information",
+        "artifact_kind": [
+          "DOCUMENTATION"
+        ],
+        "link": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-89015-8/MediaObjects/41598_2021_89015_MOESM1_ESM.pdf"
+      }
+    ],
+    "author_statement": "“The weights and network architecture of CNN model trained using the combined learning approach is publicly available at https://github.com/nprksh/landslide-mapping-with-cnn. The repository also contains a Jupyter Notebook, which explains the steps required for mapping landslides in a new area of interest. The inputs required are a DSM and a pair of pre- and post-event Sentinel-2 images. This Notebook can be further forked/modified to map landslides in any other area of interest or with a set of true-color composites from a different sensor. In the same repository, we also deliver four new event-landslide inventories (study areas B, C, E, and F), which were created as a part of this study. The datasets can be used in future studies for the analysis of specific events, as well as in the development of new machine learning methods.”"
+  },
+  "links": [
+    {
+      "url": "https://github.com/nprksh/landslide-mapping-with-cnn",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/nprksh/landslide-mapping-with-cnn",
+      "note": null,
+      "name": "Landslide mapping with CNN repository",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "combined learning approach"
+      ],
+      "specifies": [
+        "combined learning approach"
+      ],
+      "found_links": [],
+      "evidence": "The README identifies this as the repository for the paper, and the notebook and Utils files provide code and show settings for inference, including 6 m resolution, 224-pixel tiles and 50% overlap. The repository contains AOI E input rasters, test boundaries and result maps, but the listed files do not include the claimed inventory from study area B; M_ALL_006.hdf5 is only a Git LFS pointer, not the 250,991,304-byte model weights.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.dlr.de/eoc/en/desktopdefault.aspx/tabid-12632/22039_read-51751",
+      "status": "BLOCKED",
+      "http_status": 429,
+      "final_url": "https://www.dlr.de/en/eoc/desktopdefault.aspx/tabid-12632/22039_read-51751",
+      "note": null,
+      "name": "German Satellite Data Archive (D-SDA)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was blocked during the automated check (HTTP 429), so its content was not accessible for inspection. This does not establish that the archive or artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://keras.io",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://keras.io",
+      "note": null,
+      "name": "Keras",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page is Keras’s general documentation and information site, describing the framework and linking to guides, examples, and API documentation; it does not provide the publication’s implementation code or specify its model settings. Keras is a third-party framework the paper says it used, not an artifact produced for this publication.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.17603/DS2508W",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.designsafe-ci.org/data/browser/public/designsafe.storage.published/PRJ-1699",
+      "note": null,
+      "name": "Kaikoura Earthquake Landslide Inventory",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "inventory from study area B"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The DOI resolves to a specific DesignSafe data-browser project (PRJ-1699), and the publication identifies the link as the Kaikoura Earthquake Landslide Inventory; the paper describes its New Zealand inventory as created for this study. The page inspected shows DesignSafe login and registration links but no dataset details or further artifact links; access to the specific public-platform item requires a free account.",
+      "found_on": null
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-89015-8/MediaObjects/41598_2021_89015_MOESM1_ESM.pdf",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-89015-8/MediaObjects/41598_2021_89015_MOESM1_ESM.pdf",
+      "note": null,
+      "name": "Supplementary Information",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible PDF is titled for this paper and contains Supplementary Figures 1 and 2, including a caption identifying Figure 2 as the U-Net architecture used in the study. It is supplementary documentation, not the dataset or executable code; the page’s extracted content does not expose the architecture’s exact details.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The combined learning approach’s implementation is available from the GitHub repository, and the study-area B inventory is provided by its DOI link. The required AW3D30-derived topographic inputs are not directly provided; only their source and a likely reconstruction route are established, so the available method artifact does not cover all required data."
+}

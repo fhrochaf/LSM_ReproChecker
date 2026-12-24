@@ -1,0 +1,141 @@
+{
+  "datasets": [
+    {
+      "name": "Dataset-1",
+      "description": "The five-band RapidEye input (blue, green, red, red-edge, and near-infrared), acquired on 04 November 2016 at 5 m spatial resolution. The authors prepared patches at different sizes for the model configurations.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye satellite imagery acquired on 04 November 2016"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access route is provided for the imagery or the prepared patches. The paper’s Datasets section identifies Planet Labs Inc. RapidEye imagery, acquired 04 November 2016, with five named bands and 5 m resolution; the study area is in Rasuwa district and is depicted in Fig. 1. This gives useful temporal and product precision, but no exact scene/extent record or patch data is linked. The paper says patches were generated around the sampling points at several sizes, but does not provide the point locations or a reproducible selection list for those patches. Thus the source imagery may be identifiable by date and area, but the prepared input patches as used cannot be reconstructed from the information given.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed or checked. Researched route: no dataset access route is provided; the imagery and prepared patches have no identified product page or download route."
+    },
+    {
+      "name": "174 sampling points",
+      "description": "The authors manually selected 117 points along landslide centerlines in the training zones and 57 points outside landslide polygons for the non-landslide class. These samples were used to train the models and as centroids for generating training patches of different sizes.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "landslide polygons visually interpreted from RapidEye imagery acquired on 04 November 2016 and field observations"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access route provides the points. In the Datasets section, the paper says 117 points were manually selected along landslide centerlines in the training zones and 57 outside landslide polygons, and Fig. 1c shows their general distribution. This describes the sample counts and broad selection rule, but not the point coordinates or the specific choices among eligible locations. Since these are manually selected samples and are also the centroids for training patches, their exact selection and membership cannot be rebuilt from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed or checked. Researched route: no dataset access route is provided for the points."
+    },
+    {
+      "name": "184 landslide polygons in the test zone",
+      "description": "The manually interpreted landslide polygons in the test zone, used as reference for evaluating the predicted maps. The paper reports 239 polygons overall: 55 in training zones and 184 in the test zone; the inventory was compiled using field observations and visual interpretation of the RapidEye image.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye satellite imagery acquired on 04 November 2016",
+        "field observations"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access route provides the polygons. The Datasets section says the 239-polygon inventory was compiled through field observations and visual interpretation of the 04 November 2016 RapidEye image, with 184 polygons in the test zone and 55 in training zones; Fig. 1 shows the zones, and later figures show evaluation examples. The imagery date and broad location are specified, but the exact polygon boundaries are not supplied. Because these labels were manually interpreted and informed by field observations, they cannot be reconstructed mechanically from the description or figures.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed or checked. Researched route: no dataset access route is provided for the test-zone polygons."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The authors implement and train a fully convolutional encoder–decoder U-Net for pixelwise landslide segmentation, using either Dataset-1’s five RapidEye bands or Dataset-2’s five bands plus elevation and slope. They evaluate different patch sizes; per-pixel probabilities are thresholded at 0.5 to assign landslide or non-landslide. The paper reports U-Net results across these configurations as variants of the same method.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The U-Net section and Fig. 3 describe an encoder–decoder with two 3×3 convolutions per encoder block, 2×2 max pooling, ReLU activation, decoder up-convolutions and skip concatenations, and a sigmoid output thresholded at 0.5. The paper also reports tuning filter counts, learning rates and batch sizes, and says the learning rate is reduced after validation loss plateaus and models are saved when validation loss decreases. However, it does not specify the loss function, optimizer, chosen batch size, complete selected architecture/configuration, training duration or stopping rule, or how the validation data were formed. The manually selected training points and resulting masks/patches are also not available or fully reproducible. These omissions prevent rebuilding the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links provide U-Net code, weights, or configuration; the method link is null and the link checks are empty. No published implementation route is identified, and the workflow assessment rates reconstruction as UNLIKELY."
+    },
+    {
+      "name": "Support vector machine (SVM) model",
+      "description": "The SVM is trained on samples from either Dataset-1 or Dataset-2. The authors evaluate kernel functions and report the best results with a polynomial kernel and scalable gamma parameter. The SVM classifier makes the landslide/non-landslide decision; the tested datasets and patch sizes are configurations of the method.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Scikit-Learn",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation or configuration. The SVM section says kernel functions were compared and the best result used a polynomial kernel with a scalable gamma parameter. But it does not give the full classifier settings, including values such as the polynomial degree and regularization parameter, or sufficiently specify the feature representation and sample-to-training protocol. The paper says the same manually selected samples and different patch sizes were used, but does not give their exact locations or a reproducible split. The named Scikit-Learn implementation alone does not fill in these missing choices.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links provide the authors’ SVM implementation or configuration; the method link is null and the link checks are empty. Scikit-Learn is named as the base tool, but no study-specific configuration or other route to the authors’ artifact is identified."
+    },
+    {
+      "name": "K-nearest neighbors algorithm (KNN) model",
+      "description": "The KNN classifier is trained on samples from either Dataset-1 or Dataset-2, using Euclidean distance. The authors test K values from 1 to 10 and report the best results using nine neighbors. The classifier makes the landslide/non-landslide decision; the tested datasets and patch sizes are configurations of the method.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Scikit-Learn",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation or configuration. The KNN section specifies Euclidean distance and testing neighbor counts from 1 to 10, with nine neighbors reported as best. It does not fully specify the input feature representation and other classifier settings, nor how the data were converted into training examples and split for validation. The paper’s 174 manually selected points are described by counts and broad selection rules, but their exact locations and resulting training data are not given. Scikit-Learn is named as the software, but no authors’ configuration is linked.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links provide the authors’ KNN implementation or configuration; the method link is null and the link checks are empty. Scikit-Learn is named as the base tool, but no study-specific configuration or other route to the authors’ artifact is identified."
+    },
+    {
+      "name": "Random forests (RF) model",
+      "description": "The RF classifier is trained on samples from either Dataset-1 or Dataset-2. It combines decision trees trained on random subsets of the training data and predicts by majority voting; the best reported setting uses 200 trees and depth 8. The tested datasets and patch sizes are configurations of the method.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Scikit-Learn",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation or configuration. The RF section describes an ensemble of decision trees with majority voting, and the Results section reports 200 trees and depth 8 for the best setting. However, the paper does not fully specify the feature representation, the remaining classifier settings, or the training/validation protocol. The manually selected samples and their exact locations are not supplied, so the training data and partition cannot be rebuilt as used. The mention of Scikit-Learn does not provide the missing study-specific configuration.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links provide the authors’ RF implementation or configuration; the method link is null and the link checks are empty. Scikit-Learn is named as the base tool, but no study-specific configuration or other route to the authors’ artifact is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets—Dataset-1, 174 sampling points, and 184 landslide polygons in the test zone—are not provided and are assessed UNLIKELY to be reconstructed. No checked links provide artifacts for U-Net, Support vector machine (SVM) model, K-nearest neighbors algorithm (KNN) model, or Random forests (RF) model, and their workflow assessments are UNLIKELY."
+}

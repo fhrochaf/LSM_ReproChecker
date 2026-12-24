@@ -1,0 +1,148 @@
+{
+  "datasets": [
+    {
+      "name": "Gaofen-3 image",
+      "description": "A full-polarimetric Gaofen-3 image acquired on 2019.2.18 in full-polarimetric stripsI mode, on a descending orbit, at 8 m resolution. It contains HH, VV, HV, and VH channels. The method Lee-filters the image and uses its amplitude and polarimetric information; the algorithm specifies HH, VV, and VH bands as the input stack.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This full-polarimetric C-band SAR image was acquired by China’s Gaofen-3 satellite and is distributed through China’s National Satellite Ocean Application Service (NSOAS) data platform.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "NSOAS provides GF-3 data for scientific research through its shared platform to authorized account holders; its distribution policy sets usage conditions. Search results did not establish that the particular February 18, 2019 scene is available without an account.",
+        "source_url": "http://www.nsoas.org.cn/eng/column/153.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link gives the scene itself; the NSOAS page (http://www.nsoas.org.cn/eng/column/153.html) describes a route for authorized account holders, not a download of this specific scene. The paper pins the acquisition down well: 2019-02-18, full-polarimetric stripsI mode, descending orbit, 8 m resolution, and HH, VV, HV, and VH channels (Table 1 and the datasets text). This identifies the scene to seek from NSOAS, though the source notes that availability of this particular scene was not established without an account. This is the identifiable-product-and-route case.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked publication link provides this scene. Researched route: the NSOAS page, http://www.nsoas.org.cn/eng/column/153.html, describes a data platform for authorized account holders, but is not a scene-specific record or download route; availability of this particular scene is unconfirmed."
+    },
+    {
+      "name": "1 m Digital Elevation Model (DEM)",
+      "description": "A high-precision 1 m DEM incorporated to remove areas affected by geometric distortion in the PolSAR image. The paper does not identify its provider or describe further preparation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "There is no checked link or dataset-access route for this DEM, and the paper only calls it a high-precision 1 m DEM used to remove geometric-distortion areas. It gives no provider, product/version, acquisition or coverage details, nor enough information to identify the particular DEM for the study area. The paper therefore does not pin down the source data as used; the DEM cannot be reliably retrieved or rebuilt from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the DEM. Researched route: none is identified; the description gives no provider, product/version, acquisition, or coverage details to identify the DEM used."
+    },
+    {
+      "name": "227 samples",
+      "description": "The SVM sample data are described as an Excel file containing pixel-point polarimetric information: 114 landslide samples and 113 impervious-surface samples. The algorithm says 227 samples are used for training; the paper does not give further preparation details.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Gaofen-3 image"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Gaofen-3 image: This full-polarimetric C-band SAR image was acquired by China’s Gaofen-3 satellite and is distributed through China’s National Satellite Ocean Application Service (NSOAS) data platform.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Gaofen-3 image: NSOAS provides GF-3 data for scientific research through its shared platform to authorized account holders; its distribution policy sets usage conditions. Search results did not establish that the particular February 18, 2019 scene is available without an account.",
+        "source_url": "http://www.nsoas.org.cn/eng/column/153.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides the sample Excel file. Section 3.3 says the samples are pixel points with polarimetric information and gives the counts (114 landslide, 113 impervious-surface); Algorithm 1 says 227 samples are used for training. The paper does not identify the pixel locations, how points were selected or labelled, or any partitioning into training and test samples. The Gaofen-3 image and NSOAS portal are only the source imagery route, not the prepared samples. Since these are author-prepared labelled samples without a reproducible selection procedure or release, they cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the sample Excel file. Researched route: the NSOAS page, http://www.nsoas.org.cn/eng/column/153.html, is a route to the source Gaofen-3 data platform, not to the prepared samples; their locations and selection or labeling procedure are not specified."
+    },
+    {
+      "name": "coseismic landslide reference data from UAV images",
+      "description": "The reference data used to assess the PolSAR identification results with a confusion matrix and accuracy metrics. The paper does not specify the reference data’s format or provide a separate release. The comparison excludes areas affected by SAR geometric distortion.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the reference data, and there is no separate access route. The paper identifies post-earthquake UAV imagery as acquired on 2017-08-12, at 1 m resolution and covering 52.9 km², and names the UAV model Hua’ao X-UAV (Table 2). But it does not give a provider or a source for those images, an exact downloadable image record or extent, or the reference-data format and delineation procedure. The paper says the results were compared with UAV-derived ground truth, but the hand-prepared reference data are not available to reconstruct from the description. The paper’s ‘Data will be made available on request’ statement does not itself provide access.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the reference data, and the paper's statement that data will be made available on request does not provide access. Researched route: none is identified; the paper does not provide a source or exact image record for the UAV imagery or a reproducible reference-data format and delineation procedure."
+    },
+    {
+      "name": "Google Earth image",
+      "description": "An image accessed in September 2019 and compared with UAV images accessed in August 2017 to support the assumption that the landslide distribution had not changed significantly by the time of the Gaofen-3 acquisition. It is supporting data, not an input to the mapping method.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This image is Google Earth imagery served by Google through its Earth viewer.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides imagery for viewing through its Earth products; Google’s terms permit viewing while prohibiting mass downloading or bulk copying. The paper describes an image viewed in Google Earth, not a downloadable imagery scene.",
+        "source_url": "https://www.google.com/help/terms_maps-earth"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the image; the Google Earth terms page (https://www.google.com/help/terms_maps-earth) explains viewing terms, not access to this particular image as a data artifact. The paper says it was accessed in September 2019 and compares it with UAV images accessed in August 2017, but does not identify the Google Earth imagery acquisition date or a specific image record. Since imagery dates can vary for the same location, the place and viewing month do not pin down the image used. This is the unspecified-image-date case.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the particular image. Researched route: https://www.google.com/help/terms_maps-earth describes viewing terms, not a record or download of the imagery used; the image acquisition date is unspecified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "automated method for identifying coseismic landslides using a single-temporal full PolSAR image",
+      "description": "The method Lee-filters a single-temporal full-polarimetric Gaofen-3 image, applies amplitude thresholds to mask water and a Pauli odd-scattering threshold to mask vegetation, and uses a 1 m DEM to remove areas affected by geometric distortion. An SVM then separates landslide from impervious-surface pixels using amplitude and polarimetric-decomposition information; the reported settings are an RBF kernel, C = 100, and gamma = 0.1. K-means clustering, morphological processing, and Canny edge detection are used to produce the final landslide boundaries. The threshold masks and learned SVM classification make this a hybrid workflow; the SVM makes the final landslide-versus-impervious-surface decision.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives an overall order of operations in Algorithm 1 and Figure 3: 5×5 Lee filtering; amplitude masks (HH ≤ 1, VV ≤ 1, VH ≤ 0.5); Pauli odd-scattering vegetation mask (≤ 1.3); DEM-based geometric-distortion removal; SVM classification; then K-means, erosion/dilation, and Canny edge detection. It also gives an RBF SVM with C = 100 and gamma = 0.1 and describes the amplitude and polarimetric inputs. However, the 227 training samples’ selection and any training/test split are unspecified; the DEM-based removal procedure is not defined; and the K-means, morphological, and Canny settings are absent. The paper names Kapur thresholding but does not provide the full processing details needed to reproduce all threshold-mask steps. These missing sample, preprocessing, and post-processing details prevent an equivalent rebuild. This is the missing workflow values and protocol case.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides the authors' code, weights, or configuration; the landing page is NOT_ACCESSIBLE and the link checks contain no links. No published implementation route is identified, and the workflow assessment says missing sample, preprocessing, and post-processing details prevent an equivalent rebuild."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The method artifact and the required 1 m Digital Elevation Model (DEM), 227 samples, and coseismic landslide reference data from UAV images are not available and are assessed UNLIKELY. The Gaofen-3 image is assessed LIKELY to be obtained, so some required data are likely, while no method artifact is available."
+}

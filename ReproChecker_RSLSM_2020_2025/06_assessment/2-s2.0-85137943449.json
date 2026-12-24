@@ -1,0 +1,153 @@
+{
+  "datasets": [
+    {
+      "name": "RRIM",
+      "description": "Two-channel RRIM input used to train and evaluate LAU-Net. The authors generated it from the DEM by deriving positive and negative openness, calculating a valley-ridge index, and combining that with slope. The LiDAR point cloud used to generate the DEM has a stated density of 30 points/m² and covers the area from Wuhuahai to Rizegou. The paper states that raw and processed data cannot be shared at this time because they also form part of an ongoing study.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; airborne LiDAR data provided by Sichuan Bureau of Surveying and Mapping (SBSM)",
+      "derived_from": [
+        "DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the RRIM artifact. The Copernicus DEM registry link (https://registry.opendata.aws/copernicus-dem) offers GLO-30 source elevation data, not the two-channel RRIM made from the study’s LiDAR data. The paper identifies the LiDAR point-cloud density (30 points/m²) and area (Wuhuahai to Rizegou), and describes deriving positive and negative openness, calculating a valley-ridge index, and combining it with slope. But it does not give the LiDAR acquisition date or all processing settings needed to recover the exact product. The Data Availability Statement says the raw and processed data cannot be shared because they form part of an ongoing study. The open GLO-30 route does not supply the LiDAR data used, so the study’s RRIM cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for RRIM. Researched route: the Copernicus GLO-30 registry (https://registry.opendata.aws/copernicus-dem) offers source elevation data, not the study’s LiDAR-derived RRIM."
+    },
+    {
+      "name": "UAV optical images",
+      "description": "Three-channel optical imagery of the same area as the LiDAR data, at 0.2 m × 0.2 m resolution, provided by SBSM. The authors use it as an alternative model input in the comparison of data types; it is also shown for visual context. The paper states that raw and processed data cannot be shared at this time because they also form part of an ongoing study.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Sichuan Bureau of Surveying and Mapping (SBSM)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "These are three-channel, 0.2-m-resolution UAV images of the study area supplied by the Sichuan Bureau of Surveying and Mapping (SBSM).",
+        "access": "RESTRICTED",
+        "access_notes": "The paper identifies SBSM as the provider and says the raw and processed data cannot be shared at this time because they are part of an ongoing study; no public download catalogue or generally available access route was found.",
+        "source_url": "https://ris.utwente.nl/ws/files/285670789/Fang_2022_A_novel_historical_landslide_detect.pdf"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the images. The paper identifies Sichuan Bureau of Surveying and Mapping (SBSM) as the provider, gives three channels, 0.2 m × 0.2 m resolution and the study area, but does not specify the UAV acquisition date, flight or individual image records. The dataset access notes report restricted access and no public download route; the paper’s Data Availability Statement says the raw and processed data cannot be shared at this time. The provider, area and resolution do not identify a retrievable set of the same images.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the images. Researched route: the dataset access reports restricted access and no public download route for the SBSM imagery."
+    },
+    {
+      "name": "DEM",
+      "description": "The authors generated a 1 m resolution DEM from airborne LiDAR point-cloud data using ArcGIS Pro, natural-neighbor interpolation, and a sampling value of 1. The two-channel raw LiDAR DEM is tested as an alternative model input in the data-type comparison; the DEM is also used to derive RRIM and hillshade. The paper states that raw and processed data cannot be shared at this time because they also form part of an ongoing study.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; airborne LiDAR data provided by Sichuan Bureau of Surveying and Mapping (SBSM)",
+      "derived_from": [
+        "airborne LiDAR data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the authors’ 1 m DEM or the airborne LiDAR point cloud used to create it. The paper specifies the provider (SBSM), point density (30 points/m²), coverage (Wuhuahai to Rizegou), and processing in ArcGIS Pro using natural-neighbor interpolation and a sampling value of 1. However, it does not identify the acquisition period or exact source records, and the Data Availability Statement says the raw and processed data cannot be shared. No access route for the LiDAR source is given. The Copernicus GLO-30 registry link is not a source for this 1 m LiDAR DEM. The stated processing therefore does not let a reader obtain or recreate the DEM as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the DEM. Researched route: none is identified for the study’s LiDAR source or 1 m DEM; the Copernicus GLO-30 registry is not that source."
+    },
+    {
+      "name": "hillshade",
+      "description": "One-channel hillshade derived from the LiDAR DEM and tested as an alternative LAU-Net input in the data-type comparison. The paper states that raw and processed data cannot be shared at this time because they also form part of an ongoing study.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the one-channel hillshade. The Copernicus DEM registry link (https://registry.opendata.aws/copernicus-dem) is a route to GLO-30, not to the hillshade derived from the study’s 1 m LiDAR DEM. The paper identifies the hillshade as derived from that DEM and used as an alternative input, but the underlying DEM and processed data cannot be shared according to the Data Availability Statement. The study’s hillshade therefore cannot be obtained as used from the source found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the hillshade. Researched route: the Copernicus GLO-30 registry (https://registry.opendata.aws/copernicus-dem) provides a different DEM, not the hillshade derived from the study’s LiDAR DEM."
+    },
+    {
+      "name": "historical landslides",
+      "description": "The authors visually interpreted 1,949 historical landslides from LiDAR terrain imagery using RRIM, covering 20.24 km². They used 1,364 landslide samples for training, augmenting the training data by rotation and mirroring, and 585 samples for validation. Image data were cut into 512 × 512 patches around the geometric center. These author-prepared labels are the reference data for fitting and validation. The paper states that raw and processed data cannot be shared at this time because they also form part of an ongoing study.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RRIM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the manually interpreted labels or sample files. The paper says the authors visually interpreted 1,949 historical landslides from RRIM over 20.24 km²; 1,364 samples were used for training and 585 for validation. It also gives the augmentation types (rotation and mirroring) and says 512 × 512 image patches were cut around each landslide’s geometric center. Those details describe counts and preparation, but do not provide the hand-drawn boundaries or exact sample records. The Data Availability Statement says the raw and processed data cannot be shared. Since the labels are manually interpreted and the RRIM source is unavailable, they cannot be rebuilt from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the interpreted labels or sample files. Researched route: none is identified; the paper’s counts and preparation description do not provide the hand-drawn boundaries or sample records."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Lightweight Attention U-Net (LAU-Net)",
+      "description": "The authors generate a Red Relief Image Map (RRIM) from LiDAR-derived terrain data and train a pixel-level segmentation network on 512 × 512 image patches. LAU-Net combines a lightweight U-Net encoder–decoder with attention gates on its skip connections; it uses convolutional layers with batch normalization and ReLU, and Tversky loss optimized with Adam to classify landslide and non-landslide pixels. The authors evaluate LAU-Net using RRIM and compare it with other segmentation networks and with alternative input types.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration; the checked methods and landing-page link list is empty. The paper gives the main workflow (derive DEM and RRIM, manually label landslides, then classify 512 × 512 patches), describes a U-Net encoder–bottleneck–decoder with attention gates on skip connections, and specifies 3 × 3 convolutions, ReLU, batch normalization, pooling/upsampling, Tversky loss and Adam. It also reports TensorFlow, learning rate 1 × 10⁻⁵ with a 0.7 decay factor, batch size 16 and up to 150 epochs. The training/validation counts, rotation/mirroring augmentation and accuracy, F1 and MIOU evaluation metrics are stated. The paper also describes converting predictions to polygons and filtering out units smaller than 500 m². However, it does not give the Tversky loss parameters α and β, and the complete layer/channel configuration and specific settings of the lightweight architecture are not sufficiently pinned down in the text to rebuild an equivalent network. RRIM generation settings are also incomplete. These missing method-specific details make reproduction unlikely despite the workflow and several training values being reported.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked methods and landing-page link list is empty, so no accessible paper link provides LAU-Net code, weights, or configuration; the accessible landing page itself lists no links. No published implementation route is identified, and the method is NEW_CODE."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "No method artifact or required dataset artifact is available, and the supplied assessments rate LAU-Net and all required main-experiment data as unlikely to reproduce or obtain. This includes RRIM, UAV optical images, DEM, hillshade, and historical landslides; none is excluded as the source of an available or likely derived dataset."
+}

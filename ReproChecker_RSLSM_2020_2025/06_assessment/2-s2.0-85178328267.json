@@ -1,0 +1,119 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset (augmented images)",
+      "description": "Input imagery for the main experiment, prepared from the publicly available Bijie landslide imagery. The paper says the source dataset has 770 landslide samples from TripleSat imagery acquired between May and August 2018, at 0.8 m ground resolution. The authors apply eight image-augmentation techniques to expand it to 6,930 images. They reserve 10% for testing and divide the remaining 90% into training and validation sets at an 8:2 ratio. The printed link is for the public source dataset; no separate retrieval link for the augmented images is given.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "link_assessment": [
+        {
+          "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "note": null,
+          "name": "Bijie landslide dataset download page",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected. The findings associate it with the Bijie landslide dataset (augmented images) and LabelImg annotations, but the failed check does not establish what the page contains.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies the source as the publicly available Bijie landslide dataset from Wuhan University: 770 TripleSat image samples acquired May–August 2018 at 0.8 m resolution. The GPCV dataset page at https://gpcv.whu.edu.cn/data/Bijie_pages.html is described as an open source for the images and related data. The paper names eight augmentation approaches and says the 770 images were expanded to 6,930, then gives the test/training/validation proportions. However, the printed download link returned 404, and no accessible link gives the authors’ augmented images. The paper does not specify augmentation parameters or enough detail to recreate the particular augmented images from the source. Thus, the source records are identifiable, but the derived dataset as used is not sufficiently pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the printed download page, http://study.rsgis.whu.edu.cn/pages/download/, was BROKEN and NOT_ACCESSIBLE, so it provides no verified artifact. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html provides the source Bijie dataset, not the authors’ augmented images; the supplied assessment says the specific augmented data is not sufficiently pinned down for reconstruction."
+    },
+    {
+      "name": "LabelImg annotations",
+      "description": "The authors annotate landslides in the imagery using LabelImg, marking their boundary shapes to create the reference data for the detector. These labels are used for fitting, validation, and testing with the corresponding image splits. The paper provides no separate retrieval link for the annotations; the printed link is for the public source dataset.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "link_assessment": [
+        {
+          "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "note": null,
+          "name": "Bijie landslide dataset download page",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected. The findings associate it with the Bijie landslide dataset (augmented images) and LabelImg annotations, but the failed check does not establish what the page contains.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The GPCV page at https://gpcv.whu.edu.cn/data/Bijie_pages.html provides a route to the source dataset, described as including landslide boundary data, but no accessible checked link supplies the authors’ LabelImg annotations. The paper says the authors annotated the imagery according to the landslide boundary shapes to create the experimental dataset; it does not provide those labels or enough detail to reproduce the hand-drawn annotations exactly. The split proportions are stated, but that does not recover the missing annotations. The cited download page returned 404 and does not provide an alternative artifact.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the printed download page, http://study.rsgis.whu.edu.cn/pages/download/, was BROKEN and NOT_ACCESSIBLE, and no checked link provides the annotations. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html provides the source Bijie dataset, not the authors’ LabelImg annotations; the supplied assessment says those hand-drawn labels cannot be reproduced exactly from the available detail."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Improved Faster R-CNN Algorithm",
+      "description": "The authors augment the landslide imagery offline, then use Faster R-CNN with DarkNet53 replacing VGG16 or ResNet50 as the feature-extraction backbone. They add a batch-normalization layer and a Leaky ReLU layer between DarkNet53 and the RPN. The RPN proposes regions, and the ROI and detection stages classify and localize landslides with bounding boxes.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "PyTorch 1.10.0",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the paper’s description decides the assessment. It identifies Faster R-CNN, replaces its backbone with DarkNet53, and adds batch normalization and Leaky ReLU between the backbone and RPN; it also describes the DarkNet53 residual-block pattern. It gives PyTorch 1.10.0, a learning rate of 0.0001, 120 epochs, freezing for 50 epochs with batch size 8, and thawing for 70 epochs with batch size 4. But it does not specify the loss, optimizer, key Faster R-CNN/RPN and integration configuration, input size, augmentation parameters, or the exact training setup and split assignment. These omissions leave the modified workflow insufficiently specified to rebuild an equivalent method that behaves as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link is supplied for the method, and the link checks contain no accessible link providing its code, weights, or configuration; the landing page is NOT_ACCESSIBLE and lists no links. No researched published implementation is identified, and the supplied workflow assessment finds the described implementation insufficiently specified to rebuild equivalently."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required main-experiment datasets, Bijie landslide dataset (augmented images) and LabelImg annotations, are not clearly obtainable and are assessed UNLIKELY to be reconstructed. The Improved Faster R-CNN Algorithm is also not clearly obtainable, with its reconstruction assessed UNLIKELY; no required data or method artifact is available."
+}

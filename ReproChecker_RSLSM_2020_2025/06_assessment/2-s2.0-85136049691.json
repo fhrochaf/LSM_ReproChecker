@@ -1,0 +1,520 @@
+{
+  "datasets": [
+    {
+      "name": "PlanetScope explanatory variables",
+      "description": "The model input variables derived from bitemporal, analysis-ready PlanetScope surface-reflectance imagery: pre-event image acquired 27 February 2019 and post-event image acquired 20 April 2019. The four imagery-derived predictors are pre/post-event NDVI difference, change-vector magnitude, change-vector angle, and post-event PC2. Post-event PlanetScope imagery was also used with Google Earth to delineate reference polygons.",
+      "roles": [
+        "INPUT",
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; imagery obtained from Planet Explorer",
+      "derived_from": [
+        "PlanetScope"
+      ],
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.5544698",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/5544698",
+          "note": null,
+          "name": "Landslide mapping using satellite imagery and machine learning algorithms",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "PlanetScope explanatory variables",
+            "sample points",
+            "ANN",
+            "RF",
+            "SVM"
+          ],
+          "specifies": [
+            "PlanetScope explanatory variables",
+            "sample points",
+            "ANN",
+            "RF",
+            "SVM"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/5544698/files/Code.R?download=1",
+            "https://zenodo.org/records/5544698/files/Pre_PS.tif?download=1",
+            "https://zenodo.org/records/5544698/files/Post_PS.tif?download=1",
+            "https://zenodo.org/records/5544698/files/DEM_30.tif?download=1",
+            "https://zenodo.org/records/5544698/files/training_data.shp?download=1",
+            "https://zenodo.org/records/5544698/files/training_data.dbf?download=1",
+            "https://zenodo.org/records/5544698/files/training_data.shx?download=1",
+            "https://zenodo.org/records/5544698/files/Validation_final.shp?download=1",
+            "https://zenodo.org/records/5544698/files/Validation_final.dbf?download=1",
+            "https://zenodo.org/records/5544698/files/Validation_final.shx?download=1"
+          ],
+          "evidence": "The open Zenodo record is authored by Das and Wegmann and identifies the related publication DOI. Its file list includes Code.R, PlanetScope pre/post imagery, a DEM, and training and validation shapefiles; the script derives predictors from those inputs and implements ANN, RF, and SVM, specifying their processing and model settings. The listed code and data document the PlanetScope variant; the record does not show RapidEye or Sentinel-2 inputs or Google Earth imagery.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/5544698/files/Pre_PS.tif?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/5544698/files/Pre_PS.tif?download=1",
+          "note": null,
+          "name": "Pre_PS.tif",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "PlanetScope explanatory variables"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The link resolves to a 390,909,194-byte TIFF file. Its Zenodo record, “Landslide mapping using satellite imagery and machine learning algorithms,” lists Pre_PS.tif among the data files, names Das and Wegmann as creators, and links the record to the publication; the file is the pre-event PlanetScope imagery input, not code or a trained model.",
+          "found_on": "https://doi.org/10.5281/zenodo.5544698"
+        },
+        {
+          "url": "https://zenodo.org/records/5544698/files/Post_PS.tif?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/5544698/files/Post_PS.tif?download=1",
+          "note": null,
+          "name": "Post_PS.tif",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "PlanetScope explanatory variables"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The link resolves to a 390,909,197-byte TIFF. Its Zenodo record is authored by Das and Wegmann, describes the Cyclone Idai landslide study, and is related to the cited publication; the file listing identifies this raster as Post_PS.tif. It provides the post-event PlanetScope imagery, but the direct file link does not provide the paper's code or sample points.",
+          "found_on": "https://doi.org/10.5281/zenodo.5544698"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.5544698 provides the PlanetScope data and code artifact: its file list includes Pre_PS.tif, Post_PS.tif and Code.R, which derives predictors from the imagery and DEM. Table 1 pins down the PlanetScope acquisition dates (27 February and 20 April 2019), and the paper describes the four imagery-derived predictors. Because the checked record provides the artifact, no further obtainability judgment is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://doi.org/10.5281/zenodo.5544698 and its Pre_PS.tif and Post_PS.tif files provide the PlanetScope inputs; Code.R derives the explanatory variables. Researched route: Planet’s Education and Research Program is an open-registration route to source PlanetScope imagery, but the study inputs are already supplied directly through Zenodo."
+    },
+    {
+      "name": "sample points",
+      "description": "The authors mapped 138 landslide, 124 flooded, and 143 unaffected-area polygons using Google Earth and post-event PlanetScope imagery, converted the polygons into random points, and extracted predictor values. The points were split 80:20 for model training and validation. The paper reports 68,018 sample points in total; it does not describe a separate test split.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.5544698",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/5544698",
+          "note": null,
+          "name": "Landslide mapping using satellite imagery and machine learning algorithms",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "PlanetScope explanatory variables",
+            "sample points",
+            "ANN",
+            "RF",
+            "SVM"
+          ],
+          "specifies": [
+            "PlanetScope explanatory variables",
+            "sample points",
+            "ANN",
+            "RF",
+            "SVM"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/5544698/files/Code.R?download=1",
+            "https://zenodo.org/records/5544698/files/Pre_PS.tif?download=1",
+            "https://zenodo.org/records/5544698/files/Post_PS.tif?download=1",
+            "https://zenodo.org/records/5544698/files/DEM_30.tif?download=1",
+            "https://zenodo.org/records/5544698/files/training_data.shp?download=1",
+            "https://zenodo.org/records/5544698/files/training_data.dbf?download=1",
+            "https://zenodo.org/records/5544698/files/training_data.shx?download=1",
+            "https://zenodo.org/records/5544698/files/Validation_final.shp?download=1",
+            "https://zenodo.org/records/5544698/files/Validation_final.dbf?download=1",
+            "https://zenodo.org/records/5544698/files/Validation_final.shx?download=1"
+          ],
+          "evidence": "The open Zenodo record is authored by Das and Wegmann and identifies the related publication DOI. Its file list includes Code.R, PlanetScope pre/post imagery, a DEM, and training and validation shapefiles; the script derives predictors from those inputs and implements ANN, RF, and SVM, specifying their processing and model settings. The listed code and data document the PlanetScope variant; the record does not show RapidEye or Sentinel-2 inputs or Google Earth imagery.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/5544698/files/training_data.shp?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/5544698/files/training_data.shp?download=1",
+          "note": null,
+          "name": "training_data.shp",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "sample points"
+          ],
+          "specifies": [
+            "sample points"
+          ],
+          "found_links": [],
+          "evidence": "The link resolves to a downloadable shapefile; the Zenodo record identifies Das and Wegmann as its creators and is linked to the publication. The record lists it as training_data.shp, and its metadata describes a merged landslide, flood, and unaffected-area feature class, consistent with the paper’s training sample data. The binary file itself was not text-readable, and the page does not print further data or code links.",
+          "found_on": "https://doi.org/10.5281/zenodo.5544698"
+        },
+        {
+          "url": "https://zenodo.org/records/5544698/files/training_data.dbf?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/5544698/files/training_data.dbf?download=1",
+          "note": null,
+          "name": "training_data.dbf",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "sample points"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The file resolves as a 17.3 MB downloadable DBF file. Its Zenodo record is an open dataset created by Das and Wegmann, related to the cited paper, and lists this file alongside the training_data shapefile components; it provides the study’s training data, but the record does not expose the DBF’s internal records or splits.",
+          "found_on": "https://doi.org/10.5281/zenodo.5544698"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.5544698 includes training_data.shp and its DBF component, which the checked link assessment identifies as the study’s training data; it also lists validation shapefile components. These files provide the sample-point artifact. The paper’s Model training section describes the preparation as mapping 138 landslide, 124 flooded and 143 unaffected-area polygons, converting them to random points, and using an 80:20 training/validation split, with 68,018 points in total. Since the checked record provides the artifact, no further obtainability judgment is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://doi.org/10.5281/zenodo.5544698 and its training_data.shp and training_data.dbf files provide the study’s sample-point data. Researched route: none is specified; the direct Zenodo artifact supplies the data."
+    },
+    {
+      "name": "Google Earth imagery",
+      "description": "Used by the authors, together with post-event PlanetScope imagery, to visually map the reference polygons. The paper does not state the imagery dates. This imagery is a source for label preparation, not a model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Google Earth historical-imagery source provides a way to view imagery, not a verified download of the underlying image files; its access notes say imagery dates and availability vary by location. The Model training section says Google Earth imagery was used with post-event PlanetScope to delineate reference polygons, but gives no Google Earth acquisition dates or specific imagery records. The accessible PlanetScope files do not identify which Google Earth imagery was used, and the manually delineated labels cannot be reconstructed from the paper’s description. The imagery used therefore cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked publication link provides the Google Earth imagery. Researched route: the historical-imagery page https://developers.google.com/maps/documentation/earth/historical-imagery offers viewing, not a verified download of the underlying imagery; the imagery used cannot be pinned down."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ANN",
+      "description": "The feed-forward artificial neural network classifies pixels into landslide, flooding, and unaffected classes using nine predictors: four derived from bitemporal PlanetScope imagery (NDVI difference, change-vector magnitude and angle, and post-event PC2) and five terrain predictors derived from the 30-m ASTER GDEM. This is the PlanetScope 3-m variant.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://doi.org/10.5281/zenodo.5544698",
+      "workflow_assessment": {
+        "reasoning": "For the Sentinel-2 10-m variant, the checked Zenodo record and Code.R provide the PlanetScope implementation only; the link assessment explicitly notes that Sentinel-2 inputs are not shown. The paper gives the Sentinel-2 acquisition dates in Table 1, the predictor types, and ANN size and decay in Table 4. It also describes the sample preparation and 80:20 training/validation split in Model training. However, the paper defers descriptions of the algorithms and tuning to Supplementary Information, and the checked Springer page did not expose the supplementary file. Thus key ANN architecture and training details needed to rebuild this variant are not available from the paper and checked sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Code.R link https://zenodo.org/records/5544698/files/Code.R?download=1 and Zenodo record provide the PlanetScope implementation only, not this Sentinel-2 variant. The accessible Springer supplementary-information link https://doi.org/10.1007/s10346-022-01912-9 did not expose a file, and no Sentinel-2 implementation route is given."
+    },
+    {
+      "name": "RF",
+      "description": "The random forest classifies pixels into landslide, flooding, and unaffected classes using nine predictors: four derived from bitemporal PlanetScope imagery and five terrain predictors derived from the 30-m ASTER GDEM. This is the PlanetScope 3-m variant.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://doi.org/10.5281/zenodo.5544698",
+      "workflow_assessment": {
+        "reasoning": "For the Sentinel-2 10-m variant, the checked Zenodo record and Code.R provide the PlanetScope implementation only; the link assessment explicitly notes that Sentinel-2 inputs are not shown. The paper gives the Sentinel-2 acquisition dates in Table 1, predictor types and RF mtry in Table 4, and describes the sample preparation and 80:20 training/validation split in Model training. But it defers algorithm details to Supplementary Information, whose contents could not be verified from the checked Springer page. The remaining RF configuration and workflow details needed to rebuild the Sentinel-2 variant are therefore unavailable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Code.R link https://zenodo.org/records/5544698/files/Code.R?download=1 and Zenodo record provide the PlanetScope implementation only, not this Sentinel-2 variant. The accessible Springer supplementary-information link https://doi.org/10.1007/s10346-022-01912-9 did not expose a file, and no Sentinel-2 implementation route is given."
+    },
+    {
+      "name": "SVM",
+      "description": "The support vector machine classifies pixels into landslide, flooding, and unaffected classes using nine predictors: four derived from bitemporal PlanetScope imagery and five terrain predictors derived from the 30-m ASTER GDEM. This is the PlanetScope 3-m variant.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://doi.org/10.5281/zenodo.5544698",
+      "workflow_assessment": {
+        "reasoning": "For the Sentinel-2 10-m variant, the checked Zenodo record and Code.R provide the PlanetScope implementation only; the link assessment explicitly notes that Sentinel-2 inputs are not shown. The paper gives the Sentinel-2 acquisition dates in Table 1, predictor types and SVM sigma and C in Table 4, and describes the sample preparation and 80:20 training/validation split in Model training. But it defers algorithm details to Supplementary Information, whose contents could not be verified from the checked Springer page. Key SVM details needed to rebuild the Sentinel-2 variant are therefore unavailable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Code.R link https://zenodo.org/records/5544698/files/Code.R?download=1 and Zenodo record provide the PlanetScope implementation only, not this Sentinel-2 variant. The accessible Springer supplementary-information link https://doi.org/10.1007/s10346-022-01912-9 did not expose a file, and no Sentinel-2 implementation route is given."
+    },
+    {
+      "name": "ANN",
+      "description": "The feed-forward artificial neural network classifies pixels into landslide, flooding, and unaffected classes using nine predictors: four derived from bitemporal RapidEye imagery and five terrain predictors derived from the 30-m ASTER GDEM. This is the RapidEye 5-m variant.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://doi.org/10.5281/zenodo.5544698",
+      "workflow_assessment": {
+        "reasoning": "For the Sentinel-2 10-m variant, the checked Zenodo record and Code.R provide the PlanetScope implementation only; the link assessment explicitly notes that Sentinel-2 inputs are not shown. The paper gives the Sentinel-2 acquisition dates in Table 1, the predictor types, and ANN size and decay in Table 4. It also describes the sample preparation and 80:20 training/validation split in Model training. However, the paper defers descriptions of the algorithms and tuning to Supplementary Information, and the checked Springer page did not expose the supplementary file. Thus key ANN architecture and training details needed to rebuild this variant are not available from the paper and checked sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Code.R link https://zenodo.org/records/5544698/files/Code.R?download=1 and Zenodo record provide the PlanetScope implementation only, not this Sentinel-2 variant. The accessible Springer supplementary-information link https://doi.org/10.1007/s10346-022-01912-9 did not expose a file, and no Sentinel-2 implementation route is given."
+    },
+    {
+      "name": "RF",
+      "description": "The random forest classifies pixels into landslide, flooding, and unaffected classes using nine predictors: four derived from bitemporal RapidEye imagery and five terrain predictors derived from the 30-m ASTER GDEM. This is the RapidEye 5-m variant.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://doi.org/10.5281/zenodo.5544698",
+      "workflow_assessment": {
+        "reasoning": "For the Sentinel-2 10-m variant, the checked Zenodo record and Code.R provide the PlanetScope implementation only; the link assessment explicitly notes that Sentinel-2 inputs are not shown. The paper gives the Sentinel-2 acquisition dates in Table 1, predictor types and RF mtry in Table 4, and describes the sample preparation and 80:20 training/validation split in Model training. But it defers algorithm details to Supplementary Information, whose contents could not be verified from the checked Springer page. The remaining RF configuration and workflow details needed to rebuild the Sentinel-2 variant are therefore unavailable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Code.R link https://zenodo.org/records/5544698/files/Code.R?download=1 and Zenodo record provide the PlanetScope implementation only, not this Sentinel-2 variant. The accessible Springer supplementary-information link https://doi.org/10.1007/s10346-022-01912-9 did not expose a file, and no Sentinel-2 implementation route is given."
+    },
+    {
+      "name": "SVM",
+      "description": "The support vector machine classifies pixels into landslide, flooding, and unaffected classes using nine predictors: four derived from bitemporal RapidEye imagery and five terrain predictors derived from the 30-m ASTER GDEM. This is the RapidEye 5-m variant.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://doi.org/10.5281/zenodo.5544698",
+      "workflow_assessment": {
+        "reasoning": "For the Sentinel-2 10-m variant, the checked Zenodo record and Code.R provide the PlanetScope implementation only; the link assessment explicitly notes that Sentinel-2 inputs are not shown. The paper gives the Sentinel-2 acquisition dates in Table 1, predictor types and SVM sigma and C in Table 4, and describes the sample preparation and 80:20 training/validation split in Model training. But it defers algorithm details to Supplementary Information, whose contents could not be verified from the checked Springer page. Key SVM details needed to rebuild the Sentinel-2 variant are therefore unavailable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Code.R link https://zenodo.org/records/5544698/files/Code.R?download=1 and Zenodo record provide the PlanetScope implementation only, not this Sentinel-2 variant. The accessible Springer supplementary-information link https://doi.org/10.1007/s10346-022-01912-9 did not expose a file, and no Sentinel-2 implementation route is given."
+    },
+    {
+      "name": "ANN",
+      "description": "The feed-forward artificial neural network classifies pixels into landslide, flooding, and unaffected classes using nine predictors: four derived from bitemporal Sentinel-2 imagery and five terrain predictors derived from the 30-m ASTER GDEM. This is the Sentinel-2 10-m variant.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://doi.org/10.5281/zenodo.5544698",
+      "workflow_assessment": {
+        "reasoning": "For the Sentinel-2 10-m variant, the checked Zenodo record and Code.R provide the PlanetScope implementation only; the link assessment explicitly notes that Sentinel-2 inputs are not shown. The paper gives the Sentinel-2 acquisition dates in Table 1, the predictor types, and ANN size and decay in Table 4. It also describes the sample preparation and 80:20 training/validation split in Model training. However, the paper defers descriptions of the algorithms and tuning to Supplementary Information, and the checked Springer page did not expose the supplementary file. Thus key ANN architecture and training details needed to rebuild this variant are not available from the paper and checked sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Code.R link https://zenodo.org/records/5544698/files/Code.R?download=1 and Zenodo record provide the PlanetScope implementation only, not this Sentinel-2 variant. The accessible Springer supplementary-information link https://doi.org/10.1007/s10346-022-01912-9 did not expose a file, and no Sentinel-2 implementation route is given."
+    },
+    {
+      "name": "RF",
+      "description": "The random forest classifies pixels into landslide, flooding, and unaffected classes using nine predictors: four derived from bitemporal Sentinel-2 imagery and five terrain predictors derived from the 30-m ASTER GDEM. This is the Sentinel-2 10-m variant.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://doi.org/10.5281/zenodo.5544698",
+      "workflow_assessment": {
+        "reasoning": "For the Sentinel-2 10-m variant, the checked Zenodo record and Code.R provide the PlanetScope implementation only; the link assessment explicitly notes that Sentinel-2 inputs are not shown. The paper gives the Sentinel-2 acquisition dates in Table 1, predictor types and RF mtry in Table 4, and describes the sample preparation and 80:20 training/validation split in Model training. But it defers algorithm details to Supplementary Information, whose contents could not be verified from the checked Springer page. The remaining RF configuration and workflow details needed to rebuild the Sentinel-2 variant are therefore unavailable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Code.R link https://zenodo.org/records/5544698/files/Code.R?download=1 and Zenodo record provide the PlanetScope implementation only, not this Sentinel-2 variant. The accessible Springer supplementary-information link https://doi.org/10.1007/s10346-022-01912-9 did not expose a file, and no Sentinel-2 implementation route is given."
+    },
+    {
+      "name": "SVM",
+      "description": "The support vector machine classifies pixels into landslide, flooding, and unaffected classes using nine predictors: four derived from bitemporal Sentinel-2 imagery and five terrain predictors derived from the 30-m ASTER GDEM. This is the Sentinel-2 10-m variant.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://doi.org/10.5281/zenodo.5544698",
+      "workflow_assessment": {
+        "reasoning": "For the Sentinel-2 10-m variant, the checked Zenodo record and Code.R provide the PlanetScope implementation only; the link assessment explicitly notes that Sentinel-2 inputs are not shown. The paper gives the Sentinel-2 acquisition dates in Table 1, predictor types and SVM sigma and C in Table 4, and describes the sample preparation and 80:20 training/validation split in Model training. But it defers algorithm details to Supplementary Information, whose contents could not be verified from the checked Springer page. Key SVM details needed to rebuild the Sentinel-2 variant are therefore unavailable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Code.R link https://zenodo.org/records/5544698/files/Code.R?download=1 and Zenodo record provide the PlanetScope implementation only, not this Sentinel-2 variant. The accessible Springer supplementary-information link https://doi.org/10.1007/s10346-022-01912-9 did not expose a file, and no Sentinel-2 implementation route is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Landslide mapping using satellite imagery and machine learning algorithms",
+        "artifact_kind": [
+          "CODE",
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.5544698"
+      },
+      {
+        "name": "Electronic supplementary material",
+        "artifact_kind": [
+          "OTHER"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.5281/zenodo.5544698",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/5544698",
+      "note": null,
+      "name": "Landslide mapping using satellite imagery and machine learning algorithms",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "PlanetScope explanatory variables",
+        "sample points",
+        "ANN",
+        "RF",
+        "SVM"
+      ],
+      "specifies": [
+        "PlanetScope explanatory variables",
+        "sample points",
+        "ANN",
+        "RF",
+        "SVM"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/5544698/files/Code.R?download=1",
+        "https://zenodo.org/records/5544698/files/Pre_PS.tif?download=1",
+        "https://zenodo.org/records/5544698/files/Post_PS.tif?download=1",
+        "https://zenodo.org/records/5544698/files/DEM_30.tif?download=1",
+        "https://zenodo.org/records/5544698/files/training_data.shp?download=1",
+        "https://zenodo.org/records/5544698/files/training_data.dbf?download=1",
+        "https://zenodo.org/records/5544698/files/training_data.shx?download=1",
+        "https://zenodo.org/records/5544698/files/Validation_final.shp?download=1",
+        "https://zenodo.org/records/5544698/files/Validation_final.dbf?download=1",
+        "https://zenodo.org/records/5544698/files/Validation_final.shx?download=1"
+      ],
+      "evidence": "The open Zenodo record is authored by Das and Wegmann and identifies the related publication DOI. Its file list includes Code.R, PlanetScope pre/post imagery, a DEM, and training and validation shapefiles; the script derives predictors from those inputs and implements ANN, RF, and SVM, specifying their processing and model settings. The listed code and data document the PlanetScope variant; the record does not show RapidEye or Sentinel-2 inputs or Google Earth imagery.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.1007/s10346-022-01912-9",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://link.springer.com/10.1007/s10346-022-01912-9",
+      "note": null,
+      "name": "Supplementary Information",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [
+        "https://doi.org/10.5281/zenodo.5544698"
+      ],
+      "evidence": "The Springer article page was accessible and is the publication’s own page. Its “Supplementary Information” section says electronic supplementary material is available, but the inspected page did not expose the supplementary file itself, so its contents and any additional dataset or method details could not be verified. The page also links to the authors’ Zenodo record, which is related to this publication and lists code and data.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/5544698/files/Code.R?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/5544698/files/Code.R?download=1",
+      "note": null,
+      "name": "Code.R",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "ANN",
+        "RF",
+        "SVM"
+      ],
+      "specifies": [
+        "PlanetScope explanatory variables",
+        "sample points",
+        "ANN",
+        "RF",
+        "SVM"
+      ],
+      "found_links": [],
+      "evidence": "The accessible Zenodo file is an R script for constructing predictors from pre- and post-event PlanetScope imagery and a 30-m DEM, then fitting and validating random forest, support vector machine, and neural-network models. It references training and validation shapefiles and gives model-processing details, but does not include those input data or print links to them.",
+      "found_on": "https://doi.org/10.5281/zenodo.5544698"
+    },
+    {
+      "url": "https://zenodo.org/records/5544698/files/DEM_30.tif?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/5544698/files/DEM_30.tif?download=1",
+      "note": null,
+      "name": "DEM_30.tif",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "ANN",
+        "RF",
+        "SVM"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to the 27.6 MB DEM_30.tif raster. Its Zenodo record is authored by Das and Wegmann, is linked to the publication, and describes the study’s use of a DEM; the paper identifies 30-m ASTER GDEM terrain predictors in ANN, RF and SVM. This provides the terrain input, not the full methods or their code.",
+      "found_on": "https://doi.org/10.5281/zenodo.5544698"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The accessible Zenodo Code.R makes the ANN, RF, and SVM implementations available for the PlanetScope variant, so the method-artifact level applies before the data-only level. PlanetScope explanatory variables and sample points are also available, but the code does not cover the RapidEye or Sentinel-2 variants, preventing full method coverage."
+}

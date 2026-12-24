@@ -1,0 +1,183 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1A SLC data",
+      "description": "The main experiment uses 16 Sentinel-1A SLC scenes covering the study area: eight ascending- and eight descending-orbit scenes acquired from 2022/8/1 to 2022/11/30 in IW mode and VV+VH polarization. The authors select and process interferometric pairs, including post-earthquake pairs 1106–1118 (ascending) and 1101–1113 (descending), to generate coherence maps and the coherence-change and DpRVI-change information used by CCI-PVD.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Alaska Satellite Facility (ASF)",
+      "derived_from": null,
+      "link": "https://asf.alaska.edu/",
+      "link_assessment": [
+        {
+          "url": "https://asf.alaska.edu/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://asf.alaska.edu/",
+          "note": null,
+          "name": "Alaska Satellite Facility (ASF)",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is ASF’s general homepage, describing its SAR data services and linking to discovery tools such as Vertex; it is a provider portal, not a dataset record or download page. It does not provide or specify the Sentinel-1A SLC data or the 30 m SRTM DEM, so those datasets are not listed in provides.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Sentinel-1A SLC data are single-look complex radar scenes from ESA’s Sentinel-1 mission, distributed by NASA’s Alaska Satellite Facility DAAC.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ASF DAAC provides Sentinel-1 SLC products through Vertex and related services. Download access uses a free Earthdata Login account; Copernicus Data Space also provides Sentinel-1 SLC products through its account-based service.",
+        "source_url": "https://asf.alaska.edu/notices/compressed-sentinel-1-data-files-again-available-through-asf"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked ASF link (https://asf.alaska.edu/) is an accessible provider homepage, not a scene record or download page, so it does not provide the dataset artifact. The paper identifies Sentinel-1A SLC, IW, VV+VH, paths 26/135 and frames 93 (88)/493, and the 2022/8/1–2022/11/30 acquisition period (Table 1). Table 3 further lists the acquisition dates for the ascending and descending pairs, and the text identifies the post-earthquake pairs 1106–1118 and 1101–1113. With the ASF access route requiring free Earthdata registration, these details allow the scenes used to be identified and retrieved. The paper also gives the main coherence preprocessing choices, including the 5×5 window and Refined Lee filtering. The provider homepage itself is not the data, but the data are obtainable through the stated archive and the records are sufficiently pinned down.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the checked ASF homepage (https://asf.alaska.edu/) is accessible but is a provider portal, not a scene record or download page, and provides no dataset artifact. Researched route: the dataset access identifies ASF Vertex and Copernicus Data Space as account-based access routes; the supplied assessment finds the identified scenes retrievable with free registration."
+    },
+    {
+      "name": "30 m SRTM DEM",
+      "description": "Elevation data used for SAR image registration and coherence-product terrain correction. The paper reports bilinear resampling and distance-Doppler terrain correction.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Alaska Satellite Communications Service",
+      "derived_from": null,
+      "link": "https://asf.alaska.edu/",
+      "link_assessment": [
+        {
+          "url": "https://asf.alaska.edu/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://asf.alaska.edu/",
+          "note": null,
+          "name": "Alaska Satellite Facility (ASF)",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is ASF’s general homepage, describing its SAR data services and linking to discovery tools such as Vertex; it is a provider portal, not a dataset record or download page. It does not provide or specify the Sentinel-1A SLC data or the 30 m SRTM DEM, so those datasets are not listed in provides.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "The 30 m SRTM DEM is a near-global elevation product from the Shuttle Radar Topography Mission, archived and distributed by NASA and USGS data services.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The 1-arc-second (~30 m) SRTM product is available through USGS EarthExplorer and NASA LP DAAC services. USGS says free registration is required for downloading global elevation data.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked ASF homepage (https://asf.alaska.edu/) does not provide or specify this DEM. The dataset access information gives an open-registration route through USGS EarthExplorer or NASA LP DAAC. The paper names a 30 m SRTM DEM, identifies its use for registration and terrain correction, and states the study area; it also specifies bilinear resampling and distance-Doppler terrain correction. That is sufficient to retrieve the relevant SRTM coverage and prepare the DEM used, even though the cited ASF homepage is not the download source.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the checked ASF homepage (https://asf.alaska.edu/) provides no SRTM DEM artifact. Researched route: the dataset access names USGS EarthExplorer and NASA LP DAAC as access routes for the 30 m product, with free registration for downloads."
+    },
+    {
+      "name": "landslide validation data",
+      "description": "Vector polygon shapefile used as reference data to assess the Luding detection results. It contains 6,685 interpreted earthquake landslides with a total area of 25.3 km². The inventory was produced using pre- and post-earthquake image comparison and human-computer-interaction sub-area interpretation. Its source imagery included Resource Satellite-1 and Sentinel-2 before the earthquake, and drone, BJ-3A and GaoFen-6 imagery after it.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Institute of Mountain Hazards and Environment, Chinese Academy of Sciences; Zhang et al. (2023)",
+      "derived_from": null,
+      "link": "https://imde.cas.cn/",
+      "link_assessment": [
+        {
+          "url": "https://imde.cas.cn/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://imde.cas.cn/",
+          "note": null,
+          "name": "Institute of Mountain Hazards and Environment website",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible page is the Chinese Academy of Sciences’ Institute of Mountain Hazards and Environment homepage, with general institute information and news. It does not show or link to the “landslide validation data” inventory, so it is a third-party provider homepage rather than access to the dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is a Luding earthquake landslide inventory attributed to Zhang et al. (2023) and the Institute of Mountain Hazards and Environment, Chinese Academy of Sciences.",
+        "access": "OPEN",
+        "access_notes": "A public catalogue record for the Zhang et al. Luding inventory directs users to download the data from the Mountain Science Data Center (MSDC). Note: the catalogue description reports 8,685 landslides covering 30.7 km², which differs from the counts in the supplied description, so the exact version match is not definitive.",
+        "source_url": "https://cnrds.imde.ac.cn/datasets/bf4c0551-80c5-53f4-94a3-a1c742e0842c"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Institute of Mountain Hazards and Environment homepage (https://imde.cas.cn/) does not provide the inventory. Dataset access identifies a public catalogue record at https://cnrds.imde.cas.cn/datasets/bf4c0551-80c5-53f4-94a3-a1c742e0842c that directs users to download the Luding inventory. The paper identifies the source as Zhang et al. (2023), describes its imagery and human-computer-interaction interpretation, and reports 6,685 polygons covering 25.3 km². However, the catalogue description reports 8,685 landslides covering 30.7 km², and the access notes say the exact version match is not definitive. Because the labels were interpreted by people and the available record does not establish that it is the paper’s version, the used inventory cannot be confidently obtained as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the checked Institute of Mountain Hazards and Environment homepage (https://imde.cas.cn/) does not provide or link to the inventory. Researched route: the public catalogue record (https://cnrds.imde.cas.cn/datasets/bf4c0551-80c5-53f4-94a3-a1c742e0842c) describes a Luding inventory, but its reported counts and area differ from the paper’s, so it does not establish access to the version used."
+    },
+    {
+      "name": "water body mask (NDWI) and building mask (NDBI)",
+      "description": "Study-derived masks used after thresholding to exclude water and buildings from the Luding detection results. They are calculated from Sentinel-2 L2A pre-earthquake and post-earthquake scenes acquired on 2022.07.08 and 2022.10.01, respectively.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, using Sentinel-2 data from the European Space Agency Copernicus Browser",
+      "derived_from": [
+        "Sentinel-2 L2A"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these study-derived masks. The paper identifies Sentinel-2 L2A imagery and gives the pre- and post-earthquake acquisition dates as 2022.07.08 and 2022.10.01 (Table 2); it also names NDWI and NDBI and says the masks are applied after thresholding to exclude water and buildings. But it gives neither the index formulas or bands used nor the mask thresholds or other selection details. Thus the source scenes are temporally identifiable, but the authors’ derived masks cannot be rebuilt as used from the paper’s description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these study-derived masks. Researched route: none is identified; the supplied assessment says the paper does not give the index formulas or bands, mask thresholds, or other details needed to rebuild them as used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CCI-PVD",
+      "description": "The method optimizes SAR coherence processing, calculates normalized post-earthquake coherence increase and a pre/post change in the dual-polarization radar vegetation index (DpRVI), then fuses the two change images using wavelet transform and inverse wavelet transform. Otsu thresholding segments the fused image into landslide and non-landslide regions; morphological opening and closing and Sentinel-2-derived water and building masks are then applied. The paper reports ascending-orbit, descending-orbit and combined-orbit configurations of this method, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation. The paper describes the general sequence: optimize SAR coherence, calculate normalized post-earthquake coherence increase and DpRVI change, fuse the change images with wavelet and inverse wavelet transforms, apply Otsu thresholding, then morphological opening/closing and NDWI/NDBI masks. It specifies some processing choices, including the 5×5 coherence window and Refined Lee filtering, and gives equations for the normalized coherence difference, fusion, and Otsu threshold. However, key workflow details are missing: the wavelet family and decomposition level, the fusion weights, the full calculations for the DpRVI quantities, and the structuring elements or settings for morphology. The mask thresholds are also unspecified. These omissions leave the contributed fusion and post-processing workflow underdetermined, so a reader could not rebuild an equivalent method from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is NOT_ACCESSIBLE with no links, and the checked link list is empty, so no paper link provides the authors’ implementation. No published-implementation route is identified; the supplied assessment also finds key workflow details unspecified, including wavelet settings, fusion weights, full DpRVI calculations, morphology settings, and mask thresholds."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The CCI-PVD implementation is not available and is assessed as unlikely to be rebuilt; the required landslide validation data and derived masks are also not clearly obtainable and are assessed as unlikely. Sentinel-1A SLC data and the 30 m SRTM DEM are likely obtainable through the researched archive routes, so some required data can be obtained even though no method or data artifact is directly provided by the paper’s links."
+}

@@ -1,0 +1,241 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4Sense",
+      "description": "The model input is a prepared dataset of 3,799 non-overlapping patches, each 128 × 128 pixels with 14 bands: Sentinel-2 bands 1–12 plus slope and DEM layers derived from ALOS PALSAR. All bands were converted to 10 m/pixel. The patches cover Iburi-Tobu (September 2018), Kodagu (August 2018), Rasuwa/Gorkha (April 2015), and Western Taitung (August 2009). The main experiment uses 959 patches for fitting (the first quarter from each area) and 2,840 for testing (the remaining patches).",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2",
+        "ALOS PALSAR"
+      ],
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "link_assessment": [
+        {
+          "url": "https://www.iarai.ac.at/landslide4sense",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Landslide4Sense benchmark data and tested DL models",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible: its resolution status was UNCHECKED because the request failed with a ConnectError. The page could not be inspected, so its contents and relationship to the publication could not be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN",
+        "access_notes": "Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper says the benchmark is publicly available at https://www.iarai.ac.at/landslide4sense, but that checked link was not accessible (UNCHECKED) and supplies no verified dataset artifact. The Copernicus Sentinel-2 source in dataset_access is an open route to source scenes, not to the prepared patches. The paper identifies four areas and event months, but not exact Sentinel-2 acquisition dates or scene IDs; it also notes that cloud-free imagery could be from dates different from the landslide events. It names ALOS PALSAR-derived DEM and slope, gives the DEM resolution as 12.5 m, and says the bands were resized to 10 m, but does not pin down the source records. The paper’s ALOS PALSAR link (https://search.asf.alaska.edu) is a search portal, not the prepared data. Patch size, non-overlap, and the first-quarter-per-area training selection are stated, but exact patch locations and generation order are not. Labels were produced with OBIA using area-specific thresholds and then manually corrected; the thresholds and hand-refined labels are not supplied. Thus the paper and available sources do not let a reader retrieve or rebuild this benchmark as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.iarai.ac.at/landslide4sense was UNCHECKED and NOT_ACCESSIBLE, so it provides no verified Landslide4Sense artifact. Researched route: the open Copernicus Sentinel-2 route is to source scenes, not the prepared Landslide4Sense patches; the ALOS PALSAR search portal likewise is not the dataset, and the supplied assessment finds reconstruction unlikely."
+    }
+  ],
+  "methods": [
+    {
+      "name": "FCN-8s",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. It combines coarse and fine semantic information through skip connections. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Long, Shelhamer, and Darrell, “Fully convolutional networks for semantic segmentation” [43].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-A and citation [43] identify and describe the FCN-8s skip architecture; Section V-A specifies the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. However, the paper does not state the loss or explain input normalization/channel adaptation. The named, cited public architecture is an identifiable base, but the missing loss and input-processing details leave the described training workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified FCN-8s code, weights, or configuration. Citation [43] identifies the prior architecture, but no route to its implementation is supplied."
+    },
+    {
+      "name": "PSPNet",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. Its pyramid pooling aggregates scene context at multiple scales. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Zhao et al., “Pyramid scene parsing network” [82].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-B and citation [82] identify PSPNet and describe its four-scale pyramid pooling; Section V-A specifies the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. The paper does not state the loss or explain input normalization/channel adaptation. The cited public architecture is identifiable, but these missing training and input-processing details make the described workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified PSPNet code, weights, or configuration. Citation [82] identifies the prior architecture, but no route to its implementation is supplied."
+    },
+    {
+      "name": "ContextNet",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. Its low-resolution deep path captures context and its high-resolution shallow path refines spatial details. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Poudel et al., “ContextNet: Exploring context and detail for semantic segmentation in real-time” [83].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-C and citation [83] identify ContextNet and describe its low-resolution context path and high-resolution detail path; Section V-A gives the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. The paper does not state the loss or explain input normalization/channel adaptation. Despite the identifiable cited architecture and shared training settings, those omissions leave the workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified ContextNet code, weights, or configuration. Citation [83] identifies the prior architecture, but no route to its implementation is supplied."
+    },
+    {
+      "name": "DeepLab-v2",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. It uses atrous convolution and atrous spatial pyramid pooling for multiscale features, followed by a fully connected CRF to refine segmentation. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Chen et al., “DeepLab: Semantic image segmentation with deep convolutional nets, atrous convolution, and fully connected CRFs” [84].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-D and citation [84] identify DeepLab-v2 and describe atrous convolution, ASPP, and a fully connected CRF; Section V-A gives the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. The paper does not state the loss or explain input normalization/channel adaptation, and does not give CRF refinement settings. The cited public architecture is identifiable, but these missing details make the workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified DeepLab-v2 code, weights, or configuration. Citation [84] identifies the prior method, but no route to its implementation is supplied."
+    },
+    {
+      "name": "DeepLab-v3 +",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. Its encoder–decoder uses atrous separable convolution to capture semantic and spatial information. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Chen et al., “Encoder–decoder with atrous separable convolution for semantic image segmentation” [85].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-E and citation [85] identify the encoder–decoder with atrous separable convolution; Section V-A specifies the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. The paper does not state the loss or explain input normalization/channel adaptation. The cited architecture is an identifiable base, but the missing loss and input-processing details leave the workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified DeepLab-v3 + code, weights, or configuration. Citation [85] identifies the prior architecture, but no route to its implementation is supplied."
+    },
+    {
+      "name": "LinkNet",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. It passes spatial information from encoder stages to corresponding decoder stages to produce the segmentation. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Chaurasia and Culurciello, “LinkNet: Exploiting encoder representations for efficient semantic segmentation” [86].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-F and citation [86] identify LinkNet and describe bypassing encoder spatial information to corresponding decoder levels; Section V-A gives the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. The paper does not state the loss or explain input normalization/channel adaptation. The cited architecture is identifiable, but the missing training and input-processing details make rebuilding the workflow unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified LinkNet code, weights, or configuration. Citation [86] identifies the prior architecture, but no route to its implementation is supplied."
+    },
+    {
+      "name": "FRRN-A",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. It combines a full-resolution stream for pixel-level boundary information with a pooled stream for semantic context; FRRN-A is one of the two FRRN variants evaluated. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Pohlen et al., “Full-resolution residual networks for semantic segmentation in street scenes” [87].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-G and citation [87] describe the FRRN full-resolution and pooled streams; Section V-A specifies the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. The paper does not state the loss or explain input normalization/channel adaptation, and gives no further FRRN-A-specific settings. The cited architecture is identifiable, but these omissions leave the workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified FRRN-A code, weights, or configuration. Citation [87] identifies the prior method, but no route to its implementation is supplied."
+    },
+    {
+      "name": "FRRN-B",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. Like FRRN-A, it combines full-resolution pixel-level information with pooled semantic context; FRRN-B is the other FRRN variant evaluated. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Pohlen et al., “Full-resolution residual networks for semantic segmentation in street scenes” [87].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-G and citation [87] describe the FRRN full-resolution and pooled streams and identify FRRN-B as an evaluated variant; Section V-A gives the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. The paper does not state the loss or explain input normalization/channel adaptation, and gives no further FRRN-B-specific settings. The cited architecture is identifiable, but these omissions leave the workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified FRRN-B code, weights, or configuration. Citation [87] identifies the prior method, but no route to its implementation is supplied."
+    },
+    {
+      "name": "SQNet",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. Its lightweight encoder, parallel dilated convolutions, and decoder produce the pixelwise classification. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Treml et al., “Speeding up semantic segmentation for autonomous driving” [88].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-H and citation [88] describe SQNet’s lightweight encoder, parallel dilated convolutions, and decoder; Section V-A specifies the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. The paper does not state the loss or explain input normalization/channel adaptation. The cited architecture is identifiable, but these omissions make the described workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified SQNet code, weights, or configuration. Citation [88] identifies the prior architecture, but no route to its implementation is supplied."
+    },
+    {
+      "name": "U-Net",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. Its encoder–decoder structure and skip connections combine low-level and high-level image representations to make the pixelwise predictions. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ronneberger, Fischer, and Brox, “U-Net: Convolutional networks for biomedical image segmentation” [44].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-I and citation [44] identify the U-Net encoder–decoder and skip connections; Section V-A gives the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. The paper does not state the loss or explain input normalization/channel adaptation. Although the cited public architecture and shared training settings are given, these missing details make the workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified U-Net code, weights, or configuration. Citation [44] identifies the prior architecture, but no route to its implementation is supplied."
+    },
+    {
+      "name": "ResU-Net",
+      "description": "Applied to the 14-band Landslide4Sense patches for pixelwise landslide segmentation. It combines U-Net with residual learning blocks, using the encoder–decoder and skip connections to make the pixelwise predictions. It achieved the highest F1-score in the paper’s comparison. The paper trains it from scratch using the shared experimental settings (Adam, learning rate 1e−3, batch size 32, 5,000 iterations).",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Zhang, Liu, and Wang, “Road extraction by deep residual U-Net” [90].",
+      "link": "https://www.iarai.ac.at/landslide4sense",
+      "workflow_assessment": {
+        "reasoning": "The checked IARAI link was not accessible and provides no verified code, weights, or configuration. Section IV-J and citations [89]–[90] describe the combination of U-Net with residual learning blocks; Section V-A specifies the 14-band input, Adam, learning rate 1e−3, batch size 32, 5,000 iterations, and train/test division. The paper does not state the loss or explain input normalization/channel adaptation, and gives no further ResU-Net-specific settings. The cited architecture is identifiable, but these omissions leave the workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only paper link, https://www.iarai.ac.at/landslide4sense, was UNCHECKED and NOT_ACCESSIBLE and provides no verified ResU-Net code, weights, or configuration. Citations [89]–[90] identify the prior method, but no route to its implementation is supplied."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://www.iarai.ac.at/landslide4sense",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "Landslide4Sense benchmark data and tested DL models",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link was not accessible: its resolution status was UNCHECKED because the request failed with a ConnectError. The page could not be inspected, so its contents and relationship to the publication could not be verified.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Landslide4Sense is the required input and is assessed UNLIKELY to be reconstructed. FCN-8s, PSPNet, ContextNet, DeepLab-v2, DeepLab-v3 +, LinkNet, FRRN-A, FRRN-B, SQNet, U-Net, and ResU-Net have no verified implementation artifacts and are each assessed UNLIKELY to be rebuilt."
+}

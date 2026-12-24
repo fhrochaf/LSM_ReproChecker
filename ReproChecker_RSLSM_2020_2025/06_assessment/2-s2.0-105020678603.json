@@ -1,0 +1,74 @@
+{
+  "datasets": [
+    {
+      "name": "HRSIDGLM (SAT-M)",
+      "description": "The SAT-M image patches are the source-domain inputs used to train the method. The authors collected and screened original images, cropped and reorganized them into patches, and resized experiment images to 256 × 256. HRSIDGLM draws mainly on public data from organizations and internet platforms, with a small amount from other public datasets; Tables 2–5 give study-area, date, resolution, and image-source details. The paper says the data will be made available on request, but provides no retrieval URL.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the SAT-M patches or labels; the checked-links list is empty, and the paper’s Data availability statement says only “Data will be made available on request.” Sections 4.2 and 5.1.1 and Table 2 identify SAT-M as the training subset and provide some locations, sample counts, acquisition periods, resolutions, and sensor/source names. These details do not identify the exact source images consistently enough to retrieve the same records and images. More importantly, the paper says the authors screened and organized original images, drew pixel-level labels with QGIS and LabelMe, had the labels checked, and cropped and reorganized the images into patches. The precise image selection, hand-drawn labels, and patch contents are not shared or mechanically reconstructible from the table. There is no accessible record or download link for the authors’ derived dataset, and the on-request statement is not an access route. This is the authors’ own derived data with no source link; the missing records and hand-labeled patches make obtaining SAT-M as used unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none were checked, and no publication link provides HRSIDGLM (SAT-M). Researched route: none is identified; the paper says the data will be made available on request, which is not an access route, and the described selection, hand-labeling, and patch preparation make the dataset unlikely to be reconstructed."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The method uses prior knowledge from a model pretrained on ImageNet. The paper identifies a ResNet-based pretrained model as the feature extractor used in the frequency-domain contrastive loss and domain-causal feature representation learning.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ImageNet",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset files; the checked-links list is empty. Section 3.2.1 identifies ImageNet as the pretraining dataset, and the dataset_access record gives the ImageNet download page, https://image-net.org/download.php, with access after login or an access request and acceptance of its terms. The paper names the collection and does not describe a study-specific subset, selection, or reprocessing of it. Although it does not specify a release or split, the named dataset and the project’s access route are enough to identify the collection to retrieve for the stated pretraining use. The access page is a portal, not a direct data download, but the access record says downloads are available through it.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none were checked, so the paper does not directly provide ImageNet. Researched route: the dataset access identifies the ImageNet download page, https://image-net.org/download.php, where downloads are available after login or an access request and acceptance of the terms."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CRLMDG-LM",
+      "description": "CRLMDG-LM uses MFFAM-Net, a Transformer–Mamba encoder-decoder segmentation network augmented with GSFA and MCSCIA, followed by the CRLMDG training strategy. CRLMDG synthesizes style-varied images using FFT and trains with cross-entropy, FFT-based losses, and domain-causal feature representation learning losses. The neural network produces the pixel-level landslide segmentation; FFT is an augmentation and training strategy, not a separate landslide-decision method.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the checked-links list is empty, so the paper’s description alone decides this judgment. Sections 3.1–3.3 give the broad workflow, feature-flow equations, and loss definitions. Section 5.1.4 supplies training values including Adam, momentum 0.9, weight decay 1e-4, learning rate 1e-4 with decay every 3 epochs, batch size 8, 50 epochs, 256 × 256 inputs, and α=β=0.5. Section 3.2.2 describes the FFT augmentation and reports a 50% frequency split; Table 10 reports λ1=0.2 as the best tested setting. However, the paper does not specify enough to implement an equivalent contributed network: it does not give the exact Transformer–Mamba encoder-decoder configuration (such as its block and stage structure and dimensions), and GSFA is described mainly by its intended effect rather than by its operations and settings. MCSCIA is given some equations and operation descriptions, but key implementation details and dimensions remain unspecified. The FFT filters and the full augmentation settings are also not pinned down sufficiently, and the DCFRL equations do not fully resolve implementation choices. These are method-defining components, not merely routine training values. The method therefore fits the case of an own architecture and modules whose specifications are incomplete; a reader could not rebuild an equivalent workflow from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper links provide code, weights, or configuration for CRLMDG-LM; the checked-links list is empty. No published implementation route is identified, and the paper's incomplete specifications do not supply the authors' implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment dataset, HRSIDGLM (SAT-M), is not clearly obtainable and is assessed as unlikely to be reconstructed; ImageNet is PRETRAINING-only and is excluded. CRLMDG-LM is not clearly obtainable and is assessed as unlikely to be rebuilt, with no accessible artifact links for either the method or required data."
+}

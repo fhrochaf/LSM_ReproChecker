@@ -1,0 +1,98 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4Sense image patches",
+      "description": "The model input consists of 3,799 non-overlapping 128 × 128 patches with 14 channels: 12 Sentinel-2 multispectral bands, plus slope and a DEM derived from ALOS PALSAR. The authors used 3,040 patches for training and the remaining 759 for evaluation. Training patches were augmented with random horizontal and vertical flips and Gaussian random noise.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ghorbanzadeh et al. (2022), “Landslide4sense: Reference benchmark data and deep learning models for landslide detection.”",
+      "derived_from": [
+        "Landslide4Sense"
+      ],
+      "link": "https://www.iarai.ac.at/",
+      "link_assessment": [
+        {
+          "url": "https://www.iarai.ac.at/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Publicly available datasets",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a connection error. Its content could not be inspected, so this does not establish whether the dataset is available or gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense: Landslide4Sense is a multisensor landslide-detection benchmark dataset released by the Landslide4Sense research team.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense: The dataset is available for download from its Zenodo record, which describes the 3,799 training, 245 validation, and 800 test patches and their 14 bands.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared data: the paper’s Data availability link to IARAI is unchecked and inaccessible. The dataset_access information identifies the open Landslide4Sense Zenodo record (https://zenodo.org/records/10463239) as a download route, describing 3,799 training patches with 14 bands. The paper’s Section 3.1 pins down the patch size, bands, and data source, and says it used 3,040 patches for training and the remaining 759 for evaluation. This is a stated 80/20 repartition of the identifiable 3,799 patches, so an equivalent partition can be made; the paper does not specify the precise selection or randomization procedure, and exact membership cannot be recovered from the description.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the IARAI “Publicly available datasets” link was UNCHECKED and NOT_ACCESSIBLE, so it does not provide the patches. Researched route: dataset access names the open Zenodo record at https://zenodo.org/records/10463239 for the source Landslide4Sense dataset, but explicitly says the prepared data itself is not in the catalogue; the patches are therefore not clearly obtainable as this artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CTDNet",
+      "description": "CTDNet takes 14-channel Landslide4Sense patches as input. It modifies Swin-Unet by changing the initial downsampling from 4× to 2×, uses Swin Transformer blocks in the encoder and decoder, and uses a ConvNeXt-Swin Transformer Dual Block (CTDBlock) at the bottleneck to combine convolutional spatial features with transformer features. An Additional Gate Module (AGM) fuses shallow and deep features along the skip connections; the network produces landslide segmentation masks. The reported patch-size, CTDBlock, and AGM ablations are settings of this method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Swin-Unet, Cao et al. (2023)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides CTDNet code, weights, or configuration, so the workflow must be judged from the paper. Sections 2–3 and Algorithm 1 describe the broad architecture and order: modified Swin-Unet, 2× initial downsampling, a ConvNeXt/Swin dual block at the bottleneck, AGM skip fusion, and segmentation output; the paper also gives cross-entropy loss, AdamW, weight decay, learning rate, epochs, batch size, data split, and augmentation types. However, the custom CTDBlock and AGM are not specified well enough to implement equivalently: mapping functions and key internal settings are not fully defined, and the AGM equations and description leave its operations ambiguous. Gaussian-noise settings are also omitted. The missing custom-module details make an equivalent implementation uncertain.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked link provides CTDNet code, weights, or configuration; the IARAI link is NOT_ACCESSIBLE and provides no checked artifact. No researched route to CTDNet’s own implementation is given; the cited Swin-Unet is the base method, not CTDNet’s adapted implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Publicly available datasets",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.iarai.ac.at/"
+      }
+    ],
+    "author_statement": "Data availability statement: “Publicly available datasets were analyzed in this study. This data can be found here: https://www.iarai.ac.at/.”"
+  },
+  "links": [
+    {
+      "url": "https://www.iarai.ac.at/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "Publicly available datasets",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link was not accessible when checked: the request failed with a connection error. Its content could not be inspected, so this does not establish whether the dataset is available or gone.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither the required Landslide4Sense image patches nor CTDNet’s implementation is directly available: the Zenodo route is for the source dataset, and no CTDNet artifact is given. The patches are assessed LIKELY to be reconstructed from the source and described split, while CTDNet is assessed UNLIKELY to be reconstructed, so some required material is likely to be rebuilt."
+}

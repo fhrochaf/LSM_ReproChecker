@@ -1,0 +1,315 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2B MSI (“Multi”)",
+      "description": "A pair of images acquired over the São Sebastião study area on February 15 and 25, 2023, covering 395 × 232 pixels at 10 m resolution. The inputs use bands 2, 3, 4, and 8 (blue, green, red, and near-infrared); the area subset was resized using ENVI. The original multispectral pair (“Multi”) and combinations with derived attributes were tested as inputs to the change-detection methods.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2B MSI"
+      ],
+      "link": "http://rogerionegri.github.io",
+      "link_assessment": [
+        {
+          "url": "http://rogerionegri.github.io",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://rogerionegri.github.io/",
+          "note": null,
+          "name": "Rogério G. Negri’s website / MICE",
+          "artifact_kind": [
+            "OTHER",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible homepage identifies Rogério G. Negri and lists MICE under Software. His GitHub profile lists a MICE repository containing a runnable software file and user documentation, but the inspected pages do not show the cited Sentinel-2B MSI (“Multi”), Tex, PCA12, or Reference samples, or identify the paper’s named methods in the repository. Thus the author’s software is related, but the cited datasets are not provided here.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The author website (http://rogerionegri.github.io) is accessible, but the checked page does not provide this image pair; its evidence says the cited datasets are not shown. The paper identifies Sentinel-2B MSI acquisitions over São Sebastião on February 15 and 25, 2023, the four bands, 10 m resolution, and a 395 × 232-pixel subset resized in ENVI. These details help locate candidate scenes, but the paper does not identify the product level/version or give the exact subset extent or image records. The archive scenes therefore cannot be pinned down as the exact data used, including their processing level. The paper’s data-availability statement points to the same website, but the checked page supplies no data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: Rogério G. Negri’s website / MICE (http://rogerionegri.github.io) is accessible but provides no dataset artifact. Researched route: no dataset_access route is given, and no other route to the exact image pair was identified."
+    },
+    {
+      "name": "Tex",
+      "description": "Study-derived texture inputs computed from the near-infrared band of each Sentinel-2B MSI image using GLCM, with a 9 × 9-pixel neighborhood and a displacement lag of 4 pixels in all directions. The selected attributes were dissimilarity, average, variance, and correlation. The paper evaluates these alone and in combinations with “Multi” and “PCA”.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2B MSI"
+      ],
+      "link": "http://rogerionegri.github.io",
+      "link_assessment": [
+        {
+          "url": "http://rogerionegri.github.io",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://rogerionegri.github.io/",
+          "note": null,
+          "name": "Rogério G. Negri’s website / MICE",
+          "artifact_kind": [
+            "OTHER",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible homepage identifies Rogério G. Negri and lists MICE under Software. His GitHub profile lists a MICE repository containing a runnable software file and user documentation, but the inspected pages do not show the cited Sentinel-2B MSI (“Multi”), Tex, PCA12, or Reference samples, or identify the paper’s named methods in the repository. Thus the author’s software is related, but the cited datasets are not provided here.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The author website (http://rogerionegri.github.io) is accessible but does not provide Tex; the checked evidence explicitly says the cited datasets are not shown. The paper says these study-derived inputs come from the Sentinel-2B MSI pair’s near-infrared band, using GLCM attributes dissimilarity, average, variance, and correlation, with a 9 × 9 neighborhood and lag 4 in all directions. However, the underlying images are not supplied or fully pinned down: the paper omits their product level/version and the exact subset extent. It also does not specify all GLCM computation details or how the qualitative selection of attributes was performed. Thus the described steps do not identify the exact inputs or fully reconstruct these derived data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: Rogério G. Negri’s website / MICE (http://rogerionegri.github.io) is accessible but provides no Tex artifact. Researched route: no dataset_access route is given, and no other route to the derived inputs was identified."
+    },
+    {
+      "name": "PCA12",
+      "description": "Study-derived inputs consisting of the first two principal components calculated separately from each date’s original multispectral image; together they explain over 95% of the variance for each image. The paper evaluates these alone and in combinations with “Multi” and “Tex”.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2B MSI"
+      ],
+      "link": "http://rogerionegri.github.io",
+      "link_assessment": [
+        {
+          "url": "http://rogerionegri.github.io",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://rogerionegri.github.io/",
+          "note": null,
+          "name": "Rogério G. Negri’s website / MICE",
+          "artifact_kind": [
+            "OTHER",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible homepage identifies Rogério G. Negri and lists MICE under Software. His GitHub profile lists a MICE repository containing a runnable software file and user documentation, but the inspected pages do not show the cited Sentinel-2B MSI (“Multi”), Tex, PCA12, or Reference samples, or identify the paper’s named methods in the repository. Thus the author’s software is related, but the cited datasets are not provided here.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The author website (http://rogerionegri.github.io) does not provide PCA12; the checked evidence says the cited datasets are not shown. The paper specifies that PCA was calculated separately for each date’s original multispectral image and that the first two components were retained, explaining 99.73% and 97.66% of variance. This makes the transformation itself straightforward to repeat, but the source image pair is not supplied or fully identified: the product level/version and exact subset extent are missing. Consequently, the exact PCA12 inputs and derived arrays cannot be recovered from the stated steps. The data-availability statement points to the website, but the checked page provides no data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: Rogério G. Negri’s website / MICE (http://rogerionegri.github.io) is accessible but provides no PCA12 artifact. Researched route: no dataset_access route is given, and no other route to the derived inputs was identified."
+    },
+    {
+      "name": "Reference samples",
+      "description": "Samples identifying areas affected by the landslide events (change) and unaffected areas (no change) were used to evaluate the generated maps with F1-Score and kappa. The paper says the reference data came from the Disasters Charter project, whose maps were based on visual interpretation of very high-resolution imagery; ENVI was used to collect the reference samples.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; reference data provided by the International Charter—Space and Major Disasters",
+      "derived_from": [
+        "reference data provided by the Disasters Charter project"
+      ],
+      "link": "http://rogerionegri.github.io",
+      "link_assessment": [
+        {
+          "url": "http://rogerionegri.github.io",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://rogerionegri.github.io/",
+          "note": null,
+          "name": "Rogério G. Negri’s website / MICE",
+          "artifact_kind": [
+            "OTHER",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible homepage identifies Rogério G. Negri and lists MICE under Software. His GitHub profile lists a MICE repository containing a runnable software file and user documentation, but the inspected pages do not show the cited Sentinel-2B MSI (“Multi”), Tex, PCA12, or Reference samples, or identify the paper’s named methods in the repository. Thus the author’s software is related, but the cited datasets are not provided here.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The author website (http://rogerionegri.github.io) does not provide the reference samples; the checked evidence says they are not shown. The paper identifies the source as the Disasters Charter project and says its maps were based on visual interpretation of very high-resolution imagery, with the authors collecting affected and unaffected samples in ENVI. The Charter reference in the paper names the project and an activation, but no checked link supplies the specific map or samples used. The paper also does not give the sample records, exact sampling procedure, or enough detail to reconstruct the authors’ selection from the Charter maps. These hand-collected samples cannot be rebuilt from the available description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: Rogério G. Negri’s website / MICE (http://rogerionegri.github.io) is accessible but provides no reference samples. Researched route: no dataset_access route is given; the cited Disasters Charter project does not identify a route to the specific map or samples used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CVA",
+      "description": "Applied to the two-date input attributes, CVA computes per-pixel temporal difference vectors, their amplitudes, and thresholds the amplitude image to label change and no change. The paper tests Otsu and Kittler–Illingworth thresholding with different histogram discretization rules.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "Malila (1980), “Change Vector Analysis: An Approach for Detecting Forest Changes With Landsat.”",
+      "link": "https://github.com/rogerionegri/MICE",
+      "workflow_assessment": {
+        "reasoning": "The accessible MICE repository (https://github.com/rogerionegri/MICE) provides the authors’ runnable application and identifies CVA as one of its methods. Under the artifact rule, the implementation was given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, author-owned MICE repository (https://github.com/rogerionegri/MICE; OWN_ARTIFACT) provides CODE and names CVA."
+    },
+    {
+      "name": "PCA-KM",
+      "description": "Applied to the temporal difference-amplitude image, the method forms local block representations, projects them using PCA, and uses K-means to group observations into change and no-change classes. The paper evaluates different block sizes and PCA subspace dimensions.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Celik (2009), “Unsupervised Change Detection in Satellite Images Using Principal Component Analysis and k-Means Clustering.”",
+      "link": "https://github.com/rogerionegri/MICE",
+      "workflow_assessment": {
+        "reasoning": "The accessible MICE repository (https://github.com/rogerionegri/MICE) provides the authors’ runnable application and identifies PCA-KM as one of its methods. Under the artifact rule, the implementation was given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, author-owned MICE repository (https://github.com/rogerionegri/MICE; OWN_ARTIFACT) provides CODE and names PCA-KM."
+    },
+    {
+      "name": "GKC + SA",
+      "description": "The method clusters difference amplitudes together with contextual information from moving spatial averages. Gustafson–Kessel clustering distinguishes change from no change, with its parameters selected by simulated annealing using the Xie–Beni measure. The paper tests different cooling-factor settings.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Gustafson and Kessel (1979), “Fuzzy Clustering With a Fuzzy Covariance Matrix”; Kirkpatrick, Gelatt, and Vecchi (1983), “Optimization by Simulated Annealing.”",
+      "link": "https://github.com/rogerionegri/MICE",
+      "workflow_assessment": {
+        "reasoning": "The accessible MICE repository (https://github.com/rogerionegri/MICE) provides the authors’ runnable application and identifies GKC + SA as one of its methods. Under the artifact rule, the implementation was given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, author-owned MICE repository (https://github.com/rogerionegri/MICE; OWN_ARTIFACT) provides CODE and names GKC + SA."
+    },
+    {
+      "name": "USFA",
+      "description": "USFA transforms the two-date image attributes using Slow Feature Analysis so unchanged pixels are suppressed relative to changed pixels; thresholding the transformed data produces the change map. The paper tests thresholding and discretization alternatives.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "Wu, Du, and Zhang (2014), “Slow Feature Analysis for Change Detection in Multispectral Imagery.”",
+      "link": "https://github.com/rogerionegri/MICE",
+      "workflow_assessment": {
+        "reasoning": "The accessible MICE repository (https://github.com/rogerionegri/MICE) provides the authors’ runnable application and identifies USFA as one of its methods. Under the artifact rule, the implementation was given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, author-owned MICE repository (https://github.com/rogerionegri/MICE; OWN_ARTIFACT) provides CODE and names USFA."
+    },
+    {
+      "name": "ASF",
+      "description": "ASF iteratively applies morphological opening and closing to the temporal difference-amplitude image, increasing the structuring-element dimensions, and then uses Kittler–Illingworth thresholding to label change and no change. The paper varies the number of opening–closing iterations.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "Dalla Mura et al. (2008), “An Unsupervised Technique Based on Morphological Filters for Change Detection in Very High Resolution Images.”",
+      "link": "https://github.com/rogerionegri/MICE",
+      "workflow_assessment": {
+        "reasoning": "The accessible MICE repository (https://github.com/rogerionegri/MICE) provides the authors’ runnable application and identifies ASF as one of its methods. Under the artifact rule, the implementation was given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, author-owned MICE repository (https://github.com/rogerionegri/MICE; OWN_ARTIFACT) provides CODE and names ASF."
+    },
+    {
+      "name": "FR",
+      "description": "Floating References spatially smooths the first-date attributes, partitions them into minimum-size subsets using divisive hierarchical grouping, and establishes trend references for temporal difference amplitudes. Deviations from those references identify change. The paper tests neighborhood radius and minimum cluster size.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Negri and Frery (2021), “Unsupervised Change Detection Driven by Floating References: A Pattern Analysis Approach.”",
+      "link": "https://github.com/rogerionegri/MICE",
+      "workflow_assessment": {
+        "reasoning": "The accessible MICE repository (https://github.com/rogerionegri/MICE) provides the authors’ runnable application and identifies FR as one of its methods. Under the artifact rule, the implementation was given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, author-owned MICE repository (https://github.com/rogerionegri/MICE; OWN_ARTIFACT) provides CODE and names FR."
+    },
+    {
+      "name": "HBSC",
+      "description": "HBSC computes attribute-wise difference images, identifies homogeneous blocks treated as no-change examples, and fits a one-class Support Vector Machine to extrapolate no-change occurrences across the scene; the remaining areas are mapped as change. The paper tests significance and SVM/RBF settings.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Negri et al. (2021), “Spectral–Spatial-Aware Unsupervised Change Detection With Stochastic Distances and Support Vector Machines.”",
+      "link": "https://github.com/rogerionegri/MICE",
+      "workflow_assessment": {
+        "reasoning": "The accessible MICE repository (https://github.com/rogerionegri/MICE) provides the authors’ runnable application and identifies HBSC as one of its methods. Under the artifact rule, the implementation was given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, author-owned MICE repository (https://github.com/rogerionegri/MICE; OWN_ARTIFACT) provides CODE and names HBSC."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/rogerionegri/MICE",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/rogerionegri/MICE",
+      "note": null,
+      "name": "MICE",
+      "artifact_kind": [
+        "CODE",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "CVA",
+        "PCA-KM",
+        "GKC + SA",
+        "USFA",
+        "ASF",
+        "FR",
+        "HBSC"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The repository is owned by coauthor rogerionegri and its MIT license names rogerionegri; it contains a runnable MICE application, a saved IDL application, bundled IDL runtime files and SVM support, with a README explaining how to run it. The methods cite this author-owned software, but the repository does not expose readable method source, settings, or study dataset records, so those details cannot be confirmed from the page.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The MICE repository directly provides the implementations of CVA, PCA-KM, GKC + SA, USFA, ASF, FR, and HBSC. The required main-experiment datasets—Sentinel-2B MSI (“Multi”), Tex, PCA12, and Reference samples—are not provided by the checked paper link, and their assessments rate reconstruction as unlikely."
+}

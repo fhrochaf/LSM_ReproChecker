@@ -1,0 +1,74 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie dataset",
+      "description": "Input optical imagery from the Bijie dataset, described as 0.8 m TripleSat imagery. The study uses 770 positive landslide samples, resizes input images to 256 × 256 pixels, and splits the data into training and testing sets at a 70:30 ratio; training augmentation is also applied.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie dataset"
+          ],
+          "specifies": [
+            "Bijie dataset"
+          ],
+          "found_links": null,
+          "evidence": "The page describes the open Bijie landslide dataset, including TripleSat imagery from May–August 2018, 770 landslide images, 2,003 non-landslide images, boundary masks and DEMs. It cites the 2020 Ji et al. study describing the dataset, so this is a third-party dataset reused by the publication.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Bijie dataset page at http://gpcv.whu.edu.cn/data/Bijie_pages.html is accessible and provides the dataset itself: TripleSat imagery, 770 landslide images, 2,003 non-landslide images, boundary masks, and DEMs. The paper’s Data Availability Statement also points to this page. Because the checked link supplies the dataset artifact, likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the checked Bijie page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) is ACCESSIBLE and has THIRD_PARTY relevance; it provides the Bijie dataset itself, and the paper's Data Availability Statement points to it. Researched route: dataset_access is null, so no separate researched route is recorded."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MSCG-Net",
+      "description": "The proposed dual-branch semantic-segmentation network processes remote-sensing imagery through a CNN branch for local detail and boundaries and an omnidirectional multi-scale Mamba branch for contextual dependencies. Its OMSS mechanism scans features in multiple directions and scales; AFEM (including SFA and SAHF) enhances and fuses branch features, followed by hierarchical feature fusion and decoding to produce the landslide mask. The paper evaluates the full method on both Bijie and GVLM; ablation configurations are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ code, weights, or configuration (the checked methods links are empty). The paper describes the dual branches, OMSS, AFEM/SFA/SAHF, feature fusion, and gives some equations, as well as the loss, optimizer, learning rate, weight decay, batch size, epochs, and input size. However, important implementation details of the new components and full network configuration are not sufficiently specified to rebuild an equivalent workflow: for example, key high-pass filtering and scanning parameters and their precise operations are not fully pinned down. The paper’s general descriptions and figures do not resolve these omissions. This is the case of a new method whose introduced components are not described with enough detail, so the workflow is unlikely to be reproduced from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked methods links are empty, and the landing page has no links, so no accessible paper link provides MSCG-Net code, weights, or configuration. MSCG-Net is NEW_CODE; no published implementation route is identified, and its supplied likelihood assessment is UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required MAIN input, Bijie dataset, is provided through the accessible page linked by the paper. MSCG-Net has no provided implementation artifact, and the supplied assessment says it is unlikely to be reconstructed; thus the data, but not the method, is available."
+}

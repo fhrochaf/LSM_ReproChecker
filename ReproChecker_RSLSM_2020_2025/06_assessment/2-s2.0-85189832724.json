@@ -1,0 +1,75 @@
+{
+  "datasets": [
+    {
+      "name": "landslide and debris flow dataset",
+      "description": "The model input consists of high-resolution remote-sensing images of landslide and debris-flow disasters in Sichuan Province and surrounding areas, covering five regions. The authors resized the 107 images from 1181 × 1181 to 512 × 512 and randomly split them into training (39 landslides and 32 debris flows), validation (8 landslides and 6 debris flows), and test (12 landslides and 10 debris flows) sets.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, prepared from the dataset released by Chao et al. [53]",
+      "derived_from": [
+        "landslide and debris flow dataset [53]"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset_access route is provided. The paper identifies the source as Chao et al. [53], “High-precision aerial imagery and interpretation dataset of landslide and debris flow disaster in Sichuan and surrounding areas,” and gives a broad temporal description (disasters since 2008), geographic bounds, five regions, 107 images, class counts, and image dimensions. It says the images were resized to 512 × 512 and randomly split, with counts for each split, but does not identify individual images or exact split membership. The cited source identifies what the images were prepared from, but the checked sources provide no route to obtain them; thus the authors’ prepared image data cannot be retrieved or rebuilt from the supplied material.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and there are no checked links providing this dataset. Researched route: dataset_access is null; the cited Chao et al. [53] source is identified, but no route to that dataset is provided."
+    },
+    {
+      "name": "pixel-wise labels",
+      "description": "Ground-truth annotations for the landslide and debris-flow regions in the dataset. They are used as reference labels for fitting, validation, and testing in the main experiments. The images and their labels are randomly split into training (39 landslides, 32 debris flows), validation (8 landslides, 6 debris flows), and test sets (12 landslides, 10 debris flows); the paper states that all images are resized to 512 × 512. No retrieval link for the labels is printed.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Chao et al. [53], “High-precision aerial imagery and interpretation dataset of landslide and debris flow disaster in Sichuan and surrounding areas”",
+      "derived_from": [
+        "High-precision aerial imagery and interpretation dataset of landslide and debris flow disaster in Sichuan and surrounding areas"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset_access route gives the labels. The paper says the images have pixel-wise ground-truth labels and cites Chao et al. [53], whose cited work is the source dataset, but it provides no label download or label-reconstruction procedure. The image split counts and resizing are stated, yet the annotation details and exact label records are not supplied. With no checked route to the cited dataset or its interpretation labels, the labels as used cannot be obtained from the supplied sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and there are no checked links providing these labels. Researched route: dataset_access is null; the cited Chao et al. [53] source is not accompanied by a route to the interpretation labels or the labels used here."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CTEM–MSGAM",
+      "description": "The proposed model uses a ResNet backbone to extract low- and high-level features from remote-sensing images. The Channel Transformer Encoder Module (CTEM) models long-range dependencies and channel-wise attention; the Multiscale Global Attention Module (MSGAM) combines low- and high-level features, applies grouped dilated convolutions at rates 1, 2, 3, and 4, and uses CTEM to aggregate multiscale context. A decoder generates the segmentation mask. The paper evaluates the model with ResNet-101 and ResNet-50 backbones; these are backbone variants of the same proposed method.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the broad workflow, the CTEM and MSGAM operations, dilation rates {1, 2, 3, 4}, four feature groups, cross-entropy loss, ResNet-50/101 variants, resizing, split counts, and core training settings (100 epochs, batch size 2, SGD, learning rate 0.01, weight decay 0.0005, Poly schedule). However, important details of the contributed architecture are not specified sufficiently to rebuild it: for example, the number of transformer encoder blocks, attention heads, and feed-forward dimensions/settings are not given, and the exact backbone feature-stage configuration and full decoder specifications are missing. Augmentation and input normalization are also not described. The module descriptions and equations therefore do not define an equivalent implementation completely; this is the case of an own module whose structure or settings are under-specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and the link checks are empty, so no checked link provides the authors' code, weights, or configuration for CTEM–MSGAM. Researched route: none is provided; the method is NEW_CODE and no published implementation route is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The two main-experiment datasets, landslide and debris flow dataset and pixel-wise labels, are required and assessed UNLIKELY to be obtained or rebuilt; CTEM–MSGAM is also assessed UNLIKELY to be reconstructed. No artifact for these datasets or the method is available through the checked links or a researched route."
+}

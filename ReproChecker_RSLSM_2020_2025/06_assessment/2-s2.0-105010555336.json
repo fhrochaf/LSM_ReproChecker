@@ -1,0 +1,254 @@
+{
+  "datasets": [
+    {
+      "name": "a landslide dataset",
+      "description": "The study uses 950 three-channel (RGB) images, each 512 × 512 pixels, from Beichuan, Bijie, and Ludian. The paper identifies TripleSat imagery at 0.8 m spatial resolution, captured from May to August 2018, for Bijie, and imagery from the 91wem map platform for Beichuan and Ludian. The authors divide the data into 70% training, 20% validation, and 10% testing subsets using a Roboflow-guided approach. Images are served to the network at 640 × 640 pixels. The dataset is linked in the paper’s data availability statement.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "TripleSat imagery",
+        "imagery from the 91wem map platform"
+      ],
+      "link": "https://github.com/Abbott-max/dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Abbott-max/dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Abbott-max/dataset",
+          "note": null,
+          "name": "Landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "a landslide dataset",
+            "reference data"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The GitHub repository is accessible and contains four image archives (images1.zip–images4.zip) and annotations.zip, matching the paper’s landslide imagery and reference annotations. It has no README, releases, or links, and the file listing does not show dataset splits or specific image records.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub link https://github.com/Abbott-max/dataset provides four image archives (images1.zip–images4.zip) matching the study’s landslide imagery. Because the data artifact is provided there, likelihood is null; the repository’s lack of a README or visible split membership does not change that artifact-based judgment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible https://github.com/Abbott-max/dataset repository provides image archives matching the landslide imagery. Researched route: no separate route is supplied (dataset_access is null)."
+    },
+    {
+      "name": "reference data",
+      "description": "The image dataset is accompanied by XML annotations initially represented as polygons. The authors convert these annotations to YOLO-format bounding boxes and use them with the 70%/20%/10% training, validation, and test split for supervision and evaluation. The dataset is linked in the paper’s data availability statement.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "reference data accompanying a landslide dataset"
+      ],
+      "link": "https://github.com/Abbott-max/dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Abbott-max/dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Abbott-max/dataset",
+          "note": null,
+          "name": "Landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "a landslide dataset",
+            "reference data"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The GitHub repository is accessible and contains four image archives (images1.zip–images4.zip) and annotations.zip, matching the paper’s landslide imagery and reference annotations. It has no README, releases, or links, and the file listing does not show dataset splits or specific image records.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub link https://github.com/Abbott-max/dataset provides annotations.zip, matching the reference annotations accompanying the images. Because the data artifact is provided there, likelihood is null; the repository’s lack of a README or visible split membership does not change that artifact-based judgment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible https://github.com/Abbott-max/dataset repository provides annotations.zip matching the reference annotations. Researched route: no separate route is supplied (dataset_access is null)."
+    },
+    {
+      "name": "MS-COCO",
+      "description": "The paper states that YOLOv5 versions are initially trained on the MS-COCO database, describing their use for landslide detection as benefiting from those pretrained features. The paper does not give a separate MS-COCO retrieval link or explicitly detail the checkpoint used.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "null",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://github.com/ultralytics/yolov5",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ultralytics/yolov5",
+          "note": null,
+          "name": "Ultralytics YOLOv5",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "YOLOv5 + CBAM",
+            "YOLOv5+CBAM",
+            "YOLOv5+ECA",
+            "MS-COCO"
+          ],
+          "specifies": [
+            "MS-COCO"
+          ],
+          "found_links": null,
+          "evidence": "The accessible repository is owned by Ultralytics and contains YOLOv5 source code, model YAML configurations, generic pretrained release weights, and COCO dataset configuration/download scripts. It provides the upstream YOLOv5 basis and access resources relevant to the listed methods and MS-COCO, but does not contain the paper’s CBAM/ECA modifications or its landslide dataset; those adaptations are not specified here.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "MS-COCO is a common-object image dataset maintained by the COCO project and its research collaborators.",
+        "access": "OPEN",
+        "access_notes": "The standard dataset archives are available for direct download from the COCO website, including the commonly distributed 2017 train, validation, and test files.",
+        "source_url": "https://cocodataset.org/#download"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies MS-COCO as the pretraining database but does not give a release, year, subset, or specific checkpoint. The dataset access information points to the COCO download page and notes commonly distributed 2017 archives, but that does not establish which COCO records or release underlie the pretrained features used here. The checked Ultralytics YOLOv5 repository provides COCO download resources and generic pretrained weights, not a paper-identified COCO release or checkpoint. Thus the records used for pretraining cannot be pinned down from the paper and sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible https://github.com/ultralytics/yolov5 link specifies and provides resources for MS-COCO, including configuration/download scripts, but not the dataset records as a direct artifact. Researched route: the dataset access identifies the open COCO download page, https://cocodataset.org/#download."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOv5 + CBAM",
+      "description": "The authors integrate CBAM into YOLOv5, placing it in the backbone between the C3 layer and SPPF and in the neck after the last three C3 layers. The network reads satellite-image patches and predicts landslide bounding boxes. The paper evaluates YOLOv5n, YOLOv5s, and YOLOv5m configurations.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics YOLOv5",
+      "link": "https://github.com/ultralytics/yolov5",
+      "workflow_assessment": {
+        "reasoning": "The checked link https://github.com/ultralytics/yolov5 provides upstream YOLOv5 code and generic configurations and weights, but not the authors’ CBAM adaptation or its configuration, so the implementation was not given. The paper specifies the YOLOv5n/s/m variants, CBAM placement (between C3 and SPPF in the backbone and after the last three C3 layers in the neck), 640 × 640 input, batch size 8, up to 500 epochs, SGD settings, augmentation types, CIoU loss, and patience 100. However, the paper’s CBAM description leaves the spatial-attention equation incomplete (Eq. 4 is only “SAMWeights = Sigmoid”) and does not give the module’s full operational details. With an essential added component incompletely specified, an equivalent adapted workflow cannot be confidently rebuilt from the paper alone. This is the case where an added module’s description is insufficient.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible https://github.com/ultralytics/yolov5 link is third-party and provides upstream YOLOv5 code, not the authors’ CBAM adaptation or its configuration; no published implementation of this adaptation is identified as a researched route."
+    },
+    {
+      "name": "YOLOv5+CBAM",
+      "description": "The authors adapt YOLOv5 by inserting CBAM between the backbone’s C3 layer and SPPF, and after the last three C3 layers in the neck. CBAM applies channel and spatial attention to refine features before the YOLO detection head predicts landslide bounding boxes. The paper reports this variant with YOLOv5n, YOLOv5s and YOLOv5m.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics YOLOv5",
+      "link": "https://github.com/ultralytics/yolov5",
+      "workflow_assessment": {
+        "reasoning": "The checked link https://github.com/ultralytics/yolov5 provides upstream YOLOv5 code and generic configurations and weights, but not the authors’ CBAM adaptation or its configuration, so the implementation was not given. The paper specifies the YOLOv5n/s/m variants, CBAM placement (between C3 and SPPF in the backbone and after the last three C3 layers in the neck), 640 × 640 input, batch size 8, up to 500 epochs, SGD settings, augmentation types, CIoU loss, and patience 100. However, the paper’s CBAM description leaves the spatial-attention equation incomplete (Eq. 4 is only “SAMWeights = Sigmoid”) and does not give the module’s full operational details. With an essential added component incompletely specified, an equivalent adapted workflow cannot be confidently rebuilt from the paper alone. This is the case where an added module’s description is insufficient.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible https://github.com/ultralytics/yolov5 link is third-party and provides upstream YOLOv5 code, not the authors’ CBAM adaptation or its configuration; no published implementation of this adaptation is identified as a researched route."
+    },
+    {
+      "name": "YOLOv5+ECA",
+      "description": "The authors adapt YOLOv5 by inserting ECA at the same backbone and neck locations used for the CBAM variant. ECA recalibrates channel features before the YOLO detection head predicts landslide bounding boxes. The paper reports this variant with YOLOv5n and YOLOv5s.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics YOLOv5",
+      "link": "https://github.com/ultralytics/yolov5",
+      "workflow_assessment": {
+        "reasoning": "The checked link https://github.com/ultralytics/yolov5 provides upstream YOLOv5 code and generic configurations and weights, but not the authors’ ECA adaptation or its configuration, so the implementation was not given. The paper specifies the YOLOv5n/s variants, ECA placement (between C3 and SPPF in the backbone and after the last three C3 layers in the neck), and the general training settings, including 640 × 640 input, batch size 8, up to 500 epochs, SGD settings, augmentation types, and patience 100. But the ECA kernel-size rule depends on the predefined parameters γ and z, whose values are not stated. Those values affect the added attention component, so the paper does not provide enough to rebuild the described workflow. This is the case where a component’s necessary values are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible https://github.com/ultralytics/yolov5 link is third-party and provides upstream YOLOv5 code, not the authors’ ECA adaptation or its configuration; no published implementation of this adaptation is identified as a researched route."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/Abbott-max/dataset",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/Abbott-max/dataset",
+      "note": null,
+      "name": "Landslide dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "a landslide dataset",
+        "reference data"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The GitHub repository is accessible and contains four image archives (images1.zip–images4.zip) and annotations.zip, matching the paper’s landslide imagery and reference annotations. It has no README, releases, or links, and the file listing does not show dataset splits or specific image records.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/ultralytics/yolov5",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ultralytics/yolov5",
+      "note": null,
+      "name": "Ultralytics YOLOv5",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "YOLOv5 + CBAM",
+        "YOLOv5+CBAM",
+        "YOLOv5+ECA",
+        "MS-COCO"
+      ],
+      "specifies": [
+        "MS-COCO"
+      ],
+      "found_links": null,
+      "evidence": "The accessible repository is owned by Ultralytics and contains YOLOv5 source code, model YAML configurations, generic pretrained release weights, and COCO dataset configuration/download scripts. It provides the upstream YOLOv5 basis and access resources relevant to the listed methods and MS-COCO, but does not contain the paper’s CBAM/ECA modifications or its landslide dataset; those adaptations are not specified here.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required main-experiment datasets, a landslide dataset and reference data, are directly available through the paper’s GitHub link. The three adapted methods’ artifacts are not available, and their assessments mark reconstruction unlikely; MS-COCO is PRETRAINING-only and does not determine the status."
+}

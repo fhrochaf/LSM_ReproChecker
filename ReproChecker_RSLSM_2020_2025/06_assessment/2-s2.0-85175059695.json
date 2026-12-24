@@ -1,0 +1,217 @@
+{
+  "datasets": [
+    {
+      "name": "UAV remote image patches",
+      "description": "RGB UAV imagery from the upper reach of the Jinsha River, set to 0.5 m resolution and sliced into 128 × 128 patches. The three RGB bands are concatenated with the DSM to form the model input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV remote image"
+      ],
+      "link": "https://github.com/virylon/AMU-Net",
+      "link_assessment": [
+        {
+          "url": "https://github.com/virylon/AMU-Net",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/virylon/AMU-Net",
+          "note": null,
+          "name": "AMU-Net data and code",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "AMU-Net",
+            "UAV remote image patches",
+            "digital surface model (DSM) patches",
+            "landslide inventory mask patches"
+          ],
+          "specifies": [
+            "AMU-Net",
+            "UAV remote image patches",
+            "digital surface model (DSM) patches",
+            "landslide inventory mask patches"
+          ],
+          "found_links": null,
+          "evidence": "The repository README identifies itself as the data and code for “A Feature Enhancement Framework for Landslide Detection” and lists the .mat training/testing samples, original remote-sensing images, and data-preparation and loading scripts. Its files include AMUnet.py, dataset.py, image and DSM rasters, masks, and coordinate-named .mat samples under sample_A, sample_B, and sample_C; AMUnet.py implements the attention and multiscale network. No pretrained weights are included—the README says to contact the author to obtain them.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository, “AMU-Net data and code” (https://github.com/virylon/AMU-Net), provides the original remote-sensing images and coordinate-named .mat samples, along with data-preparation and loading scripts. The dataset artifact is provided by this checked link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, own-artifact GitHub link, https://github.com/virylon/AMU-Net, provides UAV remote image patches. Researched route: none is specified; a separate route is unnecessary because the paper link provides the artifact."
+    },
+    {
+      "name": "digital surface model (DSM) patches",
+      "description": "DSM data for the study area, sliced into 128 × 128 patches and concatenated with RGB UAV imagery as the model input. The paper does not state a separate DSM product or provider.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "digital surface model (DSM)"
+      ],
+      "link": "https://github.com/virylon/AMU-Net",
+      "link_assessment": [
+        {
+          "url": "https://github.com/virylon/AMU-Net",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/virylon/AMU-Net",
+          "note": null,
+          "name": "AMU-Net data and code",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "AMU-Net",
+            "UAV remote image patches",
+            "digital surface model (DSM) patches",
+            "landslide inventory mask patches"
+          ],
+          "specifies": [
+            "AMU-Net",
+            "UAV remote image patches",
+            "digital surface model (DSM) patches",
+            "landslide inventory mask patches"
+          ],
+          "found_links": null,
+          "evidence": "The repository README identifies itself as the data and code for “A Feature Enhancement Framework for Landslide Detection” and lists the .mat training/testing samples, original remote-sensing images, and data-preparation and loading scripts. Its files include AMUnet.py, dataset.py, image and DSM rasters, masks, and coordinate-named .mat samples under sample_A, sample_B, and sample_C; AMUnet.py implements the attention and multiscale network. No pretrained weights are included—the README says to contact the author to obtain them.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository, “AMU-Net data and code” (https://github.com/virylon/AMU-Net), includes DSM rasters and coordinate-named .mat samples, along with data-preparation and loading scripts. The dataset artifact is provided by this checked link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, own-artifact GitHub link, https://github.com/virylon/AMU-Net, provides digital surface model (DSM) patches. Researched route: none is specified; a separate route is unnecessary because the paper link provides the artifact."
+    },
+    {
+      "name": "landslide inventory mask patches",
+      "description": "Inventory maps marked by the authors using field investigation and visual interpretation in ArcGIS, then sliced into 128 × 128 mask patches. These labels are used for training and evaluation, including the reported train, validation, and test partitions and the split-strategy experiments.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "landslide inventory maps"
+      ],
+      "link": "https://github.com/virylon/AMU-Net",
+      "link_assessment": [
+        {
+          "url": "https://github.com/virylon/AMU-Net",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/virylon/AMU-Net",
+          "note": null,
+          "name": "AMU-Net data and code",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "AMU-Net",
+            "UAV remote image patches",
+            "digital surface model (DSM) patches",
+            "landslide inventory mask patches"
+          ],
+          "specifies": [
+            "AMU-Net",
+            "UAV remote image patches",
+            "digital surface model (DSM) patches",
+            "landslide inventory mask patches"
+          ],
+          "found_links": null,
+          "evidence": "The repository README identifies itself as the data and code for “A Feature Enhancement Framework for Landslide Detection” and lists the .mat training/testing samples, original remote-sensing images, and data-preparation and loading scripts. Its files include AMUnet.py, dataset.py, image and DSM rasters, masks, and coordinate-named .mat samples under sample_A, sample_B, and sample_C; AMUnet.py implements the attention and multiscale network. No pretrained weights are included—the README says to contact the author to obtain them.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository, “AMU-Net data and code” (https://github.com/virylon/AMU-Net), includes masks and coordinate-named .mat samples under sample_A, sample_B, and sample_C. The dataset artifact is provided by this checked link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, own-artifact GitHub link, https://github.com/virylon/AMU-Net, provides landslide inventory mask patches. Researched route: none is specified; a separate route is unnecessary because the paper link provides the artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "AMU-Net",
+      "description": "The authors extend a U-Net encoder–decoder with learned attention convolutional blocks and multiscale skip connections. It takes 128 × 128 patches containing RGB UAV imagery and DSM channels and predicts pixel-wise landslide labels. For prediction, a shifted window repeats predictions over overlapping patches and thresholds the accumulated values; this is part of the AMU-Net workflow.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/virylon/AMU-Net",
+      "workflow_assessment": {
+        "reasoning": "The accessible GitHub repository, “AMU-Net data and code” (https://github.com/virylon/AMU-Net), provides the authors’ implementation, including AMUnet.py, which implements the attention and multiscale network. The method artifact is provided by this checked link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, own-artifact link https://github.com/virylon/AMU-Net provides AMU-Net code, including AMUnet.py, which implements the authors’ attention and multiscale network."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/virylon/AMU-Net",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/virylon/AMU-Net",
+      "note": null,
+      "name": "AMU-Net data and code",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "AMU-Net",
+        "UAV remote image patches",
+        "digital surface model (DSM) patches",
+        "landslide inventory mask patches"
+      ],
+      "specifies": [
+        "AMU-Net",
+        "UAV remote image patches",
+        "digital surface model (DSM) patches",
+        "landslide inventory mask patches"
+      ],
+      "found_links": null,
+      "evidence": "The repository README identifies itself as the data and code for “A Feature Enhancement Framework for Landslide Detection” and lists the .mat training/testing samples, original remote-sensing images, and data-preparation and loading scripts. Its files include AMUnet.py, dataset.py, image and DSM rasters, masks, and coordinate-named .mat samples under sample_A, sample_B, and sample_C; AMUnet.py implements the attention and multiscale network. No pretrained weights are included—the README says to contact the author to obtain them.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The publication’s accessible GitHub link provides AMU-Net and all three required main-experiment datasets: UAV remote image patches, digital surface model (DSM) patches, and landslide inventory mask patches. Thus the method and required data artifacts are available."
+}

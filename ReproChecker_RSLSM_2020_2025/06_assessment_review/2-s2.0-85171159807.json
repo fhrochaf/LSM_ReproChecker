@@ -1,0 +1,4 @@
+{
+  "reviewer_reproducibility_status": "LEVEL_4",
+  "reviewer_reproducibility_assessment": "Datasets made available through Zenodo (https://doi.org/10.5281/zenodo.8164752), as well as the scripts for the methods. Sentinel-2 imagery and DTMS have clear acquisition routes on the availability statement."
+}

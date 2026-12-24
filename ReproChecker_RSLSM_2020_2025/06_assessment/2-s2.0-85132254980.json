@@ -1,0 +1,171 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide labels",
+      "description": "Binary landslide masks for the Iburi study area, where 1 marks landslide pixels and 0 marks background. The authors report visually interpreting 9295 landslides, with total mapped area 30.96 km², based on ArcMap 10.6; the paper cites Shao et al. [58] in its account of the inventory. Labels serve as supervision for the training and validation portions and as reference data for the prediction/test area. The paper says part of the training samples is available at the linked location; it does not state that the complete label set is available there.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; Shao et al. [58] is cited in connection with the inventory.",
+      "derived_from": [
+        "Planet images, level 3b, 3 August and 11 September 2018"
+      ],
+      "link": "https://drive.google.com/drive/folders/1x7umIkEnKqZlXS7KSmzDqQRPUWsfQPqB?usp=sharing",
+      "link_assessment": [
+        {
+          "url": "https://drive.google.com/drive/folders/1x7umIkEnKqZlXS7KSmzDqQRPUWsfQPqB?usp=sharing",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "https://drive.google.com/drive/folders/1x7umIkEnKqZlXS7KSmzDqQRPUWsfQPqB?usp=sharing",
+          "note": null,
+          "name": "Landslide labels and Planet images",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected. The paper reports that part of the training samples is available there, but the link's contents and whether it provides the cited Landslide labels or Planet images could not be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The Google Drive link for “Landslide labels and Planet images” returned HTTP 404 and provides no accessible data. The paper’s Dataset and Pre-processing section says 9,295 landslides were visually interpreted in ArcMap 10.6, producing binary labels over the Iburi study area, and cites Shao et al. [58]; it reports 30.96 km² mapped and shows the inventory in Figure 2. But it does not provide the full labels or a reproducible procedure for drawing the individual boundaries. The paper says only part of the training samples is available at the Drive location, which cannot be inspected. No accessible checked link provides these labels. The hand-interpreted masks therefore cannot be reconstructed as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Google Drive link (https://drive.google.com/drive/folders/1x7umIkEnKqZlXS7KSmzDqQRPUWsfQPqB?usp=sharing) is BROKEN (HTTP 404), so it provides no accessible labels. Researched route: none is given; the assessment says the full hand-interpreted masks are not otherwise available."
+    },
+    {
+      "name": "landslide drone images",
+      "description": "Drone images released by the Geospatial Information Agency of Japan regarding the earthquake, consulted to help avoid misidentifying landslides during visual interpretation. They are supporting reference material, not input to the trained mapping method.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Geospatial Information Agency of Japan",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "These are GSI disaster-response aerial photographs and orthophotos of the 2018 Hokkaido earthquake area, published by Japan’s Geospatial Information Authority (GSI).",
+        "access": "OPEN",
+        "access_notes": "GSI publishes the affected-area imagery through GSI Maps and its public tile catalogue; the imagery can be viewed without an account. This establishes access to the map imagery, not necessarily to original full-resolution drone files.",
+        "source_url": "https://maps.gsi.go.jp/development/ichiran.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link provides the imagery. The paper’s Dataset and Pre-processing section says it referred to drone images released by Japan’s Geospatial Information Agency to avoid misidentifications, but does not identify specific image records, acquisition dates, or files. The dataset_access entry points to the GSI Maps/tile-catalogue source, https://maps.gsi.go.jp/development/ichiran.html, and says map imagery can be viewed openly; it also cautions that this does not establish access to original full-resolution drone files. Thus the portal is a route to related imagery, but the exact supporting drone images used are not pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is provided. Researched route: the open GSI Maps/tile-catalogue page (https://maps.gsi.go.jp/development/ichiran.html) provides access to related map imagery, but the assessment does not establish access to the original full-resolution drone files or identify the exact images used."
+    },
+    {
+      "name": "Planet images",
+      "description": "Three-band, 3 m resolution Planet level 3b images acquired on 3 August and 11 September 2018, orthorectified and atmospherically corrected. The prepared model inputs were converted to 8-bit, normalized to 0–1, and cropped in a sliding manner into 256 × 256 or 512 × 512 samples. The crops were augmented by flipping and rotations of 90°, 180°, and 270°. One third of the imagery was selected for training and validation (70% and 30% of that selection, respectively); the remaining two thirds were used for prediction and testing. The paper says that part of the training samples is available at the linked location.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Planet Company provided the images",
+      "derived_from": [
+        "Planet images, level 3b"
+      ],
+      "link": "https://drive.google.com/drive/folders/1x7umIkEnKqZlXS7KSmzDqQRPUWsfQPqB?usp=sharing",
+      "link_assessment": [
+        {
+          "url": "https://drive.google.com/drive/folders/1x7umIkEnKqZlXS7KSmzDqQRPUWsfQPqB?usp=sharing",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "https://drive.google.com/drive/folders/1x7umIkEnKqZlXS7KSmzDqQRPUWsfQPqB?usp=sharing",
+          "note": null,
+          "name": "Landslide labels and Planet images",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected. The paper reports that part of the training samples is available there, but the link's contents and whether it provides the cited Landslide labels or Planet images could not be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The Google Drive link for “Landslide labels and Planet images” returned HTTP 404, so it does not provide the images or prepared inputs. The paper identifies Planet level 3b imagery from 3 August and 11 September 2018, at 3 m resolution, with blue, green, and red bands, and states that the images were orthorectified and atmospherically corrected. It gives the study-area coordinates and describes conversion to 8-bit and normalization to 0–1, sliding crops of 256 × 256 or 512 × 512, and flipping and rotations. However, the paper says only one third of the imagery was selected for training/validation and does not specify the selection procedure or exact boundary of that selection; it also does not give an accessible checked route to retrieve the Planet records. The dates and extent identify the source imagery, but the paper and checked sources do not establish that the images or author-prepared samples can be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Google Drive link (https://drive.google.com/drive/folders/1x7umIkEnKqZlXS7KSmzDqQRPUWsfQPqB?usp=sharing) is BROKEN (HTTP 404), so it provides no accessible images or prepared samples. Researched route: none is identified for retrieving the Planet records; the assessment says the dates and extent do not establish access to the images or author-prepared samples as used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U−Net++256",
+      "description": "The proposed pixel-wise segmentation method uses RGB Planet imagery cropped into 256 × 256 patches, with matching binary landslide masks. The patches and masks are augmented by flipping and rotation. A ResNet50 feature extractor initialized with ImageNet-pretrained weights feeds the nested U−Net++ encoder–decoder, which makes the landslide/non-landslide decision. The paper also evaluates network depths 3, 4, and 5 for this sample-size variant; these are depth configurations, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segmentation Models Pytorch [71]",
+      "link": "https://github.com/qubvel/segmentation_models.pytorch",
+      "workflow_assessment": {
+        "reasoning": "The checked GitHub link, https://github.com/qubvel/segmentation_models.pytorch, provides third-party Segmentation Models Pytorch code, not the authors’ adapted implementation, weights, or configuration, so the method artifact was not given. The paper describes the U−Net++ encoder–decoder with a ResNet50 feature extractor initialized with ImageNet weights, 256 × 256 RGB inputs and binary masks, flipping and 90°/180°/270° rotations, Dice loss, Adam with default betas, learning rate 0.001 reduced to one fifth after epoch 150, 200 epochs, and batch size 32. It gives the training/validation proportions, reports the number of generated patches, and illustrates the training/validation and prediction regions. The paper does not specify the exact sliding-crop stride or exact membership of the one-third selection, so an identical set of patches is not pinned down. But the network, preprocessing, augmentation, and training workflow are described well enough to rebuild an equivalent method; the generic library link is not being treated as the authors’ implementation.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible GitHub link (https://github.com/qubvel/segmentation_models.pytorch) provides third-party Segmentation Models Pytorch code, not the authors’ adapted implementation, weights, or configuration for U−Net++256. No published implementation of the authors’ adaptation is identified as a separate route."
+    },
+    {
+      "name": "U−Net++512",
+      "description": "This is the proposed U−Net++ method using the same RGB Planet imagery and binary landslide masks as U−Net++256, but cropped into 512 × 512 patches and augmented by flipping and rotation. The ResNet50-based nested U−Net++ makes the pixel-wise landslide/non-landslide decision.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segmentation Models Pytorch [71]",
+      "link": "https://github.com/qubvel/segmentation_models.pytorch",
+      "workflow_assessment": {
+        "reasoning": "The checked GitHub link, https://github.com/qubvel/segmentation_models.pytorch, provides a third-party library that includes U-Net++, not the authors’ adapted implementation, weights, or configuration. The paper identifies the ResNet50-based U−Net++ decision architecture, 512 × 512 RGB patches and binary masks, and the same augmentation and training settings described for U−Net++256: flipping and 90°/180°/270° rotations, Dice loss, Adam, learning-rate schedule, 200 epochs, and batch size 32. It gives the training/validation proportions, reports the number of generated patches, and illustrates the spatial division of training/validation and prediction data. The exact crop stride and membership of the one-third selection are not specified, but these omissions do not prevent rebuilding an equivalent workflow from the architecture and training recipe given. The generic library link is not being treated as the authors’ implementation.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible GitHub link (https://github.com/qubvel/segmentation_models.pytorch) provides third-party Segmentation Models Pytorch code, not the authors’ adapted implementation, weights, or configuration for U−Net++512. No published implementation of the authors’ adaptation is identified as a separate route."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/qubvel/segmentation_models.pytorch",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/qubvel-org/segmentation_models.pytorch",
+      "note": null,
+      "name": "Segmentation Models Pytorch",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "U−Net++256",
+        "U−Net++512"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The repository resolves to qubvel-org/segmentation_models.pytorch and its README describes a general-purpose PyTorch image-segmentation library that includes U-Net++; it also documents encoder options and model depth. This is third-party library code, not the publication’s adapted implementation or its data, and the page does not give settings specific to U−Net++256 or U−Net++512.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither method’s own implementation artifact nor either required dataset artifact is available through the paper’s links; the required Landslide labels and Planet images are assessed UNLIKELY to be reconstructed. Both methods are assessed LIKELY to be rebuilt from the described workflow, so some components are likely to be obtained or rebuilt."
+}

@@ -1,0 +1,137 @@
+{
+  "datasets": [
+    {
+      "name": "pre-landslide (normal) and post-landslide (affected) samples",
+      "description": "The authors use the normal/pre-landslide and affected/post-landslide sample categories as classification reference labels. The 70% training and 30% testing split is reported, but the paper does not describe how the labels were assigned or provide separate label files.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "LISS-III satellite images"
+      ],
+      "link": "https://bhuvan.nrsc.gov.in/home/index.php",
+      "link_assessment": [
+        {
+          "url": "https://bhuvan.nrsc.gov.in/home/index.php",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://bhuvan.nrsc.gov.in/home/index.php",
+          "note": null,
+          "name": "Bhuvan geoportal",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible page is the Bhuvan/NRSC geoportal homepage, with general navigation to services such as the Open Data Archive and Disaster Management Services. It is a third-party portal, not a dataset record or download page; it gives no access to the paper’s named samples or real-time RS images and specifies no records, dates, or selections.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies these labels. The Bhuvan geoportal homepage (https://bhuvan.nrsc.gov.in/home/index.php) resolves, but its link assessment says it is a general portal page, not a dataset record or download, and it provides no samples, acquisition dates, or selections. Table 1 gives the regional counts, and the paper reports a 70%/30% training/testing split, but it does not explain how samples were assigned the normal or affected labels, identify the LISS-III acquisitions, or provide label files or split membership. The paper’s data availability statement says no datasets were generated or analyzed, despite the methods describing collected samples. The labels and their selection cannot be reconstructed from the paper or the portal.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://bhuvan.nrsc.gov.in/home/index.php is an accessible third-party geoportal homepage, but provides no sample dataset or label files. Researched route: no dataset_access route is given; the labels and sample selection are not otherwise provided."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The paper states that the ResNet50 model used for CNN feature extraction was pretrained on the standard ImageNet dataset; its weights provide the CNN initialization.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ImageNet",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link is listed as supplying the dataset artifact. The paper identifies the standard ImageNet dataset as the pretraining data for ResNet50 (Section 3.4). The dataset_access source, the ImageNet download page (https://image-net.org/download.php), provides a route after login or access request and acceptance of its terms. The paper does not specify a release or split, but it names the standard dataset and does not describe a study-specific selection or relabelling. The named dataset and registration-based access route are sufficient to obtain it as described.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides ImageNet. Researched route: the ImageNet download page, https://image-net.org/download.php, is identified as a registration-based route to the dataset."
+    },
+    {
+      "name": "real-time RS images",
+      "description": "The authors collected 2,713 image samples from LISS-3 for the Western India study area in Maharashtra and Goa; the images have R, G, NIR, and SWIR bands. The workflow applies geometric and atmospheric corrections and uses denoising and index computation to derive ROIs. CNN feature extraction uses 224 × 224 ROI images. For localization, the workflow also uses the original CIR image and filtered bands to calculate NDWI. The paper reports a 70% training and 30% testing split. Although it provides a Bhuvan portal URL, it does not specify scene identifiers or dates, and its data availability statement says the data are not shared.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "LISS-3 satellite imagery"
+      ],
+      "link": "https://bhuvan.nrsc.gov.in/home/index.php",
+      "link_assessment": [
+        {
+          "url": "https://bhuvan.nrsc.gov.in/home/index.php",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://bhuvan.nrsc.gov.in/home/index.php",
+          "note": null,
+          "name": "Bhuvan geoportal",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible page is the Bhuvan/NRSC geoportal homepage, with general navigation to services such as the Open Data Archive and Disaster Management Services. It is a third-party portal, not a dataset record or download page; it gives no access to the paper’s named samples or real-time RS images and specifies no records, dates, or selections.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The Bhuvan homepage (https://bhuvan.nrsc.gov.in/home/index.php) is accessible, but its link assessment says it is not a dataset record or download page and gives no image records or acquisition dates. The paper identifies LISS-3 imagery, the broad Western India/Konkan study area including Maharashtra and Goa, four bands, and 2,713 samples; Table 1 gives regional counts. It says samples were collected across distinct periods but provides no dates, scene identifiers, or image-selection procedure. It describes geometric and Chavez radiometric corrections, 3-by-3 median filtering, ROI processing, and a 70%/30% split, but the data availability statement does not provide the images. The missing acquisition identities and unavailable study-prepared samples prevent retrieval of the same data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://bhuvan.nrsc.gov.in/home/index.php is an accessible third-party geoportal homepage, not an image record or download page, and provides no specified scenes or dates. Researched route: no dataset_access route is given; the paper does not identify the acquisitions needed to retrieve the study images."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CNN-LSTM",
+      "description": "The authors preprocess four-band LISS-III imagery with geometric and Chavez radiometric correction and 3-by-3 median filtering, compute NDVI, and extract an ROI using dynamic thresholding and morphological closing. A lightweight modified ResNet50 CNN extracts ROI features; mean reduction, DCT feature selection, and min-max scaling produce normalized features for the LSTM classifier, which predicts pre-landslide versus post-landslide samples. For samples predicted as landslides, NDVI/NDWI threshold segmentation and morphological operations localize regions. The paper compares classifier and feature variants, including ANN and SVM, but presents CNN-LSTM as its proposed method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet50",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the workflow: geometric and Chavez radiometric correction, 3-by-3 median filtering, NDVI computation, graythresh segmentation, morphological closing with radius 3, a modified ResNet50 CNN, mean/DCT feature reduction and min-max scaling, an LSTM classifier, and NDVI/NDWI-based localization. Table 2 and the equations give several architecture and processing details; Section 3.5 gives hidden layers, epochs, batch size, and gradient threshold. However, the description does not specify the loss, optimizer, learning rate, or augmentation settings, and does not fully pin down the training sample selection beyond a 70%/30% split. The exact study images and labels are also not available. These omissions, particularly the missing training configuration and data protocol, mean a reader could not rebuild the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked link provides the authors’ code, weights, or configuration; the landing page is not accessible and the link checks list no links. No researched published implementation of this adapted method is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets, pre-landslide (normal) and post-landslide (affected) samples and real-time RS images, are not clearly obtainable and are assessed UNLIKELY; CNN-LSTM is also not clearly obtainable and is assessed UNLIKELY. ImageNet is pretraining-only and does not change the verdict."
+}

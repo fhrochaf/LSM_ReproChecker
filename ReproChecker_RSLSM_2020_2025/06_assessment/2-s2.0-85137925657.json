@@ -1,0 +1,64 @@
+{
+  "datasets": [
+    {
+      "name": "ground reference maps for Dataset-A",
+      "description": "Manually interpreted ground-reference map for the landslide site. It is used to evaluate the mapping results. The paper also says DFPS uses training samples to determine its threshold, but does not state whether those samples are from this map.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides these maps. Section III-A says the Dataset-A ground-reference maps were interpreted manually using ArcMap 10.2, and Fig. 4 depicts them, but the actual labels are not provided. The paper identifies the general location as Lantau Island and says the bitemporal aerial images have 0.5 m/pixel resolution; it does not give acquisition dates or a precise extent that would identify the same map records. Since the labels were manually interpreted and no source inventory is named, the reference maps cannot be rebuilt from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided for the maps. Researched route: no dataset-access route is given; the supplied assessment says the manually interpreted labels are not provided and cannot be rebuilt from the paper."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ARSS-Otsu",
+      "description": "For each bitemporal image pair, the method grows spectrally similar adaptive regions around pixels, represents each region with direction lines, and builds histogram curves from the pixels on those lines. It compares paired curves using the discrete Fréchet distance to create a change magnitude image, then applies Otsu thresholding to produce a binary change map and landslide inventory.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. Section II describes the main sequence: generate adaptive regions, extract direction lines, build 16-bin histogram curves, compare paired curves using the stated discrete Fréchet-distance procedure, create a change-magnitude image, and apply Otsu thresholding. However, the settings needed to reproduce the application are not available in the supplied text. Section III-B says parameters were optimized by trial and error and refers to Table I for parameter settings, but the table values are absent here; the paper discusses T1, T2 and D without giving their final settings for Dataset-A. The input is described only generally as bitemporal aerial imagery at 0.5 m/pixel, without acquisition dates or precise extent, and the paper does not specify image preprocessing such as co-registration. These omissions prevent rebuilding the workflow as applied.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link is provided for ARSS-Otsu’s code, weights, or configuration, and no researched route to a published implementation is given. The supplied assessment says the missing application settings and input details prevent rebuilding the workflow as applied."
+    },
+    {
+      "name": "ARSS-DFPS",
+      "description": "This uses the same adaptive-region, direction-line, histogram-curve, and discrete-Fréchet-distance workflow as ARSS-Otsu to create a change magnitude image. Its distinguishing step is thresholding that image with DFPS, which searches for a threshold using training samples, rather than Otsu thresholding. The paper does not specify how those samples are selected.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. Section II describes the shared ARSS sequence that generates a change-magnitude image, then says DFPS thresholds it using training samples. But the paper does not explain how those samples are selected, or give the threshold-search settings used. As for ARSS-Otsu, Section III-B refers to Table I for parameter settings, but the values are absent from the supplied text; final T1, T2 and D settings are therefore not identifiable. The input is only described generally as bitemporal aerial imagery at 0.5 m/pixel, without acquisition dates or precise extent, and preprocessing such as co-registration is not specified. The missing sample-selection procedure and settings prevent rebuilding the workflow as applied.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link is provided for ARSS-DFPS’s code, weights, or configuration, and no researched route to a published implementation is given. The supplied assessment says the missing sample-selection procedure, settings, and input details prevent rebuilding the workflow as applied."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required TEST dataset, ground reference maps for Dataset-A, is not clearly obtainable and is assessed as unlikely to be reconstructed. Neither ARSS-Otsu nor ARSS-DFPS has an available implementation, and both are assessed as unlikely to be rebuilt."
+}

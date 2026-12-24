@@ -1,0 +1,153 @@
+{
+  "datasets": [
+    {
+      "name": "MMFlood SAR images",
+      "description": "The flood experiment uses the MMFlood dataset's 1748 Sentinel-1 SAR images with VV and VH polarizations, at 20 m resolution. The paper says the images are rescaled to 512 × 512 and augmented with random rotations and flips. These are inputs to the SAR branch of MSSCSAF-Net.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Montello, Arnaudo, and Rossi [5]",
+      "derived_from": [
+        "MMFlood"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The MMFlood Zenodo record, https://zenodo.org/records/6534637, is identified in the dataset_access information for MMFlood and provides the dataset, including its Sentinel-1 SAR images. It supplies the source images rather than the paper’s resized and augmented inputs. The paper identifies 1,748 Sentinel-1 Level-1 IW GRD images with VV and VH polarizations at 20 m, and says they are resized to 512 × 512 with random rotations and flips. The named release pins down the source records, and the stated preparation is sufficient to recreate the derived inputs; acquisition dates and a train/test partition are not reported here.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the checked link list is empty, so no paper link provides these images. Researched route: the MMFlood Zenodo record, https://zenodo.org/records/6534637, is named in the MMFlood ground-truth dataset_access; the obtainability assessment says it includes the SAR images."
+    },
+    {
+      "name": "MMFlood hydrographical maps",
+      "description": "The hydrographical maps supplied with MMFlood are inputs to the second encoder branch alongside the DEM. The paper notes that hydrographical information is absent for over half of the training set; the reported experiments incorporate the maps when available.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Montello, Arnaudo, and Rossi [5]",
+      "derived_from": [
+        "MMFlood"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The MMFlood Zenodo record, https://zenodo.org/records/6534637, is identified in the dataset_access information and provides the MMFlood dataset, including its hydrographical maps. The paper says to incorporate maps when available and reports that they are absent for over half of the training set, which gives the selection rule. The source record supplies the maps, though not an author-prepared subset; the exact train/test split is not stated. The named source and availability-based selection are enough to retrieve the maps and apply the reported rule.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the checked link list is empty, so no paper link provides these maps. Researched route: the MMFlood Zenodo record, https://zenodo.org/records/6534637, is named in the MMFlood ground-truth dataset_access; the obtainability assessment says it includes the hydrographical maps."
+    },
+    {
+      "name": "MMFlood ground-truth delineation data",
+      "description": "MMFlood's ground-truth delineations provide the flood segmentation reference labels for training and evaluation. The paper does not state the train/test counts or describe a label conversion.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Montello, Arnaudo, and Rossi [5]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "MMFlood is a flood-segmentation dataset maintained by its authors at LINKS Foundation, including ground-truth delineations.",
+        "access": "OPEN",
+        "access_notes": "The dataset and its annotations are downloadable from the public Zenodo record; the authors’ repository also points to Zenodo as a data source.",
+        "source_url": "https://zenodo.org/records/6534637"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Zenodo record https://zenodo.org/records/6534637 is identified in dataset_access as a public download for MMFlood and its ground-truth delineations. It supplies this dataset artifact, so no likelihood judgment is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the checked link list is empty, so no paper link provides these labels. Researched route: dataset_access identifies the public MMFlood Zenodo record, https://zenodo.org/records/6534637, as a download that includes the ground-truth delineations."
+    },
+    {
+      "name": "Landslide4Sense multispectral bands B1–B12",
+      "description": "The landslide experiment uses the 12 multispectral Sentinel-2 bands as the first MSE branch input. The paper says the bands are converted to 10 m resolution and images are rescaled from 128 × 128 to 512 × 512, with random rotations and flips for augmentation. The stated split is 3799 training images, 245 validation images, and 800 test images.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ghorbanzadeh et al. [17]",
+      "derived_from": [
+        "Landslide4Sense"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense: Landslide4Sense is a multisensor landslide-detection benchmark dataset released by the Landslide4Sense research team.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense: The dataset is available for download from its Zenodo record, which describes the 3,799 training, 245 validation, and 800 test patches and their 14 bands.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Zenodo record https://zenodo.org/records/10463239 supplies the Landslide4Sense benchmark source patches, including the multispectral bands. The paper uses the 12 Sentinel-2 bands, says they are converted to 10 m and resized from 128 × 128 to 512 × 512, and reports 3,799 training, 245 validation, and 800 test images, matching the record’s stated partitions. The record gives the source data rather than the paper’s resized/augmented inputs, but the stated preparation and benchmark partition counts are enough to rebuild those inputs.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the checked link list is empty, so no paper link provides these bands. Researched route: dataset_access identifies the open Landslide4Sense Zenodo record, https://zenodo.org/records/10463239, which provides the source patches and multispectral bands."
+    },
+    {
+      "name": "Landslide4Sense landslide labels",
+      "description": "Reference labels for the Landslide4Sense training, validation, and test partitions are used for training and evaluation. The paper reports 3,799 training images, 245 validation images, and 800 test images; it does not separately describe label-resizing details.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ghorbanzadeh et al. [17]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "These are the pixel-wise landslide labels for the Landslide4Sense benchmark, maintained by the benchmark authors.",
+        "access": "OPEN",
+        "access_notes": "The labels for the benchmark’s training, validation and test partitions are included in the open Zenodo dataset record.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Zenodo record https://zenodo.org/records/10463239 includes the pixel-wise labels for the Landslide4Sense training, validation, and test partitions. It supplies this label artifact, so no likelihood judgment is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the checked link list is empty, so no paper link provides these labels. Researched route: dataset_access identifies the open Landslide4Sense Zenodo record, https://zenodo.org/records/10463239, which includes the training, validation, and test labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MSSCSAF-Net",
+      "description": "The authors adapt the DFN encoder–decoder for multi-source segmentation. Separate encoder branches extract features from the input modalities; MSCSAFM fuses source features using channel and spatial attention, and DCSAFM fuses low-level spatial and high-level abstract features in the decoder. The network predicts the segmentation mask. For MMFlood, branches receive SAR VV/VH and DEM/hydrology inputs; for Landslide4Sense, they receive multispectral bands and slope/DEM inputs.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DFN [15]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked method link is supplied; the checked method and landing-page link list is empty. The paper identifies DFN [15] as its base and describes the broad workflow: separate source encoders, MSCSAFM for source-feature fusion, and DCSAFM for decoder fusion. It also specifies Adam, learning rate 1 × 10⁻⁵, 200 epochs, batch size 2, and the dataset inputs and stated resizing/augmentation. However, the MSCSAFM operations and configuration are not specified, and DCSAFM is described only conceptually as a modified CAB using channel and spatial attention. The paper also omits the loss and a complete training/evaluation split protocol, particularly for MMFlood. The proposed workflow cannot be rebuilt equivalently from this description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is NOT_ACCESSIBLE and has no links, and the checked link list is empty, so no paper link provides the authors’ implementation. No researched route to a published implementation of MSSCSAF-Net is identified; DFN [15] is cited as the base, not as the authors’ adapted implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "MSSCSAF-Net has no available implementation, and its workflow assessment rates equivalent reconstruction UNLIKELY. The MMFlood and Landslide4Sense records provide or are assessed as likely to provide the required data, but these are researched routes rather than artifacts made available through the checked paper links."
+}

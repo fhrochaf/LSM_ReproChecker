@@ -1,0 +1,228 @@
+{
+  "datasets": [
+    {
+      "name": "Terra-ASTER L2 Surface Radiance scenes and change composites",
+      "description": "Two scenes acquired on 17 September 2004 and 4 September 2005 are used. The authors radiometrically correct the nine VNIR/SWIR bands, resample the six 30 m SWIR bands to 15 m, georeference the images, and create change composites from Tasseled Cap brightness, greenness and wetness, and NDVI. The composite using NDVI change is used for supervised classification; the composite using greenness change is used for the unsupervised stage of DC. Snow, water, cloud and shadow masking is also performed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors prepared the scenes from Terra-ASTER L2 products; the product is identified in reference [29] as an LP DAAC product",
+      "derived_from": [
+        "Terra-ASTER L2 products"
+      ],
+      "link": "https://lpdaac.usgs.gov/products/ast_09xtv003/",
+      "link_assessment": [
+        {
+          "url": "https://lpdaac.usgs.gov/products/ast_09xtv003/",
+          "status": "RESOLVES",
+          "http_status": 202,
+          "final_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-ast-09xt-003",
+          "note": null,
+          "name": "AST_09XT Version 3",
+          "artifact_kind": [
+            "DATA",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Terra-ASTER L2 Surface Radiance scenes and change composites"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://search.earthdata.nasa.gov/search?q=C1299783631-LPDAAC_ECS"
+          ],
+          "evidence": "The LP DAAC product page describes AST_09XT Version 3 as atmospherically corrected ASTER VNIR and SWIR surface-radiance data and links to Earthdata Search for access; it also lists the paper among referenced publications. This is a third-party source product used to prepare the named scenes, but the page does not provide the authors’ change composites or identify the two acquisition dates; it says Version 3 was decommissioned on December 15, 2025.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked LP DAAC / Earthdata product page (https://lpdaac.usgs.gov/products/ast_09xtv003/) identifies AST_09XT Version 3 and gives product documentation and an Earthdata Search access link, but it does not provide the authors’ scenes or change composites; it also states Version 3 was decommissioned on December 15, 2025. The paper pins down the two acquisition dates (17 September 2004 and 4 September 2005), the study region, bands, resampling and several composite and masking steps (Sections 4.1–4.2). However, the checked source does not establish an available route to the exact source scenes now, and the paper does not share the derived composites or all georeferencing details (for example, the GCP locations).",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible third-party LP DAAC link (https://lpdaac.usgs.gov/products/ast_09xtv003/) names this dataset in `provides`, so it counts as directly available; its evidence notes that the product page does not provide the authors’ change composites. Researched route: dataset access is null, and no separate route to the composites is identified."
+    },
+    {
+      "name": "24 landslide and 575 non-landslide samples",
+      "description": "The authors selected 24 landslide signatures and 575 non-landslide samples for the supervised classification. They are the study’s selected training samples for the ASTER change-composite classification; the paper does not further specify how each sample was drawn.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link or access route provides these author-selected samples. Section 4.2 gives their counts and their use in the Maximum Likelihood classification, but not how individual samples were drawn or their locations. The sample records cannot be retrieved or recreated from those counts alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these samples; the landing page says study data are available on request, which does not provide the artifact. Researched route: dataset access is null, and the sample counts do not identify individual records."
+    },
+    {
+      "name": "landslide inventory from multi-temporal digital aerial-photo interpretation (2005–2006)",
+      "description": "The paper uses an existing point-based inventory compiled by manual interpretation of multi-temporal aerial photographs. For validation, the authors select spontaneous landslides activated in 2005–2006, add validation fields, and add some newly identified or reactivated landslides and torrent processes. The selected and supplemented validation data are used to assess the classification results.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors’ selected and supplemented validation data; based on Tilch (2014), reference [26]",
+      "derived_from": [
+        "landslide inventory from multi-temporal digital aerial-photo interpretation"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies Tilch (2014), reference [26], as the basis for the point inventory and describes its manual interpretation of multi-temporal aerial photographs. But no checked link provides the inventory. Section 5.2 says the authors selected spontaneous landslides activated in 2005–2006, added validation fields, and supplemented the data with newly identified or reactivated landslides and torrent processes. The paper does not provide those selected and manually supplemented records or enough detail to reconstruct them.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the inventory or the authors’ selected and supplemented validation records; the landing-page statement that data are available on request does not provide them. Researched route: dataset access is null, and no route to the exact inventory or validation records is identified."
+    },
+    {
+      "name": "nationwide 10 m resolution ALS DTM",
+      "description": "The authors used this airborne-laser-scanning DTM to derive terrain slope for post-processing and to remove candidate pixels on flatter terrain.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "nationwide 10 m resolution ALS DTM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access provides this DTM. Section 4.3 gives its stated resolution and explains that slope was used to filter candidate pixels, but does not identify a provider, product/version, or retrieval route. The named resolution alone does not pin down the elevation data used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides this DTM. Researched route: dataset access is null, and the paper does not identify a provider, product/version, or retrieval route."
+    },
+    {
+      "name": "local ALS DTM Vorarlberg",
+      "description": "The authors resampled the local 1 m airborne-laser-scanning DTM to 5 m and derived slope for post-processing and filtering candidate pixels on flatter terrain.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; VoGIS",
+      "derived_from": [
+        "local ALS DTM Vorarlberg"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper names VoGIS and states that a local 1 m ALS DTM was resampled to 5 m, but no checked link or access route provides the DTM. Section 4.3 describes the resampling and slope use, but does not identify a particular record or version or give enough information to retrieve the exact input.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides this DTM. Researched route: dataset access is null; naming VoGIS does not identify a specific record or version from which to retrieve the input."
+    },
+    {
+      "name": "river network",
+      "description": "A 20 m buffer around the river network is applied in post-processing to identify candidate pixels associated with river widening and classify them as fluvial-torrent processes. The paper does not name the river-network dataset or its provider.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link or access route provides the river network. Section 4.3 specifies a 20 m buffer and how the resulting candidates are classified, but the paper does not name the river-network dataset or provider, so the source records cannot be identified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides a river-network dataset. Researched route: dataset access is null, and the paper identifies neither the dataset nor its provider."
+    },
+    {
+      "name": "building shape file for the Open Street Map Project",
+      "description": "Building shapes were converted to a raster with a fixed value of three degrees per pixel and fused with the DTM slope layer to correct slope-model artefacts during post-processing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "OpenStreetMap data for Austria"
+      ],
+      "link": "https://download.geofabrik.de/europe/austria.html",
+      "link_assessment": [
+        {
+          "url": "https://download.geofabrik.de/europe/austria.html",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ReadTimeout",
+          "name": "building shape file for the Open Street Map Project",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a read timeout. Its content could not be inspected.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Geofabrik Austria page (https://download.geofabrik.de/europe/austria.html) was not accessible when checked (request timed out), and no other checked link provides the building data. The paper’s reference [35] identifies OpenStreetMap data for Austria from 2016, and Section 4.3 describes converting building shapes to a raster with a fixed three-degree value and fusing it with the slope layer. The cited snapshot is more specific than a generic OSM mention, but the found download page could not be inspected or provide the data, and no accessible route to the exact snapshot was found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Geofabrik Austria link (https://download.geofabrik.de/europe/austria.html) is UNCHECKED and NOT_ACCESSIBLE, so it provides no artifact. Researched route: dataset access is null; no accessible route to the cited 2016 snapshot is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "double classification (DC)",
+      "description": "The authors preprocess two Terra-ASTER L2 scenes (17 September 2004 and 4 September 2005), derive spectral-change composites, and classify them in ArcGIS. DC first applies a Maximum Likelihood supervised classification to the composite of brightness, NDVI and wetness changes, then an unsupervised classification to the composite of brightness, greenness and wetness changes; a conditional selection of representative unsupervised classes matching the landslides identified in the supervised result combines the classifications. Slope filtering and additional post-processing are then applied. The final landslide decision is made by the pixel classifications and their conditional combination.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "ArcGIS-10.5",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; ArcGIS 10.5 is identified as the implementation environment, not an implementation artifact. Sections 4.1–4.3 describe the main workflow and many settings: spectral transformations and change composites, Maximum Likelihood classification with reject fraction 0.01 and sample weighting, an unsupervised classification with 15 classes and a 100-pixel minimum grouping, conditional combination, slope filtering above 6°, and river-buffer post-processing. The method is not fully rebuildable from this description: it does not specify the unsupervised algorithm and its settings, the exact rule for choosing matching representative classes, or the locations and selection procedure for training samples. The later visual investigation and editing of candidate points also lacks reproducible criteria.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links providing the authors’ code or configuration; ArcGIS 10.5 is identified as the implementation environment, not an implementation artifact. Researched route: no published implementation route is identified, and the assessment rates reconstruction UNLIKELY because key workflow and sample-selection details are missing."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Data presented in this study",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "The data presented in this study are available on request from the corresponding author. The data are not publicly available because not yet being included completely in our landslide geo-database."
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The ASTER link counts as an available artifact, but the required dataset collection is not available as a whole: the other required samples, validation records, terrain inputs, river network, and building data are not clearly obtainable and are assessed UNLIKELY. The DC implementation is also not clearly obtainable and is assessed UNLIKELY, with no likely reconstruction route for the missing artifacts."
+}

@@ -1,0 +1,192 @@
+{
+  "datasets": [
+    {
+      "name": "Beijing-2",
+      "description": "Three-band imagery from January 2018, reported in Table 1 as 0.8 m resolution and 3200 × 3200 pixels. The authors prepared image–label samples by slicing the imagery into patches using superpixel segmentation and multistage sampling. The RGB imagery is an input to the spectral branch.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Beijing-2"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or access route was found. The paper identifies imagery from January 2018 over Mangkam County and reports three bands, 0.8 m resolution and 3200 × 3200 pixels in Table 1; it also describes sample preparation by superpixel segmentation and multistage sampling. However, it does not identify the specific image records or exact extent, and does not give enough detail to reconstruct the sampling and patch selection. The text also describes Beijing-2 multispectral bands as 3.2 m, leaving the relationship to the reported 0.8 m three-band data unclear. Thus the records and prepared samples cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link was provided or checked. Researched route: none was identified, and the supplied assessment says the scene records and prepared samples cannot be pinned down."
+    },
+    {
+      "name": "WorldView-3",
+      "description": "Three-band imagery from January 2018, reported in Table 1 as 0.3 m resolution and 3200 × 3200 pixels. The authors prepared image–label samples by slicing the imagery into patches using superpixel segmentation and multistage sampling. The RGB imagery is an input to the spectral branch.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "WorldView-3"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): WorldView-3: WorldView-3 is high-resolution satellite imagery collected by Maxar’s WorldView-3 satellite and commercially distributed by Maxar, now Vantor.",
+        "access": "PAID",
+        "access_notes": "WorldView-3: WorldView-3 archive imagery can be ordered commercially from Maxar. I found no evidence that the specific pre-landslide image is included in an open download collection.",
+        "source_url": "https://pro-docs.maxar.com/en-us/Imagery/Imagery_ordering_archive.htm"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Maxar imagery-ordering archive page (https://pro-docs.maxar.com/en-us/Imagery/Imagery_ordering_archive.htm) provides a paid route to source imagery, not the prepared dataset. The paper gives January 2018, Mangkam County, three bands, 0.3 m and 3200 × 3200 pixels, but no exact acquisition record or precise image extent to select the scene. It says samples were prepared with superpixel segmentation and multistage sampling, without enough parameters or selection details to reconstruct those samples. The commercial route therefore does not identify the imagery and derived data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link was provided or checked. Researched route: the Maxar imagery-ordering archive (https://pro-docs.maxar.com/en-us/Imagery/Imagery_ordering_archive.htm) offers paid access to WorldView-3 source imagery, but does not identify the specific scene used."
+    },
+    {
+      "name": "SuperView-1",
+      "description": "Three-band imagery from March 2018, reported in Table 1 as 0.5 m resolution and 3200 × 3200 pixels. The authors prepared image–label samples by slicing the imagery into patches using superpixel segmentation and multistage sampling. The RGB imagery is an input to the spectral branch.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "SuperView-1"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or access route was found. Table 1 identifies imagery from March 2018, three bands, 0.5 m resolution and 3200 × 3200 pixels, and the text locates the study in Mangkam County. The paper does not specify the image acquisition record or exact extent, nor enough details of its superpixel segmentation and multistage sampling to recreate the prepared samples. The source records and data as used therefore cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link was provided or checked. Researched route: none was identified; the supplied assessment says the acquisition record and exact extent cannot be pinned down."
+    },
+    {
+      "name": "slope",
+      "description": "A topographic input layer derived from the DEM generated from February 2018 Resources Satellite 3 stereoscopic imagery. The DEM was resampled by cubic convolution to 0.3 m; slope was used in the VGG-16 branch.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Resources Satellite 3 stereoscopic imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this derived layer or its source imagery. The paper says a DEM was generated from Resources Satellite 3 stereoscopic imagery collected in February 2018, with product level 1A and 0% cloud cover; it was resampled to 0.3 m by cubic convolution, and slope was derived from it. The imagery record and exact extent are not identified, and the paper does not specify the slope derivation settings. Without a route to the source records or the authors’ derived layer, the input cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link provides the slope layer or its source imagery. Researched route: none was identified for the source records or derived layer."
+    },
+    {
+      "name": "aspect",
+      "description": "A topographic input layer derived from the DEM generated from February 2018 Resources Satellite 3 stereoscopic imagery. The DEM was resampled by cubic convolution to 0.3 m; aspect was used in the VGG-16 branch.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Resources Satellite 3 stereoscopic imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this derived layer or its source imagery. The paper identifies Resources Satellite 3 stereoscopic imagery from February 2018, product level 1A and 0% cloud cover, and says its DEM was resampled to 0.3 m by cubic convolution before deriving aspect. It does not identify the source image records or exact extent, or provide the aspect derivation settings. The source data and resulting layer cannot be pinned down as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link provides the aspect layer or its source imagery. Researched route: none was identified for the source records or derived layer."
+    },
+    {
+      "name": "NDVI data",
+      "description": "NDVI calculated from Landsat 8 imagery dated April 2018, reported at 30 m, then resampled to 0.3 m to match the network input resolution. It was used in the VGG-16 branch.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landsat 8"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landsat-8: Landsat-8 OLI/TIRS imagery is part of the Landsat archive maintained and distributed by the U.S. Geological Survey (USGS).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Landsat-8: USGS EarthExplorer distributes Landsat scenes at no charge, but downloading through EarthExplorer requires an account; USGS also documents cloud access routes, which require an AWS account. The searched USGS pages did not establish a no-account route for downloading this scene.",
+        "source_url": "https://www.usgs.gov/landsat-missions/landsat-data-access"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The USGS Landsat data-access page (https://www.usgs.gov/landsat-missions/landsat-data-access) provides a route to Landsat data, with EarthExplorer access requiring an account; it does not provide the authors’ prepared NDVI layer. The paper identifies Landsat 8 imagery from April 2018 and states NDVI was calculated at 30 m and resampled to 0.3 m, but gives no scene identifiers, exact acquisition date, extent or imagery-selection criteria. The period and study area alone do not pin down the specific source records or resulting layer.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link provides the prepared NDVI layer. Researched route: the USGS Landsat data-access page (https://www.usgs.gov/landsat-missions/landsat-data-access) gives a route to Landsat source imagery, not the NDVI artifact or a specific scene."
+    },
+    {
+      "name": "label data",
+      "description": "Image-aligned reference labels for six classes: landslide, building, forest, water, road, and bare land. The paper describes an image–label sample dataset and says the same training and test datasets were used for model comparisons, but does not give the split proportions or clearly state how the labels were produced.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access provides the labels. The paper describes six classes and image–label samples and says comparisons used the same training and test datasets. It does not clearly state how labels were produced, give annotation rules or provide the labels themselves. It also does not specify the train/test split proportions or membership; the paper mentions 175 sample pairs, while Table 1 reports different per-image sample counts. Hand-drawn or refined labels and the exact prepared dataset cannot be rebuilt from this description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link provides the labels. Researched route: none was identified for the labels or the specified training and test splits."
+    }
+  ],
+  "methods": [
+    {
+      "name": "FSTF-Net",
+      "description": "The proposed fully convolutional spectral–topographic fusion network processes RGB imagery with a ResNet50–ASPP branch and processes slope, aspect, and NDVI with a VGG-16 branch. It concatenates the branch features and uses an encoder–decoder to produce pixel-level classifications of landslides and surrounding ground-object classes. The paper trains the network with cross-entropy loss and SGD. RAE-D is described and evaluated as an RGB-only structure/reference branch, not as a separate proposed contribution.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "TensorFlow.keras; ResNet50 and VGG-16",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration, so the paper’s description decides reproducibility. It gives the main design: a ResNet50–ASPP RGB branch, a VGG-16 branch for slope, aspect and NDVI, feature concatenation and an encoder–decoder for pixel classification. It also states cross-entropy loss, SGD, 300 epochs, base learning rate 0.001, momentum 0.9, weight decay 0.0005, and a step learning-rate policy. But the training and data protocol is incomplete: the exact train/test split and sample-selection procedure are not given, and batch size, input/patch size, and augmentation settings are missing. The dropout probability is also unspecified, and the architecture description does not fully pin down all implementation settings. These omissions prevent rebuilding an equivalent workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Link checks: none were provided, and no paper link gives FSTF-Net code, weights, or configuration. No researched published implementation of the authors’ adapted implementation was identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "FSTF-Net and every required MAIN dataset have UNLIKELY reconstruction assessments, and no method or dataset artifact is AVAILABLE through the paper’s links. The paid WorldView-3 and USGS Landsat routes do not identify the specific imagery or prepared inputs, so they do not change the status."
+}

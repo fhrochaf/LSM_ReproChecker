@@ -1,0 +1,252 @@
+{
+  "datasets": [
+    {
+      "name": "Remote Sensing Imagery Landslide Dataset",
+      "description": "Study-prepared post-earthquake optical imagery from Google Earth covering seven scenes (458 km²) in the Wenchuan, Ludian, and Jiuzhaigou study areas. The imagery has a reported spatial resolution of 1.06 m; acquisition dates are not uniform. Selected imagery was cropped to 1536 × 1536 pixels and resized to 224 × 224 for model training and testing. The 2727 samples were randomly split 80%/10%/10% into training, validation, and test sets; training imagery was augmented. The imagery was also consulted during manual label preparation. The paper’s data availability statement provides this dataset in the linked repository.",
+      "roles": [
+        "INPUT",
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": "https://github.com/zhao952711/landslides_identification.git",
+      "link_assessment": [
+        {
+          "url": "https://github.com/zhao952711/landslides_identification.git",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/zhao952711/landslides_identification",
+          "note": null,
+          "name": "Related code and data",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Remote Sensing Imagery Landslide Dataset",
+            "ResUNet–BFA"
+          ],
+          "specifies": [
+            "Remote Sensing Imagery Landslide Dataset",
+            "ResUNet–BFA"
+          ],
+          "found_links": [
+            "https://drive.google.com/drive/folders/1iYx7CaCfr5x2YCxEG8wmcsyjk6TJtnpa?usp=drive_link",
+            "https://drive.google.com/drive/folders/1I1lUpmoU75MQ8uKjVL-CoJOhP3HcniXC?usp=drive_link"
+          ],
+          "evidence": "The accessible repository contains the BFA_ResUnet.py, BFA_train.py, and dataset-loading scripts, which implement and specify ResUNet–BFA and its training/data layout. Its README links a data/test folder and the earthquake landslide dataset on Google Drive; these links provide the Remote Sensing Imagery Landslide Dataset. No trained weights are listed in the repository.",
+          "found_on": null
+        },
+        {
+          "url": "https://drive.google.com/drive/folders/1iYx7CaCfr5x2YCxEG8wmcsyjk6TJtnpa?usp=drive_link",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/drive/folders/1iYx7CaCfr5x2YCxEG8wmcsyjk6TJtnpa?usp=drive_link",
+          "note": null,
+          "name": "Remote Sensing Imagery Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Remote Sensing Imagery Landslide Dataset"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Google Drive folder was accessible and lists folders named “data” and “test” plus a “readme.txt,” indicating dataset files. The publication-linked repository points to this folder for the authors’ study-prepared dataset; the listing does not expose specific records, splits, code, or model files.",
+          "found_on": "https://github.com/zhao952711/landslides_identification.git"
+        },
+        {
+          "url": "https://drive.google.com/drive/folders/1I1lUpmoU75MQ8uKjVL-CoJOhP3HcniXC?usp=drive_link",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/drive/folders/1I1lUpmoU75MQ8uKjVL-CoJOhP3HcniXC?usp=drive_link",
+          "note": null,
+          "name": "Earthquake landslide dataset folder",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Remote Sensing Imagery Landslide Dataset"
+          ],
+          "specifies": [
+            "Remote Sensing Imagery Landslide Dataset"
+          ],
+          "found_links": [],
+          "evidence": "The accessible Drive folder lists “原始数据（2727张）” (raw data, 2,727 images), a dataset described as directly usable for experiments, and ResUNet-BFA experimental records. This supports the paper’s study-prepared dataset, but the visible listing does not expose exact image records, splits, code, or model weights.",
+          "found_on": "https://github.com/zhao952711/landslides_identification.git"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository, “Related code and data,” links to the authors’ Google Drive folders. The checked Drive link for “Earthquake landslide dataset folder” lists the raw data (2,727 images) and experimental records; the other linked Drive folder lists data and test folders. These provide the study-prepared dataset, so the artifact decides the assessment. The paper’s Section 2 describes the regions, seven scenes, 458 km² coverage, 1.06 m resolution, image screening, cropping, hand annotation, and random 80/10/10 split.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub “Related code and data” repository (https://github.com/zhao952711/landslides_identification.git) links to two accessible Drive folders, https://drive.google.com/drive/folders/1iYx7CaCfr5x2YCxEG8wmcsyjk6TJtnpa?usp=drive_link and https://drive.google.com/drive/folders/1I1lUpmoU75MQ8uKjVL-CoJOhP3HcniXC?usp=drive_link; both provide the study dataset, with the latter listing 2,727 raw images. Researched route: Google Earth is named as the imagery source, but is not a verified download route for the study-prepared dataset."
+    },
+    {
+      "name": "ALOS DEM",
+      "description": "DEM data with a reported 12.5 m × 12.5 m pixel resolution were used with optical imagery to create 3D models that served as auxiliary references during landslide annotation; the paper does not describe the DEM as a model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ALOS (Advanced Land Observation Satellite)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The paper’s unspecified JAXA ALOS DEM is an elevation product; the JAXA product catalogue identifies AW3D30 as its global 30 m ALOS-derived DSM product.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The paper gives no product version or retrieval record, so the exact ALOS DEM cannot be identified definitively. For the standard global 30 m ALOS elevation product, JAXA’s AW3D30 is free but file download requires user registration.",
+        "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the DEM used. Section 2.1 identifies it only as an ALOS DEM with 12.5 m × 12.5 m pixels, used with optical imagery for annotation support; it gives no product version or retrieval record. The dataset-access source, JAXA’s AW3D30 page, concerns a registered-download ALOS-derived product at 30 m, and does not establish that it is the 12.5 m DEM used. The specific data therefore cannot be pinned down from that source and the paper’s description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the DEM. Researched route: JAXA’s AW3D30 catalogue page (https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30) offers a registered-download 30 m ALOS-derived product, but the paper’s unspecified 12.5 m DEM cannot be identified as that product."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The ResNet50 encoder starts from weights pretrained on ImageNet.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ImageNet",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the ImageNet data artifact. The paper identifies ImageNet as the pretraining dataset for the ResNet50 encoder. The dataset-access source, ImageNet’s download page, offers a route after login or access request and acceptance of its terms; the dataset name identifies the source, and no study-specific subset or transformation is described.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides ImageNet. Researched route: the ImageNet download page (https://image-net.org/download.php) offers access after login or an access request and acceptance of its terms."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ResUNet–BFA",
+      "description": "The model uses an ImageNet-pretrained ResNet50 encoder to extract multiscale features and a U-Net decoder with skip connections to produce pixel-level landslide segmentation from post-earthquake Google Earth imagery. At the encoder’s final residual-block output, the BFA module extracts Canny edge information, concatenates it with the feature representation, and uses a 1 × 1 convolution and ReLU to adjust feature weights with emphasis on boundaries. The paper evaluates this proposed model against other segmentation networks and against ResUNet with alternative attention modules; those comparison configurations are not separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet50 (ImageNet-pretrained); PyTorch 2.3.0",
+      "link": "https://github.com/zhao952711/landslides_identification.git",
+      "workflow_assessment": {
+        "reasoning": "The accessible GitHub repository, “Related code and data,” provides the authors’ implementation, including BFA_ResUnet.py, BFA_train.py, and dataset-loading scripts. Because this checked link gives the method artifact, its availability decides the assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible GitHub “Related code and data” link (https://github.com/zhao952711/landslides_identification.git) has OWN_ARTIFACT relevance and provides ResUNet–BFA; the repository contains its model and training implementation, including BFA_ResUnet.py and BFA_train.py."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Related code and data",
+        "artifact_kind": [
+          "CODE",
+          "DATA"
+        ],
+        "link": "https://github.com/zhao952711/landslides_identification.git"
+      }
+    ],
+    "author_statement": "The related code and data are available at https://github.com/zhao952711/landslides_identification.git (accessed on 1 March 2025)."
+  },
+  "links": [
+    {
+      "url": "https://github.com/zhao952711/landslides_identification.git",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/zhao952711/landslides_identification",
+      "note": null,
+      "name": "Related code and data",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Remote Sensing Imagery Landslide Dataset",
+        "ResUNet–BFA"
+      ],
+      "specifies": [
+        "Remote Sensing Imagery Landslide Dataset",
+        "ResUNet–BFA"
+      ],
+      "found_links": [
+        "https://drive.google.com/drive/folders/1iYx7CaCfr5x2YCxEG8wmcsyjk6TJtnpa?usp=drive_link",
+        "https://drive.google.com/drive/folders/1I1lUpmoU75MQ8uKjVL-CoJOhP3HcniXC?usp=drive_link"
+      ],
+      "evidence": "The accessible repository contains the BFA_ResUnet.py, BFA_train.py, and dataset-loading scripts, which implement and specify ResUNet–BFA and its training/data layout. Its README links a data/test folder and the earthquake landslide dataset on Google Drive; these links provide the Remote Sensing Imagery Landslide Dataset. No trained weights are listed in the repository.",
+      "found_on": null
+    },
+    {
+      "url": "http://www.ncdc.ac.cn",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.ncdc.ac.cn/portal/",
+      "note": null,
+      "name": "Distribution Map of Landslide Data from the Ms7.0 Earthquake in Jiuzhaigou County, Sichuan Province on August 8, 2017",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to the National Cryosphere and Desert Science Data Center portal homepage, which lists general data resources but does not show the named landslide map or a specific record for it. This is a third-party data portal, not the dataset's own access page, so it does not provide the dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.12072/ncdc.LANDSLIDE.db2067.2022",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.ncdc.ac.cn/portal/metadata/4716fd91-2fd4-4e30-a9a1-7931a0d0b1b2",
+      "note": null,
+      "name": "Distribution Map of Landslide Data from the Ms7.0 Earthquake in Jiuzhaigou County, Sichuan Province on August 8, 2017",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page is a Chinese Academy of Sciences data-catalogue record for a Jiuzhaigou earthquake landslide distribution map, with listed GeoTIFF and shapefile components, collection dates of 2017/08/08–2017/08/09, and WGS84 coordinates. It describes the map as manually interpreted from Google Earth imagery, so it is third-party data, not the paper’s separately named Remote Sensing Imagery Landslide Dataset; the page does not provide that dataset or a listed method.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The publication-linked GitHub repository and its accessible Drive folders provide both the required main-experiment input, Remote Sensing Imagery Landslide Dataset, and the ResUNet–BFA implementation. ALOS DEM is support-only and ImageNet is pretraining-only, so neither is required data for this verdict."
+}

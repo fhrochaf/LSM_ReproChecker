@@ -1,0 +1,74 @@
+{
+  "datasets": [
+    {
+      "name": "DOM images from eleven regions",
+      "description": "DOM imagery from the eleven regions other than Shangsizhai Village was used as model input for training and validation. The authors cropped the DOMs into 512 × 512-pixel blocks with 256-pixel overlap, selecting 13,021 blocks for training and 4,800 for validation. These are author-prepared data derived from UAV imagery.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; UAV image data provided by the Sichuan Surveying and Mapping Geographic Information Bureau Surveying Emergency Support Center",
+      "derived_from": [
+        "UAV images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route is listed for these images. The paper identifies the source as UAV data provided by the Sichuan Surveying and Mapping Geographic Information Bureau Surveying Emergency Support Center and says the DOMs cover eleven regions other than Shangsizhai Village. It gives a broad collection period of 2013–2018, DOM resolutions of 5–15 cm, and says sensor parameters and regional information are recorded in Table I. For preparation, it states that DOMs were cropped into 512 × 512 blocks with 256-pixel overlap; landslide-containing blocks and additional negatives such as roads and buildings were selected, with 13,021 blocks for training and 4,800 for validation. However, the paper and checked sources do not provide a download or access route to the UAV imagery/DOMs, identify the specific source images and acquisition dates, or fully specify the block-selection procedure. The named provider and broad regional/time coverage do not make the author-prepared blocks retrievable as used. The no-source-found / author-prepared data case applies.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or accessible checked link is listed for these author-prepared DOM image blocks. Researched route: no dataset-access route is listed; the named provider and general coverage details do not provide a route to the images or blocks, and the assessment rates reconstruction UNLIKELY."
+    },
+    {
+      "name": "landslide interpretation results on the DOM",
+      "description": "Reference labels for the DOM blocks, with landslide boundaries manually delineated by the authors and represented in the dataset as vector boundaries and TIFF masks. The labels correspond to the training and validation blocks; the selected image blocks also included negative examples.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "super high-resolution DOMs"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route is listed for these labels. Section IV-A says landslide boundaries were manually delineated using ArcGIS and that the dataset includes vector SHP boundaries and TIFF masks; the training and validation labels correspond to the DOM blocks, with negative examples also selected. The paper says experts from the Sichuan Surveying Emergency Support Center checked the interpretation results, but it provides neither the resulting label files nor a route to retrieve them. Because the boundaries were manually drawn, they cannot be recreated by a mechanical conversion from the source DOMs; the paper’s general description does not specify the individual delineations. The no-source-found / hand-labeled author data case applies.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or accessible checked link is listed for the vector boundaries or TIFF masks. Researched route: no dataset-access route is listed; the paper describes manual delineation but provides no route to the label files, and the assessment rates reconstruction UNLIKELY."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CNN-based landslide extraction method that integrates both local and nonlocal features",
+      "description": "The authors’ CNN uses ResNet101 to extract features from DOM image patches for training and original UAV images for inference. Its LFEM uses the SCA block to filter high-resolution shallow features and retain boundary details; its NFEM applies spatial and channel attention to deep features to capture global context. The features are fused for pixel-wise landslide segmentation, trained with a weighted BCE and Dice loss. The trained model is post-training quantized from FP32 to INT8 using relative-entropy-guided calibration and deployed with TensorRT for embedded inference. The paper evaluates module and LFEM ablations, but the full proposed method combines LFEM and NFEM.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "There is no accessible checked link providing the authors’ code, weights, or configuration, so this is judged from the paper’s description. It specifies a ResNet101 backbone; a local feature extraction module using the SCA block on shallow features; a nonlocal feature extraction module with spatial and channel attention on deep features; feature upsampling and fusion; a weighted BCE-plus-Dice loss; and post-training FP32-to-INT8 quantization guided by KL divergence. Training settings include 512 × 512 patches, Adam, batch size 4, 100 epochs, initial learning rate 0.003 with linear decrease after 10 epochs, and rotation/flipping augmentation; the paper also reports the loss weights α = 0.75 and β = 0.25. However, the feature-fusion and segmentation-output head are not specified in enough detail to rebuild the complete network, and the SCA description’s random channel shuffling does not pin down the shuffle procedure. The quantization description does not fully specify the calibration samples and implementation settings needed to reproduce the deployed model. Thus, despite substantial architectural and training detail, essential parts of the contributed workflow remain underspecified; the missing-component case applies.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The link checks are empty, and the method has no publication link to accessible author code, weights, or configuration. No cited published implementation is given as a researched route; this is NEW_CODE, and the workflow assessment rates reconstruction UNLIKELY because essential implementation details remain underspecified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither required MAIN-experiment dataset—the DOM images from eleven regions nor the landslide interpretation results on the DOM—has an artifact available or a route to obtain it, and both are assessed UNLIKELY to reconstruct. The authors’ CNN-based landslide extraction method that integrates both local and nonlocal features likewise has no available implementation and is assessed UNLIKELY to rebuild."
+}

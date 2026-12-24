@@ -1,0 +1,180 @@
+{
+  "datasets": [
+    {
+      "name": "our self-labeled Luding landslide dataset",
+      "description": "A 200-sample dataset prepared from GF-6 satellite images of earthquake-induced landslides in Luding, Sichuan, on September 5, 2022. Samples were labeled, calibrated, manually corrected, and rescaled to a 2 m resolution. The images were split into training, validation, and testing sets in a 5:1:1 ratio; training and validation data contribute to model development, and the testing split is used for the main evaluation. The paper also reports sixfold augmentation of the original 1,029 samples overall.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GF-6 satellite images"
+      ],
+      "link": "https://github.com/fuadou/project/tree/main/Luding_datasets",
+      "link_assessment": [
+        {
+          "url": "https://github.com/fuadou/project/tree/main/Luding_datasets",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "https://github.com/fuadou/project/tree/main/Luding_datasets",
+          "note": null,
+          "name": "Luding_datasets",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The reported link returned a 404 and was not accessible, so its contents could not be inspected. Its contents and relationship to the publication therefore remain undetermined.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset: the paper’s GitHub link to “Luding_datasets” returned 404. The paper identifies the event as the September 5, 2022 Luding earthquake and says the 200 GF-6 samples were labeled, calibrated, manually corrected, rescaled to 2 m, and split 5:1:1. It also reports sixfold augmentation across the 1,029 original samples. But it does not identify the GF-6 acquisitions or the exact sample locations and selection, and the hand-corrected labels are not available through the checked link. The paper refers to normalization standards in Table I, but their values are not present in the supplied text. The acquisition records and author-created labels therefore cannot be obtained or rebuilt as used. This is the case of an authors’ own, hand-labeled dataset with no accessible release.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the GitHub link to “Luding_datasets” returned 404 (NOT_ACCESSIBLE), so it does not provide the dataset; the landing page’s author statement points to this same link. Researched route: none is identified, and the supplied assessment says the acquisition records and author-created labels cannot be obtained or rebuilt as used."
+    },
+    {
+      "name": "Sentinel-2B Level-1C products",
+      "description": "For the separate in-orbit application test, the authors use a Sentinel-2B Level-1C product acquired October 3, 2022, at 3:35:49 A.M., from Tile 48RWT on relative orbit 061, processed with payload data ground station baseline 04.00. They intercept imagery at 10 m ground resolution in the stated region (29°38′N, 105°56′18″E) and run the trained CAL-Net on it.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "Sentinel-2B Level-1C product"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the product itself. The paper’s in-orbit application section pins it down as Sentinel-2B Level-1C, acquired October 3, 2022 at 3:35:49 A.M., Tile 48RWT, relative orbit 061, baseline 04.00, and gives the location and 10 m ground resolution. Those details identify the acquisition and support retrieval from the standard Sentinel archive. The paper gives a point location rather than the precise crop boundary, but that does not prevent obtaining the named product and reproducing the stated interception for the application test.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for this product. Researched route: no provider page, catalogue entry, or checked product link is supplied; the assessment identifies the acquisition and says it supports retrieval from the standard Sentinel archive, but does not give a route to the product."
+    },
+    {
+      "name": "manually annotated landslide labels",
+      "description": "Manual annotations shown alongside the Sentinel-2B imagery in the in-orbit application figure. The paper does not report quantitative evaluation against these annotations; they serve as a visual reference only.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2B Level-1C"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these labels. The in-orbit application section and Fig. 19(c) show manual annotations for the Sentinel-2B image, but the paper gives neither downloadable label files nor enough information to recreate the hand-drawn boundaries. These annotations are a visual reference rather than a quantitative evaluation set, but the authors’ annotations cannot be obtained as used. This is the case of hand-drawn labels that are not shared.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for these labels. Researched route: none is identified; the supplied assessment says the figure shows annotations but there are no downloadable label files and the hand-drawn boundaries cannot be recreated as used."
+    },
+    {
+      "name": "Bijie landslide dataset samples",
+      "description": "The authors used 770 samples as an expanded source domain. The source-domain samples, together with those from Sichuan, were used for training and validation; the paper reports 700 samples for training and 129 for validation across both source datasets, without giving the split by dataset. Sample augmentation is reported across the full set of 1029 original samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji et al. [30]",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The dataset_access entry points to the open Wuhan University GPCV Bijie dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html), which provides access to the source image samples and related vector and DEM data, but it does not provide the authors’ prepared data as used. The paper says it used 770 Bijie samples, alongside 59 Sichuan samples, and reports 700 training and 129 validation samples across both sources without giving the split by dataset or explaining how the 770 Bijie samples were selected. It also reports augmentation over the combined 1,029 originals without specifying the augmentation procedure. Thus the open source route does not pin down the derived sample selection or its partition as used. This is the case of a derived dataset whose selection and preparation are not sufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for these samples. Researched route: the open Wuhan University GPCV page, https://gpcv.whu.edu.cn/data/Bijie_pages.html, provides source Bijie data, but the supplied assessment says it does not provide the authors’ prepared samples as used, whose selection and split are unspecified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CAL-Net",
+      "description": "CAL-Net takes remote-sensing images as input and produces pixel-level landslide segmentation masks. Its encoder uses a CSPDarknet-tiny feature extractor derived from YOLOX-tiny; the decoder fuses multiscale encoder features with MFM, refines features with DCAM (channel and spatial conditional attention using conditional convolutions), and upsamples with AUM. A convolutional segmentation head and Softmax make the pixel-wise landslide/background decision. The paper evaluates the full network; backbone, attention, fusion, and input-size comparisons and component-removal tests are variants or ablations, not separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOX-tiny feature extractor [24]",
+      "link": "https://github.com/fuadou/project/tree/main/CAL-Net’code",
+      "workflow_assessment": {
+        "reasoning": "The checked CAL-Net code link returned 404, so no accessible checked link provides the authors’ implementation, weights, or configuration. In Sections II and III, the paper gives the overall encoder–decoder flow, an algorithm outline, and descriptions and equations for MFM, DCAM, and AUM. It identifies CSPDarknet-tiny as the YOLOX-tiny-derived backbone and states the loss components, optimizer, learning rate and reduction, batch size, approximate convergence, and augmentation categories. However, the description does not fully specify implementation-defining architecture and module settings—for example, the exact feature/channel configurations and the conditional-convolution kernel-generation and expert settings needed to implement DCAM. It also gives no numeric values for the loss weights, precise augmentation settings, or complete preprocessing and normalization values (the paper refers to Table I, whose values are not in the supplied text). The training/validation allocation of the two source datasets is not specified separately. These omissions make an equivalent implementation from the description alone unlikely. This is the case of a method with own components whose settings are not fully described and whose implementation is not accessible.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper’s CAL-Net code link, https://github.com/fuadou/project/tree/main/CAL-Net’code, returned 404 (NOT_ACCESSIBLE), and no checked link provides CAL-Net code, weights, or configuration. No published implementation of CAL-Net is identified as a researched route; the supplied workflow assessment rates reconstruction from the description as unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Luding_datasets",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://github.com/fuadou/project/tree/main/Luding_datasets"
+      }
+    ],
+    "author_statement": "The authors state that they labeled and published landslide samples from Luding, Sichuan Province, Southwest China, from September 2022, and that the samples are available at https://github.com/fuadou/project/tree/main/Luding_datasets."
+  },
+  "links": [
+    {
+      "url": "https://github.com/fuadou/project/tree/main/CAL-Net’code",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://github.com/fuadou/project/tree/main/CAL-Net%E2%80%99code",
+      "note": null,
+      "name": "CAL-Net code",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The reported URL returned a 404 when checked, so it was not accessible and its contents could not be inspected. This does not establish that the artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/fuadou/project/tree/main/Luding_datasets",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://github.com/fuadou/project/tree/main/Luding_datasets",
+      "note": null,
+      "name": "Luding_datasets",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The reported link returned a 404 and was not accessible, so its contents could not be inspected. Its contents and relationship to the publication therefore remain undetermined.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets, “our self-labeled Luding landslide dataset” and “Bijie landslide dataset samples,” are not made available and are assessed UNLIKELY to reconstruct; the CAL-Net implementation is also not available and is assessed UNLIKELY to reproduce. The broken Luding dataset and CAL-Net code links decide availability; the additional or support datasets do not alter the required-data assessment."
+}

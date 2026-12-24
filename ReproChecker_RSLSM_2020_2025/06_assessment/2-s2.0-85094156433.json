@@ -1,0 +1,245 @@
+{
+  "datasets": [
+    {
+      "name": "2-m DEM",
+      "description": "The authors generated a base DEM from a classified LiDAR point cloud using natural-neighbor interpolation, then resampled the 0.5-m DEM to 2-m resolution. The 2-m DEM is an input and is also used to derive topographic variables and the stream network.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; LiDAR point cloud acquired within the ISOK project [78,83]",
+      "derived_from": [
+        "LiDAR point cloud"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the DEM. Section 4.1 says it was generated from the classified LiDAR point cloud acquired within the ISOK project [78,83], using natural-neighbor interpolation to make a 0.5-m DEM and then resampling to 2 m. The paper gives the study-area coordinates and reports point density and height error, but the checked sources provide no point-cloud download or record, and the exact cloud records and acquisition period are not pinned down. The cited descriptions and processing steps therefore do not let a reader obtain the DEM as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are supplied or checked for the DEM. Researched route: none is identified; the cited ISOK point-cloud source does not pin down obtainable records or acquisition period, and the assessment finds the DEM unlikely to be obtained."
+    },
+    {
+      "name": "DEM variables",
+      "description": "The DEM-derived input variables are DEM, aspect, side exposure index, flow direction, roughness, slope, curvature, topographic position index, openness, hillshade, compound topographic index, elevation relief ratio, integral relief, and integrated moisture index. For OBIA, mean pixel values of DEM variables within each segmented object were used.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "2-m DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these derived layers. Sections 4.1–4.2 and Table 2 list the variables and provide some calculation settings, including kernel sizes, the eight hillshade directions, and the use of mean pixel values within OBIA objects. But the layers depend on the 2-m DEM, whose source point-cloud records are not obtainable from the checked sources. Some calculations also lack complete settings. The missing source DEM is decisive for obtaining these variables as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are supplied or checked for these layers. Researched route: none is identified; the variables depend on the 2-m DEM, and the assessment finds the layers unlikely to be reconstructed as used."
+    },
+    {
+      "name": "Geology map",
+      "description": "A raster geology map of the study area was used as a classification variable.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Polish National Geological Institute",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The study-area geology raster is attributed to the Polish Geological Institute–National Research Institute (PGI-NRI), which maintains Polish geological map resources.",
+        "access": "OPEN",
+        "access_notes": "PGI-NRI’s geological cartography repository and platform provide online access to geological map resources, including raster map sheets. The paper does not identify the map title or scale, so the exact raster product cannot be determined from the supplied description.",
+        "source_url": "https://www.pgi.gov.pl/en/for-press/16716-the-new-pgi-nri-digital-repository-provides-access-to-the-complete-heritage-of-polish-geological-cartography.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the raster used. Table 1 and Section 3.2 identify the Polish National Geological Institute as the source, and Appendix B includes a geology map and unit explanations. The PGI-NRI repository page in dataset_access describes access to geological cartography resources, but does not provide or identify this particular raster. The paper gives no map title, scale, or specific sheet or record, so the exact product cannot be selected from that source.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are supplied or checked for the raster. Researched route: the PGI-NRI repository page named in dataset access (https://www.pgi.gov.pl/en/for-press/16716-the-new-pgi-nri-digital-repository-provides-access-to-the-complete-heritage-of-polish-geological-cartography.html) describes geological-cartography resources but does not identify this raster; the map title, scale, and sheet are unspecified, so the exact product is not clearly obtainable."
+    },
+    {
+      "name": "NDVI and lake-proximity layer",
+      "description": "Sentinel-2A imagery acquired on 25/03/2020 was used to calculate NDVI. NDVI was used as an input layer and to extract the extent of Rożnów Lake (NDVI < 0), from which the lake-proximity variable was derived.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2A"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel-2A data (Copernicus SciHub)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the check reported a connection timeout, so its content could not be inspected. This does not establish that the artifact is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked SciHub link timed out and did not provide the imagery. Sections 3.2 and 4.1 specify Sentinel-2A, the acquisition date (25/03/2020), the study area, the NDVI formula, the NDVI < 0 lake extraction, and Euclidean-distance buffering for proximity. However, the paper does not state the Sentinel-2 product level, and no accessible checked source supplies the acquisition or identifies its specific product. That leaves uncertainty about the image data used to create the derived layers.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Copernicus SciHub link (https://scihub.copernicus.eu/) is UNCHECKED and NOT_ACCESSIBLE after a timeout, so it provides no verified imagery. Researched route: none is identified; the assessment finds the Sentinel-2 product uncertain and the derived layers unlikely to be obtained as used."
+    },
+    {
+      "name": "SOPO training and testing labels",
+      "description": "The authors used SOPO landslide polygons and corresponding pixels as reference labels for OBIA and PBA, respectively. They selected training and testing areas using the region-growing and natural-boundary strategies; for accuracy assessment, the landslide polygons were rasterized at 2-m resolution. Ten percent of the training samples was set aside for cross-validation.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, prepared from the SOPO landslide inventory map",
+      "derived_from": [
+        "SOPO landslide inventory map"
+      ],
+      "link": "http://geoportal.pgi.gov.pl/portal/page/portal/SOPO",
+      "link_assessment": [
+        {
+          "url": "http://geoportal.pgi.gov.pl/portal/page/portal/SOPO",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://geoportal.pgi.gov.pl/portal/page/portal/SOPO",
+          "note": null,
+          "name": "Landslide inventory map (SOPO)",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page is readable but shows a general Central Database of Geological Data (CBDG) page, describing its subsystems and spatial-data access; it does not show the SOPO inventory map or its records. It is a third-party provider page, not the dataset's own access page, so it does not provide or specify the SOPO training and testing labels.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked SOPO URL resolves to a general CBDG page, but the link assessment confirms that it neither provides nor specifies SOPO records. The paper identifies the SOPO inventory and describes using polygons for OBIA and corresponding pixels for PBA, rasterizing polygons at 2-m resolution, and holding out 10% of training samples for cross-validation. Figures 5 and Tables 3–4 describe the region-growing and natural-boundary strategies and their areas. But the inventory polygons and the authors’ prepared labels are not provided by the checked link, and the hand-mapped records cannot be reconstructed from the paper’s descriptions alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the SOPO link (http://geoportal.pgi.gov.pl/portal/page/portal/SOPO) is ACCESSIBLE but shows a general CBDG page and provides or specifies no SOPO records or labels. Researched route: none is identified; the assessment finds the inventory polygons and prepared labels unlikely to be reconstructed from the paper."
+    }
+  ],
+  "methods": [
+    {
+      "name": "PBA-RF",
+      "description": "The pixel-based approach classifies a co-registered 2-m raster feature stack using random forest (500 trees; tree depth 30). Inputs include the DEM-derived variables, geology, NDVI, and proximity layers. It is evaluated with region-growing and natural-boundary train–test strategies. The paper also intersects PBA and OBIA results and applies removal of small elongated objects and median filtering to produce a final refined map; this is output refinement of the reported approaches, not a separate classifier.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "ArcGIS",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes a co-registered 2-m feature stack, lists the input feature families and DEM variables, specifies 500 trees and tree depth 30, and describes the two train–test strategies, the 10% cross-validation holdout, and the evaluation metrics. It also gives post-processing details, including removal of objects below 500 m², a shape/perimeter threshold below 5, and a 6×6 median filter. But it does not give all RF settings needed to specify the classifier, and the OSM road-proximity input is not pinned down to particular records or a date. Thus, although the main workflow is outlined, the paper does not give enough detail to rebuild an equivalent PBA-RF workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: neither the SciHub link (https://scihub.copernicus.eu/; NOT_ACCESSIBLE) nor the SOPO link (http://geoportal.pgi.gov.pl/portal/page/portal/SOPO; ACCESSIBLE, THIRD_PARTY, but provides no method artifact) gives PBA-RF code or configuration, and no method-specific link is supplied. Researched route: no published implementation is identified; the workflow assessment finds an equivalent rebuild unlikely."
+    },
+    {
+      "name": "OBIA-RF",
+      "description": "The object-based approach segments the study area using multiresolution segmentation in eCognition, with shape and compactness parameters both set to 0.5. It classifies the resulting objects using random forest (500 trees; tree depth 30), with mean values of DEM variables within objects and additional geology, NDVI, proximity, and geometric variables as features. It is evaluated with region-growing and natural-boundary train–test strategies. The paper also intersects PBA and OBIA results and applies removal of small elongated objects and median filtering to produce a final refined map; this is output refinement of the reported approaches, not a separate classifier.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "eCognition",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation or configuration. The paper specifies multiresolution segmentation in eCognition, shape and compactness values of 0.5, RF settings of 500 trees and depth 30, object-level mean DEM-variable features, additional geology, NDVI, proximity and geometric variables, and the train–test and validation protocol. However, Section 4.2 says the segmentation scale was estimated by trial and error without reporting the scale value or a reproducible selection procedure. The paper also does not give all RF settings or pin down the OSM road-proximity records. The missing segmentation scale alone prevents an equivalent rebuild of the described OBIA workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: neither the SciHub link (https://scihub.copernicus.eu/; NOT_ACCESSIBLE) nor the SOPO link (http://geoportal.pgi.gov.pl/portal/page/portal/SOPO; ACCESSIBLE, THIRD_PARTY, but provides no method artifact) gives the authors' implementation or configuration, and no method-specific link is supplied. Researched route: no published implementation is identified; the workflow assessment finds an equivalent rebuild unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Landslide inventory map (SOPO)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://geoportal.pgi.gov.pl/portal/page/portal/SOPO"
+      },
+      {
+        "name": "Sentinel-2A data (Copernicus SciHub)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://scihub.copernicus.eu/"
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://scihub.copernicus.eu/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectTimeout",
+      "name": "Sentinel-2A data (Copernicus SciHub)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible: the check reported a connection timeout, so its content could not be inspected. This does not establish that the artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "http://geoportal.pgi.gov.pl/portal/page/portal/SOPO",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "http://geoportal.pgi.gov.pl/portal/page/portal/SOPO",
+      "note": null,
+      "name": "Landslide inventory map (SOPO)",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page is readable but shows a general Central Database of Geological Data (CBDG) page, describing its subsystems and spatial-data access; it does not show the SOPO inventory map or its records. It is a third-party provider page, not the dataset's own access page, so it does not provide or specify the SOPO training and testing labels.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither method has an available implementation artifact, and both are assessed as unlikely to be rebuilt. All MAIN required datasets are unavailable or not clearly obtainable and assessed as unlikely; no derived dataset is AVAILABLE or LIKELY to exclude its source."
+}

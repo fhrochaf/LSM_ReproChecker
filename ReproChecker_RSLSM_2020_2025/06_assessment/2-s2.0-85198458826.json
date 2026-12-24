@@ -1,0 +1,281 @@
+{
+  "datasets": [
+    {
+      "name": "BJL dataset",
+      "description": "Input optical satellite imagery for the main BJL evaluation. The paper identifies the source imagery as TripleSat data acquired in Bijie from May to August 2018 at 0.8 m resolution. The authors standardized images to 1024 × 1024 by equal scaling and zero padding, then used 583 training images and 187 images in the combined validation/test partition.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "BJL dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "BJL dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "BJL dataset"
+          ],
+          "specifies": [
+            "BJL dataset"
+          ],
+          "found_links": [],
+          "evidence": "The page describes the open Bijie landslide dataset and says it includes TripleSat optical images, landslide boundary masks and coordinates, and DEM data; it reports imagery captured from May to August 2018. It attributes the dataset to an earlier publication by Ji et al. (2020), so it is a third-party dataset rather than an artifact created for this paper.",
+          "found_on": null
+        },
+        {
+          "url": "https://github.com/JunchuanYu/SAM-CFFNet",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/JunchuanYu/SAM-CFFNet",
+          "note": null,
+          "name": "SAM-CFFNet code",
+          "artifact_kind": [
+            "CODE",
+            "DATA",
+            "MODEL_WEIGHTS"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "BJL dataset",
+            "SAM-CFFNet"
+          ],
+          "specifies": [
+            "SAM-CFFNet"
+          ],
+          "found_links": [
+            "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+            "https://github.com/iarai/Landslide4Sense-2022",
+            "https://github.com/zxk688/GVLM",
+            "https://pan.baidu.com/s/1Nb8BAuaAz1Sw7K1bTil85w?pwd=uw1a",
+            "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_l_0b3195.pth",
+            "https://pan.baidu.com/s/1SqI7T_yGvmm3TPr8GfOMcw?pwd=gd8f#list/path=%2Fsharelink3938030085-566935388116336%2Fsam_cffnet_weight&parentPath=%2Fsharelink3938030085-566935388116336"
+          ],
+          "evidence": "The README identifies this as the official repository for the matching SAM-CFFNet paper and includes implementation notebooks and model source files. It links processed data and SAM-CFFNet checkpoints, along with the BJL dataset page and SAM ViT-L pretrained weights; the model code gives architectural details for SAM-CFFNet. The BJL page is a dataset page, while the Landslide4Sense and GVLM links point to datasets the README says were used.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible SAM-CFFNet GitHub repository is checked as an own-artifact link that provides the BJL dataset and links processed data, so the dataset artifact is given. The BJL dataset page at http://gpcv.whu.edu.cn/data/Bijie_pages.html describes the third-party source data, but it is the GitHub repository that provides the authors’ processed data used for this study.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible SAM-CFFNet GitHub repository (https://github.com/JunchuanYu/SAM-CFFNet) is an OWN_ARTIFACT link that provides the BJL dataset; the accessible Bijie page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) also provides it as a THIRD_PARTY dataset. Researched route: none is separately listed in dataset_access."
+    },
+    {
+      "name": "SA-1B",
+      "description": "The paper identifies SA-1B as the dataset used to pretrain SAM. The SAM ViT-L encoder weights are loaded from the official SAM website and kept frozen during the experiments. The paper does not give a retrieval URL for SA-1B or the weights.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Kirillov et al. [51]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "SA-1B is Meta’s large image-and-mask dataset created for training general-purpose image segmentation models.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Meta’s official SA-1B page provides the dataset under its Data License, which users must accept and follow; access is for purposes permitted by that license.",
+        "source_url": "https://ai.meta.com/datasets/segment-anything"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the SA-1B data artifact. The paper identifies it by name as the dataset used to pretrain SAM and cites Kirillov et al. [51]; the dataset_access source, Meta’s official page at https://ai.meta.com/datasets/segment-anything, describes access under Meta’s Data License, which users must accept. The named dataset and official access route pin down the data; the paper uses the pretrained SAM encoder weights rather than describing a new selection or preparation of SA-1B.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked publication link provides SA-1B; the SAM ViT-L checkpoint link (https://dl.fbaipublicfiles.com/segment_anything/sam_vit_l_0b3195.pth) provides pretrained weights, not the dataset. Researched route: Meta’s official SA-1B page (https://ai.meta.com/datasets/segment-anything) provides an access route under its Data License."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SAM-CFFNet",
+      "description": "SAM-CFFNet takes remote-sensing optical images as input. Its frozen SAM ViT-L image encoder, modified by removing the neck module, supplies features from transformer blocks 6, 12, 18, and 24. The authors’ cross-feature fusion decoder (CFFD) adjusts and cross-fuses those features, processes them with Bottle ASPP, and combines them with shallow texture features from the shallow feature extractor (SFE). The network outputs a landslide segmentation mask without prompts. The reported ablations and decoder comparisons evaluate variants of this method, not separate contributions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segment Anything Model (SAM), cited as Kirillov et al. [51]",
+      "link": "https://github.com/JunchuanYu/SAM-CFFNet",
+      "workflow_assessment": {
+        "reasoning": "The accessible authors’ GitHub repository, https://github.com/JunchuanYu/SAM-CFFNet, provides the SAM-CFFNet implementation, notebooks, and linked checkpoints. Since the method artifact is given by this checked link, its likelihood is null; the inaccessible Baidu weight share does not negate the accessible repository artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible authors’ GitHub repository (https://github.com/JunchuanYu/SAM-CFFNet) is an OWN_ARTIFACT link providing SAM-CFFNet implementation code and notebooks. The accessible SAM ViT-L checkpoint link provides third-party pretrained weights, while the Baidu SAM-CFFNet weight share is NOT_ACCESSIBLE and does not negate the repository artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "note": null,
+      "name": "BJL dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "BJL dataset"
+      ],
+      "specifies": [
+        "BJL dataset"
+      ],
+      "found_links": [],
+      "evidence": "The page describes the open Bijie landslide dataset and says it includes TripleSat optical images, landslide boundary masks and coordinates, and DEM data; it reports imagery captured from May to August 2018. It attributes the dataset to an earlier publication by Ji et al. (2020), so it is a third-party dataset rather than an artifact created for this paper.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/iarai/Landslide4Sense-2022",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/iarai/Landslide4Sense-2022",
+      "note": null,
+      "name": "Landslide4Sense-2022 repository",
+      "artifact_kind": [
+        "CODE",
+        "DATA",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Landslide4Sense (L4S) dataset"
+      ],
+      "specifies": [
+        "Landslide4Sense (L4S) dataset"
+      ],
+      "found_links": null,
+      "evidence": "The accessible IARAI repository describes the Landslide4Sense benchmark, its 3,799/245/800 train/validation/test patches and 14-band composition, and links to training and validation downloads. It also contains baseline U-Net code, not the paper’s SAM-CFFNet implementation; the dataset and baseline are third-party resources.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/zxk688/GVLM",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/zxk688/GVLM",
+      "note": null,
+      "name": "GVLM dataset",
+      "artifact_kind": [
+        "DATA",
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The repository describes the GVLM dataset as a large-scale landslide-mapping benchmark, cites a separate 2023 paper by Zhang et al., and links dataset downloads on Baidu Drive and Google Drive. It also contains demo and data-preparation scripts, but the repository is not for SAM-CFFNet; GVLM is not among the datasets listed for this publication, so it does not provide a listed dataset or method.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/JunchuanYu/SAM-CFFNet",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/JunchuanYu/SAM-CFFNet",
+      "note": null,
+      "name": "SAM-CFFNet code",
+      "artifact_kind": [
+        "CODE",
+        "DATA",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "BJL dataset",
+        "SAM-CFFNet"
+      ],
+      "specifies": [
+        "SAM-CFFNet"
+      ],
+      "found_links": [
+        "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+        "https://github.com/iarai/Landslide4Sense-2022",
+        "https://github.com/zxk688/GVLM",
+        "https://pan.baidu.com/s/1Nb8BAuaAz1Sw7K1bTil85w?pwd=uw1a",
+        "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_l_0b3195.pth",
+        "https://pan.baidu.com/s/1SqI7T_yGvmm3TPr8GfOMcw?pwd=gd8f#list/path=%2Fsharelink3938030085-566935388116336%2Fsam_cffnet_weight&parentPath=%2Fsharelink3938030085-566935388116336"
+      ],
+      "evidence": "The README identifies this as the official repository for the matching SAM-CFFNet paper and includes implementation notebooks and model source files. It links processed data and SAM-CFFNet checkpoints, along with the BJL dataset page and SAM ViT-L pretrained weights; the model code gives architectural details for SAM-CFFNet. The BJL page is a dataset page, while the Landslide4Sense and GVLM links point to datasets the README says were used.",
+      "found_on": null
+    },
+    {
+      "url": "https://pan.baidu.com/s/1Nb8BAuaAz1Sw7K1bTil85w?pwd=uw1a",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pan.baidu.com/share/init?surl=Nb8BAuaAz1Sw7K1bTil85w&pwd=uw1a",
+      "note": null,
+      "name": "Baidu Netdisk share",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Baidu Netdisk share page loaded, but it says the owner requires verification information before access; no files or artifact description are shown. The page alone does not establish what the share contains or whether it provides any dataset or method from the publication.",
+      "found_on": "https://github.com/JunchuanYu/SAM-CFFNet"
+    },
+    {
+      "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_l_0b3195.pth",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_l_0b3195.pth",
+      "note": null,
+      "name": "SAM ViT-L checkpoint",
+      "artifact_kind": [
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "SAM-CFFNet"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The URL resolves to a binary `.pth` file named `sam_vit_l_0b3195`, identified as the Segment Anything ViT-L checkpoint. The publication’s repository links this official SAM weight, which it uses for SAM-CFFNet’s encoder; the link provides the pretrained weights, not the SA-1B dataset.",
+      "found_on": "https://github.com/JunchuanYu/SAM-CFFNet"
+    },
+    {
+      "url": "https://pan.baidu.com/s/1SqI7T_yGvmm3TPr8GfOMcw?pwd=gd8f#list/path=%2Fsharelink3938030085-566935388116336%2Fsam_cffnet_weight&parentPath=%2Fsharelink3938030085-566935388116336",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pan.baidu.com/share/init?surl=SqI7T_yGvmm3TPr8GfOMcw&pwd=gd8f#list/path=/sharelink3938030085-566935388116336/sam_cffnet_weight&parentPath=/sharelink3938030085-566935388116336",
+      "note": null,
+      "name": "SAM-CFFNet weight share",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Baidu page loads, but it asks the recipient to provide verification information and shows no file listing or downloadable weights. The URL path suggests a folder named “sam_cffnet_weight,” but its contents could not be inspected, so the artifact and its relationship to the publication cannot be confirmed.",
+      "found_on": "https://github.com/JunchuanYu/SAM-CFFNet"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The required BJL dataset and SAM-CFFNet implementation are both available through the paper’s accessible repository link, covering the data and method artifacts. SA-1B is PRETRAINING-only and does not determine the required-data status."
+}

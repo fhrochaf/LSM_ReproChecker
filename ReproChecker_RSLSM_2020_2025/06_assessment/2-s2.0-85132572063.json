@@ -1,0 +1,147 @@
+{
+  "datasets": [
+    {
+      "name": "Iburi dataset",
+      "description": "RGB image samples at 3 m resolution prepared by the authors from pre- and post-earthquake Planet imagery. The paper describes 296 cropped samples, split into training and validation at 80/20, plus 62 test images; Table 2 reports 237/59/62. Samples were resized to 224 × 224 and augmented. The Planet acquisition dates are not specified.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "pre- and post-earthquake Planet 3 m resolution images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or dataset-access route is provided. Section 2.1 says the authors interpreted the inventory from pre- and post-earthquake Planet imagery at 3 m resolution and obtained 9,293 landslides. Section 3.6 gives 296 cropped samples, an 80/20 training-validation split, and 62 test images; Table 2 reports 237/59/62. The samples were resized to 224 × 224 and augmented, but the Planet acquisition dates, exact image records, crop locations and selection procedure, and label files are not supplied. The split proportions are stated, but the underlying samples are not identifiable or available to rebuild. Thus the authors’ derived samples and labels cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided. Researched route: none is identified; the image records, crop locations, and labels used are not supplied, and the acquisition dates and selection procedure are unspecified."
+    },
+    {
+      "name": "high-resolution drone images",
+      "description": "Drone imagery provided to help ensure correct interpretation of the Iburi landslide inventory. It supported label preparation and was not model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Geospatial Information Authority of Japan",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "These are high-resolution aerial/drone images supplied by Japan's Geospatial Information Authority (GSI) to support interpretation of the Iburi landslide inventory.",
+        "access": "OPEN",
+        "access_notes": "Search results report that GSI published aerial photographs of the Iburi earthquake-affected area on its website for public access; GSI Maps is the public portal. The search results do not establish that every particular drone image used by the authors is available as a separate original file.",
+        "source_url": "https://www.mdpi.com/2072-4292/11/20/2351"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The dataset_access notes identify GSI Maps as a public portal and report public aerial imagery for the Iburi earthquake-affected area, but do not establish that the particular drone images used are available as original files. Section 2.1 only says that high-resolution drone images provided by GSI supported interpretation; it gives no acquisition dates, individual image records, or exact extent. The supplied source_url points to the paper, not to a dataset record or image download. The general portal route therefore does not identify the specific supporting imagery used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided. Researched route: the dataset access mentions GSI Maps as a public portal, but does not identify the particular drone images or a product page for them; the supplied source URL is the paper itself."
+    },
+    {
+      "name": "Bijie dataset — image samples",
+      "description": "The paper describes a public dataset of 770 landslide images from TripleSat imagery at 0.8 m resolution. The authors resized samples to 224 × 224, randomly divided them into 525 training, 150 validation, and 75 test images, and applied data augmentation. The paper does not provide a retrieval link for the dataset.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or dataset-access route is supplied for these samples. Section 2.2 describes 770 landslide images from TripleSat at 0.8 m resolution in Bijie City; Section 3.6 specifies a random split of 525 training, 150 validation, and 75 test images and resizing to 224 × 224. The paper does not identify acquisition dates, individual TripleSat records, or a download source for the 770 samples. The cited references [60,61] do not provide a checked dataset link in the supplied sources. The split counts alone cannot identify the images used, so the samples cannot be retrieved as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided. Researched route: none is identified; the 770 samples and their image records cannot be retrieved from the description or split counts."
+    },
+    {
+      "name": "Bijie dataset — landslide labels",
+      "description": "Reference labels for the 770 Bijie images, described as based on visual interpretation. The authors used the same 525/150/75 random split and augmented samples for the experiment. The paper does not provide a retrieval link for the dataset.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or dataset-access route provides these labels. Section 2.2 says the landslides were extracted from TripleSat imagery by visual interpretation, but the paper does not provide label files or a reproducible procedure for recreating the hand-interpreted boundaries. Section 3.6 gives the random 525/150/75 split, but that does not recover the labels or identify the underlying image membership. The paper’s description and cited sources [60,61] therefore do not enable the labels used in the experiment to be obtained or rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link provides the labels. Researched route: none is identified; the hand-interpreted label files and a procedure to recreate the boundaries are not supplied."
+    },
+    {
+      "name": "ImageNet21K",
+      "description": "The paper says pretrained weights were introduced to accelerate convergence, naming ImageNet21K in its description of the pretrained weights; the experimental settings also refer to ImageNet pretrained weights [49]. These data were used to pretrain the weights, not as landslide-model input.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Dosovitskiy et al. [49]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet21K is a large-scale image collection organized into WordNet categories and maintained by the ImageNet project.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet download page says access to the full dataset and other subsets requires logging in or requesting access and agreeing to the access terms; this is the available route for ImageNet21K.",
+        "source_url": "https://www.image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible ImageNet download page (https://www.image-net.org/download.php) is the dataset’s own download page and gives a registration/request route for ImageNet21K. It provides the dataset artifact through that access process, so the artifact rule applies and no likelihood is assigned.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is provided. Researched route: the ImageNet download page (https://www.image-net.org/download.php) provides a registration/request route for ImageNet21K, but this dataset is used only for pretraining."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CTransUnet",
+      "description": "The authors adapt TransUnet for landslide segmentation. ResNet-50 extracts local features from RGB image samples, a transformer models global context from encoder features, and CBAM in the decoder’s skip connections weights spatial and channel features. The network outputs landslide segmentations. The paper also reports a two-layer transformer configuration; this is a configuration variation of CTransUnet, not a separate method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Chen et al. [58] (TransUnet)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link provides author code, weights, or configuration, so the paper’s description decides reproducibility. Sections 3.2–3.4 describe the transformer and CBAM, the ResNet-50 encoder changes (StdConv, group normalization, and merged stages), transformer placement, decoder upsampling blocks, and CBAM placement in skip connections. Section 3.7 gives the transformer configuration, SGD with momentum and weight decay, batch size, dropout, initial learning rate and decay schedule, 60 epochs, and the cross-entropy-plus-Dice loss. Section 3.6 gives resizing, split counts and proportions, and examples of augmentation. However, it does not specify all seven augmentation operations and their settings, and it does not give a value for the Dice smooth coefficient. Some decoder configuration details are also not explicit in the text. These missing training and implementation settings prevent an equivalent workflow from being rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page has no links and there are no checked links providing CTransUnet code, weights, or configuration. Researched route: none is identified for the authors’ CTransUnet adaptation; Chen et al. [58] is cited for the TransUnet base, not as an artifact of the CTransUnet modifications."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required Iburi dataset, Bijie dataset — image samples, and Bijie dataset — landslide labels are all assessed UNLIKELY to be obtained or rebuilt, and CTransUnet is also assessed UNLIKELY to be reconstructed. The high-resolution drone images are SUPPORT-only and ImageNet21K is PRETRAINING-only, so neither changes the status."
+}

@@ -1,0 +1,101 @@
+{
+  "datasets": [
+    {
+      "name": "Ya’an landslide identification database",
+      "description": "Author-prepared reference labels for the main experiment. The authors interpreted landslides using field landslide site survey data for 2021–2023 from the Ya’an Bureau of Natural Resources and Planning and Google Earth imagery; experienced interpreters outlined boundaries and omitted some sites that could not be identified in imagery. The paper reports 108 landslide hazards and 306 positive samples, plus 306 manually selected negative samples representing features such as mountains, villages, roads, rivers, forests, and farmland. Labels indicate landslide or non-landslide, and the dataset was divided into training, validation, and testing sets; the split proportions are not stated.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "field landslide site survey data for 2021–2023 from the Ya’an Bureau of Natural Resources and Planning",
+        "Google Earth imagery of Ya’an captured in 2023"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides this author-prepared database. Section 2.2.1 says labels were based on Ya’an Bureau of Natural Resources and Planning field survey data from 2021–2023 and high-resolution Google Earth imagery captured in 2023; experienced interpreters manually outlined landslide boundaries and omitted sites that could not be identified in imagery. The paper gives the broad area and period, 108 hazards, 306 positive samples, and 306 manually selected negative samples, but not the underlying survey records, exact image acquisitions, individual sample locations, the details of the outward cropping, or the training/validation/testing split proportions. Because the labels were manually drawn and the source survey data are not provided, the author-prepared dataset cannot be reconstructed from the description. This is the case of authors’ own hand-labelled data without a shared artifact.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none were provided or checked for this author-prepared database. Researched route: none is identified; the supplied assessment says the labels and underlying survey records are not shared and cannot be reconstructed from the description."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The authors trained the Swin Transformer backbone on ImageNet and saved the resulting parameters before fitting the model on the Ya’an landslide data. Since this is a training stage performed by the authors, ImageNet has the FIT role here. The paper gives no ImageNet release/version or retrieval link.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ImageNet",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The dataset_access source, https://image-net.org/download.php, is a download portal requiring login or an access request and acceptance of terms; it does not itself provide the study’s dataset as an accessible checked artifact. Section 4.1.1 says the authors pretrained the backbone on ImageNet, but gives no release or version, specific subset or split, or record selection. The ImageNet name and portal establish a route to the database, but do not pin down which records were used for this pretraining. The exact dataset used therefore cannot be identified from the paper and source found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none were provided or checked for ImageNet. Researched route: the dataset access identifies ImageNet’s download page, https://image-net.org/download.php, with login or access request and terms; this provides a route to ImageNet, although the paper does not specify the release or records used."
+    },
+    {
+      "name": "1:10,000 DEM of Ya’an City",
+      "description": "The authors prepared DEM input samples covering the same area as the optical imagery. The paper reports 5 m accuracy and says the DEM was supplied as the fourth channel alongside RGB; input feature values were normalized to 0–1, and the data were mapped to WGS_1984_UTM_Zone_48N. The paper does not specify the DEM provider or how it was resampled to match the image grid.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "1:10,000 DEM of Ya’an City"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the DEM. Section 2.2.2 names a 1:10,000 DEM of Ya’an City, reports 5 m accuracy, says its range matched the 2023 optical imagery, and specifies WGS_1984_UTM_Zone_48N. However, it does not name the DEM provider or identify a record or source from which the study’s DEM can be retrieved. It also does not state how the DEM was resampled or aligned to the imagery grid. The city-wide extent and stated accuracy are not enough to identify the particular DEM used, so the input data cannot be reliably obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none were provided or checked for the DEM. Researched route: none is identified; no provider or source record is specified, so the particular DEM used cannot be identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Swin Transformer-based model",
+      "description": "The authors implement a semantic-segmentation model based on the Swin Transformer. It receives RGB image patches, optionally with the aligned DEM as an additional channel, and predicts landslide pixels. The optimized model combines RGB+DEM input with binary cross-entropy and the proposed boundary loss function. The RGB-only, DEM-fusion, and loss-function comparisons are ablations of this method; UPerNet, PSPNet, and DeepLab_v3+ are comparison networks, not contributions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Swin Transformer (Ref. 14)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "There is no checked link providing the authors’ code, weights, or configuration. The paper describes the Swin backbone’s patch partitioning, stages, patch merging, W-MSA/SW-MSA blocks, and gives the boundary-loss equations and BCE loss. It also reports PyTorch and software/hardware details, 256 × 256 crops, initial learning rate 0.00013, SGD with momentum 0.9 and weight decay 0.0005, batch size 4, 100 training rounds, validation-based model selection, and random rotation/flipping plus image color transformations. However, it does not specify the precise Swin variant/configuration or the segmentation decoder/head needed to produce pixel predictions; the text refers to Figure 6 for some architecture details without those details being available here. The data split proportions are also unstated, and the augmentation rules and color-transform settings are not sufficiently specified. The missing architecture details prevent rebuilding an equivalent model, so this is the case of a described public base with an insufficiently specified implementation.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links were provided; therefore none gives the authors’ code, weights, or configuration for this method. The method cites Swin Transformer (Ref. 14), but no accessible published implementation route for the authors’ adapted model is identified, and the supplied assessment says key implementation details are insufficient to rebuild it."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets—Ya’an landslide identification database, ImageNet, and 1:10,000 DEM of Ya’an City—and the Swin Transformer-based model all have UNLIKELY assessments where their artifacts were not made available directly. ImageNet has a researched download route, but the exact release or records used are unspecified; none of the required data or the authors’ method is assessed as likely to be reconstructed."
+}

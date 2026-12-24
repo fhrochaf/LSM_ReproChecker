@@ -1,0 +1,134 @@
+{
+  "datasets": [
+    {
+      "name": "landslide dataset",
+      "description": "The authors’ curated dataset of optical landslide images, each with red, green, and blue bands. It was assembled from manually interpreted imagery and open-source landslide datasets, with low-quality images removed. The paper says the dataset contains 2,000 images, but reports training, validation, and test split sizes of 1,700, 340, and 300, respectively (2,340 total); these counts are inconsistent in the paper. The images are the detector inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth images",
+        "open-source landslide datasets"
+      ],
+      "link": "10.6084/m9.figshare.26043883",
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper says the authors assembled 2,000 RGB optical images from Google Earth imagery and open-source landslide datasets, manually interpreted landslides, removed low-quality images, and uploaded the dataset to figshare (DOI 10.6084/m9.figshare.26043883). No accessible checked link providing the prepared data is supplied: the dataset’s link assessment is null and the checked-links list is empty. The Google Earth historical-imagery source described in dataset_access is a viewing route, not the prepared image files, and does not pin down acquisition dates. The paper does not identify the individual image records, exact acquisition dates or areas, the open-source datasets used, or the criteria for manual selection and low-quality removal. It also reports 2,000 images but split counts of 1,700, 340, and 300, totaling 2,340. The paper and found sources therefore do not identify or reconstruct the curated dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the reported figshare DOI 10.6084/m9.figshare.26043883 has no link assessment, and the checked-links list is empty, so no accessible link establishes the prepared dataset. Researched route: the Google Earth historical-imagery page is a viewing route to source imagery, not the authors’ curated files; the obtainability assessment says the curated set cannot be identified or reconstructed."
+    },
+    {
+      "name": "landslide bounding-box annotations",
+      "description": "Author-prepared reference labels for the landslide images. Interpreted landslide contours are converted to bounding boxes in the PASCAL VOC annotation format. The paper reports the same training, validation, and test split sizes of 1,700, 340, and 300, respectively, despite stating that the dataset contains 2,000 images.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "landslide contours in the landslide dataset"
+      ],
+      "link": "10.6084/m9.figshare.26043883",
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper says landslide contours were converted into PASCAL VOC bounding boxes and that the images were randomly divided into training, validation, and test sets of 1,700, 340, and 300. It reports the figshare DOI 10.6084/m9.figshare.26043883, but no accessible checked link supplying the annotations is established (the link assessment is null and the checked-links list is empty). The contours originate in the authors’ manually interpreted image dataset, and the paper does not provide the annotations or the manual interpretations needed to recreate them. VOC conversion is mechanical once contours exist, but those contours and the exact images/splits are not made available by a checked artifact. The split counts also conflict with the stated total of 2,000 images. The paper does not give enough to reproduce the labels as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the reported figshare DOI 10.6084/m9.figshare.26043883 has no link assessment, and the checked-links list is empty, so no accessible link provides the annotations. Researched route: no dataset-access route is specified; the obtainability assessment says the underlying manual contours and annotations are not supplied and cannot be recreated as used."
+    },
+    {
+      "name": "2000 optical landslide images",
+      "description": "The authors’ curated three-band (red, green, blue) image dataset used as model input. It combines open-source optical remote-sensing images, including images obtained from Google Earth, with open-source landslide datasets; low-quality images were removed. The paper reports random training, validation, and test splits of 1700, 340, and 300 samples, respectively. These stated split sizes total 2340, although the paper says the dataset contains 2000 images. The reported data link is to the figshare record.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "open-source optical remote-sensing images (obtained from Google Earth)",
+        "open-source landslide datasets"
+      ],
+      "link": "10.6084/m9.figshare.26043883",
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper reports that the authors combined open-source optical remote-sensing images, including imagery obtained from Google Earth, with open-source landslide datasets, removed low-quality images, and uploaded the resulting RGB dataset to figshare (DOI 10.6084/m9.figshare.26043883). No accessible checked link providing that dataset is supplied: the link assessment is null and the checked-links list is empty. The Google Earth route in dataset_access provides historical imagery for viewing, not the prepared files, and the paper gives no dates or individual image records. It does not name the contributing open-source datasets or state the selection and quality-filtering procedure. It also says there are 2,000 images while the reported random split sizes total 2,340. Those omissions prevent a reader from identifying or rebuilding the same curated image set.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the reported figshare DOI 10.6084/m9.figshare.26043883 has no link assessment, and the checked-links list is empty, so no accessible link provides the curated images. Researched route: no dataset-access route is specified for this dataset; the mentioned Google Earth imagery is source imagery, not the prepared files, and the obtainability assessment finds the curated set cannot be identified or rebuilt."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOv7-SE",
+      "description": "The authors adapt YOLOv7 for object detection of landslides in RGB images annotated with PASCAL VOC bounding boxes. Training uses Mosaic and MixUp augmentation and the proposed adaptive learning-rate algorithm; SE attention is added to the enhanced feature-extraction network. The YOLO Head makes the detection decisions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv7; Python and PyTorch",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration (the checked-links list is empty). The paper names YOLOv7 as the base and describes placing SE attention in the enhanced feature-extraction network, but does not specify the exact insertion location or the complete modified network configuration. It introduces an adaptive learning-rate algorithm and says it adjusts based on batch size, but gives no rule or values by which to implement it. The paper describes Mosaic and MixUp and gives application proportions, but leaves the MixUp beta-distribution parameters unspecified. Although it reports 300 training epochs, it does not provide a complete training configuration such as optimizer, batch and input sizes, or learning-rate values; the dataset split counts are inconsistent. The loss and full training/evaluation protocol are also not sufficiently specified. The named base and attention type do not resolve these missing author-specific choices, so the workflow cannot be rebuilt equivalently from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the method has no link, the checked-links list is empty, and the landing page is inaccessible; no accessible link provides its author-specific code, weights, or configuration. YOLOv7 is named as the base, but the workflow assessment says the SE modification and training details cannot be rebuilt equivalently."
+    },
+    {
+      "name": "YOLOv7-ECA",
+      "description": "This YOLOv7 variant uses ECA attention in the enhanced feature-extraction network instead of SE or CBAM. It uses the same RGB images, PASCAL VOC bounding-box annotations, Mosaic and MixUp augmentation, and adaptive learning-rate algorithm; the YOLO Head makes the detection decisions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv7; Python and PyTorch",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration (the checked-links list is empty). The paper names YOLOv7 and ECA and says attention is placed in the enhanced feature-extraction network, but does not specify the exact insertion location or the complete modified architecture. Its adaptive learning-rate algorithm is described only as adjusting based on batch size, without an implementable rule or values. Mosaic and MixUp are described with application proportions, but the MixUp beta-distribution parameters are not stated. Training is reported as 300 epochs, but key configuration details such as optimizer, batch and input sizes, and learning-rate values are missing; the split counts are inconsistent, and the loss and full training/evaluation protocol are not sufficiently specified. The named public base and attention type do not supply the missing author-specific details, so an equivalent workflow cannot be rebuilt from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the method has no link, the checked-links list is empty, and the landing page is inaccessible; no accessible link provides its author-specific code, weights, or configuration. YOLOv7 is named as the base, but the workflow assessment says the ECA modification and training details cannot be rebuilt equivalently."
+    },
+    {
+      "name": "YOLOv7-CBAM",
+      "description": "This YOLOv7 variant uses CBAM, which combines channel and spatial attention, in the enhanced feature-extraction network. It uses the same RGB images, PASCAL VOC bounding-box annotations, Mosaic and MixUp augmentation, and adaptive learning-rate algorithm; the YOLO Head makes the detection decisions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv7; Python and PyTorch",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration (the checked-links list is empty). The paper names YOLOv7 and CBAM and places attention in the enhanced feature-extraction network, but does not state the exact insertion location or provide the complete modified architecture. The introduced adaptive learning-rate algorithm is not specified beyond adjusting based on batch size, so its rule and values cannot be implemented from the description. Mosaic and MixUp are described with application proportions, but the MixUp beta-distribution parameters are omitted. The paper reports 300 epochs but not a complete training configuration, including optimizer, batch and input sizes, and learning-rate values; the data split counts conflict, and the loss and full training/evaluation protocol are insufficiently specified. These missing author-specific and training details prevent an equivalent rebuild from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the method has no link, the checked-links list is empty, and the landing page is inaccessible; no accessible link provides its author-specific code, weights, or configuration. YOLOv7 is named as the base, but the workflow assessment says the CBAM modification and training details cannot be rebuilt equivalently."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required datasets—landslide dataset, landslide bounding-box annotations, and 2000 optical landslide images—have no accessible artifact, and their supplied likelihood assessments are UNLIKELY. None of the three methods has an accessible implementation, and each is assessed UNLIKELY to be rebuilt; the figshare DOI is unchecked and the methods have no supplied links."
+}

@@ -1,0 +1,99 @@
+{
+  "datasets": [
+    {
+      "name": "TripleSat satellite images",
+      "description": "Input imagery in the public Bijie dataset, captured between May and August 2018. The authors resized the images to 224 pixels and randomly divided the data into training, validation, and test sets in a 7:2:1 ratio.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the public Bijie dataset was provided by Ji et al. [40]",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or dataset-access route provides the imagery. Section IV-A1 identifies the source as the public Bijie dataset provided by Ji et al. [40], says the TripleSat images were captured between May and August 2018, and states that the authors resized them to 224 pixels and randomly split the data 7:2:1. The period and preparation are described, and exact split membership is not necessary to recreate a split using the stated procedure and proportions. However, the checked sources provide no route to obtain the cited Bijie source or identify the individual image records used. The paper’s citation to Ji et al. [40] is the source it names, but no accessible checked link or dataset-access information supplies the data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided; the landing page is NOT_ACCESSIBLE and the checked-link list is empty. Researched route: dataset_access is null, and no route to the Bijie dataset or the imagery records used is identified."
+    },
+    {
+      "name": "annotations for 770 landslides",
+      "description": "The Bijie dataset’s human–machine interaction annotations serve as reference labels. The authors used them with a random 7:2:1 training, validation, and test split alongside the resized imagery.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the public Bijie dataset was provided by Ji et al. [40]",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or dataset-access route provides the labels. Section IV-A1 says the cited public Bijie dataset from Ji et al. [40] includes annotations for 770 landslides made using a human–machine interaction approach, and says the authors used them with a random 7:2:1 split. The split procedure and proportions are stated, so exact split membership is not the deciding omission. Rather, no accessible checked link or access information supplies the source annotations; the labels are existing annotations and cannot be reconstructed from the paper’s description alone. The paper identifies Ji et al. [40] as their source, but the checked sources give no route to the dataset.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided; the landing page is NOT_ACCESSIBLE and the checked-link list is empty. Researched route: dataset_access is null; although the paper identifies Ji et al. [40] as the source, no route to the Bijie dataset or its annotations is given."
+    },
+    {
+      "name": "283 landslide areas in the Luding Dataset",
+      "description": "Reference labels for 283 landslide areas, identified by visual interpretation of the Luding imagery. The authors scaled the labeled areas to 224 pixels and used the 7:2:1 training, validation, and test split for fitting, training-time assessment, and testing.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GF-2 satellite data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides the imagery or labels. Section IV-A2 identifies GF-2 data from orbit 43 565, collected on September 10, 2022, and describes radiometric calibration, orthorectification, nearest-neighbor-diffusion pan sharpening, and scaling the labeled areas to 224 pixels. It says 283 landslide areas were visually identified and the data randomly split 7:2:1. This gives a specific acquisition date, preparation steps, and split proportions, but no accessible source or precise scene/extent information to retrieve the image records used. The hand-interpreted labels are not shared or reproducible from the description. Reference [44] concerns preprocessing and fusion, not access to this study’s imagery or labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided; the landing page is NOT_ACCESSIBLE and the checked-link list is empty. Researched route: dataset_access is null, and no route to the GF-2 imagery or the study’s visual-interpretation labels is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Re-Net",
+      "description": "The authors’ U-shaped semantic-segmentation network uses an encoder whose convolution blocks contain the five-branch feature extraction module (FFEM). The parallel convolution branches learn multiscale features during training; at inference, FFEM is structurally reparameterized into a 3×3 convolution. The decoder upsamples and fuses encoder features, and the trained network produces the landslide segmentation. The paper evaluates Re-Net on the Bijie and Luding datasets; FFEM is a component of Re-Net, not a separate mapping method.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the U-shaped encoder–decoder, five-branch FFEM structure, and reparameterization into a 3×3 convolution in Section III. Section IV-C gives PyTorch, SGD with momentum 0.9, weight decay 0.005, negative log-likelihood loss, initial learning rate 0.01 with cosine annealing, batch size 4, and 50 epochs. However, it does not specify enough of the network configuration—such as the exact channel widths and layer dimensions—to reconstruct the authors’ architecture precisely. Input preparation is only partly specified, and augmentation and normalization settings are not given. Those missing details leave the new method insufficiently defined for a reader to rebuild an equivalent workflow from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper has no method link, and the checked-link list is empty; the landing page is NOT_ACCESSIBLE. Re-Net is NEW_CODE, and no researched published implementation is identified, so no artifact of the authors’ implementation is clearly obtainable."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Re-Net has no available implementation and its supplied likelihood is UNLIKELY. All three datasets are required for the MAIN experiments, have no available or researched artifact route, and have supplied likelihoods of UNLIKELY."
+}

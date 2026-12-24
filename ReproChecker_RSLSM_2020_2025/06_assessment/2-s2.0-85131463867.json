@@ -1,0 +1,165 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2B images",
+      "description": "Cloud-free, 10-m-resolution RGB images using bands 2, 3, and 4. The training image is T19GFP_20201115T141049_TCI_10m; the testing image is T19GEL_20201031T141051_TCI_10m. The authors cropped the imagery into network input patches (227 × 227 pixels for AlexNet and 448 × 448 pixels for U-Net). Training patches were randomly divided into 70% training and 30% validation stacks; imagery from the testing area was used for independent testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Sentinel images obtained from Copernicus",
+      "derived_from": [
+        "Sentinel-2B"
+      ],
+      "link": "https://www.earthexplorer.usgs.gov",
+      "link_assessment": [
+        {
+          "url": "https://www.earthexplorer.usgs.gov",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "USGS EarthExplorer",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The resolution result is UNCHECKED because the connection request failed. The page was not accessible, so its contents and relationship to the cited Sentinel-2B images could not be inspected.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the imagery: the listed USGS EarthExplorer link could not be inspected. The paper also names Copernicus SciHub as the source, but no checked link for that source is provided. Still, section 3.3 pins down the training and testing records by full image identifiers (T19GFP_20201115T141049_TCI_10m and T19GEL_20201031T141051_TCI_10m), and states Sentinel-2B, RGB bands 2, 3 and 4, and 10 m resolution. Sections 3.2–3.3 give the training/testing areas, patch sizes, random sampling with a 100 m minimum distance, the 1 km buffer, and a 70/30 random training/validation split. Exact sample and split membership is not listed, but the named images and procedure allow equivalent patches and partitions to be assembled.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the USGS EarthExplorer link was UNCHECKED and NOT_ACCESSIBLE, so it did not provide the images. Researched route: dataset_access is null; Copernicus SciHub is named as a source, but no route to the specified images was found."
+    },
+    {
+      "name": "TanDEM-X topographic data",
+      "description": "The paper reports 12.5-m-resolution TanDEM-X data. The training tile is TDM1_DEM__04_S43(42)W068(67)_DEM; the testing tile is TDM1_DEM__04_S45W068(69)_DEM. The authors derived three topographic input bands—elevation, roughness, and curvature—and cropped them into network input patches (227 × 227 pixels for AlexNet and 448 × 448 pixels for U-Net). Training patches were randomly divided into 70% training and 30% validation stacks; testing-area imagery was used for independent testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; TanDEM-X data released by Deutsches Zentrum für Luft- und Raumfahrt (DLR)",
+      "derived_from": [
+        "TanDEM-X"
+      ],
+      "link": "https://tandemx-science.dlr.de/cgi-bin/wcm.pl?page=Tdm-Science-Service-System",
+      "link_assessment": [
+        {
+          "url": "https://tandemx-science.dlr.de/cgi-bin/wcm.pl?page=Tdm-Science-Service-System",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://tandemx-science.dlr.de/cgi-bin/wcm.pl?page=Tdm-Science-Service-System",
+          "note": null,
+          "name": "TanDEM-X Science Service System",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The DLR page describes TanDEM-X DEM products and explains how scientific users can request or access them; it is a provider information and access portal, not a page serving the study’s specific data tiles. It does not show the tile IDs or selection used in the paper, so it does not provide or specifically identify “TanDEM-X topographic data.”",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked TanDEM-X Science Service System link is an accessible DLR information and access portal, not a download of the study’s data; it describes scientific access by request/proposal. Section 3.3 names the training and testing tiles, gives 12.5 m resolution, and specifies elevation, roughness and curvature as the derived bands. However, section 4.2 says regional prediction used 55 TanDEM-X tiles and does not identify all of them. The paper also does not give the calculation details or parameters for roughness and curvature. Thus the portal and the two named tiles do not fully pin down the data used across the regional study or its derived input bands.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible TanDEM-X Science Service System is a provider portal, and its provides field names no data; it does not give the study’s tiles. Researched route: dataset_access is null, and no route to the tiles or the full regional set was found."
+    },
+    {
+      "name": "training image labels",
+      "description": "The authors assigned the sampled training images to landform classes using the diagnostics described in the paper: plateau, plateau edge, landslide, talus, and plain. The approximately 5,000 labeled images were randomly split into 70% training and 30% validation stacks. The paper also evaluates two-class configurations; these use the same training image data with a different class setup.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route supplies these author-created labels. Sections 3.2–3.3 and Table 1 describe the five landform classes and their diagnostics, random point sampling, the 100 m minimum distance, the 1 km buffer, image sizes and the approximate total of 5,000 images. The paper does not provide the sampled points or labels. Because the authors assigned classes to individual images, the labels cannot be recreated mechanically from the stated diagnostics and sampling procedure.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link was provided for these author-created labels. Researched route: dataset_access is null, and no route to the sampled points or labels was found."
+    },
+    {
+      "name": "visually mapped 1076 landslides",
+      "description": "The authors manually mapped 1,076 landslides around Meseta de Somuncurá using the stated landform diagnostics. These mapped areas were used as reference data to compare against network predictions in the independent testing area and assess performance.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies this reference inventory. Section 3.4 says the authors visually mapped 1,076 landslides around Meseta de Somuncurá using the criteria in Table 1, but gives neither the individual outlines nor a route to retrieve them. The paper says predicted landslides are available at PANGAEA, but no checked link for that record is supplied, and the stated predicted-landslide output is not the manually mapped reference inventory.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link was provided for the reference inventory; the paper’s mention of predicted landslides at PANGAEA is not a link to this manually mapped dataset. Researched route: dataset_access is null, and no route to the reference outlines was found."
+    }
+  ],
+  "methods": [
+    {
+      "name": "AlexNet",
+      "description": "The authors train AlexNet on cropped, three-band image patches, using either Sentinel-2B RGB imagery or topographic bands (elevation, roughness, and curvature). They report two-class and five-landform-class configurations; these are settings of the method, not separate methods. AlexNet classifies each input image, and the authors assign predictions to centroid pixels and interpolate them using mode or fill methods to produce maps.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies code, weights or configuration. Sections 3.1–3.3 identify AlexNet, its image-classification role, input bands and patch size; give two- and five-class settings, a random 70/30 training/validation split, batch size 10, initial learning rate 0.001, a per-epoch learning-rate reduction, maximum 15 epochs and a validation-loss stopping condition; and describe centroid assignment followed by mode or fill interpolation. But the paper does not state the loss or optimizer, nor clarify whether the cited AlexNet is used unchanged or modified. Although Supplementary Information is referenced, its contents are not included in the supplied text or checked links. The missing loss and implementation specifics prevent rebuilding the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides AlexNet code, weights, or configuration; this method has no listed link, and the global link checks are empty. No route to the authors’ NEW_CODE implementation was found."
+    },
+    {
+      "name": "U-Net",
+      "description": "The authors train U-Net on cropped, three-band image patches, using either Sentinel-2B RGB imagery or topographic bands (elevation, roughness, and curvature). They report two-class and five-landform-class configurations; these are settings of the method, not separate methods. U-Net makes pixel-class predictions, with overlapping predictions combined by selecting the most frequent class for each pixel.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies code, weights or configuration. Sections 3.1–3.3 identify U-Net, its semantic-segmentation role, input bands and patch size; give two- and five-class settings, a random 70/30 training/validation split, batch size 10, initial learning rate 0.001, a per-epoch learning-rate reduction, maximum 15 epochs and a validation-loss stopping condition; and describe combining overlapping predictions by selecting the most frequent class per pixel. But the paper does not state the loss or optimizer, nor specify the exact U-Net configuration or whether the cited architecture is used unchanged. Supplementary Information is referenced but is not included in the supplied text or checked links. These omissions leave the workflow insufficiently specified for reconstruction.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides U-Net code, weights, or configuration; this method has no listed link, and the global link checks are empty. No route to the authors’ NEW_CODE implementation was found."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither method artifact is available, and both method likelihoods are UNLIKELY. Required TanDEM-X topographic data, training image labels, and the visually mapped 1076 landslides are also UNLIKELY; Sentinel-2B images are LIKELY to be reconstructed, although USGS EarthExplorer was unchecked and the TanDEM-X Science Service System is only a portal."
+}

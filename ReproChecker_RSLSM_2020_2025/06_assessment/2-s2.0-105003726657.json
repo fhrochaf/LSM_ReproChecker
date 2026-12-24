@@ -1,0 +1,171 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 NDVI time series",
+      "description": "Sentinel-2 Level-1C imagery for the ten study cases is processed in Google Earth Engine with atmospheric correction and cloud masking. Cloud-free composites are generated at individual-image, monthly, or bimonthly intervals, depending on the case; NDVI is calculated from the red and near-infrared bands and smoothed over three time steps. This prepared time series is an input to the algorithm.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 Level-1C"
+      ],
+      "link": "https://code.earthengine.google.com/",
+      "link_assessment": [
+        {
+          "url": "https://code.earthengine.google.com/",
+          "status": "LOGIN_REQUIRED",
+          "http_status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcEenr7U4mYsxE74zpJV178rvYBxuduifATGHYXvRuQB0nt_ew6-EX4ywe8PpIPy35KRCPo12JlvB822H18wLaqtCJNbEAS02CtYpst1oyL05tD3CChOygxHudMMgcf9yd9WYMpeluQD2-ZixGr7PCQscdGOV5P-GrmVbvu2m06L8MCjrlRK-fZba2dlGz9Xs5c9Vsoo&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S67525832:1797814507027636",
+          "note": null,
+          "name": "Google Earth Engine Code Editor",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL leads to the Google Earth Engine Code Editor and redirects to a Google sign-in page. It is a general editor URL rather than a specific script or project, so the linked content was not accessible for inspection.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Google Earth Engine Code Editor link redirects to sign-in and is a generic editor URL, not a dataset download or specific script. Sections 2.2.1–2.2.2 name Sentinel-2 Level-1C, atmospheric correction, Cloud Score+ masking, NDVI from the red and NIR bands, and three-step smoothing. Table 1 gives the ten cases and event dates, but the paper does not pin down the imagery periods or exact boundaries, or identify which individual-image, monthly, or bimonthly composites were used for each case. The Data Availability Statement says generated datasets are available from the corresponding author on request. The archive is named, but these omissions prevent retrieving or rebuilding the time series as used; the generic GEE link does not resolve them.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the generic Google Earth Engine Code Editor link (https://code.earthengine.google.com/) is LOGIN_REQUIRED and provides no accessible script or dataset. Researched route: dataset_access is null; the assessment says the imagery choices and periods are not specified sufficiently to retrieve or rebuild the series as used."
+    },
+    {
+      "name": "7-day antecedent rainfall (AR)",
+      "description": "The authors calculate cumulative 7-day antecedent rainfall from 3-hourly GPM-IMERG data in Google Earth Engine and aggregate it at weekly intervals. Rainfall exceeding the 90th percentile is used to identify intense events for temporal matching with NDVI declines. This derived rainfall time series is an algorithm input across the ten study cases.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GPM-IMERG"
+      ],
+      "link": "https://code.earthengine.google.com/",
+      "link_assessment": [
+        {
+          "url": "https://code.earthengine.google.com/",
+          "status": "LOGIN_REQUIRED",
+          "http_status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcEenr7U4mYsxE74zpJV178rvYBxuduifATGHYXvRuQB0nt_ew6-EX4ywe8PpIPy35KRCPo12JlvB822H18wLaqtCJNbEAS02CtYpst1oyL05tD3CChOygxHudMMgcf9yd9WYMpeluQD2-ZixGr7PCQscdGOV5P-GrmVbvu2m06L8MCjrlRK-fZba2dlGz9Xs5c9Vsoo&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S67525832:1797814507027636",
+          "note": null,
+          "name": "Google Earth Engine Code Editor",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL leads to the Google Earth Engine Code Editor and redirects to a Google sign-in page. It is a general editor URL rather than a specific script or project, so the linked content was not accessible for inspection.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Google Earth Engine Code Editor link redirects to sign-in and does not provide a specific script or rainfall dataset. Sections 2.2.1–2.2.2 identify 3-hourly GPM-IMERG, describe seven-day accumulation and weekly aggregation, and set intense events above the 90th percentile. However, the paper does not specify the GPM-IMERG collection/version, the precise time range and spatial extent used, or enough detail to identify the records and reproduce the percentile calculation as used. Table 1 gives case locations and event dates, but does not resolve those choices. The Data Availability Statement offers the generated datasets only on request, so the derived series cannot be pinned down or reconstructed as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the generic Google Earth Engine Code Editor link (https://code.earthengine.google.com/) is LOGIN_REQUIRED and provides no accessible script or dataset. Researched route: dataset_access is null; the assessment says the GPM-IMERG version, time range, extent, and percentile calculation are insufficiently specified to identify or reproduce the series as used."
+    },
+    {
+      "name": "slope layer",
+      "description": "The method uses a slope criterion, considering detections on slopes steeper than 10° to be rainfall-induced landslides. The paper reports that slope statistics are derived from the Copernicus 30 m Global Digital Elevation Model; the slope layer is derived data used by the mapping workflow.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Copernicus 30 m Global Digital Elevation Model"
+      ],
+      "link": "https://code.earthengine.google.com/",
+      "link_assessment": [
+        {
+          "url": "https://code.earthengine.google.com/",
+          "status": "LOGIN_REQUIRED",
+          "http_status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcEenr7U4mYsxE74zpJV178rvYBxuduifATGHYXvRuQB0nt_ew6-EX4ywe8PpIPy35KRCPo12JlvB822H18wLaqtCJNbEAS02CtYpst1oyL05tD3CChOygxHudMMgcf9yd9WYMpeluQD2-ZixGr7PCQscdGOV5P-GrmVbvu2m06L8MCjrlRK-fZba2dlGz9Xs5c9Vsoo&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S67525832:1797814507027636",
+          "note": null,
+          "name": "Google Earth Engine Code Editor",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL leads to the Google Earth Engine Code Editor and redirects to a Google sign-in page. It is a general editor URL rather than a specific script or project, so the linked content was not accessible for inspection.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Google Earth Engine Code Editor link is generic and login-required; it does not provide the layer or a specific script. Section 3.3 identifies the source as the Copernicus 30 m Global Digital Elevation Model, and Section 4.1 gives the slope criterion of greater than 10°. Table 1 and Figure 1 identify the study cases. The named global product and resolution, together with the study locations, give a route to retrieve the source and mechanically derive slope; the paper does not state the exact ROI boundaries or slope-derivation settings, but those omissions do not prevent rebuilding this layer for the stated cases.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the generic Google Earth Engine Code Editor link (https://code.earthengine.google.com/) is LOGIN_REQUIRED and provides no accessible script or layer. Researched route: dataset_access is null, so no provider page or catalogue entry for the layer is given; although the assessment says the named Copernicus DEM and study locations make rebuilding likely, no artifact route was identified."
+    },
+    {
+      "name": "Hiroshima landslide inventory",
+      "description": "Polygon reference inventory for the Hiroshima, Japan, intense-rain event of 28 June–9 July 2018, used to assess spatial agreement with the algorithm's detections.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "The Association of Japanese Geographers (2019)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The 2018 Hiroshima landslide distribution inventory was produced by the Hiroshima University July 2018 Heavy Rain Disaster Survey Group and is hosted by the Association of Japanese Geographers.",
+        "access": "OPEN",
+        "access_notes": "The Association of Japanese Geographers’ disaster-response page offers downloadable zipped files, including KML, GeoJSON, and shapefile-format data for the final distribution map.",
+        "source_url": "https://ajg-disaster.blogspot.com/2018/07/3077.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked dataset link is listed for this inventory, so its likelihood is not null. The dataset_access entry identifies the Association of Japanese Geographers’ disaster-response page (https://ajg-disaster.blogspot.com/2018/07/3077.html) as an open source with downloadable zipped KML, GeoJSON, and shapefile files for the final distribution map. That source and Table 1, which specify Hiroshima and the 28 June–9 July 2018 event, identify the inventory and its records sufficiently to obtain it as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is listed for this inventory. Researched route: the open Association of Japanese Geographers disaster-response page (https://ajg-disaster.blogspot.com/2018/07/3077.html) offers downloadable KML, GeoJSON, and shapefile files for the inventory."
+    }
+  ],
+  "methods": [
+    {
+      "name": "semi-automated time series algorithm",
+      "description": "The algorithm processes Sentinel-2 Level-1C imagery with atmospheric correction, cloud masking and cloud-free monthly or bimonthly composites, then computes and smooths pixel-wise NDVI time series. It identifies candidate landslide changes using an NDVI temporal-gradient threshold and correlates them with 7-day antecedent GPM-IMERG rainfall above the 90th percentile within the composite time window. It excludes mapped water bodies and considers detections on slopes steeper than 10° to be rainfall-induced landslides. The authors report this algorithm as their proposed method and assess its detections against eight existing inventories.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the Data Availability Statement says the GEE Python algorithm is available from the corresponding author on request. The paper describes the broad sequence: preprocess Sentinel-2 Level-1C imagery, generate cloud-free composites, calculate and smooth NDVI, flag temporal-gradient declines above 0.3, match them to seven-day rainfall above the 90th percentile within the composite time window, and exclude water bodies and detections on slopes at or below 10°. However, it does not give the exact per-case image periods and composite choices, cloud-mask settings, details of how water bodies are mapped, or enough detail to reproduce the rainfall percentile and temporal matching precisely. The generic GEE link supplies none of these implementation details. The missing preprocessing and rule specifications mean a reader cannot rebuild an equivalent workflow that behaves as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked generic Google Earth Engine Code Editor link (https://code.earthengine.google.com/) is LOGIN_REQUIRED and provides no code, weights, or configuration; no other checked link provides the method. The Data Availability Statement offers the GEE Python algorithm only upon request, and the workflow assessment rates reconstruction as UNLIKELY given the missing implementation and specifications."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method artifact or required dataset artifact is available directly through the publication links, so the method and the Sentinel-2 NDVI and rainfall inputs do not meet the likelihood criterion. The slope layer and Hiroshima inventory are assessed as likely to be rebuilt or obtained, making some required data likely available or reconstructible."
+}

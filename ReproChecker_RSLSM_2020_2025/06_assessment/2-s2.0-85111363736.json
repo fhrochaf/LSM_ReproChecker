@@ -1,0 +1,248 @@
+{
+  "datasets": [
+    {
+      "name": "WorldView-2 images",
+      "description": "WorldView-2 images from 2012 with cloud cover below 10% were used as model inputs. The authors cut rectangular patches from the images according to landslide polygons and selected 10,000 clear, uncovered patches for S10000; S1000 and S100 were randomly selected subsets of 1,000 and 100 patches. The paper does not specify separate image partitions for fitting, validation, and testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; image websites named in the Data Availability Statement",
+      "derived_from": [
+        "WorldView-2 images from the year 2012"
+      ],
+      "link": "http://www.gscloud.cn/sources/index?pid=2&rootid=2; https://www.arcgis.com/index.html",
+      "link_assessment": [
+        {
+          "url": "http://www.gscloud.cn/sources/index?pid=2&rootid=2",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.gscloud.cn/sources/index?pid=2&rootid=2",
+          "note": null,
+          "name": "GSCloud source catalogue",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page loaded and shows GSCloud’s source-browsing interface, including recommended product tiles and login/register prompts, but it does not identify or provide a specific WorldView-2 imagery record or download. This is a third-party catalogue portal, not the dataset’s own access page.",
+          "found_on": null
+        },
+        {
+          "url": "https://www.arcgis.com/index.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.arcgis.com/index.html",
+          "note": null,
+          "name": "ArcGIS Online",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is accessible and shows the generic ArcGIS Online home/sign-in page, with platform navigation and a description of the service. It does not identify or provide the WorldView-2 images or any other publication data or method.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the images. The paper’s Data Availability Statement points to the accessible GSCloud source catalogue, but its checked page is a browsing portal and does not identify or download any WorldView-2 records; the ArcGIS Online link is a generic home/sign-in page and provides no imagery. The paper specifies WorldView-2, the year 2012, cloud cover below 10%, and a study area covering Wenchuan, Maoxian, Beichuan and eight other counties. It does not identify acquisition dates or individual image records, exact scene/footprint selection, or how the cloud-cover criterion was applied. The later selection of clear, uncovered patches is also not independently recoverable from these links. Thus the paper and sources do not pin down which images were used; this is the case of imagery with insufficient acquisition identification.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible GSCloud source catalogue is a browsing portal and does not identify or provide WorldView-2 imagery; the accessible ArcGIS Online link is a generic home/sign-in page. Researched route: no dataset access route is supplied, and the catalogue does not identify image records or acquisitions, so the images used are not clearly obtainable."
+    },
+    {
+      "name": "S10000, S1000, and S100 reference samples",
+      "description": "Author-prepared sample sets derived using the Wenchuan earthquake landslide polygons. S10000 comprises 10,000 selected image patches, with S1000 and S100 randomly selected from it. The paper identifies these as training sample sets and says the models were trained and validated with them; it does not describe a separate held-out test split. The source inventory contains 197,482 landslide polygons interactively interpreted from post-earthquake high-resolution imagery.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the sample sets from the landslide inventory; the inventory is linked in the Data Availability Statement",
+      "derived_from": [
+        "landslide inventory of 197,482 Wenchuan earthquake landslide polygons"
+      ],
+      "link": "https://www.sciencebase.gov/catalog/item/583f4114e4b04fc80e3c4a1a",
+      "link_assessment": [
+        {
+          "url": "https://www.sciencebase.gov/catalog/item/583f4114e4b04fc80e3c4a1a",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.sciencebase.gov/catalog/item/583f4114e4b04fc80e3c4a1a",
+          "note": null,
+          "name": "An Open Repository of Earthquake-Triggered Ground-Failure Inventories",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The ScienceBase page describes a USGS collection with downloadable ground-failure inventory files and child items, including a Wenchuan earthquake landslide inventory. It is a third-party repository, not the authors’ S10000, S1000, and S100 reference sample patches; the page does not provide those samples or specify their selection or splits.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked ScienceBase link is accessible and provides the Wenchuan landslide inventory, not the author-prepared sample patches or their splits. Section 2.2 says 197,482 rectangular patches were cut according to the inventory polygons, 10,000 clear and uncovered patches were selected for S10000, and S100 and S1000 were randomly selected from it. This gives the source inventory and broad preparation procedure, but “clear and not covered” is a subjective selection with no reproducible criteria or patch specifications, and the random subsets have no stated sampling details. The paper says the samples were used for training and validation but gives no distinct train/validation membership or held-out test split. As with subsampling or selection not described sufficiently, the author-prepared samples cannot be rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible ScienceBase link, “An Open Repository of Earthquake-Triggered Ground-Failure Inventories” (THIRD_PARTY), has an empty `provides` field; its evidence distinguishes the Wenchuan inventory from these samples and their splits. Researched route: dataset access is null, and the preparation description does not make the subjective patch selection or random subsets reproducible."
+    }
+  ],
+  "methods": [
+    {
+      "name": "VGG16",
+      "description": "A scene-oriented DCNN tested for landslide detection using WorldView-2 image patches. The network makes the landslide/non-landslide decision; its outputs provide scene-level detections rather than pixel-level boundaries.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "VGG architecture; Simonyan and Zisserman [47]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No method artifact is provided by a checked link; the checked methods links list is empty. Section 2.3.1 describes the general VGG structure and says VGG16 has 13 convolutional and 3 fully connected layers, but does not specify the binary-classification head/adaptation, input preparation and size, loss, optimizer, learning rate, epochs, batch size, augmentation, or how the training samples were partitioned for validation. The flowchart and results do not fill in these settings. Naming a public architecture does not supply the missing study-specific training workflow, so this is the case of an adapted deep-learning method with essential details missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No method links are listed in the link checks, and the landing page has no links; therefore no accessible paper link provides VGG16’s author-specific adaptation. No published implementation of this study-specific adaptation is identified, and the given workflow assessment is UNLIKELY to be rebuilt from the description."
+    },
+    {
+      "name": "VGG19",
+      "description": "A deeper scene-oriented VGG variant, tested alongside VGG16 on the WorldView-2 image patches. The DCNN makes the landslide/non-landslide decision and produces scene-level detections.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "VGG architecture; Simonyan and Zisserman [47]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No method artifact is provided by a checked link; the checked methods links list is empty. Section 2.3.1 gives the general VGG description and states that VGG19 has 16 convolutional and 3 fully connected layers, but does not specify its study-specific classification head/adaptation, input preparation and size, loss, optimizer, learning rate, epochs, batch size, augmentation, or training/validation partition. The flowchart only says the models were trained and validated with the sample sets. These missing implementation and training details prevent rebuilding an equivalent workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No method links are listed in the link checks, and the landing page has no links; therefore no accessible paper link provides VGG19’s author-specific adaptation. No published implementation of this study-specific adaptation is identified, and the given workflow assessment is UNLIKELY to be rebuilt from the description."
+    },
+    {
+      "name": "ResNet50",
+      "description": "A scene-oriented residual network tested on WorldView-2 image patches. Its residual-block network makes the landslide/non-landslide decision and produces scene-level detections.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet architecture [41]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No method artifact is provided by a checked link; the checked methods links list is empty. Section 2.3.2 describes residual blocks generally and names ResNet50, but does not specify the full study-specific network/classification head, input preparation and size, loss, optimizer, learning rate, epochs, batch size, augmentation, or training/validation partition. The flowchart and performance results do not supply these details. A named architecture alone does not resolve the missing training workflow, so this is an adapted deep-learning method insufficiently described for rebuilding.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No method links are listed in the link checks, and the landing page has no links; therefore no accessible paper link provides ResNet50’s author-specific adaptation. No published implementation of this study-specific adaptation is identified, and the given workflow assessment is UNLIKELY to be rebuilt from the description."
+    },
+    {
+      "name": "ResNet101",
+      "description": "A deeper scene-oriented ResNet variant tested on WorldView-2 image patches. Its residual-block network makes the landslide/non-landslide decision and produces scene-level detections.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet architecture [41]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No method artifact is provided by a checked link; the checked methods links list is empty. Section 2.3.2 explains residual blocks generally and names ResNet101, but omits the study-specific network/classification head and the training configuration, including loss, optimizer, learning rate, epochs, batch size, augmentation, input preparation and size, and the training/validation partition. The paper’s broad statement that the models were trained and validated with the sample sets does not establish how. The workflow therefore cannot be rebuilt from the paper’s description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No method links are listed in the link checks, and the landing page has no links; therefore no accessible paper link provides ResNet101’s author-specific adaptation. No published implementation of this study-specific adaptation is identified, and the given workflow assessment is UNLIKELY to be rebuilt from the description."
+    },
+    {
+      "name": "DenseNet120",
+      "description": "A scene-oriented densely connected network tested on WorldView-2 image patches. Dense connections pass features between layers, and the network makes the landslide/non-landslide decision for each scene.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DenseNet architecture [42]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No method artifact is provided by a checked link; the checked methods links list is empty. Section 2.3.3 describes dense connections and transition layers generally and names DenseNet120, but does not give the specific network configuration/adaptation or classification head. It also omits input preparation and size, loss, optimizer, learning rate, epochs, batch size, augmentation, and the training/validation partition. The general DenseNet explanation and results are not enough to reconstruct the study’s training workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No method links are listed in the link checks, and the landing page has no links; therefore no accessible paper link provides DenseNet120’s author-specific adaptation. No published implementation of this study-specific adaptation is identified, and the given workflow assessment is UNLIKELY to be rebuilt from the description."
+    },
+    {
+      "name": "DenseNet201",
+      "description": "A deeper DenseNet variant tested on WorldView-2 image patches. It uses dense connections and makes the landslide/non-landslide decision for each scene.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DenseNet architecture [42]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No method artifact is provided by a checked link; the checked methods links list is empty. Section 2.3.3 gives a general description of DenseNet blocks and transition layers and names DenseNet201, but does not detail its study-specific configuration/adaptation or classification head. The paper also lacks the loss, optimizer, learning rate, epochs, batch size, augmentation, input preparation and size, and training/validation partition. These are material omissions for rebuilding the method, beyond the public architecture name.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No method links are listed in the link checks, and the landing page has no links; therefore no accessible paper link provides DenseNet201’s author-specific adaptation. No published implementation of this study-specific adaptation is identified, and the given workflow assessment is UNLIKELY to be rebuilt from the description."
+    },
+    {
+      "name": "UNet−",
+      "description": "A pixel-based U-Net variant with 18 convolutional layers, proposed and tested by the authors. It uses image patches to predict landslide or non-landslide labels at the pixel level.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net [44]; the authors’ adaptation",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No method artifact is provided by a checked link; the checked methods links list is empty. Section 2.3.4 says UNet− has 18 convolutional layers and refers to the general U-Net structure, but does not specify the layer-by-layer architecture or the adaptation that makes this variant, nor the loss, optimizer, learning rate, epochs, batch size, augmentation, input preparation and size, or training/validation partition. The discussion mentions that training strategies were learned from original U-Net but does not give their values. The named variant and layer count do not suffice to rebuild its workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No method links are listed in the link checks, and the landing page has no links; therefore no accessible paper link provides the authors’ UNet− adaptation. No published implementation of this study-specific adaptation is identified, and the given workflow assessment is UNLIKELY to be rebuilt from the description."
+    },
+    {
+      "name": "UNet+",
+      "description": "A pixel-based U-Net variant with 22 convolutional layers, proposed and tested by the authors. It uses image patches to predict landslide or non-landslide labels at the pixel level.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net [44]; the authors’ adaptation",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No method artifact is provided by a checked link; the checked methods links list is empty. Section 2.3.4 reports 22 convolutional layers and gives only a general U-Net description; it does not specify the variant’s detailed architecture or adaptation. It also omits the loss, optimizer, learning rate, epochs, batch size, augmentation, input preparation and size, and training/validation partition. The discussion’s reference to training strategies learned from original U-Net does not provide their settings. An equivalent workflow cannot be reconstructed from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No method links are listed in the link checks, and the landing page has no links; therefore no accessible paper link provides the authors’ UNet+ adaptation. No published implementation of this study-specific adaptation is identified, and the given workflow assessment is UNLIKELY to be rebuilt from the description."
+    },
+    {
+      "name": "ResUNet",
+      "description": "A pixel-based U-Net variant proposed and tested by the authors, using 23 residual blocks in place of the original U-Net convolutional layers. It predicts landslide or non-landslide labels at the pixel level.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net [44]; ResUNet design similar to [31], adapted by the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No method artifact is provided by a checked link; the checked methods links list is empty. Section 2.3.4 says 23 residual blocks replace the original U-Net convolutional layers and cites a similar design, but does not provide the detailed block/network arrangement or study-specific adaptation. The paper also omits the loss, optimizer, learning rate, epochs, batch size, augmentation, input preparation and size, and training/validation partition. The high-level description does not supply enough of the method’s defining implementation and training workflow to rebuild it.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No method links are listed in the link checks, and the landing page has no links; therefore no accessible paper link provides the authors’ ResUNet adaptation. No published implementation of this study-specific adaptation is identified, and the given workflow assessment is UNLIKELY to be rebuilt from the description."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "WorldView-2 images and the S10000, S1000, and S100 reference samples are required MAIN-experiment data, and neither is available or likely to be reconstructed. None of VGG16, VGG19, ResNet50, ResNet101, DenseNet120, DenseNet201, UNet−, UNet+, or ResUNet has an available implementation artifact, and each is assessed as unlikely to be rebuilt."
+}

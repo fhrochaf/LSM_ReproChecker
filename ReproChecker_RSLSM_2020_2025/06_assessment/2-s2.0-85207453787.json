@@ -1,0 +1,567 @@
+{
+  "datasets": [
+    {
+      "name": "GDCLD training and validation images",
+      "description": "RGB image patches used as model inputs, drawn from the Jiuzhaigou, Mainling, Hokkaido, Nippes, and Luding earthquake events. The authors describe spatial registration, atmospheric correction, and radiometric calibration, conversion to 8-bit RGB, and cropping into non-overlapping 1024 × 1024 pixel patches. They manually removed most patches without landslide pixels. The training and validation images are in separate archive folders, with a 3:1 training-to-validation ratio. The paper identifies UAV, PlanetScope, Map World, and Gaofen-6 imagery across these events.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV",
+        "PlanetScope",
+        "Map World",
+        "Gaofen-6"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.13612636",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.13612636",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13612636",
+          "note": null,
+          "name": "GDCLD dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "specifies": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13612636/files/train_data.zip?download=1",
+            "https://zenodo.org/records/13612636/files/Future%20work.zip?download=1",
+            "https://zenodo.org/records/13612636/files/test_data.zip?download=1",
+            "https://zenodo.org/records/13612636/files/val_data.zip?download=1"
+          ],
+          "evidence": "The accessible Zenodo dataset record is titled “GDCLD: A globally distributed dataset of coseismic landslide mapping via multi-source high-resolution remote sensing images,” cites the paper, and provides downloadable training, validation, test, and future-work archives. Its description identifies the training/validation image regions, 1024 × 1024 image and label matrices, and approximate 0.75:0.25 split, so it provides and specifies the listed images and binary labels.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.5194/essd-16-4817-2024-supplement",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://essd.copernicus.org/articles/16/4817/2024/essd-16-4817-2024-supplement.pdf",
+          "note": null,
+          "name": "Supplement",
+          "artifact_kind": [
+            "DOCUMENTATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "specifies": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "found_links": [
+            "https://doi.org/10.5281/zenodo.13612636"
+          ],
+          "evidence": "The accessible PDF is titled as the supplement to the publication and is authored by Chengyong Fang et al. It contains supplementary mapping figures and describes the GDCLD training and validation data, including the five regions, the approximate 0.75:0.25 split, and image and label counts; it links to the GDCLD Zenodo record for the dataset. It provides no code or model weights.",
+          "found_on": null
+        },
+        {
+          "url": "https://essd.copernicus.org/articles/16/4817/2024/essd-16-4817-2024-supplement.pdf",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://essd.copernicus.org/articles/16/4817/2024/essd-16-4817-2024-supplement.pdf",
+          "note": null,
+          "name": "Supplement",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "specifies": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "found_links": [
+            "https://doi.org/10.5281/zenodo.13612636"
+          ],
+          "evidence": "The accessible supplement is authored by Fang et al. and identifies itself as supplementary material for the publication. It describes the GDCLD training and validation data, including regions, TIFF dimensions and counts, and links to the dataset at the printed Zenodo DOI; it provides documentation rather than the dataset files themselves.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/13612636/files/train_data.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13612636/files/train_data.zip?download=1",
+          "note": null,
+          "name": "train_data.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "specifies": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "found_links": [],
+          "evidence": "The link resolves to a downloadable 16.5 GB ZIP file. The Zenodo record identifies it as the GDCLD training archive and describes the training data as 11,162 1024 × 1024 RGB TIFF patches and 11,162 corresponding label TIFFs, matching the publication’s image and binary-label datasets; the archive preview itself timed out.",
+          "found_on": "https://doi.org/10.5281/zenodo.13612636"
+        },
+        {
+          "url": "https://zenodo.org/records/13612636/files/val_data.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13612636/files/val_data.zip?download=1",
+          "note": null,
+          "name": "val_data.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "specifies": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "found_links": [],
+          "evidence": "The Zenodo download resolves to a 6.75 GB ZIP. Its record identifies it as the validation split of the author-created GDCLD dataset and describes 4,459 1024 × 1024 × 3 image TIFFs and matching 1024 × 1024 × 1 label TIFFs; the archive preview reports too many files to list.",
+          "found_on": "https://doi.org/10.5281/zenodo.13612636"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Moxi Platform Unmanned Aerial Vehicle (UAV) 1m dataset: This is a 1 m UAV imagery subdataset from the CAS Landslide Dataset, developed by the Chinese Academy of Sciences research team and archived on Zenodo. | PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Moxi Platform Unmanned Aerial Vehicle (UAV) 1m dataset: The CAS Landslide Dataset files, including the Moxi UAV 1 m subdataset, are downloadable from Zenodo without an account; the dataset publication specifies authorization terms for individual subdatasets. | PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+        "source_url": "https://zenodo.org/records/10294997"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible GDCLD Zenodo record, https://doi.org/10.5281/zenodo.13612636, provides the author-created training and validation archives. The checked downloads train_data.zip and val_data.zip contain the corresponding image patches (11,162 training and 4,459 validation images, each 1024 × 1024 RGB), so the dataset artifact is provided.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GDCLD Zenodo record, https://doi.org/10.5281/zenodo.13612636, and its checked train_data.zip and val_data.zip links provide the training and validation images; the accessible supplement also describes them and links to the record. Researched route: the dataset-access information points to source imagery, not a separate route to these prepared GDCLD images."
+    },
+    {
+      "name": "GDCLD binary labels",
+      "description": "Author-interpreted landslide labels for the training and validation image patches. The authors rasterized landslide vector labels into binary masks (1 = landslide, 0 = background) and cropped the masks to match the 1024 × 1024 pixel patches. Interpretation used pre-earthquake and post-earthquake imagery; the authors also report field investigations to improve inventory reliability.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV",
+        "PlanetScope",
+        "Map World",
+        "Gaofen-6"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.13612636",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.13612636",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13612636",
+          "note": null,
+          "name": "GDCLD dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "specifies": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13612636/files/train_data.zip?download=1",
+            "https://zenodo.org/records/13612636/files/Future%20work.zip?download=1",
+            "https://zenodo.org/records/13612636/files/test_data.zip?download=1",
+            "https://zenodo.org/records/13612636/files/val_data.zip?download=1"
+          ],
+          "evidence": "The accessible Zenodo dataset record is titled “GDCLD: A globally distributed dataset of coseismic landslide mapping via multi-source high-resolution remote sensing images,” cites the paper, and provides downloadable training, validation, test, and future-work archives. Its description identifies the training/validation image regions, 1024 × 1024 image and label matrices, and approximate 0.75:0.25 split, so it provides and specifies the listed images and binary labels.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.5194/essd-16-4817-2024-supplement",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://essd.copernicus.org/articles/16/4817/2024/essd-16-4817-2024-supplement.pdf",
+          "note": null,
+          "name": "Supplement",
+          "artifact_kind": [
+            "DOCUMENTATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "specifies": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "found_links": [
+            "https://doi.org/10.5281/zenodo.13612636"
+          ],
+          "evidence": "The accessible PDF is titled as the supplement to the publication and is authored by Chengyong Fang et al. It contains supplementary mapping figures and describes the GDCLD training and validation data, including the five regions, the approximate 0.75:0.25 split, and image and label counts; it links to the GDCLD Zenodo record for the dataset. It provides no code or model weights.",
+          "found_on": null
+        },
+        {
+          "url": "https://essd.copernicus.org/articles/16/4817/2024/essd-16-4817-2024-supplement.pdf",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://essd.copernicus.org/articles/16/4817/2024/essd-16-4817-2024-supplement.pdf",
+          "note": null,
+          "name": "Supplement",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "specifies": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "found_links": [
+            "https://doi.org/10.5281/zenodo.13612636"
+          ],
+          "evidence": "The accessible supplement is authored by Fang et al. and identifies itself as supplementary material for the publication. It describes the GDCLD training and validation data, including regions, TIFF dimensions and counts, and links to the dataset at the printed Zenodo DOI; it provides documentation rather than the dataset files themselves.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/13612636/files/train_data.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13612636/files/train_data.zip?download=1",
+          "note": null,
+          "name": "train_data.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "specifies": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "found_links": [],
+          "evidence": "The link resolves to a downloadable 16.5 GB ZIP file. The Zenodo record identifies it as the GDCLD training archive and describes the training data as 11,162 1024 × 1024 RGB TIFF patches and 11,162 corresponding label TIFFs, matching the publication’s image and binary-label datasets; the archive preview itself timed out.",
+          "found_on": "https://doi.org/10.5281/zenodo.13612636"
+        },
+        {
+          "url": "https://zenodo.org/records/13612636/files/val_data.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13612636/files/val_data.zip?download=1",
+          "note": null,
+          "name": "val_data.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "specifies": [
+            "GDCLD training and validation images",
+            "GDCLD binary labels"
+          ],
+          "found_links": [],
+          "evidence": "The Zenodo download resolves to a 6.75 GB ZIP. Its record identifies it as the validation split of the author-created GDCLD dataset and describes 4,459 1024 × 1024 × 3 image TIFFs and matching 1024 × 1024 × 1 label TIFFs; the archive preview reports too many files to list.",
+          "found_on": "https://doi.org/10.5281/zenodo.13612636"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Moxi Platform Unmanned Aerial Vehicle (UAV) 1m dataset: This is a 1 m UAV imagery subdataset from the CAS Landslide Dataset, developed by the Chinese Academy of Sciences research team and archived on Zenodo. | PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Moxi Platform Unmanned Aerial Vehicle (UAV) 1m dataset: The CAS Landslide Dataset files, including the Moxi UAV 1 m subdataset, are downloadable from Zenodo without an account; the dataset publication specifies authorization terms for individual subdatasets. | PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+        "source_url": "https://zenodo.org/records/10294997"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible GDCLD Zenodo record, https://doi.org/10.5281/zenodo.13612636, provides the train_data.zip and val_data.zip archives containing the matching binary label TIFFs alongside the image patches. Thus the author-created labels used for training and validation are provided as an artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GDCLD Zenodo record, https://doi.org/10.5281/zenodo.13612636, and its checked train_data.zip and val_data.zip links provide the matching training and validation label TIFFs; the accessible supplement describes the labels and links to the record. Researched route: the dataset-access information points to source imagery, not a separate route to these author-created labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SegFormer",
+      "description": "The authors train SegFormer with a MiT-B4 backbone on GDCLD image patches and use its semantic-segmentation predictions to map landslides. They report it as the best-performing of the seven segmentation algorithms evaluated; those other algorithms are comparison models, not separate contributed methods. The neural network makes the landslide decision. The paper does not describe a new SegFormer architecture.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Xie et al. (2021)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "The accessible author code record at https://doi.org/10.5281/zenodo.13956757 provides GDCLD_CODE.zip; its checked archive listing includes training, validation, inference, and prediction scripts plus SegFormer implementation files. The method implementation artifact is therefore given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible paper link https://doi.org/10.5281/zenodo.13956757 is an OWN_ARTIFACT link that provides SegFormer code; its checked GDCLD_CODE.zip link lists training, validation, inference, and prediction scripts and SegFormer implementation files. The cited implementation origin is Xie et al. (2021), but the authors' linked code artifact is directly available."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "GDCLD dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.13612636"
+      },
+      {
+        "name": "Code used to produce the data and create figures and tables",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.13956757"
+      },
+      {
+        "name": "Original PlanetScope imagery",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.planet.com/"
+      },
+      {
+        "name": "Supplement",
+        "artifact_kind": [
+          "DOCUMENTATION"
+        ],
+        "link": "https://essd.copernicus.org/articles/16/4817/2024/essd-16-4817-2024-supplement.pdf"
+      },
+      {
+        "name": "Supplement related to this article",
+        "artifact_kind": [
+          "DOCUMENTATION"
+        ],
+        "link": "https://doi.org/10.5194/essd-16-4817-2024-supplement"
+      }
+    ],
+    "author_statement": "The data are freely available at https://doi.org/10.5281/zenodo.13612636. The repository contains train_dataset.zip, val_dataset.zip, and test_data.zip, plus a “Future work” folder. The authors state that original UAV, Map World, and Gaofen-6 data are non-public; Map World and Gaofen-6 were accessed under an image license, and UAV data are under the usage rights of the authors’ laboratory. For use of those data, readers are asked to contact the corresponding author. Original PlanetScope data were obtained through the Planet Education and Research Program, and the page points to https://www.planet.com/ to obtain original imagery. The code used to produce the data and create figures and tables can be accessed at https://doi.org/10.5281/zenodo.13956757."
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.5281/zenodo.13612636",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/13612636",
+      "note": null,
+      "name": "GDCLD dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GDCLD training and validation images",
+        "GDCLD binary labels"
+      ],
+      "specifies": [
+        "GDCLD training and validation images",
+        "GDCLD binary labels"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/13612636/files/train_data.zip?download=1",
+        "https://zenodo.org/records/13612636/files/Future%20work.zip?download=1",
+        "https://zenodo.org/records/13612636/files/test_data.zip?download=1",
+        "https://zenodo.org/records/13612636/files/val_data.zip?download=1"
+      ],
+      "evidence": "The accessible Zenodo dataset record is titled “GDCLD: A globally distributed dataset of coseismic landslide mapping via multi-source high-resolution remote sensing images,” cites the paper, and provides downloadable training, validation, test, and future-work archives. Its description identifies the training/validation image regions, 1024 × 1024 image and label matrices, and approximate 0.75:0.25 split, so it provides and specifies the listed images and binary labels.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.planet.com/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.planet.com/",
+      "note": null,
+      "name": "PlanetScope imagery",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page is Planet Labs’ general homepage, with promotional information about its satellite imagery products, including PlanetScope; it does not provide the cited original imagery or a specific dataset record. Planet is a third-party imagery provider, so this homepage does not itself provide any of the paper’s datasets or methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.13956757",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/13956757",
+      "note": null,
+      "name": "GDCLD:A globally distributed dataset of coseismic landslide mapping via multi-source high-resolution remote sensing images (the code)",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "SegFormer"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://zenodo.org/records/13956757/files/GDCLD_CODE.zip?download=1"
+      ],
+      "evidence": "The open Zenodo record identifies this as software and says it is the main code involved in the ESSD paper. Its ZIP preview lists training, validation, inference and prediction scripts, plus SegFormer implementation files, supporting code access for SegFormer; the record does not link the GDCLD training/validation images or binary labels, and lists no model weights.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5194/essd-16-4817-2024-supplement",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://essd.copernicus.org/articles/16/4817/2024/essd-16-4817-2024-supplement.pdf",
+      "note": null,
+      "name": "Supplement",
+      "artifact_kind": [
+        "DOCUMENTATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GDCLD training and validation images",
+        "GDCLD binary labels"
+      ],
+      "specifies": [
+        "GDCLD training and validation images",
+        "GDCLD binary labels"
+      ],
+      "found_links": [
+        "https://doi.org/10.5281/zenodo.13612636"
+      ],
+      "evidence": "The accessible PDF is titled as the supplement to the publication and is authored by Chengyong Fang et al. It contains supplementary mapping figures and describes the GDCLD training and validation data, including the five regions, the approximate 0.75:0.25 split, and image and label counts; it links to the GDCLD Zenodo record for the dataset. It provides no code or model weights.",
+      "found_on": null
+    },
+    {
+      "url": "https://essd.copernicus.org/articles/16/4817/2024/essd-16-4817-2024-supplement.pdf",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://essd.copernicus.org/articles/16/4817/2024/essd-16-4817-2024-supplement.pdf",
+      "note": null,
+      "name": "Supplement",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GDCLD training and validation images",
+        "GDCLD binary labels"
+      ],
+      "specifies": [
+        "GDCLD training and validation images",
+        "GDCLD binary labels"
+      ],
+      "found_links": [
+        "https://doi.org/10.5281/zenodo.13612636"
+      ],
+      "evidence": "The accessible supplement is authored by Fang et al. and identifies itself as supplementary material for the publication. It describes the GDCLD training and validation data, including regions, TIFF dimensions and counts, and links to the dataset at the printed Zenodo DOI; it provides documentation rather than the dataset files themselves.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/13612636/files/Future%20work.zip?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/13612636/files/Future%20work.zip?download=1",
+      "note": null,
+      "name": "Future work.zip",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Zenodo file resolves, and its preview lists image and label files for additional Gansu, Guangdong rainfall, and Taiwan landslide data. The Zenodo record identifies the dataset with the paper title and its authors, and describes these files as additions; this archive does not contain the listed training/validation image patches or their binary labels.",
+      "found_on": "https://doi.org/10.5281/zenodo.13612636"
+    },
+    {
+      "url": "https://zenodo.org/records/13612636/files/test_data.zip?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/13612636/files/test_data.zip?download=1",
+      "note": null,
+      "name": "test_data.zip",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The Zenodo record identifies the GDCLD dataset and cites the publication; its preview lists test_data and test_label TIFFs for Lushan, Mesetas, Palu, and Sumarta. This is publication-related test data, but it does not match the analysis’s specifically named training/validation images or training/validation binary labels; the ZIP itself was not downloaded.",
+      "found_on": "https://doi.org/10.5281/zenodo.13612636"
+    },
+    {
+      "url": "https://zenodo.org/records/13956757/files/GDCLD_CODE.zip?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/13956757/files/GDCLD_CODE.zip?download=1",
+      "note": null,
+      "name": "GDCLD_CODE.zip",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "SegFormer"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The Zenodo record describes this as the main code for the ESSD paper, and the archive preview lists training, validation, inference and prediction scripts, plus SegFormer model and backbone files. It provides code for SegFormer, but the inspected file listing does not show trained weights or GDCLD image/label data.",
+      "found_on": "https://doi.org/10.5281/zenodo.13956757"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The publication directly provides both required GDCLD datasets—the training and validation images and binary labels—through https://doi.org/10.5281/zenodo.13612636, and provides the SegFormer implementation through https://doi.org/10.5281/zenodo.13956757. The available data and method artifacts cover the listed analysis components."
+}

@@ -1,0 +1,154 @@
+{
+  "datasets": [
+    {
+      "name": "channelwise fused images from the Bijie Landslide open source dataset",
+      "description": "The main experiment uses 2773 optical images captured by TripleSat in Bijie, China, from May to August 2018. The authors randomly split the images into training, evaluation, and test sets in a 0.64:0.16:0.20 proportion, center-crop images to 224×224, and apply data augmentation. For the method’s input, they convert the RGB images to HSV and fuse the H, S, and V channels separately with multiscale visual saliency.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors, preparing data from the Bijie Landslide open source dataset collected by research groups in Wuhan University [13].",
+      "derived_from": [
+        "Bijie Landslide open source dataset"
+      ],
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://github.com/defzhangaa/deeplandslideDS",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/defzhangaa/deeplandslideDS",
+          "note": null,
+          "name": "deeplandslideDS source-code repository",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "channelwise fused images from the Bijie Landslide open source dataset",
+            "deep evidence-theoretic remote sensing landslide image classification"
+          ],
+          "specifies": [
+            "channelwise fused images from the Bijie Landslide open source dataset",
+            "deep evidence-theoretic remote sensing landslide image classification"
+          ],
+          "found_links": [
+            "http://gpcv.whu.edu.cn/data/Bijie_pages.html"
+          ],
+          "evidence": "The README identifies this as the source code for the cited paper and describes generating multiscale saliency and channelwise-fused images, then applying the proposed three-branched fusion; the repository includes scripts, model/configuration files, and train/test annotation lists. It links the Bijie dataset download page and says the fused images can be generated from that data; it does not contain the image files themselves.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Bijie Landslide open source dataset page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) gives the source images, their May–August 2018 TripleSat period, the 770 landslide and 2,003 non-landslide samples, and associated labels and other data. The paper identifies the 2,773 images used, randomly split into train/evaluation/test at 0.64:0.16:0.20, center-cropped to 224×224, and transformed from RGB to HSV for channelwise fusion with multiscale visual saliency. The accessible deeplandslideDS repository provides scripts and annotation lists for generating the fused images, but not the image files themselves, so the derived-data artifact was not given. The source records and the described selection, split proportions, cropping and fusion make the dataset rebuildable; exact random membership is not necessary to recreate an equivalent split.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, OWN_ARTIFACT deeplandslideDS repository provides this named dataset and includes scripts and annotation lists for generating the fused images. Researched route: the linked Bijie dataset page provides the original images, not the fused images themselves; it is a source-data route rather than a separate route to the derived artifact."
+    },
+    {
+      "name": "ImageNet-1K dataset",
+      "description": "The networks are initialized with weights pretrained on ImageNet-1K; this is pretraining data for the backbone weights, not landslide-task training data.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "O. Russakovsky et al. [70].",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet-1K (ILSVRC 2012) is a 1,000-class image classification dataset maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Obtain the original ILSVRC 2012 images through the ImageNet download site after registering/requesting access and accepting the ImageNet terms; the access is free, but the original image archive is not an unrestricted no-account download.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper specifies ImageNet-1K pretraining and cites Russakovsky et al. [70], which identifies the ILSVRC 2012 release. The dataset_access entry gives the ImageNet download portal (https://image-net.org/download.php) and states that the original images are free to obtain after registration and acceptance of the terms. The dataset artifact is not supplied by a checked link, but the named release and access route identify the data used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides ImageNet-1K. Researched route: the dataset access identifies the ImageNet download site, where the ILSVRC 2012 images are available free after registration and acceptance of terms."
+    }
+  ],
+  "methods": [
+    {
+      "name": "deep evidence-theoretic remote sensing landslide image classification",
+      "description": "The method computes multiscale visual saliency from each RGB image, converts the image to HSV, and fuses the saliency map channelwise with the H, S, and V channels. Homogeneous neural networks classify the three resulting inputs; their predictions are converted to belief assignments and combined using the proposed BJR divergence-based, interpretability improved three-branched evidential fusion and Dempster’s combination rule. A pignistic transformation yields the final landslide/nonlandslide image classification. The authors evaluate the integrated method with multiple backbone networks; these are backbone configurations of the proposed method, not separate contributions.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": true,
+      "source": "the authors",
+      "link": "https://github.com/defzhangaa/deeplandslideDS",
+      "workflow_assessment": {
+        "reasoning": "The accessible deeplandslideDS GitHub repository gives the authors’ source code, model/configuration files, and scripts for the proposed workflow; it is identified as the source code for this paper. Because the implementation artifact is accessible, the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible deeplandslideDS GitHub link is an OWN_ARTIFACT link and provides the named method’s source code, model/configuration files, and workflow scripts."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/defzhangaa/deeplandslideDS",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/defzhangaa/deeplandslideDS",
+      "note": null,
+      "name": "deeplandslideDS source-code repository",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "channelwise fused images from the Bijie Landslide open source dataset",
+        "deep evidence-theoretic remote sensing landslide image classification"
+      ],
+      "specifies": [
+        "channelwise fused images from the Bijie Landslide open source dataset",
+        "deep evidence-theoretic remote sensing landslide image classification"
+      ],
+      "found_links": [
+        "http://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      ],
+      "evidence": "The README identifies this as the source code for the cited paper and describes generating multiscale saliency and channelwise-fused images, then applying the proposed three-branched fusion; the repository includes scripts, model/configuration files, and train/test annotation lists. It links the Bijie dataset download page and says the fused images can be generated from that data; it does not contain the image files themselves.",
+      "found_on": null
+    },
+    {
+      "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "note": null,
+      "name": "Bijie Landslide open source dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [
+        "channelwise fused images from the Bijie Landslide open source dataset"
+      ],
+      "found_links": [],
+      "evidence": "The page describes the Bijie dataset as TripleSat optical images from May–August 2018, with 770 landslide and 2,003 non-landslide samples, plus associated masks, boundaries and DEMs; it cites the earlier Ji et al. dataset paper. It provides the original Bijie data, not the publication’s derived channelwise-fused images, so it does not provide that named dataset.",
+      "found_on": "https://github.com/defzhangaa/deeplandslideDS"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The deeplandslideDS link provides the proposed method and the derived channelwise-fused dataset. ImageNet-1K is pretraining-only and excluded from required data, so the available method and required dataset artifacts cover the assessed workflow."
+}

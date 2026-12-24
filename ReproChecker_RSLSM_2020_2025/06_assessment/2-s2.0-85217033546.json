@@ -1,0 +1,245 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 L2A products",
+      "description": "Sentinel-2 imagery is the model input. The model uses the 10 m B02, B03, B04 and B08 bands, cut into 32 × 32 chips centred on landslide centroids and normalized per image and channel. The training and validation imagery dates reported are 2017/07/31 (post-event 2016), 2019/09/14 (pre-event 2019) and 2020/04/11 (post-event 2019). The M5 sequence also uses images dated 2021/08/14, 2022/07/30 and 2023/09/08. The paper reports resampling imagery to 5 m to preserve landslide geometry during rasterization, while stating that the model’s pixel size remains 10 m. Exact scene identifiers are not provided.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Copernicus Sentinel-2 data products",
+      "derived_from": [
+        "Sentinel-2 L2A products"
+      ],
+      "link": "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2/data-products",
+      "link_assessment": [
+        {
+          "url": "https://github.com/NewGeoProjects/ExMAD",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/NewGeoProjects/ExMAD",
+          "note": null,
+          "name": "ExMAD",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "ExMAD (Expert-based Multi-temporal AI Detector)",
+            "Sentinel-2 L2A products"
+          ],
+          "specifies": [
+            "ExMAD (Expert-based Multi-temporal AI Detector)",
+            "Sentinel-2 L2A products"
+          ],
+          "found_links": [],
+          "evidence": "The repository README describes ExMAD as a landslide-detection and timing project using U-Net and Sentinel-2 imagery, and the repository includes its processing scripts, U-Net model code, and the trained checkpoint ExMAD_unet_trained.pth. It also contains sample Sentinel-2-derived input files, image-list entries, and prediction outputs, but does not show the OLP reference masks or the full U-Net training, validation, and test landslide dataset; the image list and model code specify example inputs and the U-Net setup. The README prints no links to additional publication data or code.",
+          "found_on": null
+        },
+        {
+          "url": "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2/data-products",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2/data-products",
+          "note": null,
+          "name": "Sentinel-2 data products",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected. This does not establish whether it provides the Sentinel-2 L2A products.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The Copernicus Sentinel-2 data-products link cited in the paper returned 404 and is not an accessible data route. The accessible ExMAD GitHub repository includes sample Sentinel-2-derived inputs and image-list entries, but the checked evidence does not say that it supplies the complete imagery used in the study. The paper identifies Sentinel-2 L2A, the 10 m B02, B03, B04 and B08 bands, and dates for training/validation (2017/07/31, 2019/09/14 and 2020/04/11) and M5 (2021/08/14, 2022/07/30 and 2023/09/08). It identifies the study region as northwestern Italy and describes selecting earliest available images with minimal cloud, snow and shadow coverage. Although scene IDs and a precise area boundary are not stated, the dates, sensor/product, bands, region, and OLP landslide locations available from the OLP repository provide a route to identify the study-area acquisitions. The described chip size and normalization are also given. The 5 m resampling for rasterization versus 10 m model pixel size is stated, though its exact implementation is not detailed. The paper and available sources are sufficient to retrieve the imagery as used; the broken Copernicus link does not negate the archive route.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible ExMAD repository (https://github.com/NewGeoProjects/ExMAD) has OWN_ARTIFACT relevance and lists “Sentinel-2 L2A products” in `provides`; the cited Copernicus data-products link returned 404 and was not accessible. Researched route: `dataset_access` is null; the obtainability assessment says the imagery is likely retrievable using the reported dates, region, and OLP locations, but the accessible ExMAD link already gives the named artifact."
+    },
+    {
+      "name": "U-Net training, validation, and test landslides from the OLP dataset",
+      "description": "Reference masks are rasterized landslide geometries. The authors used the Open Landslide Project (OLP) inventory and augmented it with landslides they mapped in northwestern Italy for rainfall events in 2016 and 2019. They filtered landslides to 300–5000 m², split them into training and validation sets to limit spatial leakage, and clipped imagery and masks into 32 × 32 chips centred on landslide centroids. The test subset was selected from validation data by expert-filtering for visibility and image quality. The paper reports 4505 training chips, 936 validation chips and 259 test chip images. The masks serve as FIT, VALIDATION and TEST reference labels.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Open Landslide Project (OLP)",
+        "landslides mapped in northwestern Italy for the 2016 and 2019 rainfall events"
+      ],
+      "link": "https://github.com/MicheleLicata/open_landslide_project",
+      "link_assessment": [
+        {
+          "url": "https://github.com/MicheleLicata/open_landslide_project",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/NewGeoProjects/open_landslide_project",
+          "note": null,
+          "name": "Open Landslide Project (OLP)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "U-Net training, validation, and test landslides from the OLP dataset"
+          ],
+          "specifies": [
+            "U-Net training, validation, and test landslides from the OLP dataset"
+          ],
+          "found_links": [],
+          "evidence": "The repository resolves to NewGeoProjects/open_landslide_project. Its README describes the Open Landslide Project, and its files include geospatial inventories for rainfall-induced landslides in Italy in autumn 2016 and autumn 2019. These provide source inventory data, but the page does not show the paper’s prepared chips or FIT/VALIDATION/TEST splits.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Open Landslide Project GitHub repository provides geospatial inventories for Italy’s autumn 2016 and 2019 rainfall events, but its checked contents do not include the prepared chips, raster masks, or the paper’s FIT/VALIDATION/TEST partitions. The ExMAD repository also does not show the full reference-mask dataset or those splits. The paper describes filtering areas to 300–5000 m², a density-based spatial split with a threshold of 3 and the proportions reported in Table 3, centroid-centred 32 × 32 chips, and a test subset selected by experts for visibility and image quality. However, authors’ landslides mapped for the study and the expert test-image filtering are not shared or specified sufficiently to reconstruct the exact labels and selection. The reported counts (4505 training, 936 validation and 259 test chips) do not identify the individual samples. Thus, the OLP source inventory can be retrieved, but the prepared dataset as used cannot be rebuilt from the paper and checked sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Open Landslide Project repository (https://github.com/MicheleLicata/open_landslide_project, resolving to https://github.com/NewGeoProjects/open_landslide_project) has OWN_ARTIFACT relevance and lists this dataset in `provides`. The link assessment notes that the repository contains source inventories but not the paper’s prepared chips or FIT/VALIDATION/TEST splits. Researched route: `dataset_access` is null; no separate route to the prepared splits is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ExMAD (Expert-based Multi-temporal AI Detector)",
+      "description": "ExMAD uses known landslide locations and multitemporal Sentinel-2 imagery. An expert identifies or targets the landslide; a U-Net segments individual image chips; and an expert validates predictions. The U-Net reads 32 × 32 chips of bands B04, B03, B02 and B08 and makes the pixel-level landslide/non-landslide decision. Predictions across dated images are used to assess occurrence timing. The authors adapted an existing U-Net implementation designed for Sentinel-2 multispectral images, reporting no significant changes to the network script. M1–M5 are evaluation tests of this method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Landslide4Sense-2022 U-Net implementation",
+      "link": "https://github.com/NewGeoProjects/ExMAD",
+      "workflow_assessment": {
+        "reasoning": "The accessible https://github.com/NewGeoProjects/ExMAD repository provides the authors’ processing scripts, U-Net model code, and trained checkpoint ExMAD_unet_trained.pth. Under the artifact rule, the implementation is given by this checked link, so the likelihood is null; no separate judgement of whether the paper’s method description is sufficient is required.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible ExMAD repository (https://github.com/NewGeoProjects/ExMAD) has OWN_ARTIFACT relevance and provides the authors’ processing scripts, U-Net code, and trained checkpoint for this method. The accessible Landslide4Sense-2022 link (https://github.com/iarai/Landslide4Sense-2022) is THIRD_PARTY and has no method in `provides`; it is the cited source implementation, not the authors’ own adapted artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/NewGeoProjects/ExMAD",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/NewGeoProjects/ExMAD",
+      "note": null,
+      "name": "ExMAD",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "ExMAD (Expert-based Multi-temporal AI Detector)",
+        "Sentinel-2 L2A products"
+      ],
+      "specifies": [
+        "ExMAD (Expert-based Multi-temporal AI Detector)",
+        "Sentinel-2 L2A products"
+      ],
+      "found_links": [],
+      "evidence": "The repository README describes ExMAD as a landslide-detection and timing project using U-Net and Sentinel-2 imagery, and the repository includes its processing scripts, U-Net model code, and the trained checkpoint ExMAD_unet_trained.pth. It also contains sample Sentinel-2-derived input files, image-list entries, and prediction outputs, but does not show the OLP reference masks or the full U-Net training, validation, and test landslide dataset; the image list and model code specify example inputs and the U-Net setup. The README prints no links to additional publication data or code.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/MicheleLicata/open_landslide_project",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/NewGeoProjects/open_landslide_project",
+      "note": null,
+      "name": "Open Landslide Project (OLP)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "U-Net training, validation, and test landslides from the OLP dataset"
+      ],
+      "specifies": [
+        "U-Net training, validation, and test landslides from the OLP dataset"
+      ],
+      "found_links": [],
+      "evidence": "The repository resolves to NewGeoProjects/open_landslide_project. Its README describes the Open Landslide Project, and its files include geospatial inventories for rainfall-induced landslides in Italy in autumn 2016 and autumn 2019. These provide source inventory data, but the page does not show the paper’s prepared chips or FIT/VALIDATION/TEST splits.",
+      "found_on": null
+    },
+    {
+      "url": "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2/data-products",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2/data-products",
+      "note": null,
+      "name": "Sentinel-2 data products",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected. This does not establish whether it provides the Sentinel-2 L2A products.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/iarai/Landslide4Sense-2022",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/iarai/Landslide4Sense-2022",
+      "note": null,
+      "name": "Landslide4Sense-2022 U-Net network",
+      "artifact_kind": [
+        "CODE",
+        "DATA",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [
+        "ExMAD (Expert-based Multi-temporal AI Detector)"
+      ],
+      "found_links": [],
+      "evidence": "The README identifies this as IARAI’s Landslide4Sense 2022 competition repository and provides baseline U-Net scripts, links to the Landslide4Sense training and validation data, and a pretrained baseline model. Its U-Net code is the third-party implementation cited as the source for ExMAD, but the benchmark data and weights are not the datasets or trained weights reported for this study.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.1016/j.envsoft.2025.106363",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://linkinghub.elsevier.com/retrieve/pii/S1364815225000477",
+      "note": null,
+      "name": "Supplementary data",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The DOI resolves to Elsevier’s retrieval page, but the page returned no readable content when checked. The supplementary data could therefore not be inspected, so its contents and relationship to the publication remain undetermined.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The accessible ExMAD link provides artifacts for “ExMAD (Expert-based Multi-temporal AI Detector)” and “Sentinel-2 L2A products”; the accessible Open Landslide Project link lists “U-Net training, validation, and test landslides from the OLP dataset” in `provides`. These links therefore cover the method and both datasets under the checked-link criteria."
+}

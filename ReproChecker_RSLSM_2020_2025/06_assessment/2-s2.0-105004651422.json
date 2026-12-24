@@ -1,0 +1,51 @@
+{
+  "datasets": [
+    {
+      "name": "Zhouqu landslide images",
+      "description": "The main experiments use author-prepared 512 × 512 image patches. The authors acquired high-resolution remote-sensing images of Zhouqu County, Gansu Province, from Google Earth, segmented them into 25 images of 2000 × 2000 pixels, then cropped them with a sliding window and selected 1,000 patches based on differences in landslide and surrounding-terrain texture. The RGB images are model inputs, and CLBP features are computed from them. The paper says training data were augmented by flipping, rotations and brightness adjustments. The data are available from the corresponding author upon reasonable request; no retrieval URL is printed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery of Zhouqu County"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this author-prepared dataset. The paper’s Code and Data Availability statement says the data are available from the corresponding author upon reasonable request, which does not provide access by itself. The paper identifies Google Earth imagery of Zhouqu County and says it was segmented into 25 images of 2000 × 2000 pixels, cropped with a sliding window into 512 × 512 patches, and that 1,000 patches were selected based on differences in landslide and surrounding-terrain texture. But it gives no image acquisition dates, exact imagery records, or precise geographic extent, and the selection criterion is not operationally specified. Labels were manually created using Labelme, so they cannot be reconstructed from the imagery alone. The paper does not specify the train, validation, and test split proportions or membership. These details are insufficient to retrieve or rebuild the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides Zhouqu landslide images; the paper says the data are available from the corresponding author upon reasonable request, which does not provide the artifact. Researched route: none is supplied (dataset_access is null); the described Google Earth source and preparation details do not identify a route to the dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CLBP-DeepLabv3+",
+      "description": "The authors adapt DeepLabv3+ for semantic segmentation of landslides in optical images. Its improved MobileNetV2 backbone uses RefConv-based inverted residual blocks and H-swish; low-level features pass through coordinate attention (called CANet in the paper), while high-level features are processed by SP-DenseASPP. CLBP texture features are extracted from the input image and fused with network features through the feature aggregation module (FAM), which includes linear attention. The neural network makes the segmentation decision. The reported ablations remove components from this full method and are not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DeepLabv3+ base (ref. 33); implemented using PyTorch 2.0.1",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked-links list is empty. The paper describes the broad architecture and workflow, including the MobileNetV2-based encoder, Ref IRB, coordinate attention (CANet), SP-DenseASPP, CLBP, and FAM, and gives some component equations and settings. It reports Adam, initial learning rate 0.0005, cosine annealing, batch size 4, weight decay 0.9, 100 epochs, and downsample factor 8. However, it does not give the loss function or a reproducible training and evaluation split or sample protocol. Augmentation is described inconsistently: the dataset section mentions flips, rotations, and brightness adjustments, while a later passage also mentions scaling, cropping, and noise without specifying settings. Some implementation details of the authors’ added modules and network configuration are not fully fixed. In combination, these gaps prevent a reader from rebuilding an equivalent workflow with confidence.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are listed, so no paper link provides the authors’ code, weights, or configuration for CLBP-DeepLabv3+. No researched published implementation of this adapted method is identified; DeepLabv3+ is only the cited base."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Zhouqu landslide images is a required MAIN INPUT dataset and is assessed UNLIKELY to be reconstructed; the authors’ request-only statement supplies no artifact. CLBP-DeepLabv3+ has no provided implementation and is assessed UNLIKELY to be rebuilt, so neither required data nor the method is available or likely to be obtained or reconstructed."
+}

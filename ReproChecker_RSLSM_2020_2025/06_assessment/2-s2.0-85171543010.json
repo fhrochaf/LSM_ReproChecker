@@ -1,0 +1,75 @@
+{
+  "datasets": [
+    {
+      "name": "HRSI data",
+      "description": "RGB high-resolution remote sensing image samples from the study area in northwest China, reported at 2 m/pixel. The authors resized the original HRSIs to 512 × 512 samples, applied histogram equalization, selected annotated landslide-containing images as positive samples, and randomly collected images without landslides as negative samples. Samples were split into training, validation, and test sets at a 6:2:2 ratio; augmentation was applied to the training and validation sets.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "original HRSIs"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access route provides these images. In “Experimental Dataset” and “Data Preprocessing,” the paper identifies RGB HRSIs at 2 m/pixel, the northwest China study area, resizing to 512 × 512, histogram equalization, selection of annotated landslide-containing images as positives, random collection of negative images, and a 6:2:2 train/validation/test split. But it does not identify the imagery provider or sensor, acquisition dates, or an exact extent or individual scenes/images. Thus the source records and the random negative-image selection cannot be pinned down from the paper. The checked-links list is empty, and no other retrieval route is provided.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links, and no link provides the HRSI data. Researched route: dataset access is null, and no retrieval route is identified."
+    },
+    {
+      "name": "landslide labels",
+      "description": "The study’s annotations for the image samples include pixel-level landslide masks for semantic segmentation and positive/negative sample classes for object-level classification. Samples and labels were divided into training, validation, and test sets at a 6:2:2 ratio. The paper provides no retrieval link for the labels.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "HRSI data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access route provides the labels. The paper’s “Data Preprocessing” section says landslide-containing images were selected after annotation, and Fig. 10 displays an image and label. The input description specifies pixel-level masks and positive/negative sample classes, with samples and labels split 6:2:2. However, the annotations are the authors’ hand-produced labels, and no link or reproducible procedure is given to recreate the exact boundaries or labels. The checked-links list is empty, so the paper does not provide a route to obtain the labels as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links, and no link provides the landslide labels. Researched route: dataset access is null, and no route to obtain the annotations is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ICSSN",
+      "description": "The Iterative Classification and Semantic Segmentation Network (ICSSN) uses RGB high-resolution remote sensing image samples in object-classification and semantic-segmentation branches with a shared encoder. The object-classification branch uses a Siamese network and object-level contrastive learning (OCL); the segmentation branch uses a decoder and the SOCL module. The branches are alternately trained, passing encoder parameters between them iteratively. The classifier predicts sample classes, while the segmentation decoder predicts landslide pixels.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the two branches, shared encoder, iterative alternation, ResNet101 backbone, ASPP and SE modules, decoder, and SOCL block labeling (including the 7- and 57-pixel thresholds). It gives the SOCL and segmentation loss forms and sets λ = 1; it also describes the image size, augmentation types, and 6:2:2 split. But important method and training details are missing: the OCL objective and its settings are not specified; the SOCL temperature and fixed number of sampled pairs are not given; and “until convergence” does not define a stopping criterion or iteration count. Table II is referenced for hyperparameters, but its values are absent from the supplied text, so optimizer, learning rate, batch size, and training duration cannot be recovered here. The image provider, acquisition dates, and exact source scenes are also not identified. The broad workflow is described, but these missing components and settings prevent an equivalent rebuild from the paper’s description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links are listed, so none provides ICSSN code, weights, or configuration. No published implementation route is identified; the supplied assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required HRSI data and landslide labels, and the ICSSN implementation, are not clearly obtainable; each is assessed as UNLIKELY to reconstruct. No checked publication link provides an artifact, so neither method nor required data is made available."
+}

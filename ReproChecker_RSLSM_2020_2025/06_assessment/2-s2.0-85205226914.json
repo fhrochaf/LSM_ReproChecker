@@ -1,0 +1,114 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1 SAR images",
+      "description": "SAR imagery prepared by the authors for training pix2pixHD+ and for the landslide-detection experiment, including the SAR-only comparison. The paper gives acquisitions on 27 March 2016, 20 April 2016, 17 October 2023, and 20 May 2024; the paired pix2pixHD+ training acquisition was 17 October 2023. It reports 54 original images for pix2pixHD+ training, augmented four times to 216 images. SAR images were Lee-filtered, calibrated, and range-dropper terrain-corrected. The paper says landslide-affected 2024 data were excluded from training.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1 SAR images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access record provides the imagery or the authors’ prepared samples. The paper identifies Sentinel-1 acquisitions on 27 March 2016, 20 April 2016, 17 October 2023 and 20 May 2024, and describes Lee filtering, calibration and range-dropper terrain correction. It gives Kumamoto landslide areas as the context, but not exact scene identifiers, product level or precise extents. More importantly, the 54 original training images, their crop/sample selection, and the augmentation procedure that produced 216 images are not specified in enough detail to recreate the data the method received. The data-availability statement says original contributions are included in the article or further inquiries can be directed to the corresponding author, but no checked link provides the dataset. The sensor and dates help identify source acquisitions, but not the author-prepared dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are provided (link and link_assessment are null). Researched route: no dataset access route is recorded; the supplied assessment says the acquisitions and processing details do not identify the authors’ prepared samples sufficiently for reconstruction."
+    },
+    {
+      "name": "Optical images converted from SAR images using pix2pixHD+",
+      "description": "Author-generated optical-like images used as EfficientNetV2 inputs. The paper describes conversions from the named Sentinel-1 acquisition dates and says the same area as the 2023 data was selected. The reported split is 48 landslide and 52 non-landslide training images, 24 and 26 validation images, and 24 and 36 test images, respectively; landslide images were augmented by rotation. The paper states that 2016 data were included in training and landslide-affected 2024 data were excluded from training.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1 SAR images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these author-generated images. The paper identifies source Sentinel-1 dates, says the same area as the 2023 data was selected, and reports training, validation and test counts by class, with landslide images augmented by rotation. However, it does not specify the exact image regions or the selection and crop procedure, nor the membership of the samples in the splits. Rebuilding these images also depends on the unavailable prepared SAR inputs and the pix2pixHD+ workflow. The data-availability statement does not link to the converted images; it says original contributions are included in the article or further inquiries can be directed to the corresponding author. The source dates and split counts therefore do not pin down the images as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are provided (link and link_assessment are null). Researched route: no dataset access route is recorded; the supplied assessment says the source dates and sample counts do not specify the image regions, crops, or split membership, and the prepared SAR inputs are not available."
+    },
+    {
+      "name": "Optical images acquired on 27 March 2016 and 20 April 2016",
+      "description": "The paper says these actual optical images were used in EfficientNetV2 training: the 27 March images were without landslide areas, while the 20 April images included areas with and without landslides. The paper does not specify a named optical product or clearly state how these images fit into the reported classification split.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these particular images. The paper identifies the source as Sentinel-2 optical imagery and states that the optical data were L2A (RGB images with atmospheric correction). It gives the acquisition dates and says the same area as the 2023 data was selected; the study area is described as Kumamoto/Minami-Aso. It also says the 27 March images were without landslide areas and the 20 April images included areas with and without landslides. These details identify a plausible route to the source imagery, but the exact image regions or samples/crops used are not specified, and the paper does not clearly map these actual optical images to the reported classification splits. The data-availability statement is not a download link. Thus, while the source product, dates and general area are given, the dataset as used is not sufficiently pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are provided (link and link_assessment are null). Researched route: no dataset access route is recorded; the supplied assessment says the source product, dates, and general area do not pin down the exact regions or samples used."
+    },
+    {
+      "name": "Landslide area annotations",
+      "description": "Author-prepared landslide/non-landslide reference data for EfficientNetV2, described as annotations made on converted optical imagery using COCO annotator and as field-survey results of correct landslide areas. The reported split contains 48 landslide and 52 non-landslide training images, 24 and 26 validation images, and 24 and 36 test images, respectively; landslide examples were augmented by rotation.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Optical images converted from SAR images using pix2pixHD+",
+        "field survey results of correct landslide areas"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the annotations. The paper says annotations were made on converted optical imagery using COCO annotator and refers to field-survey results for correct landslide areas. It gives counts for training, validation and test samples and says landslide examples were augmented by rotation, but does not provide the drawn labels, the field-survey records, or enough detail to reproduce the annotation boundaries and sample selection. These are author-prepared reference data, not a mechanical conversion that can be reconstructed from a public source. The data-availability statement says contributions are included in the article or further inquiries can be directed to the corresponding author, but no checked link supplies the labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are provided (link and link_assessment are null). Researched route: no dataset access route is recorded; the supplied assessment says the labels and field-survey records are not supplied and the annotation boundaries and sample selection cannot be reproduced from the reported details."
+    }
+  ],
+  "methods": [
+    {
+      "name": "pix2pixHD+ with EfficientNetV2",
+      "description": "The pipeline preprocesses Sentinel-1 SAR images and trains pix2pixHD+ to translate them into optical-like images, using corresponding Sentinel-2 imagery as paired target data. pix2pixHD+ modifies pix2pixHD by adding a spatial-attention mechanism to the generator. The converted images are annotated for landslide areas and supplied to EfficientNetV2, which classifies image regions as landslide or non-landslide. The authors compare it with EfficientNetV2 using SAR images only; that SAR-only model is a comparator, not a separate proposed method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "The authors’ pix2pixHD modification, based on pix2pixHD [3], with EfficientNetV2 [27].",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, weights or configuration. The paper gives the pipeline order, identifies pix2pixHD as the base, includes code for a spatial-attention module, and names EfficientNetV2’s tf_EfficientNetV2_s_in21ft1k variant. It also reports some training settings, including 200 epochs, batch size 2 and 256 × 256 images for pix2pixHD+, and 50 epochs, learning rate 0.001 and batch size 4 for EfficientNetV2. However, it does not define how the attention module is integrated into the generator’s loss or specify the added spatial-attention loss mathematically or its weighting; it says the kernel and padding were determined by trial and error. It also omits parts of the training protocol, including the optimizer and other loss details for the full pipeline, exact preprocessing and sample construction, and precise augmentation settings. The cited public bases do not specify these author-contributed choices. The missing component and settings make an equivalent rebuild unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are provided (link is null and the link-check list is empty), so none supplies the authors’ implementation, weights, or configuration. The method cites pix2pixHD and EfficientNetV2 as bases, but no researched route to a published implementation of this authors’ pix2pixHD+ modification is recorded; the supplied assessment says key integration and training details are missing."
+    }
+  ],
+  "availability": null,
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "No method artifact is available or clearly obtainable, and its supplied likelihood is UNLIKELY. All four required MAIN-experiment datasets are not clearly obtainable and have supplied likelihoods of UNLIKELY; none is excluded as the source of an available or likely derived dataset."
+}

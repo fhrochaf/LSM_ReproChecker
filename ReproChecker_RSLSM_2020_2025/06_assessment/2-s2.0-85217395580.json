@@ -1,0 +1,172 @@
+{
+  "datasets": [
+    {
+      "name": "SAR log-ratio images",
+      "description": "Model inputs for the SAR baseline and active-learning steps AL-1 and AL-2. The authors derived LR tE−1 and LR tE+1 images from pre- and post-event ALOS-2 PALSAR-2 imagery. They multilooked the SAR scenes by a factor of 2, co-registered them with DEM assistance, applied a 5-pixel Frost filter, geocoded and radiometrically calibrated them, and computed the log-ratios. The resulting inputs were resampled to 3 m in UTM and divided into overlapping 160 × 160-pixel tiles.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; the paper says the SAR products were downloaded from ALOS User Interface Gateway 2, and acknowledges data access via Project Id 58294.",
+      "derived_from": [
+        "ALOS-2 PALSAR-2 Level 1.1 data products"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides the images. The paper says three ALOS-2 PALSAR-2 Level 1.1 products were downloaded through the ALOS User Interface Gateway 2 and acknowledges access via Project Id 58294. It specifies SM1, HH, the post-event scene on 6 September 2018, and substantial processing (multilooking, DEM-assisted co-registration, a 5-pixel Frost filter, geocoding, calibration, log-ratios, resampling and tiling). However, the exact acquisition dates/records for all three scenes are not clearly identified in the text, and the project acknowledgement is not a retrieval link. The derived images themselves are not shared, so the exact inputs cannot be pinned down from the stated source and dates.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is supplied for these images (link and link assessment are null; the link checks are empty). Researched route: no dataset-access route is given; the gateway and project acknowledgement mentioned in the assessment do not identify a retrieval route for the exact scenes."
+    },
+    {
+      "name": "PlanetScope image",
+      "description": "Post-event optical input acquired on 11 September 2018 at 3 m/pixel, used with the pre-event RapidEye image for the optical baseline and AL-3. The authors prepared true-colour imagery, resampled it to 3 m in UTM and divided it into overlapping 160 × 160-pixel tiles.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; the acknowledgements say Planet Labs provided access to data used in the study via Project Id 58294.",
+      "derived_from": [
+        "PlanetScope"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the prepared image. The paper identifies PlanetScope, the acquisition date (11 September 2018), 3 m resolution, and the study area; it also describes the preparation as true-colour imagery resampled to 3 m in UTM and tiled. The dataset-access source is Planet’s Education and Research Program, which offers limited non-commercial access to eligible university-affiliated applicants. Although the public open-data collections are not a substitute for the study scenes, the stated product, date and area pin down the scene to retrieve through the program. The image as prepared by the authors is not supplied by a checked link.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared image (link and link assessment are null; the link checks are empty). Researched route: Planet’s Education and Research Program page, https://www.planet.com/industries/education-and-research, provides a route to PlanetScope access by eligible applicants, but not the prepared study image itself."
+    },
+    {
+      "name": "hillshade and slope",
+      "description": "Topographic inputs to the deep-learning models, derived from TanDEM-X and included with the image inputs. The input stack was resampled to 3 m in UTM and divided into overlapping 160 × 160-pixel tiles.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "TanDEM-X"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route supplies these derived layers. The paper identifies TanDEM-X as the source and elsewhere gives its resolution as 12 m, and says the topographic layers were resampled to 3 m in UTM and tiled with the image inputs. The study area is described, but no TanDEM-X access route, exact source record, or details of the hillshade/slope derivation are given. The layers themselves are not shared, and the stated source and processing are insufficient to obtain or reconstruct the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link supplies these layers (link and link assessment are null; the link checks are empty). Researched route: none is specified in dataset access; the stated TanDEM-X source lacks an access route or exact source record."
+    },
+    {
+      "name": "ALOS World 3D (AW3D30)",
+      "description": "A 30 m/pixel DEM used in preprocessing the SAR imagery, including DEM-assisted co-registration. It is a preprocessing input, not the topographic layer identified as a deep-learning input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "AW3D30 is JAXA’s global 30 m digital surface model derived from ALOS PRISM imagery.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "JAXA distributes AW3D30 free of charge, but its official download instructions require users to create an account before downloading data files.",
+        "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the study-specific DEM subset, but the dataset-access source is JAXA’s official AW3D30 portal. The paper names AW3D30, gives its 30 m resolution, and identifies its role in SAR preprocessing; the study area is specified in Section 2. The access notes state that JAXA distributes it free after account registration. This identifies a standard global product and the area to retrieve; individual tiles need not be named for the stated use. The DEM-assisted preprocessing details are described alongside the SAR workflow.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link supplies the study-specific DEM subset (link and link assessment are null; the link checks are empty). Researched route: JAXA’s AW3D30 portal, https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30, identifies the product and provides free access after account registration."
+    },
+    {
+      "name": "GSI inventory labels",
+      "description": "The authors used the GSI inventory of approximately 6,000 landslide polygons to train the conventional baseline models and as the reference inventory for evaluating predicted maps. They rasterized the polygons and tiled them to match the imagery. The held-out test area was evaluated against this inventory; training-area labels were used for fitting and validation of the conventional models.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors, using the inventory published by the Geospatial Information Authority of Japan (GSI)",
+      "derived_from": [
+        "GSI inventory"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route supplies the labels. The paper identifies the GSI landslide inventory, approximately 6,000 polygons, and says the authors rasterized the polygons and tiled them to match the imagery. It describes GSI aerial mapping from 6–11 September 2018 and publication of an initial inventory on 12 September, later updated on 19 September, but does not identify which exact inventory release/records were used or give a source link. The training/test areas are shown in figures and the text gives an approximate 80% training-area share, but the underlying polygons are not provided. The inventory used as reference therefore cannot be pinned down from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link supplies the labels (link and link assessment are null; the link checks are empty). Researched route: none is specified in dataset access; the paper’s description does not identify the exact inventory release or records."
+    },
+    {
+      "name": "incomplete inventory used in AL-1",
+      "description": "The initial active-learning inventory was created by taking the small-area portion of the landslide map attributed to Wang et al. (2019) and randomly removing 75% of its polygons. The authors used predictions and manual corrections to produce updated inventories for subsequent active-learning cycles. These labels were rasterized and tiled to match the input imagery; the inventory versions were used for model fitting and validation.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; the initial landslide map is attributed in the paper to Wang et al. (2019)",
+      "derived_from": [
+        "landslide map created by Wang et al. (2019)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route supplies this inventory. Section 4.4 says it was made from the landslide map attributed to Wang et al. (2019) by randomly removing 75% of the polygons; the paper also describes an approximately 11% starting area. Those details do not identify exact source records or the sampled polygons, and the paper gives no link to the source map. Later inventories include manual review, deletion, and addition/correction of polygons, which cannot be reconstructed from the described steps alone. The authors do not share the resulting label versions or exact splits.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link supplies this inventory (link and link assessment are null; the link checks are empty). Researched route: none is specified in dataset access; the cited Wang et al. (2019) map and described polygon removal do not provide the exact source records or sampled and revised labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "active learning strategy",
+      "description": "The proposed workflow trains a U-Net with a ResNet34 backbone and deep supervision, starting with a small, incomplete landslide inventory. It first uses SAR-derived log-ratio images and topographic layers; CNN predictions are manually reviewed and corrected to expand or revise the inventory for further training cycles. When cloud-free optical imagery becomes available, the workflow trains a new model on the optical inputs and the updated inventory. The active-learning iterations are AL-1, AL-2 and AL-3, not separate methods. For these models, the authors select weights at the epoch with the highest Hλ Score (λ = 2) and threshold the final confidence scores at 50%.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Prakash et al. (2021)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives the broad sequence—train on an incomplete inventory, review and correct predictions, retrain for AL-2, then train on optical imagery for AL-3—and specifies the U-Net/ResNet34 base, deep supervision, ReLU and sigmoid output, combined binary-cross-entropy and focal-Tversky loss, Adam, a learning-rate schedule, Hλ selection with λ=2, and a 50% output threshold. But the architecture is referred to Prakash et al. (2021) rather than fully specified in this paper, and no checked artifact specifies the adapted implementation. Loss settings, batch/input details beyond tile dimensions, augmentation parameters, precise training/validation partitioning, and the exact initial sample are not fully specified. Manual inventory review and correction is described qualitatively, not as reproducible rules. These omissions prevent rebuilding an equivalent end-to-end workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links providing the authors’ code, weights, or configuration (the method link is null and the link checks are empty). Researched route: none is identified for the strategy’s adapted implementation; Prakash et al. (2021) is cited for the architecture, but no published implementation of this active-learning strategy is provided."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The active learning strategy is assessed as unlikely to be reconstructed, and SAR log-ratio images, hillshade and slope, GSI inventory labels, and incomplete inventory used in AL-1 are also assessed as unlikely. PlanetScope image and ALOS World 3D (AW3D30) are likely obtainable through the researched routes, so some required data can be obtained or rebuilt, although no method or required dataset artifact is directly provided."
+}

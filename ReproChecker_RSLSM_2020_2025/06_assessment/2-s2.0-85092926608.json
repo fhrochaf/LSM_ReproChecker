@@ -1,0 +1,212 @@
+{
+  "datasets": [
+    {
+      "name": "pre- and posttyphoon PlanetScope mosaics",
+      "description": "The authors mosaicked PlanetScope Analytic Product images acquired on 27 August 2016 (pretyphoon) and 21 September 2016 (posttyphoon) for both Setana sites. The orthorectified, radiometrically calibrated imagery has four bands and 3 m/px resolution. Urban and agricultural areas were masked using adjusted forest data; clouds were masked using the product’s unusable data mask and manual interpretation. SAM and SVM receive an eight-band stack of the two mosaics; the NDVI filtering method receives NDVI calculated from the mosaics. The imagery was also used for visual interpretation of training samples and accuracy-assessment points.",
+      "roles": [
+        "INPUT",
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Planet Labs Inc. provided the imagery",
+      "derived_from": [
+        "PlanetScope Analytic Product"
+      ],
+      "link": "https://www.planet.com/products/planet-imagery/",
+      "link_assessment": [
+        {
+          "url": "https://www.planet.com/products/planet-imagery/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.planet.com/products/satellite-imagery-of-earth/",
+          "note": null,
+          "name": "Planet imagery",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page resolves to Planet’s satellite-imagery product page and describes PlanetScope products and general specifications, but it does not provide the study’s pre- and posttyphoon PlanetScope mosaics or identify their acquisition records. Planet is the imagery provider, so this is a third-party product page/portal; it is not the dataset’s own access page.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Planet imagery page (https://www.planet.com/products/planet-imagery/) provides general product documentation, not the study mosaics or their acquisition records; no dataset access route is listed. The paper identifies PlanetScope Analytic Product, four bands at 3 m/px, acquisition dates of 27 August and 21 September 2016, and the two Setana sites (approximately 150 km² each). It also describes mosaicking, masking with adjusted forest data, the product unusable-data mask, and manual cloud interpretation. However, the individual source scenes are not identified, exact extents and scene selection are not provided, and the manually interpreted cloud masks and adjusted forest mask are not shared. The source and access information found do not provide a route to retrieve these mosaics as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.planet.com/products/planet-imagery/ resolves to Planet’s general imagery product page and provides no study mosaics or acquisition records. Researched route: none is listed; dataset access is null."
+    },
+    {
+      "name": "RGB WorldView2 images",
+      "description": "RGB imagery from 20 August 2017 at 0.46 m/px was used to support visual interpretation when digitizing training polygons and interpreting accuracy-assessment points. It was not a classifier input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Maxar Technologies",
+      "derived_from": null,
+      "link": "https://www.maxar.com/constellation",
+      "link_assessment": [
+        {
+          "url": "https://www.maxar.com/constellation",
+          "status": "REDIRECTS_GENERIC",
+          "http_status": 200,
+          "final_url": "https://vantor.com/",
+          "note": null,
+          "name": "RGB WorldView2 images",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL redirected to Vantor’s generic home page (https://vantor.com/), not to imagery or a dataset page. The named RGB WorldView2 images are not available at the destination.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "WorldView-2 imagery is high-resolution satellite imagery collected by the WorldView-2 satellite and commercially distributed by Maxar, now Vantor.",
+        "access": "PAID",
+        "access_notes": "WorldView-2 archive imagery can be ordered commercially through Maxar and its distributors. ESA also lists a research-access route requiring an evaluated project proposal, but the commercial purchase route is the more open route under the requested ranking.",
+        "source_url": "https://collections.sentinel-hub.com/worldview-geoeye"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Maxar link redirects to a generic Vantor home page and does not provide imagery. The dataset_access entry identifies a paid commercial route through Maxar and distributors, with the source page https://collections.sentinel-hub.com/worldview-geoeye. The paper identifies WorldView2 RGB imagery, the date (20 August 2017), the Setana study sites, and the 0.46 m/px resolution. Those details give a reader a practical way to search for or order the relevant archive imagery; the paper’s description that these were the closest available post-typhoon images further identifies the intended acquisition. No imagery artifact itself is given by the checked links.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.maxar.com/constellation redirects to Vantor’s generic home page and provides no imagery. Researched route: https://collections.sentinel-hub.com/worldview-geoeye is identified as a paid commercial route to WorldView-2 archive imagery."
+    },
+    {
+      "name": "training samples",
+      "description": "The authors digitized polygons in known damaged areas for SAM and SVM training, checking them against the pre- and posttyphoon PlanetScope imagery and WorldView2 imagery. For SAM, they selected 2 samples for Setana North windthrow and 4 for Setana South landslides. For SVM, they digitized damage and nondamage samples at each site, with an additional water class in Setana North that was later merged into nondamage.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "pre- and posttyphoon PlanetScope mosaics",
+        "RGB WorldView2 images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): RGB WorldView2 images: WorldView-2 imagery is high-resolution satellite imagery collected by the WorldView-2 satellite and commercially distributed by Maxar, now Vantor.",
+        "access": "PAID",
+        "access_notes": "RGB WorldView2 images: WorldView-2 archive imagery can be ordered commercially through Maxar and its distributors. ESA also lists a research-access route requiring an evaluated project proposal, but the commercial purchase route is the more open route under the requested ranking.",
+        "source_url": "https://collections.sentinel-hub.com/worldview-geoeye"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides the authors’ prepared training polygons. The paper says they were manually digitized in known damaged areas, checked against PlanetScope and WorldView2 imagery, and gives some counts and classes: SAM used 2 samples in Setana North and 4 in Setana South; SVM used damage and nondamage samples at both sites, plus a water class in Setana North. It also gives SVM polygon areas, but not polygon locations or geometries, and does not specify how the polygons were selected or reproduce their manual delineation. The source imagery links do not supply these derived labels, so the exact training samples used cannot be rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the training samples. Researched route: https://collections.sentinel-hub.com/worldview-geoeye is a route to WorldView-2 imagery, not to the authors’ manually digitized training polygons."
+    }
+  ],
+  "methods": [
+    {
+      "name": "NDVI filtering method",
+      "description": "For each site, the authors calculate NDVI from the pre- and posttyphoon PlanetScope mosaics and apply the rule NDVI_before − NDVI_after ≥ T1 and NDVI_after ≤ T2. The thresholds are T1 = −1 and T2 = 0.65 for Setana North, and T1 = 0.1 and T2 = 0.6 for Setana South. The final decision is rule-based; the authors implemented the filtering with the Map Algebra Function of the Spatial Analyst Package in ArcGIS 10.7.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "ArcGIS 10.7 Spatial Analyst Package",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides an implementation. The paper gives the inputs (pre- and posttyphoon PlanetScope mosaics), the NDVI-based decision rule, and both site-specific threshold pairs: Setana North T1 = −1 and T2 = 0.65; Setana South T1 = 0.1 and T2 = 0.6. It identifies ArcGIS 10.7 Spatial Analyst Map Algebra and describes using damaged-area histograms and visual interpretation to choose thresholds. The workflow and decision values are sufficiently specified to rebuild an equivalent filtering method; exact imagery and masks are a separate dataset limitation.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides code, configuration, or another implementation artifact for this method, and no published implementation route is identified. The described NDVI rules and thresholds are in the paper, but are not a shared artifact."
+    },
+    {
+      "name": "SAM method",
+      "description": "The authors stack the four pretyphoon and four posttyphoon PlanetScope bands and use digitized polygons to define reference spectral signatures. Spectral Angle Mapper assigns a pixel to the class with the smallest spectral angle, provided it meets the angle threshold of 7. They use 2 training samples for Setana North windthrow and 4 for Setana South landslides. Classification is performed with the Semi-Automatic Classification Plugin in QGIS 3.10; the angle and threshold rule makes the final decision.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "Semi-Automatic Classification Plugin in QGIS 3.10",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides an implementation. The paper specifies the eight-band stack, the Spectral Angle Mapper decision (smallest angle under threshold T), QGIS 3.10 with the Semi-Automatic Classification Plugin, and the selected threshold of 7 and sample counts for each site. However, the reference signatures depend on manually digitized polygon locations and geometries that are not supplied. The paper also says the windthrow samples were empirically adjusted after visual review, without stating the resulting polygon details. Thus a reader cannot reconstruct the signatures and adjusted training inputs used, even though the classifier and threshold are described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides an implementation artifact for this method, and no published implementation route is identified. The QGIS plugin and classifier settings are described, but the paper does not provide the authors’ training signatures or adjusted polygons as artifacts."
+    },
+    {
+      "name": "SVM method",
+      "description": "The authors classify the stacked, masked pre- and posttyphoon PlanetScope composite with a support vector machine using a linear kernel and cost parameter 1. They train it on digitized polygons for damage and nondamage; Setana North also has a water class, later merged with nondamage. The SVM classifier makes the final class decision. It is run on Google Earth Engine, with classification scripts provided as supplementary information S1 and S2.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Google Earth Engine",
+      "link": "https://code.earthengine.google.com/2a2476bec549e65a6ce17c611233bd66; https://code.earthengine.google.com/bb530ba42aaf9b0ef3b677b8dfed9318",
+      "workflow_assessment": {
+        "reasoning": "The authors’ Google Earth Engine classification code is provided by the checked links https://code.earthengine.google.com/2a2476bec549e65a6ce17c611233bd66 and https://code.earthengine.google.com/bb530ba42aaf9b0ef3b677b8dfed9318. The links require Google sign-in, but the link checks classify them as accessible own-artifact code for the SVM method. Because the implementation artifact was given, the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The paper’s links https://code.earthengine.google.com/2a2476bec549e65a6ce17c611233bd66 and https://code.earthengine.google.com/bb530ba42aaf9b0ef3b677b8dfed9318 are checked as accessible own-artifact code for the SVM method; a free Google account opens the specific scripts."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://code.earthengine.google.com/2a2476bec549e65a6ce17c611233bd66",
+      "status": "LOGIN_REQUIRED",
+      "http_status": 200,
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcGIdRDzfGh2-m482ySvJByvNo3gT37wGWU5goLdIdLFmwEyzAgzVCUCmVygf7gCvrNanZvTg7chi7_XXHonaODFwV-X-iEDnDOLnvByXrnR2-_koiWo1yY1YxOIk6to4qUBM0v1iRRN1rzYvAgN2kRShv4W67LQFTc9mqSBq82ILe7O3MAPOScXIK5JMSMc0ckUY3fyF1sI12D3oIFOAtO8Qe6lN16v2RP_2NON9Qn_7PZlJ9U&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S104571554:1797216186943570",
+      "note": null,
+      "name": "Google Earth Engine SVM script",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "SVM method"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL points to a specific script in the Google Earth Engine Code Editor, a public platform accessible with a free Google account. The paper identifies Google Earth Engine classification scripts as supplementary information for its SVM method; the script itself could not be inspected without signing in.",
+      "found_on": null
+    },
+    {
+      "url": "https://code.earthengine.google.com/bb530ba42aaf9b0ef3b677b8dfed9318",
+      "status": "LOGIN_REQUIRED",
+      "http_status": 200,
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcHGAFq9sB8KDobDRh6X3-aoEla2SRf6BxaZz2Gi0uH76rsIACKv7PEAux4fRwa4X-HvvNeCBf0BWSXV_X8v2fGXnB4HMsFKfEKaSEQDeoVEmIJayMJ8grIrlytrPEmUObq29AVGrkx2LSZH_8kBfeebYrXJCScIyoR1ZgSbJGurUqEZVPjplNCeg_E18esBAMG89BCcwD48kq5AF5vruujxpR6Y-bcad-7aiF4mYBTsb1X4e9A&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S104571554:1797216190828015",
+      "note": null,
+      "name": "Google Earth Engine SVM script",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "SVM method"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "This URL points to a specific script in Google Earth Engine, the platform the paper names for the SVM method; the paper also says its classification scripts are provided as supplementary information. The script requires Google sign-in, but a free Google account on the public platform can open a specific item, so it is treated as accessible and as the authors’ SVM-method code. The sign-in page itself did not expose script contents or further links.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The SVM method’s code is provided by the two accessible Google Earth Engine links. The required PlanetScope mosaics are not clearly obtainable and are assessed unlikely to be reconstructed; the required training samples are also not clearly obtainable and assessed unlikely, while the NDVI method is likely to be rebuilt."
+}

@@ -1,0 +1,49 @@
+{
+  "datasets": [
+    {
+      "name": "binary change reference map",
+      "description": "A one-channel binary map C, the same size as the paired images, marks changed and unchanged pixels and supervises the domain-adaptation module's unchanged-region adaptation loss. The paper does not state how this reference map was produced.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link, dataset record, or access route is provided for this study-produced map. The paper’s description in Section II-A defines its shape and meaning (one channel; 1 for changed and 0 for unchanged) and its role in the adaptation loss, but does not say how the reference labels were created, identify source records for them, or provide the map. Thus the map’s spatial and sample extent, selection, and construction cannot be recovered from the paper. The named study imagery in Section III-A does not explain how this separate change reference map was produced.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed, and the landing page is NOT_ACCESSIBLE with no links, so no checked link provides the map. Researched route: no dataset access or other route is supplied; the assessment says the map’s construction cannot be recovered and rates it UNLIKELY."
+    }
+  ],
+  "methods": [
+    {
+      "name": "GAN-based Siamese framework (GSF)",
+      "description": "GSF cascades a conditional GAN domain-adaptation module and a Siamese landslide detector. It reads registered pre- and post-landslide optical images: the generator translates the pre-landslide image toward the post-landslide image domain, using adversarial and unchanged-region adaptation losses, and the Siamese detector compares features of the translated and post-landslide images. Pixel-wise feature distances yield the landslide prediction, which is binarized at 0.5. The paper describes the proposed framework and its network components and reports its comparative results; it gives no implementation retrieval link.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives the main workflow, losses and their weights, prediction threshold, broad network layouts, initialization, optimizer, learning-rate schedule, epoch and batch counts, and a spatial training/testing split. However, it does not specify enough network-layer configuration to rebuild an equivalent architecture: the convolutional block layouts and channel dimensions, among other layer settings, are not fully defined. The paper also does not explain how the binary change reference map C or landslide reference map L was produced, nor give exact patch sampling, overlap, and rotation settings. These missing architecture and data-preparation details make the described implementation insufficient to rebuild as reported.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper links were checked (the link-check list is empty), and the landing page is NOT_ACCESSIBLE with no links; thus no accessible link provides the authors’ code, weights, or configuration. No published implementation route is identified, and the workflow assessment rates reconstruction UNLIKELY because key architecture and data-preparation details are missing."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN/FIT dataset, binary change reference map, is not clearly obtainable and is assessed UNLIKELY; the authors’ GSF implementation is also not clearly obtainable and is assessed UNLIKELY to rebuild. No publication links provide either artifact."
+}

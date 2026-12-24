@@ -1,0 +1,175 @@
+{
+  "datasets": [
+    {
+      "name": "Google Earth image patches",
+      "description": "The authors use imagery of a loess area in Gansu, China, obtained from Google Earth. The whole image is reported as 225 K × 260 K pixels and divided into 1,000 × 1,000 patches using center-crop; for each landslide, a 2,000 × 2,000 patch around it is divided into four smaller patches. The resulting image set is randomly split into 14,148 training and 3,537 test patches.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the prepared patches. The paper’s study-area description says the source is Google Earth imagery of a loess area in Gansu, reports a 225 K × 260 K pixel image, and describes center-cropping into 1,000 × 1,000 patches, including four patches around each landslide. But it does not give acquisition dates or a precise geographic extent from which to identify the imagery. The Google Earth historical-imagery link is only a viewing route, not a verified way to retrieve the underlying image files; its imagery dates and availability vary by location. Thus the source records cannot be pinned down, despite the patching description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked publication link provides the prepared patches; the accessible MILL GitHub links provide code, not this dataset. Researched route: the Google Earth historical-imagery page is a viewing route, not a verified way to retrieve the underlying image files, and the acquisition dates and precise extent are not specified, so the patches cannot be identified and retrieved."
+    },
+    {
+      "name": "binary labels",
+      "description": "Experienced geographers label each image patch “True” if it contains one or more landslides and “False” otherwise. The authors report 9,418 positive and 8,267 negative patches, split with the image set into 14,148 training and 3,537 test examples.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the labels or prepared dataset. Section 3 says experienced geographers manually labelled patches True or False, and reports 9,418 positive and 8,267 negative patches, with an 80/20 random train/test split (14,148 and 3,537 patches). The counts and split procedure are stated, but the hand-drawn labels are not shared and cannot be reconstructed from the description. The Google Earth historical-imagery link does not provide the underlying image files, and the image dates and precise extent are not specified, so the inputs needed to recreate the labels as used cannot be identified either.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked publication link provides the labels; the accessible MILL GitHub links provide code, not labels or the prepared dataset. Researched route: the Google Earth historical-imagery page does not provide the image files needed to recreate the labels, and the hand-drawn labels themselves are not shared."
+    },
+    {
+      "name": "open remote sensing image datasets",
+      "description": "The authors state that they use open remote-sensing image datasets to develop pretrained feature-extraction networks, which they then fine-tune on the landslide dataset. No specific dataset, source, or retrieval link is identified.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The paper’s wording does not identify a specific dataset or maintainer, so a particular product cannot be determined.",
+        "access": "UNKNOWN",
+        "access_notes": "No definitive dataset product, provider, or catalogue can be identified from the supplied description; access status therefore cannot be established.",
+        "source_url": null
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this dataset, and the paper does not identify a specific dataset or retrieval source. Section 4.3 only says that “open remote sensing image datasets” are used to develop pre-trained feature-extraction networks before fine-tuning on the landslide dataset. It gives no dataset name, source, or selection details, so the data used for pretraining cannot be pinned down from the paper or the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked publication link provides or identifies a specific pretraining dataset. Researched route: none is identified; the paper does not name a dataset, provider, or catalogue from which the dataset used can be obtained."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Multiple Instance Learning–based Landslide classification (MILL)",
+      "description": "MILL takes remote-sensing image patches and uses a CNN backbone for feature extraction, followed by convolutional instance extraction and classification. Its channel-attention-based MIL pooling maps instance-level outputs to an image-level landslide/non-landslide classification. The reported MILL result uses a VGG-19 backbone with batch normalization; the backbone and setting comparisons are not separate proposed methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/xiaochuan-tang/",
+      "workflow_assessment": {
+        "reasoning": "The accessible authors’ GitHub link, https://github.com/xiaochuan-tang/MILL, provides the MILL code: the checked repository includes mill.py implementing the method with a VGG-19 batch-normalized backbone, instance extraction, and channel-attention pooling. Because the method implementation is given by this accessible checked link, its likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible link https://github.com/xiaochuan-tang/ and its linked repository https://github.com/xiaochuan-tang/MILL are OWN_ARTIFACT links providing MILL code, including mill.py implementing the method. The accessible EfficientNet-PyTorch link is THIRD_PARTY and provides no MILL implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/xiaochuan-tang/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/xiaochuan-tang/",
+      "note": null,
+      "name": "MILL code (Xiaochuan Tang GitHub)",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Multiple Instance Learning–based Landslide classification (MILL)"
+      ],
+      "specifies": [
+        "Multiple Instance Learning–based Landslide classification (MILL)"
+      ],
+      "found_links": [
+        "https://github.com/xiaochuan-tang/MILL"
+      ],
+      "evidence": "The accessible GitHub profile lists a public repository named MILL, owned by xiaochuan-tang, matching the paper’s method and author. Its file list includes mill.py, which implements the MILL architecture with a VGG-19 batch-normalized backbone, instance extraction and channel-attention pooling; the repository also contains mi_cnn.py.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/lukemelas/EfficientNet-PyTorch/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/lukemelas/EfficientNet-PyTorch/",
+      "note": null,
+      "name": "EfficientNet-PyTorch",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible GitHub README describes a PyTorch reimplementation of EfficientNet, and the repository includes pretrained EfficientNet model weights in its releases. It is a third-party project by lukemelas, not the authors’ MILL implementation; the paper reports VGG-19 for MILL and does not identify this repository’s EfficientNet weights as the source of its pretrained feature extractor.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/xiaochuan-tang/MILL",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/xiaochuan-tang/MILL",
+      "note": null,
+      "name": "MILL code repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Multiple Instance Learning–based Landslide classification (MILL)"
+      ],
+      "specifies": [
+        "Multiple Instance Learning–based Landslide classification (MILL)"
+      ],
+      "found_links": null,
+      "evidence": "The GitHub repository is owned by xiaochuan-tang and contains Python source files, including mill.py, which implements MILL with a VGG-19 batch-normalized backbone, instance extraction, and channel-attention pooling; mi_cnn.py contains an additional MIL CNN implementation. The README contains only a heading, and the repository lists no releases, dataset links, or model weights.",
+      "found_on": "https://github.com/xiaochuan-tang/"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The MILL implementation is available through the authors’ accessible GitHub links. The required MAIN-experiment datasets—Google Earth image patches, binary labels, and open remote sensing image datasets—are not clearly obtainable and are assessed as unlikely to be reconstructed, so the available method artifact determines the level."
+}

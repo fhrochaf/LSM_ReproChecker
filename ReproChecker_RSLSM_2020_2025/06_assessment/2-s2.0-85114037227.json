@@ -1,0 +1,226 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset",
+      "description": "Primary source-domain input. The paper reports 770 landslide samples and 2003 negative samples. Its source-domain experiments use remote-sensing RGB imagery and also examine the addition of DEM data as supplementary geomorphological input. DDTL uses source-domain data for feature learning; the paper describes the source data as unlabeled for the DDTL framework.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ji et al. [6]",
+      "derived_from": null,
+      "link": "http://gpcv.whu.edu.cn/data/",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [
+            "Bijie landslide dataset"
+          ],
+          "found_links": [],
+          "evidence": "The accessible page is a Wuhan University dataset catalogue, not a dataset download page. Its Bijie entry describes satellite images, landslide-boundary shapefiles and DEMs, including 770 landslide and 2,003 non-landslide images cropped from TripleSat imagery from May to August 2018; it cites a different paper on the dataset. The page therefore specifies the dataset but does not itself provide it.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked link http://gpcv.whu.edu.cn/data/ is a catalogue page that documents the Bijie collection but does not itself provide the data. The dataset_access entry gives an open download route at https://gpcv.whu.edu.cn/data/Bijie_pages.html. The paper identifies the named dataset and reports 770 landslide and 2,003 negative samples; the catalogue describes TripleSat imagery from May–August 2018 and associated landslide boundaries and DEMs. The paper uses the source data as unlabeled inputs and does not describe a re-selection or split, so the named released collection pins down the records; it also states that DEM is used as supplementary source-domain input. This is a named benchmark with an open route, despite the checked catalogue link itself not being a download.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: http://gpcv.whu.edu.cn/data/ is accessible but provides only catalogue documentation, not the dataset. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html is stated to provide an open dataset download."
+    },
+    {
+      "name": "UC Merced land use dataset",
+      "description": "Auxiliary source-domain scene imagery used in the DDTL/AM-DDTL source-domain comparisons and combinations. The paper reports 21 classes with 100 images per class; the images are source-domain inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Yang and Newsam [43]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The UC Merced Land Use dataset is a 21-class aerial-image benchmark released by the UC Merced computer-vision research group using USGS National Map imagery.",
+        "access": "OPEN",
+        "access_notes": "The UC Merced dataset page provides a download link for the 2,100-image dataset without requiring an account.",
+        "source_url": "http://weegee.vision.ucmerced.edu/datasets/landuse.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No dataset artifact is identified in a checked link. The dataset_access entry gives an open download route from the UC Merced dataset page. The paper names the fixed 21-class dataset, states 100 images per class, and describes the images as 256×256 pixels extracted from USGS National Map urban-area imagery at 1-foot resolution. It does not report a resampling, subsampling or partition of this source-domain collection; the source data are used for feature learning/comparisons rather than as a labeled target split. The named benchmark and its counts identify the released records.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the landing-page entry has no link, and no checked paper link provides the dataset. Researched route: http://weegee.vision.ucmerced.edu/datasets/landuse.html is stated to provide an open download."
+    },
+    {
+      "name": "SIRI-WHU",
+      "description": "Auxiliary source-domain scene imagery used in the DDTL/AM-DDTL source-domain comparisons and combinations. The paper reports 12 classes with 200 images per class and says the imagery was acquired from Google Earth; the images are source-domain inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "RS_IDEA Group, Wuhan University; Zhao et al. [44,45]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "SIRI-WHU is a 12-class Google Earth scene-image dataset collected and maintained by Wuhan University’s RS-IDEA Group.",
+        "access": "OPEN",
+        "access_notes": "Wuhan University’s RS-IDEA resource-sharing page lists the dataset and provides a download link for research use; no account requirement is stated there.",
+        "source_url": "https://rsidea.whu.edu.cn/e-resources.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No dataset artifact is identified in a checked link. The dataset_access entry describes an open research-use download on Wuhan University’s RS-IDEA resource page. The paper names SIRI-WHU and states 12 classes, 200 images per class, 200×200 pixels, 2 m resolution, and acquisition from Google Earth. Although the underlying imagery is described generally, the named fixed benchmark and its stated collection size identify the source-domain records; the paper does not describe a further selection, relabeling or partition.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the landing-page entry has no link, and no checked paper link provides the dataset. Researched route: https://rsidea.whu.edu.cn/e-resources.html is stated to list SIRI-WHU and provide an open research-use download."
+    },
+    {
+      "name": "WHU-RS19",
+      "description": "Auxiliary source-domain scene imagery used in the DDTL/AM-DDTL source-domain comparisons and combinations. The paper describes 12 categories and 1005 images; the images are source-domain inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Dai and Yang [47]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "WHU-RS19 is a 19-category scene-image dataset released by Wuhan University and associated with Dai and Yang’s work.",
+        "access": "OPEN",
+        "access_notes": "A publicly accessible HyperAI dataset listing provides the dataset as a downloadable torrent. I did not find a currently definitive official Wuhan University download page; the listing identifies Wuhan University as the dataset organization.",
+        "source_url": "https://hyper.ai/en/datasets/5434"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No dataset artifact is identified in a checked link. The dataset_access entry points to an open downloadable torrent listing, though it notes that a definitive official Wuhan University download page was not found. More importantly, the paper’s Table 1 reports “12 classes × 50 samples” but a total of 1,005 images; the text also describes 12 categories, whereas the access entry identifies the released WHU-RS19 benchmark as a 19-category dataset. The paper does not explain whether it used the full release, a subset, or which categories and images were selected. That mismatch prevents the records used in this study from being pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the landing-page entry has no link, and no checked paper link provides the dataset. Researched route: https://hyper.ai/en/datasets/5434 is an open downloadable torrent listing; the assessment notes that a definitive official Wuhan University download page was not found."
+    },
+    {
+      "name": "NWPU-RESISC45",
+      "description": "Auxiliary source-domain scene imagery used in the DDTL/AM-DDTL source-domain comparisons and combinations. The paper reports 45 scene classes with 700 images per class; the images are source-domain inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Northwestern Polytechnical University; Cheng et al. [46]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "NWPU-RESISC45 is a benchmark of 31,500 remote-sensing scene images created by Northwestern Polytechnical University researchers.",
+        "access": "OPEN",
+        "access_notes": "The dataset is described as a publicly available benchmark on the creator’s page; public dataset mirrors are also listed. No account or payment requirement for obtaining the dataset was found.",
+        "source_url": "https://gcheng-nwpu.github.io"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No dataset artifact is identified in a checked link. The dataset_access entry gives an open route from the creator’s page, with public mirrors also noted. The paper names NWPU-RESISC45 and specifies all 45 classes with 700 images each, totaling 31,500 images. It does not describe further selection, relabeling or partitioning of the source-domain collection. The named fixed benchmark and its stated full-release counts identify the records used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the landing-page entry has no link, and no checked paper link provides the dataset. Researched route: https://gcheng-nwpu.github.io is the stated open creator-page route, with public mirrors also noted."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DDTL",
+      "description": "The paper applies the feature-based Distant Domain Transfer Learning method of Niu et al. [34] to Longgang landslide classification. A convolutional autoencoder extracts and reconstructs features from source-domain imagery and labeled Longgang target images; maximum mean discrepancy is used for domain loss, and fully connected layers classify target samples as landslide or non-landslide. The source-domain experiments include the Bijie landslide dataset and remote-sensing scene datasets; the paper also tests RGB and DEM input for Bijie.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Niu et al. [34]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration for DDTL. The paper describes a convolutional autoencoder, reconstruction loss, MMD domain loss and a target classifier with fully connected layers and cross-entropy. It gives the general order and loss formulations, but not enough implementation detail to rebuild an equivalent workflow reliably: the encoder/decoder layer structure and dimensions are not specified, and key MMD/kernel and training settings are absent. The paper also does not fully specify the preprocessing and training protocol for the source and target data. This is the case of a method whose main components are named but whose architecture and required values are not adequately described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides DDTL code, weights, or configuration, and the landing page has no method link. Researched route: none to the cited implementation by Niu et al. [34] is supplied."
+    },
+    {
+      "name": "AM-DDTL",
+      "description": "The authors extend DDTL with attention and evaluate the resulting AM-DDTL for Longgang landslide classification. Its improved attention module uses CBAM channel and spatial attention followed by parallel 1×1, 3×3 and 7×7 convolution branches, concatenation, and a 7×7 convolution. The autoencoder and domain-loss stages of DDTL remain, and fully connected layers classify target samples. The SE-DDTL and CBAM-DDTL results are attention comparisons; the improved CBAM-DDTL is the proposed version.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DDTL [34]; CBAM [35]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, weights or configuration. The paper specifies the proposed attention addition: CBAM channel then spatial attention, followed by parallel 1×1, 3×3 and 7×7 convolution branches, concatenation and a 7×7 convolution. It also identifies the inherited autoencoder, MMD domain loss and target classifier. However, the DDTL base architecture remains underspecified, and the paper does not provide the full training configuration and preprocessing needed to rebuild the complete workflow (including specific training values and component dimensions). Since AM-DDTL depends on that incompletely described base, naming and detailing the added attention block is not sufficient.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the authors’ code, weights, or configuration for AM-DDTL, and the landing page has no method link. Researched route: none is supplied."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Bijie landslide dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "UC Merced land use dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "Google image dataset of SIRI-WHU",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "WHU-RS19",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "NWPU-RESISC45",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither DDTL nor AM-DDTL has an available artifact, and both are assessed as unlikely to be reconstructed. Bijie landslide dataset, UC Merced land use dataset, SIRI-WHU, and NWPU-RESISC45 are required MAIN inputs assessed as likely; WHU-RS19 is also required but assessed as unlikely. Thus some required data are likely, while no method or required-data artifact is directly available."
+}

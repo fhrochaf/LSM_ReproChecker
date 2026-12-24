@@ -1,0 +1,52 @@
+{
+  "datasets": [
+    {
+      "name": "visual interpretation annotations",
+      "description": "The reference annotations for the 107 images are described as produced by visual interpretation. The authors use the annotations as labels for the training and validation image tiles, with the same 79/28 image split; training tiles are sampled using the online equalization procedure. Validation annotations support the reported validation results.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, prepared from the dataset by Zeng et al. (2022)",
+      "derived_from": [
+        "High-precision aerial imagery and interpretation dataset of landslide mudslide disasters in and around Sichuan (2008–2020)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route is provided for these annotations. The paper says the data derive from Zeng et al. (2022), cited as “High-precision aerial imagery and interpretation dataset of landslide mudslide disasters in and around Sichuan (2008–2020),” and describes 107 images of 0.2–0.9 m resolution, mainly from drone aerial imagery, acquired in 2018–2020 around Wenchuan and surrounding Sichuan areas. It also says the landslide and debris-flow annotations were made by visual interpretation. These details give a general source, period, and region, but do not identify the exact images or their annotation records, nor how the 107 images were selected from the cited dataset. The 79/28 image split is stated, but the authors’ hand-interpreted labels are not shared in a checked link; the paper’s Data Availability Statement says only that original contributions are included in the article and further inquiries may be directed to the corresponding author. The paper therefore does not enable retrieval or reconstruction of the annotations as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link gives these annotations; the landing page is accessible but has no links. Researched route: no dataset-access route is provided, and the cited Zeng et al. source is not an identified route to the exact images and author-produced annotations."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Van–UPerAttnSeg",
+      "description": "The authors prepare 512 × 512 tiles from the high-resolution images, using online equalization sampling and online augmentation for training. The Van encoder extracts multi-level features; the decoder combines PPM and FPN features and applies CBAM, and training uses the proposed LCE-plus-Dice loss. For high-resolution prediction, overlapping tiles are processed with a sliding window and fused by Gaussian weighting. The neural network makes the landslide segmentation decision; sampling and Gaussian fusion are components of this method, not separate mapping methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "visual attention network (Van) and its official pretrained model",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives the broad workflow: 512 × 512 tiles, online equalization sampling and augmentation, a Van encoder, PPM/FPN decoder with CBAM, LCE-plus-Dice loss, and half-step sliding-window prediction with Gaussian-weighted fusion. It also reports 50 epochs, batch size 12, Adam, learning rate 0.001, and the image split. However, important method-specific details are absent or insufficiently specified: the sampling description does not pin down the precise selected tile set or training dataset length; augmentation operations are named without their parameter ranges/probabilities; the network description does not give enough implementation detail to rebuild the encoder and decoder equivalently; and the loss parameters, including label-smoothing and limit values, are not stated. The Gaussian fusion description also omits the kernel size and standard deviation. Thus the workflow is outlined, but key architectural and operational settings needed for an equivalent implementation are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link gives the authors’ code, weights, or configuration; the accessible landing page has no links. The cited Van model and official pretrained model are the base, not the authors’ adapted implementation, and no published implementation of Van–UPerAttnSeg is identified as a route."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required visual interpretation annotations and the Van–UPerAttnSeg implementation are not made available, and both are assessed as unlikely to be obtained or reconstructed. No checked publication links provide either artifact."
+}

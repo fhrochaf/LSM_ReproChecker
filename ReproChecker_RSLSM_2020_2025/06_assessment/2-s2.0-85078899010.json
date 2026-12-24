@@ -1,0 +1,139 @@
+{
+  "datasets": [
+    {
+      "name": "DEM data",
+      "description": "Corresponding DEM samples are used as input alongside the RGB imagery. The paper reports 2-m elevation accuracy; the samples were resized to the network input size and normalized to 0–1, then split two-thirds for training and one-third for testing. The DEM product or its original provider is not identified.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "link_assessment": [
+        {
+          "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "note": null,
+          "name": "DEM data and Bijie landslide dataset download page",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected. This does not establish that the artifacts are gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the DEM samples. The only link, the study’s “DEM data and Bijie landslide dataset download page,” returned HTTP 404, so it cannot serve as a data artifact. The paper gives the study area as Bijie and reports 2-m elevation accuracy, and says the DEM samples were resized to the network input size and normalized to 0–1. But it does not identify the DEM product or provider, acquisition/source records, or a way to retrieve the authors’ samples. The page is the decisive checked source; without it, the paper does not pin down the DEM data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: http://study.rsgis.whu.edu.cn/pages/download/ (the “DEM data and Bijie landslide dataset download page”) returned HTTP 404 and provides no checked artifact. Researched route: dataset_access is null, and the DEM product or provider is not identified, so no route to the samples is given."
+    },
+    {
+      "name": "Bijie landslide dataset",
+      "description": "The image-level landslide/non-landslide reference labels cover 770 landslides and 2,003 manually selected negative samples. Geologists delineated landslide boundaries and corrected positional biases; some inventory records were removed if not recognizable in imagery, and potential landslides were field-checked. The authors used two-thirds of the samples for training and one-third for testing; the task is image classification, not boundary segmentation.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "historical landslide inventory data (points with geographical positions)"
+      ],
+      "link": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "link_assessment": [
+        {
+          "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "note": null,
+          "name": "DEM data and Bijie landslide dataset download page",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected. This does not establish that the artifacts are gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this dataset: the paper’s download page returned HTTP 404, and dataset_access is null. The paper identifies Bijie city, TripleSat imagery captured May–August 2018, 0.8-m RGB resolution, 770 landslides, and 2,003 manually selected negative samples. It also describes geologists’ hand-delineation and positional corrections, removal of inventory records not recognizable in imagery, and field checks. However, the specific imagery records and historical inventory are not linked, the manual labels and negative-sample selection cannot be reconstructed from the description, and the two-thirds/one-third split does not identify sample membership. The paper’s dataset-preparation passage and broken download-page link decide the assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: http://study.rsgis.whu.edu.cn/pages/download/ returned HTTP 404 and provides no checked artifact; the accessible landing page lists “Manually prepared landslide dataset (Bijie city, China)” as DATA but gives no URL. Researched route: dataset_access is null, so no separate route to the labels and samples is given."
+    },
+    {
+      "name": "ImageNet dataset",
+      "description": "The CNN networks used for the experiments were pretrained on ImageNet before task-specific training on the Bijie samples.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ImageNet",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is a large visual-image dataset maintained by the ImageNet project at Stanford and Princeton universities.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The official ImageNet download page requires users to log in or request access and agree to its terms before downloading.",
+        "source_url": "http://imagenet.stanford.edu/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset artifact. The stated official ImageNet download page is a portal, not a checked data download; dataset_access says downloading requires login or an access request and agreement to the terms. The paper identifies ImageNet as the pretraining dataset but gives no version or subset. Still, the named dataset and its official access route provide a path to obtain ImageNet; the unspecified version/subset is a limitation, but does not outweigh that identification for this dataset. The dataset_access entry and the paper’s statement that the networks were pretrained on ImageNet decide the assessment.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked paper link providing ImageNet. Researched route: dataset_access names the official ImageNet download page, http://imagenet.stanford.edu/download.php, which requires registration or an access request and agreement to its terms."
+    }
+  ],
+  "methods": [
+    {
+      "name": "3D spatial and channel attention module (3D SCAM)",
+      "description": "The authors integrate their 3D SCAM into ResNet-style CNNs and evaluate the resulting method with ResNet-18, ResNet-50, and ResNet-101 backbones; the ResNet-50 version performs best. The networks classify RGB image samples, optionally combined with DEM data, as landslide or non-landslide. 3D SCAM combines spatial and channel descriptors, refines them with convolution blocks, and uses the resulting attention map to refine features in the hidden layer of the last residual block. The models start from ImageNet-pretrained weights and use a 0.5 classification threshold.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet (He et al. 2016); PyTorch",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the checked-links list is empty. The paper gives a substantial description of 3D SCAM: parallel global-average and global-max pooling, integrated spatial/channel descriptors, two non-shared convolution blocks, reduction ratio 16, 1×1/3×3/7×7 convolutions, sigmoid attention, and placement in the hidden layer of the last residual block. It also describes ResNet backbones, 0.5 classification threshold, ImageNet pretraining, 60 epochs, Adam, batch size 32, initial learning rate 10⁻⁴ with a tenfold decrease after 30 epochs, input resizing and normalization, and augmentation types. However, it does not state the training loss, a required part of rebuilding a deep-learning method. Some augmentation settings and exact train/test sample membership are also unspecified. The methods and “Settings” passages decide the assessment; the missing loss makes an equivalent workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "There is no paper link for this method and the checked-links list is empty; no accessible link provides the authors’ code, weights, or configuration. ResNet and PyTorch are named as the method’s base, but no published implementation of the authors’ 3D SCAM is identified as a route."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Manually prepared landslide dataset (Bijie city, China)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets, DEM data and Bijie landslide dataset, have no obtainable artifacts and are assessed UNLIKELY to be reconstructed; the 3D spatial and channel attention module (3D SCAM) likewise has no implementation artifact and is assessed UNLIKELY. ImageNet dataset is PRETRAINING-only and does not change the status."
+}

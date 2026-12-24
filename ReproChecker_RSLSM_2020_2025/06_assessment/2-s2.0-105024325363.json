@@ -1,0 +1,520 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie Landslide Dataset imagery patches",
+      "description": "Image inputs standardized to 256 × 256 pixels for GeoNeXt experiments. Variable-sized images were equally scaled and zero-padded. The prepared data are used in target-dataset training and validation experiments and in the zero-shot transfer evaluation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie Landslide Dataset"
+      ],
+      "link": "https://github.com/ruribev/GeoNeXt/tree/main",
+      "link_assessment": [
+        {
+          "url": "https://github.com/ruribev/GeoNeXt/tree/main",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ruribev/GeoNeXt/tree/main",
+          "note": null,
+          "name": "GeoNeXt codebase, model weights, and datasets",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GeoNeXt",
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches"
+          ],
+          "specifies": [
+            "GeoNeXt",
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches"
+          ],
+          "found_links": [
+            "https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing",
+            "https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link",
+            "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link",
+            "https://github.com/ruribev/GeoNeXt.git"
+          ],
+          "evidence": "The repository is owned by ruribev, names the paper and authors, and provides the GeoNeXt model and training/benchmarking code. Its README links pretrained weights, trained experiments, and a dataset folder whose listed structure includes BJL, L4S, and GVLM; it also describes the ConvNeXt V2-Tiny encoder and PSA-ASPP decoder and shows those dataset choices in its training example.",
+          "found_on": null
+        },
+        {
+          "url": "https://github.com/ruribev/GeoNeXt.git",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ruribev/GeoNeXt",
+          "note": null,
+          "name": "GeoNeXt GitHub repository",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches",
+            "GeoNeXt"
+          ],
+          "specifies": [
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches",
+            "ImageNet-22K",
+            "GeoNeXt"
+          ],
+          "found_links": [
+            "https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing",
+            "https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link",
+            "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link"
+          ],
+          "evidence": "The repository README identifies the GeoNeXt paper and its authors, and contains model and utility source code, including the ConvNeXt V2/PSA-ASPP implementation. It links to pretrained weights, trained model files, and a dataset folder with BJL, L4S, GVLM, and CAS directories; the notebook and dataset loader show training settings and train/val H5 loading. The linked data and model-weight folders are therefore provided through the README, although the listed files do not expose individual sample records.",
+          "found_on": "https://github.com/ruribev/GeoNeXt/tree/main"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link",
+          "note": null,
+          "name": "Datasets",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The link is a specific Google Drive item and presents a sign-in prompt; a free Google account on this public platform can open it. The authors’ GeoNeXt README labels it the complete dataset folder and describes BJL, L4S, GVLM, and CAS subfolders, identifying it as publication data; the Drive page itself does not expose file details here to confirm records or splits.",
+          "found_on": "https://github.com/ruribev/GeoNeXt/tree/main"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible GeoNeXt GitHub repository (https://github.com/ruribev/GeoNeXt.git) links the authors’ dataset folder, and the checked Google Drive “Datasets” link (https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link) is identified as providing the BJL data. These links provide the prepared imagery patches, so the artifact decides the assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GeoNeXt repository (https://github.com/ruribev/GeoNeXt.git) and its specific Google Drive “Datasets” item (https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link) provide the prepared patches. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html provides access to the source Bijie dataset, not the prepared patches."
+    },
+    {
+      "name": "Landslide4Sense imagery patches",
+      "description": "Image inputs standardized to 256 × 256 pixels. The original 128 × 128 images were upscaled, and negative samples without landslides were removed. The prepared data are used in target-dataset training and validation experiments and in the zero-shot transfer evaluation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landslide4Sense"
+      ],
+      "link": "https://github.com/ruribev/GeoNeXt/tree/main",
+      "link_assessment": [
+        {
+          "url": "https://github.com/ruribev/GeoNeXt/tree/main",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ruribev/GeoNeXt/tree/main",
+          "note": null,
+          "name": "GeoNeXt codebase, model weights, and datasets",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GeoNeXt",
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches"
+          ],
+          "specifies": [
+            "GeoNeXt",
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches"
+          ],
+          "found_links": [
+            "https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing",
+            "https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link",
+            "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link",
+            "https://github.com/ruribev/GeoNeXt.git"
+          ],
+          "evidence": "The repository is owned by ruribev, names the paper and authors, and provides the GeoNeXt model and training/benchmarking code. Its README links pretrained weights, trained experiments, and a dataset folder whose listed structure includes BJL, L4S, and GVLM; it also describes the ConvNeXt V2-Tiny encoder and PSA-ASPP decoder and shows those dataset choices in its training example.",
+          "found_on": null
+        },
+        {
+          "url": "https://github.com/ruribev/GeoNeXt.git",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ruribev/GeoNeXt",
+          "note": null,
+          "name": "GeoNeXt GitHub repository",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches",
+            "GeoNeXt"
+          ],
+          "specifies": [
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches",
+            "ImageNet-22K",
+            "GeoNeXt"
+          ],
+          "found_links": [
+            "https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing",
+            "https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link",
+            "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link"
+          ],
+          "evidence": "The repository README identifies the GeoNeXt paper and its authors, and contains model and utility source code, including the ConvNeXt V2/PSA-ASPP implementation. It links to pretrained weights, trained model files, and a dataset folder with BJL, L4S, GVLM, and CAS directories; the notebook and dataset loader show training settings and train/val H5 loading. The linked data and model-weight folders are therefore provided through the README, although the listed files do not expose individual sample records.",
+          "found_on": "https://github.com/ruribev/GeoNeXt/tree/main"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link",
+          "note": null,
+          "name": "Datasets",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The link is a specific Google Drive item and presents a sign-in prompt; a free Google account on this public platform can open it. The authors’ GeoNeXt README labels it the complete dataset folder and describes BJL, L4S, GVLM, and CAS subfolders, identifying it as publication data; the Drive page itself does not expose file details here to confirm records or splits.",
+          "found_on": "https://github.com/ruribev/GeoNeXt/tree/main"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense: Landslide4Sense is a multisensor landslide-detection benchmark dataset released by the Landslide4Sense research team.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense: The dataset is available for download from its Zenodo record, which describes the 3,799 training, 245 validation, and 800 test patches and their 14 bands.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible GeoNeXt GitHub repository (https://github.com/ruribev/GeoNeXt.git) links the authors’ dataset folder, and the checked Google Drive “Datasets” link (https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link) is identified as providing the L4S data. These links provide the prepared patches used by the study, so the artifact decides the assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GeoNeXt repository (https://github.com/ruribev/GeoNeXt.git) and its specific Google Drive “Datasets” item (https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link) provide the prepared patches. Researched route: https://zenodo.org/records/10463239 provides the source Landslide4Sense dataset, not the prepared patches."
+    },
+    {
+      "name": "GVLM Dataset image patches",
+      "description": "Image inputs standardized to 256 × 256 pixels. Large GVLM images were cropped into patches based on landslide presence. The prepared data are used in target-dataset training and validation experiments and in the zero-shot transfer evaluation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GVLM Dataset"
+      ],
+      "link": "https://github.com/ruribev/GeoNeXt/tree/main",
+      "link_assessment": [
+        {
+          "url": "https://github.com/ruribev/GeoNeXt/tree/main",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ruribev/GeoNeXt/tree/main",
+          "note": null,
+          "name": "GeoNeXt codebase, model weights, and datasets",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GeoNeXt",
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches"
+          ],
+          "specifies": [
+            "GeoNeXt",
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches"
+          ],
+          "found_links": [
+            "https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing",
+            "https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link",
+            "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link",
+            "https://github.com/ruribev/GeoNeXt.git"
+          ],
+          "evidence": "The repository is owned by ruribev, names the paper and authors, and provides the GeoNeXt model and training/benchmarking code. Its README links pretrained weights, trained experiments, and a dataset folder whose listed structure includes BJL, L4S, and GVLM; it also describes the ConvNeXt V2-Tiny encoder and PSA-ASPP decoder and shows those dataset choices in its training example.",
+          "found_on": null
+        },
+        {
+          "url": "https://github.com/ruribev/GeoNeXt.git",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ruribev/GeoNeXt",
+          "note": null,
+          "name": "GeoNeXt GitHub repository",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches",
+            "GeoNeXt"
+          ],
+          "specifies": [
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches",
+            "ImageNet-22K",
+            "GeoNeXt"
+          ],
+          "found_links": [
+            "https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing",
+            "https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link",
+            "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link"
+          ],
+          "evidence": "The repository README identifies the GeoNeXt paper and its authors, and contains model and utility source code, including the ConvNeXt V2/PSA-ASPP implementation. It links to pretrained weights, trained model files, and a dataset folder with BJL, L4S, GVLM, and CAS directories; the notebook and dataset loader show training settings and train/val H5 loading. The linked data and model-weight folders are therefore provided through the README, although the listed files do not expose individual sample records.",
+          "found_on": "https://github.com/ruribev/GeoNeXt/tree/main"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link",
+          "note": null,
+          "name": "Datasets",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Bijie Landslide Dataset imagery patches",
+            "Landslide4Sense imagery patches",
+            "GVLM Dataset image patches"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The link is a specific Google Drive item and presents a sign-in prompt; a free Google account on this public platform can open it. The authors’ GeoNeXt README labels it the complete dataset folder and describes BJL, L4S, GVLM, and CAS subfolders, identifying it as publication data; the Drive page itself does not expose file details here to confirm records or splits.",
+          "found_on": "https://github.com/ruribev/GeoNeXt/tree/main"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GeoNeXt GitHub repository (https://github.com/ruribev/GeoNeXt.git) links the authors’ dataset folder, and the checked Google Drive “Datasets” link (https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link) is identified as providing the GVLM data. These links provide the prepared image patches, so the artifact decides the assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GeoNeXt repository (https://github.com/ruribev/GeoNeXt.git) and its specific Google Drive “Datasets” item (https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link) provide the prepared patches. Researched route: none is listed for GVLM."
+    },
+    {
+      "name": "ImageNet-22K",
+      "description": "The dataset used to pretrain the ConvNeXt V2 weights used for GeoNeXt initialization. The paper names ImageNet-22K but gives no retrieval link for it.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Woo et al. (2023)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet-22K is the full ImageNet image dataset spanning 21,841 classes, maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project’s download route requires login or an access request and agreement to its terms. A Hugging Face copy of the full 21,841-class dataset is also gated and requires login and acceptance of ImageNet terms; no unrestricted route to the named full dataset was found.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper names ImageNet-22K as the pretraining dataset for the ConvNeXt V2 weights (Section 3.3.3) and cites Woo et al. (2023). The ImageNet download page (https://image-net.org/download.php), identified in dataset access, gives a route requiring login or an access request and agreement to the terms; the full named dataset is also identified as gated. The records are pinned down by the dataset name, and a registration/request route exists, so this is the registered-access route case rather than an unidentified dataset.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none provides ImageNet-22K; the GeoNeXt repository (https://github.com/ruribev/GeoNeXt.git) specifies it but does not provide it. Researched route: https://image-net.org/download.php identifies the named dataset’s download route, which requires registration or an access request and agreement to terms."
+    }
+  ],
+  "methods": [
+    {
+      "name": "GeoNeXt",
+      "description": "GeoNeXt is a U-Net-style semantic segmentation network with a ConvNeXt V2-Tiny encoder and a decoder that upsamples and fuses multi-scale encoder features using Pyramid Squeeze Attention (PSA) blocks and a final Atrous Spatial Pyramid Pooling (ASPP) module. The encoder is adapted from ImageNet-22K-pretrained weights on CAS landslide data, with the stem and first two stages frozen; the model is also trained on target datasets in the supervised experiments. It reads standardized 256 × 256 image patches and predicts binary pixel masks, thresholding sigmoid probabilities at 0.5. PSA-only, ASPP-only and other decoder variants, and sequential training configurations are ablations rather than separate contributed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ConvNeXt V2 (Woo et al., 2023)",
+      "link": "https://github.com/ruribev/GeoNeXt/tree/main",
+      "workflow_assessment": {
+        "reasoning": "The accessible GeoNeXt GitHub repository (https://github.com/ruribev/GeoNeXt.git) provides the authors’ implementation code; its README also links the pretrained weights and trained model files. The method’s implementation artifact is therefore given by an accessible checked link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, author-owned GeoNeXt repository (https://github.com/ruribev/GeoNeXt.git) provides the implementation code. The accessible “Pre-trained Weights” link (https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing) and “Trained Models” link (https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link) also provide GeoNeXt weights."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/ruribev/GeoNeXt/tree/main",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ruribev/GeoNeXt/tree/main",
+      "note": null,
+      "name": "GeoNeXt codebase, model weights, and datasets",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GeoNeXt",
+        "Bijie Landslide Dataset imagery patches",
+        "Landslide4Sense imagery patches",
+        "GVLM Dataset image patches"
+      ],
+      "specifies": [
+        "GeoNeXt",
+        "Bijie Landslide Dataset imagery patches",
+        "Landslide4Sense imagery patches",
+        "GVLM Dataset image patches"
+      ],
+      "found_links": [
+        "https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing",
+        "https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link",
+        "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link",
+        "https://github.com/ruribev/GeoNeXt.git"
+      ],
+      "evidence": "The repository is owned by ruribev, names the paper and authors, and provides the GeoNeXt model and training/benchmarking code. Its README links pretrained weights, trained experiments, and a dataset folder whose listed structure includes BJL, L4S, and GVLM; it also describes the ConvNeXt V2-Tiny encoder and PSA-ASPP decoder and shows those dataset choices in its training example.",
+      "found_on": null
+    },
+    {
+      "url": "https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing",
+      "note": null,
+      "name": "Pre-trained Weights",
+      "artifact_kind": [
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GeoNeXt"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The link is a specific Google Drive file and opens a sign-in prompt; a free Google account can access specific shared items on this public platform. The linked GeoNeXt repository’s README identifies it as the “pretrained folder” and names the ConvNeXt V2-Tiny ImageNet-22K weights it contains, so it provides weights used by the paper’s GeoNeXt method.",
+      "found_on": "https://github.com/ruribev/GeoNeXt/tree/main"
+    },
+    {
+      "url": "https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link",
+      "note": null,
+      "name": "Trained Models (experiments folder)",
+      "artifact_kind": [
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GeoNeXt"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "This is a specific Google Drive item, which requires sign-in; under the stated access rule, a free Google account on this public platform qualifies. The linked GeoNeXt repository identifies it as the “Trained Models”/experiments folder and lists GeoNeXt checkpoints for BJL, L4S, GVLM, and CAS, so it provides model weights for GeoNeXt, not the datasets.",
+      "found_on": "https://github.com/ruribev/GeoNeXt/tree/main"
+    },
+    {
+      "url": "https://github.com/ruribev/GeoNeXt.git",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ruribev/GeoNeXt",
+      "note": null,
+      "name": "GeoNeXt GitHub repository",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Bijie Landslide Dataset imagery patches",
+        "Landslide4Sense imagery patches",
+        "GVLM Dataset image patches",
+        "GeoNeXt"
+      ],
+      "specifies": [
+        "Bijie Landslide Dataset imagery patches",
+        "Landslide4Sense imagery patches",
+        "GVLM Dataset image patches",
+        "ImageNet-22K",
+        "GeoNeXt"
+      ],
+      "found_links": [
+        "https://drive.google.com/file/d/1uz7Y_2zpBiR54c_p_DQm1QDwql_Lzrh4/view?usp=sharing",
+        "https://drive.google.com/file/d/19JOvbY450amh0WNTdr7FHn3KQxSj8Zjm/view?usp=drive_link",
+        "https://drive.google.com/file/d/1zGVRovTexPGf7VKb4BlVi6XiSVIDhasy/view?usp=drive_link"
+      ],
+      "evidence": "The repository README identifies the GeoNeXt paper and its authors, and contains model and utility source code, including the ConvNeXt V2/PSA-ASPP implementation. It links to pretrained weights, trained model files, and a dataset folder with BJL, L4S, GVLM, and CAS directories; the notebook and dataset loader show training settings and train/val H5 loading. The linked data and model-weight folders are therefore provided through the README, although the listed files do not expose individual sample records.",
+      "found_on": "https://github.com/ruribev/GeoNeXt/tree/main"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "GeoNeXt’s implementation is available through the author-owned repository, and all three required MAIN INPUT datasets—Bijie Landslide Dataset imagery patches, Landslide4Sense imagery patches, and GVLM Dataset image patches—are provided by the repository and its linked dataset folder. ImageNet-22K is pretraining-only and does not determine the required-data level."
+}

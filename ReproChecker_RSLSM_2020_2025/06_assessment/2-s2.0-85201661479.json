@@ -1,0 +1,222 @@
+{
+  "datasets": [
+    {
+      "name": "corrected landslide inventory for Mainling",
+      "description": "The authors correct the published ETL inventory by comparing it with pre- and post-earthquake optical imagery, adding missing landslides and removing landslides judged not to be new or not visible after the earthquake. Landslides smaller than 500 m² are excluded. Inventory areas outside the reserved independent test subregion supply training reference labels; the reserved subregion supplies independent test labels.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the original inventory was provided by Kaiheng Hu (Hu et al. 2019)",
+      "derived_from": [
+        "published Mainling coseismic landslide inventory",
+        "Sentinel-2A imagery"
+      ],
+      "link": "https://github.com/ChenLifu2022",
+      "link_assessment": [
+        {
+          "url": "https://github.com/ChenLifu2022",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ChenLifu2022",
+          "note": null,
+          "name": "ChenLifu2022 GitHub profile",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible profile lists an Aircraft-detection repository; its README describes SAR aircraft-detection work and cites earlier aircraft papers, not the ETL publication or MFEWF. No repository or artifact matching this publication, its Mainling inventory, or its Sentinel-1A SLC data was shown.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2A imagery: Sentinel-2A imagery is part of the Sentinel-2 mission, operated by the European Space Agency for the Copernicus programme.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2A imagery: ESA/Copernicus Sentinel-2 products are free through the Copernicus Data Space Ecosystem; downloading through its browser/API requires a free account. The portal distributes Level-1C products as well as other Sentinel-2 products.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub profile at https://github.com/ChenLifu2022 is accessible but unrelated and provides no Mainling inventory. The paper says the original inventory was provided by Kaiheng Hu (Hu et al. 2019), then describes manually adding and removing landslides by comparison with pre- and post-earthquake imagery and excluding landslides below 500 m² (Section 3.2.1). It does not provide the authors’ corrected polygons or a reproducible record of the individual manual edits. Although it identifies the imagery dates in Table 1 and says one subregion was reserved for independent testing, the exact corrected labels and test-region membership cannot be recovered from those descriptions. The original inventory and imagery sources therefore do not suffice to reconstruct this authors’ corrected dataset.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://github.com/ChenLifu2022 is accessible but unrelated and provides no corrected Mainling inventory. Researched route: the stated route is to Sentinel-2 imagery, not the authors’ corrected polygons; the source inventory and imagery do not recover the manual edits or test-region membership."
+    },
+    {
+      "name": "Sentinel-2A imagery",
+      "description": "Pre- and post-earthquake optical imagery used by the authors to visually correct the Mainling and Palu inventories. It is support for reference-label preparation, not input to the detection network. Mainling dates: 10/11/2017 and 20/12/2017; Palu dates: 12/09/2018 and 22/10/2018.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "European Space Agency (ESA)",
+      "derived_from": null,
+      "link": "https://scihub.copernicus.eu",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel-2A imagery",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible: the resolution check reported UNCHECKED after a connection timeout. Its content could not be inspected.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Sentinel-2A imagery is part of the Sentinel-2 mission, operated by the European Space Agency for the Copernicus programme.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ESA/Copernicus Sentinel-2 products are free through the Copernicus Data Space Ecosystem; downloading through its browser/API requires a free account. The portal distributes Level-1C products as well as other Sentinel-2 products.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the actual scenes: the SciHub link timed out, while the Copernicus Data Space Sentinel-2 page at https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2 is an access route, not the study’s scene download. The paper’s Table 1 gives Sentinel-2A acquisition dates and paths for Mainling (10/11/2017 and 20/12/2017, Path 90) and Palu (12/09/2018 and 22/10/2018, Path 103); it says these images were used to correct the inventories. The named sensor, dates, paths and study areas identify the acquisitions well enough to retrieve them from the open-registration Copernicus route. The paper does not state product level, but the specified records are sufficiently pinned down for this supporting imagery.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu was unchecked after a timeout and provides no verified scene artifact. Researched route: the Copernicus Data Space Sentinel-2 access page provides an open-registration route, and the paper’s dates, paths, and study areas identify the supporting acquisitions."
+    },
+    {
+      "name": "Landsat-8 imagery",
+      "description": "Pre- and post-earthquake optical imagery used by the authors to visually correct the PNG inventory. It is support for reference-label preparation, not input to the detection network. Dates: 11/02/2018 and 27/02/2018.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "United States Geological Survey (USGS)",
+      "derived_from": null,
+      "link": "https://glovis.usgs.gov",
+      "link_assessment": [
+        {
+          "url": "https://glovis.usgs.gov",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://glovis.usgs.gov",
+          "note": null,
+          "name": "Landsat-8 imagery",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible USGS GloVis page describes a viewer for searching, viewing, and downloading remote-sensing scenes, including Landsat products. It is a USGS data-access portal, not a page for the specific Landsat-8 scenes used in the study, so it does not itself provide that dataset; the paper’s cited dates are not specified on this page.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Landsat 8 imagery is part of the Landsat programme, operated by the U.S. Geological Survey with NASA.",
+        "access": "OPEN",
+        "access_notes": "USGS Landsat Collection 2 scenes are available at no charge through the public Landsat data access routes. The AWS public dataset provides Landsat products without an AWS account; USGS EarthExplorer is another distribution portal.",
+        "source_url": "https://aws.amazon.com/marketplace/pp/prodview-ivr4jeq6flk7u"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked USGS GloVis link, https://glovis.usgs.gov, is an accessible scene-search and download portal, not the specific images themselves. The paper’s Table 1 identifies the Landsat-8 acquisitions used for PNG as 11/02/2018 and 27/02/2018, Path 99, and the text says they were used to correct the published inventory. Together with the PNG study area, these details pin down the scenes on the open USGS route described in dataset_access. The paper does not specify a Landsat product level, but it gives the sensor, dates and path needed to locate the records.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://glovis.usgs.gov is accessible but is a general scene-search portal, not the study’s specific scenes. Researched route: the open Landsat access route identified in dataset access, together with the paper’s dates, path, and study area, allows the acquisitions to be located."
+    },
+    {
+      "name": "Sentinel-1A SLC",
+      "description": "Pre- and post-earthquake SAR scenes provide the model input. The scenes are Mainling: 11/11/2017 and 23/11/2017 (Path 70, ascending); Palu: 07/06/2018 and 05/10/2018 (Path 134, descending); and PNG: 19/02/2018 and 03/03/2018 (Path 133), and 24/02/2018 and 08/03/2018 (Path 31). The authors used SLC intensity, co-registered and geocoded the scenes, computed NMRI, bilinearly up-sampled it, and generated 512 × 512-pixel slices using a 350-pixel sliding-window step. Training slices were augmented by mirroring and rotation; one or two scenes per event were reserved for independent testing. The data-availability statement says the training and independent-testing SAR data are available at the linked repository.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, using Sentinel-1A SLC imagery",
+      "derived_from": [
+        "Sentinel-1A Single Look Complex (SLC) images"
+      ],
+      "link": "https://github.com/ChenLifu2022",
+      "link_assessment": [
+        {
+          "url": "https://github.com/ChenLifu2022",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ChenLifu2022",
+          "note": null,
+          "name": "ChenLifu2022 GitHub profile",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible profile lists an Aircraft-detection repository; its README describes SAR aircraft-detection work and cites earlier aircraft papers, not the ETL publication or MFEWF. No repository or artifact matching this publication, its Mainling inventory, or its Sentinel-1A SLC data was shown.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1 Level-1 Single Look Complex (SLC) data: These are ESA Sentinel-1 Level-1 SLC radar scenes, distributed for the paper’s acquisitions through NASA’s Alaska Satellite Facility (ASF) DAAC.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1 Level-1 Single Look Complex (SLC) data: ASF provides Sentinel-1 SLC data through Vertex and requires a free Earthdata Login to download. NASA also reports Sentinel-1 SLC availability through ASF; the cited orbit and acquisition counts do not alter the access route.",
+        "source_url": "https://www.earthdata.nasa.gov/learn/webinars/access-sentinel-1-sar-data-nasa-asf-daacs-vertex"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s data-availability statement says training and independent-testing SAR data are available at https://github.com/ChenLifu2022, but the checked link is only an accessible profile with an unrelated aircraft-detection repository; it provides no SAR data. The paper identifies the Sentinel-1A SLC acquisition dates and paths for all three events in Table 1, and the ASF access route in dataset_access offers a way to retrieve the source scenes. It also describes using intensity, co-registration and geocoding in GAMMA, NMRI calculation, bilinear upsampling, 512 × 512 slices at a 350-pixel step, and augmentation. However, it does not specify the upsampling target, all preprocessing settings, or exact patch and train/validation/test membership; the testing regions are described as subregions rather than supplied as data. Thus the raw acquisitions are identifiable, but the prepared SAR dataset as used cannot be rebuilt precisely from the paper and available sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://github.com/ChenLifu2022 is accessible but unrelated and provides no SAR data. Researched route: ASF provides a route to the raw SLC source scenes, not the prepared training and testing data; the supplied assessment says the prepared dataset cannot be rebuilt precisely from the available details."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Multi-level Features Effective Weighting and Fusion (MFEWF)",
+      "description": "The authors correct published ETL inventories using pre- and post-earthquake optical imagery, co-register and geocode pre- and post-earthquake Sentinel-1 SLC intensity images, and calculate NMRI images. They bilinearly upsample the NMRI where needed and generate 512 × 512 slices at a 350-pixel step; training-region slices are augmented by horizontal and vertical mirroring and rotations of ±90° and 180°. The detector is built on DeepLabV3+ with a DRN backbone, CAASP for high-level features, AMM for low-level features, and the proposed MFFRM to fuse features. The network makes pixel-level ETL predictions, and a subsequent topological analysis extracts landslide boundaries. The reported full method includes all four modules; ablation configurations are not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DeepLabV3+ (Chen et al. 2018)",
+      "link": "https://github.com/ChenLifu2022",
+      "workflow_assessment": {
+        "reasoning": "The checked GitHub profile at https://github.com/ChenLifu2022 contains no code, weights or configuration for this paper or MFEWF. The paper gives the broad pipeline and a substantial network outline: DeepLabV3+ with a DRN backbone, CAASP with dilation rates 1, 6, 12 and 18 plus coordinate attention and GAP, AMM for low-level features, and the proposed MFFRM for fusion and resampling. It also describes NMRI preparation, patch size and stride, augmentation, learning rate, batch size and 100 epochs. But the implementation of the authors’ MFFRM is not specified fully enough to reproduce its detailed operations/settings, and the training description omits the loss and optimizer. The precise training/validation partition is also not stated. These missing method and training details prevent an equivalent rebuild from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper links only to https://github.com/ChenLifu2022, which is accessible but unrelated and provides no MFEWF code, weights, or configuration. No researched published implementation of the authors’ adapted method is identified; the cited DeepLabV3+ base is not the authors’ implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/ChenLifu2022",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ChenLifu2022",
+      "note": null,
+      "name": "ChenLifu2022 GitHub profile",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible profile lists an Aircraft-detection repository; its README describes SAR aircraft-detection work and cites earlier aircraft papers, not the ETL publication or MFEWF. No repository or artifact matching this publication, its Mainling inventory, or its Sentinel-1A SLC data was shown.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "This is LEVEL_1 because MFEWF and the required corrected landslide inventory for Mainling and Sentinel-1A SLC are all assessed as UNLIKELY to be obtained or rebuilt, and none is available through the paper’s links. Sentinel-2A and Landsat-8 imagery are supporting datasets, not required datasets for this status."
+}

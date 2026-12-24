@@ -1,0 +1,189 @@
+{
+  "datasets": [
+    {
+      "name": "remote sensing landslide image dataset",
+      "description": "The authors used TripleSat image slices of Bijie City, Guizhou Province, acquired between May and August 2018 at 1 m spatial resolution. From the Bijie dataset, they manually removed non-landslide images containing town buildings, retaining 770 landslide images and 958 non-landslide images. They resized images to 256 × 256 for model input and randomly set aside 78 landslide and 97 non-landslide images as the test set; the remaining images were used for training.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "remote sensing landslide image dataset",
+            "image-level annotation",
+            "pixel-level labels"
+          ],
+          "specifies": [
+            "remote sensing landslide image dataset",
+            "image-level annotation",
+            "pixel-level labels"
+          ],
+          "found_links": [],
+          "evidence": "The page describes the Bijie landslide dataset, citing Ji et al. (2020), and says it includes TripleSat images, landslide boundary masks, and non-landslide samples. It reports 770 landslide and 2003 non-landslide images from May–August 2018, so it gives access to the underlying images and labels, but not the paper’s exact adapted dataset: the paper reports removing some non-landslide images and retaining 958. The page’s download section is present, but no download URL was visible in the inspected content.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Wuhan University GPCV Bijie dataset page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the underlying TripleSat images, but not the authors’ exact adapted dataset. The paper identifies Bijie City, images acquired May–August 2018 at 1 m resolution, and says it manually removed non-landslide images containing town buildings, leaving 958 negative and 770 positive images. It also gives the resizing to 256 × 256 and the random test partition: 78 positive and 97 negative images, with the remainder for training. The exact random membership is not stated, but the source collection and the filtering rule and partition sizes are given, so an equivalent adapted subset and split can be recreated. The page’s inspected content did not show a download URL, but dataset_access describes the page as an open route with a download section.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Wuhan University GPCV page, http://gpcv.whu.edu.cn/data/Bijie_pages.html, is THIRD_PARTY and names this dataset in its provides field, so it counts as directly available; the inspected page describes the underlying collection, though not the paper’s exact filtered subset. Researched route: dataset access also identifies the open Bijie dataset page at https://gpcv.whu.edu.cn/data/Bijie_pages.html."
+    },
+    {
+      "name": "image-level annotation",
+      "description": "Landslide/non-landslide image labels used to train the weakly supervised classification component that produces CAMs, and to define the two image domains for cycleGAN. The paper does not give a separate count or split for these labels.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "remote sensing landslide image dataset",
+            "image-level annotation",
+            "pixel-level labels"
+          ],
+          "specifies": [
+            "remote sensing landslide image dataset",
+            "image-level annotation",
+            "pixel-level labels"
+          ],
+          "found_links": [],
+          "evidence": "The page describes the Bijie landslide dataset, citing Ji et al. (2020), and says it includes TripleSat images, landslide boundary masks, and non-landslide samples. It reports 770 landslide and 2003 non-landslide images from May–August 2018, so it gives access to the underlying images and labels, but not the paper’s exact adapted dataset: the paper reports removing some non-landslide images and retaining 958. The page’s download section is present, but no download URL was visible in the inspected content.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Wuhan University GPCV Bijie dataset page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) is marked ACCESSIBLE and is specifically assessed as providing image-level annotation. It therefore supplies this dataset artifact, so the likelihood is null. The paper describes the labels as indicating whether an image contains a landslide and explains that non-landslide images containing town buildings were manually removed; it does not report a separate label count or split for this annotation.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Wuhan University GPCV page, http://gpcv.whu.edu.cn/data/Bijie_pages.html, is THIRD_PARTY and names image-level annotation in its provides field. Researched route: dataset access identifies the open Bijie dataset page at https://gpcv.whu.edu.cn/data/Bijie_pages.html."
+    },
+    {
+      "name": "pixel-level labels",
+      "description": "Pixel-level landslide reference annotations used to evaluate segmentation on the test images. The paper also reports a supervised U-Net comparison, but does not specify a separate pixel-label training split for it.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ji et al. [12]",
+      "derived_from": null,
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "remote sensing landslide image dataset",
+            "image-level annotation",
+            "pixel-level labels"
+          ],
+          "specifies": [
+            "remote sensing landslide image dataset",
+            "image-level annotation",
+            "pixel-level labels"
+          ],
+          "found_links": [],
+          "evidence": "The page describes the Bijie landslide dataset, citing Ji et al. (2020), and says it includes TripleSat images, landslide boundary masks, and non-landslide samples. It reports 770 landslide and 2003 non-landslide images from May–August 2018, so it gives access to the underlying images and labels, but not the paper’s exact adapted dataset: the paper reports removing some non-landslide images and retaining 958. The page’s download section is present, but no download URL was visible in the inspected content.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "These are landslide reference annotations associated with Ji et al.'s Bijie landslide dataset, hosted by Wuhan University's GPCV data repository.",
+        "access": "OPEN",
+        "access_notes": "Wuhan University's GPCV catalogue describes the Bijie dataset's optical images, landslide boundary vectors and DEM, and provides a download section; the boundaries support pixel-level landslide labels.",
+        "source_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Wuhan University GPCV Bijie dataset page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) is marked ACCESSIBLE and provides the Bijie dataset’s pixel-level labels, described as landslide boundary masks. This is the external reference annotation from Ji et al. used for test evaluation. Because the checked link provides the artifact, the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Wuhan University GPCV page, http://gpcv.whu.edu.cn/data/Bijie_pages.html, is THIRD_PARTY and names pixel-level labels in its provides field. Researched route: dataset access identifies the open Bijie dataset page at http://gpcv.whu.edu.cn/data/Bijie_pages.html."
+    }
+  ],
+  "methods": [
+    {
+      "name": "cycleGAN-based method",
+      "description": "The authors train cycleGAN on unpaired landslide and non-landslide image domains to generate a synthetic non-landslide image from a landslide image. They convert the original and generated images to grayscale, calculate their pixelwise difference, and apply a threshold (T = 32) to produce a landslide mask.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link provides code, weights, or configuration. The paper describes training cycleGAN on unpaired landslide and non-landslide image domains, converting the original and generated images to grayscale, taking pixelwise absolute differences, and thresholding at T = 32. It gives the adversarial and cycle-consistency loss forms, but not the generator and discriminator architectures, the selected cycle-consistency weight λ, or the training configuration needed to reproduce the model that generates non-landslide images. The thresholding step is specified, but the central learned component and necessary values are not described sufficiently to rebuild an equivalent workflow that behaves as reported.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides code, weights, or configuration for the cycleGAN-based method; the landing page is accessible but lists no links. No researched published implementation is identified, and the method’s assessed likelihood of reconstruction is UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required MAIN-experiment datasets—the remote sensing landslide image dataset, image-level annotation, and pixel-level labels—are directly available through the named GPCV link. The cycleGAN-based method has no implementation artifact and is assessed unlikely to be reconstructed, so the data, but not the method, determine the result."
+}

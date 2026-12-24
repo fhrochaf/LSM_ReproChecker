@@ -1,0 +1,133 @@
+{
+  "datasets": [
+    {
+      "name": "Jiuzhaigou landslide dataset",
+      "description": "Author-prepared PlanetScope image patches used as model inputs. The imagery has 3 m spatial resolution and was cropped to 256 × 256 patches. Training patches were cropped with a sliding-window strategy, each containing at least one landslide; test patches were generated on a grid in a separate region. The paper reports 973 training patches and 175 test patches.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope imagery: PlanetScope is Planet Labs’ near-daily, high-resolution satellite imagery product.",
+        "access": "PAID",
+        "access_notes": "PlanetScope imagery: Planet’s commercial platform offers PlanetScope imagery and its historical archive by subscription or purchase. Planet also has limited free research access, but it is restricted to eligible university-affiliated researchers and institutions; it is not an access route open to every researcher.",
+        "source_url": "https://www.planet.com/pricing"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared image patches: the SegMamba2D GitHub repository has dataset-specific configuration/scripts but no reference dataset download. The Planet pricing page is a route to the commercial source, not the imagery used. The paper identifies PlanetScope at 3 m resolution, the Jiuzhaigou earthquake setting, 256 × 256 patches, separate training and testing areas (Fig. 5), cropping strategies, and patch counts. However, it does not identify the imagery’s acquisition date or otherwise pin down the exact PlanetScope scenes; it also does not fully specify the sliding-window settings and selection needed to recreate the patches. Thus the source imagery and resulting author-prepared dataset cannot be reliably obtained as used. This is the case where a paid source exists but the records used are not sufficiently identifiable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible SegMamba2D GitHub repository (https://github.com/xiaochuan-tang/SegMamba2D) specifies the dataset and has dataset-specific scripts, but does not provide the prepared patches. Researched route: Planet’s pricing page (https://www.planet.com/pricing) is a route to source imagery, not to these author-prepared patches."
+    },
+    {
+      "name": "Luding landslide annotations",
+      "description": "Author-refined reference labels for the Luding image patches. The training split includes 1721 landslides and the test split 417 landslides. The annotations were refined from labels provided by Huang et al. [65].",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; labels provided by Huang et al. [65]",
+      "derived_from": [
+        "landslide labels for the Luding earthquake provided by Huang et al. [65]"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the annotations themselves. The SegMamba2D GitHub repository has Luding-specific configuration/scripts but no reference dataset download. The paper says the labels were refined from those provided by Huang et al. [65] and reports counts, but does not describe how the labels were refined. The source inventory is named, but no checked link here gives the study’s refined labels, and the hand refinement cannot be reconstructed from the stated counts or the separate-area split description. This is the case where author-refined labels are not shared and the refinement procedure is not given.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible SegMamba2D GitHub repository (https://github.com/xiaochuan-tang/SegMamba2D) specifies the annotations and has Luding-specific scripts, but does not provide the annotations. Researched route: none is identified in the supplied assessment for the refined labels."
+    },
+    {
+      "name": "PlanetScope imagery for Jiuzhaigou",
+      "description": "Three-metre-resolution imagery used as model input. The authors cropped patches from separate, nonoverlapping training and testing areas: training patches used a sliding window and each contained at least one landslide; test patches used a grid. Patches were 256 × 256 pixels. The training set had 973 patches and the test set had 175.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Planet Team",
+      "derived_from": [
+        "PlanetScope imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope imagery: PlanetScope is Planet Labs’ near-daily, high-resolution satellite imagery product.",
+        "access": "PAID",
+        "access_notes": "PlanetScope imagery: Planet’s commercial platform offers PlanetScope imagery and its historical archive by subscription or purchase. Planet also has limited free research access, but it is restricted to eligible university-affiliated researchers and institutions; it is not an access route open to every researcher.",
+        "source_url": "https://www.planet.com/pricing"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery or the prepared patches. The Planet pricing page provides a paid route to PlanetScope imagery, while the SegMamba2D GitHub repository provides dataset-specific scripts/configuration but no imagery download. The paper identifies the sensor, 3 m resolution, Jiuzhaigou study setting, 256 × 256 patch size, separate train/test areas (Fig. 5), cropping approaches, and patch counts. It does not state the acquisition date or identify the exact PlanetScope scenes, and the cropping description does not fully specify the selections and sliding-window settings. The source records therefore cannot be pinned down well enough to recreate the imagery as used. This is the case where a paid route exists but the imagery records are not identifiable from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible SegMamba2D GitHub repository (https://github.com/xiaochuan-tang/SegMamba2D) specifies this imagery but does not provide it. Researched route: Planet’s pricing page (https://www.planet.com/pricing) offers a paid route to PlanetScope imagery, though the exact scenes used are not identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SegMamba2D",
+      "description": "The authors’ proposed semantic-segmentation model takes high-resolution, three-channel PlanetScope image patches as input. Its encoder combines patch embedding, hierarchical bidirectional Mamba/state-space modules for multiscale feature extraction, and convolution-based positional embedding. A lightweight multilayer-perceptron decoder fuses the multiscale features and produces pixel-level landslide predictions. The paper draws on the bidirectional state-space approach of Vision Mamba [42], but presents SegMamba2D as its own model.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/xiaochuan-tang/SegMamba2D",
+      "workflow_assessment": {
+        "reasoning": "The accessible SegMamba2D GitHub repository provides the authors’ segmentation source code and configurations, including dataset-specific configuration/scripts. Under the artifact rule, this gives the method implementation, so likelihood is null; the paper’s written description is not separately assessed here.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible SegMamba2D GitHub repository (https://github.com/xiaochuan-tang/SegMamba2D; OWN_ARTIFACT) provides the authors’ code and configurations for SegMamba2D."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/xiaochuan-tang/SegMamba2D",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/xiaochuan-tang/SegMamba2D",
+      "note": null,
+      "name": "SegMamba2D GitHub repository",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "SegMamba2D"
+      ],
+      "specifies": [
+        "SegMamba2D",
+        "Jiuzhaigou landslide dataset",
+        "Luding landslide annotations"
+      ],
+      "found_links": [],
+      "evidence": "The accessible repository is owned by xiaochuan-tang, an author, and contains segmentation source code, Mamba-related configurations, and dataset-specific configuration/scripts for Jiuzhaigou and Luding, matching the cited method. It also contains demo images and prediction outputs, but the README is empty, there are no releases, and the listing shows no trained weights or reference dataset download.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "SegMamba2D’s implementation is available from the paper-linked repository. The required MAIN-experiment datasets are not available, and their assessments rate reconstruction as unlikely; the PlanetScope route does not identify the exact imagery records used."
+}

@@ -1,0 +1,222 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1 Level-1 Single Look Complex (SLC) products",
+      "description": "Input imagery for the Papua New Guinea back-analysis: 36 ascending-mode IW-SLC images with VV-VH polarization, acquired on satellite track 82 from 12 November 2017 to 6 June 2018, covering an area of about 3000 km². The procedure applies thermal-noise removal, radiometric calibration, TOPSAR de-bursting, multi-looking, DEM-assisted co-registration, and Frost filtering, then computes LR layers for 17 change-detection analyses.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Copernicus Open Access Hub",
+      "derived_from": null,
+      "link": "https://scihub.copernicus.eu",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Copernicus Open Access Hub (Sentinel-1 data)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the check reported a connection timeout, so its contents could not be inspected. This is not evidence that the Sentinel-1 data or portal is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Sentinel-1 Level-1 SLC products are SAR data collected by ESA’s Sentinel-1 satellites and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The Copernicus Data Space Ecosystem lists Sentinel-1 SLC products, including archived products, for download. Access is free but requires a user account; the former Copernicus Open Access Hub has ceased operations.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the image files: the Copernicus Open Access Hub link timed out and is marked NOT_ACCESSIBLE. The dataset_access entry identifies the Copernicus Data Space Ecosystem as a free, registration-required archive route. The paper pins down the records sufficiently: 36 Sentinel-1 IW-SLC scenes, ascending, track 82, VV-VH, from 12 November 2017 to 6 June 2018, with a stated 12-day survey frequency and the study area shown in Fig. 2. Those details allow the archive scenes used to be identified. The paper also specifies the preprocessing, including noise removal, calibration, de-bursting, multi-looking, DEM-assisted co-registration and Frost filtering. The source and access route, together with the paper’s scene description, support obtaining the data as used; this is the identifiable archive-record case.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: “Copernicus Open Access Hub (Sentinel-1 data)” at https://scihub.copernicus.eu timed out (UNCHECKED/NOT_ACCESSIBLE), so it does not directly provide the scenes. Researched route: the Copernicus Data Space Ecosystem Sentinel-1 page, https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-1, provides a free, registration-required archive route for the specified SLC products."
+    },
+    {
+      "name": "optical images available on the Planet explorer application",
+      "description": "Optical imagery visually inspected to identify zones with landslide clusters and check their general spatial agreement with detected SAR-change segments. It was not read by the automated processing chain, and the paper does not specify image dates.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Planet Team (2017)",
+      "derived_from": null,
+      "link": "https://api.planet.com",
+      "link_assessment": [
+        {
+          "url": "https://api.planet.com",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://docs.planet.com/",
+          "note": null,
+          "name": "Planet API documentation",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolves to Planet’s documentation site, which describes its Earth-observation platform and APIs. This is third-party platform documentation, not a Planet Explorer imagery record or download page, so it does not provide the cited optical images.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Planet Explorer is Planet Labs’ platform for viewing and accessing imagery from its satellite archive.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Planet’s Education and Research Program offers limited, non-commercial access to PlanetScope and RapidEye imagery to eligible university-affiliated researchers who apply; an account/application is required. The paper does not identify scene dates or a more specific imagery product.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Planet API link resolves to documentation, not imagery or a scene record, so it does not provide the artifact. The dataset_access entry describes limited access for eligible university-affiliated researchers through Planet’s Education and Research Program. The paper says the imagery was visually interpreted using Planet Explorer to locate landslide clusters and check their spatial agreement (Sect. 3), but gives no acquisition dates or more specific imagery product or records. The area alone cannot identify which imagery the authors inspected, and the imagery was not part of the automated chain. Because the paper does not pin down the scenes, a route to Planet imagery is not enough; this is the unspecified-image-dates case.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: “Planet API documentation” at https://api.planet.com is ACCESSIBLE but resolves to documentation, not the inspected imagery or its records. Researched route: Planet’s Education and Research Program page, https://www.planet.com/industries/education-and-research, describes limited access for eligible researchers, but the paper gives no image dates or specific product or scenes, so it does not clearly identify the imagery used."
+    },
+    {
+      "name": "SRTM 1 s DEM",
+      "description": "Used for DEM-assisted co-registration and to create the mask for layover and shadowing effects. SNAP automatically downloaded the DEM; the paper does not give a specific retrieval record or provider for it.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "SRTM 1 arc-second elevation data are a NASA–NGA Shuttle Radar Topography Mission product distributed by USGS and NASA’s LP DAAC.",
+        "access": "OPEN",
+        "access_notes": "USGS distributes the 1 arc-second global product at no cost through EarthExplorer; NASA’s LP DAAC also catalogs the 1 arc-second HGT product. The USGS page identifies the product as open distribution.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the DEM artifact itself. The dataset_access entry gives an open USGS route for the SRTM 1 arc-second product. The paper names the product as the SRTM 1 s DEM, says SNAP auto-downloaded it, and describes its use in DEM-assisted co-registration and layover/shadow masking for the stated study area (Sects. 2.1 and 3). This identifies the standard global elevation product and the area subset needed; a separate retrieval record or tile listing is not necessary here. This is the named global-product case.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is supplied or checked for the DEM. Researched route: the USGS SRTM 1 arc-second product page, https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1, provides an open route to the named global product; the paper identifies the product and study area."
+    }
+  ],
+  "methods": [
+    {
+      "name": "A spaceborne SAR-based procedure to support the detection of landslides",
+      "description": "The authors’ automated processing chain downloads and preprocesses Sentinel-1 imagery, computes log-ratio (LR) layers between consecutive images, and segments each LR layer using adaptive-bandwidth Mean Shift. It then compares each segment’s mean LR value with thresholds derived from no-change reference conditions and maps areas with significant SAR amplitude changes that may include landslides. The tested implementation uses Python and Bash scripts; the paper presents one procedure, not distinct method variants.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The sentinelsat Zenodo record is third-party software, and the SNAP GitHub page is third-party platform code, not the authors’ processing chain. The paper describes the workflow and most settings in detail: Sentinel-1 preprocessing; consecutive-image log-ratio layers; GRASS i.segment Mean Shift segmentation; and segment classification using reference no-change statistics, followed by merging and georeferencing. It gives the tested segmentation settings (hs=10, hr=0.004, th=0.008, minsize=2, iterations=200), Frost filter settings, and the segment area criterion. However, the no-change reference images are not identified: the paper only says to use preceding images without major events and generally suggests three or four reference LR layers. It also omits the actual calibrated reference μ and σ values used for the classification thresholds. Since these are decision values, the described calibration guidance does not fully specify the tested rule. This is the case where a rule-based method’s calibrated values are missing, so an equivalent workflow cannot be rebuilt reliably from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page describes Python and GNU/Bash scripts but supplies no script link; the checked sentinelsat v0.12.2 link, https://doi.org/10.5281/zenodo.1293758, and SNAP source code link, https://github.com/senbox-org, are ACCESSIBLE third-party software, not the authors’ implementation. No checked link provides the authors’ method, and the supplied assessment says its unspecified no-change reference images and missing calibrated μ and σ values make reliable reconstruction UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Copernicus Open Access Hub (Sentinel-1 data)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://scihub.copernicus.eu"
+      },
+      {
+        "name": "Python and GNU/Bash scripts implementing the processing chain",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": null
+      },
+      {
+        "name": "sentinelsat v0.12.2",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.1293758"
+      },
+      {
+        "name": "SNAP source code",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": "https://github.com/senbox-org"
+      }
+    ],
+    "author_statement": "The page states: “Copernicus Sentinel-1 data have been downloaded from the Copernicus Open Access Hub.” It also states: “The source code of SNAP is available at <https://github.com/senbox-org>.” The authors describe implementing the procedure in Python and GNU/Bash scripts, but the page provides no link or availability statement for those scripts."
+  },
+  "links": [
+    {
+      "url": "https://scihub.copernicus.eu",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectTimeout",
+      "name": "Copernicus Open Access Hub (Sentinel-1 data)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible: the check reported a connection timeout, so its contents could not be inspected. This is not evidence that the Sentinel-1 data or portal is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.1293758",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/1293758",
+      "note": null,
+      "name": "sentinelsat v0.12.2",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Zenodo record is for the sentinelsat v0.12.2 release and provides a source-code ZIP. It is third-party software, not the authors’ processing-chain code or any of the paper’s datasets; the inspected record does not provide or specify those.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/senbox-org",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/senbox-org",
+      "note": null,
+      "name": "SNAP source code",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible page identifies senbox-org as “SNAP - ESA's SentiNel Application Platform”; its repository list includes SNAP source repositories such as snap-engine and microwave-toolbox. This is ESA's third-party software, not the authors' processing-chain scripts, paper datasets, or the named landslide-detection method.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required MAIN inputs, Sentinel-1 Level-1 Single Look Complex (SLC) products and SRTM 1 s DEM, are obtainable through researched routes and assessed LIKELY, but neither is directly provided by a paper link. The authors’ method is not clearly obtainable: the script link is absent, the available sentinelsat and SNAP links are third-party, and reconstruction is assessed UNLIKELY."
+}

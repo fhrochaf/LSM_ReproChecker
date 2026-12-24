@@ -1,0 +1,192 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 images",
+      "description": "Pre- and post-event images for the 27.00 km² Jiuzhaigou study area, acquired July 29 and September 7, 2017. The Level-1C top-of-atmosphere reflectance images were converted to Level-2A bottom-of-atmosphere reflectance with Sen2Cor v2.9.0; ten bands were resampled to 10 m and combined for the model inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "European Space Agency’s Sentinel Scientific Data Hub",
+      "derived_from": [
+        "Sentinel-2 Level-1C"
+      ],
+      "link": "https://scihub.copernicus.eu",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel-2 images",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a connection timeout. Its content could not be inspected, so this does not establish whether the dataset or portal is still available.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Sentinel Scientific Data Hub link timed out and does not provide the image artifact. The Copernicus Data Space Ecosystem registration route is open with registration, but is not a copy of the study scenes. The paper identifies the acquisitions as July 29 and September 7, 2017, for the 27.00 km² Jiuzhaigou area, and specifies Level-1C imagery converted with Sen2Cor v2.9.0 to Level-2A, with ten named bands resampled to 10 m. The dates and location identify the archive records well enough to retrieve the scenes, and the processing used to make the inputs is described. The link timeout does not negate the separate open route. No accessible checked link gives the processed images themselves.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu was UNCHECKED and NOT_ACCESSIBLE after a timeout, so it provides no verified artifact. Researched route: dataset_access is null; the obtainability assessment mentions Copernicus Data Space Ecosystem access with registration, but no qualifying dataset-access route or checked link provides the specific scenes or processed inputs."
+    },
+    {
+      "name": "training samples",
+      "description": "For Jiuzhaigou, 500 samples—250 landslide and 250 non-landslide—were selected from the definite classes produced by multi-threshold CVA on the paired images and used to fit the classifiers.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2 images: Sentinel-2 multispectral satellite imagery is produced for the Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2 images: Copernicus Sentinel data are free and open, with access through the Copernicus Data Space Ecosystem using a registered account. The paper does not specify a product level or retrieval record, so this judgement is for Sentinel-2 imagery as normally distributed.",
+        "source_url": "https://sentinels.copernicus.eu/sentinel-data-access/registration"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the prepared samples; dataset_access gives a route only to the source Sentinel-2 imagery. The paper says that 500 samples, 250 per class, were selected from the definite landslide and non-landslide classes produced by multi-threshold CVA, and describes Otsu-based three-region thresholding. But it does not say how individual samples were selected from those classes or provide their locations. The source images and broad preparation can be recovered, but the sampling procedure for this author-derived dataset cannot be reconstructed as used. The missing selection detail is enough to make this dataset unlikely to be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link is provided for the prepared samples. Researched route: dataset_access points only to the source Sentinel-2 imagery, not the 500 selected samples; the assessment says individual sample selection and locations are not specified."
+    },
+    {
+      "name": "PlanetScope images",
+      "description": "Pre- and post-event images for the 37.8 km² Mainling study area, acquired November 14 and December 19, 2017. The four bands (Blue, Green, Red, and NIR) at 3 m resolution are used as the paired model inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Planet Labs",
+      "derived_from": null,
+      "link": "https://www.planet.com",
+      "link_assessment": [
+        {
+          "url": "https://www.planet.com",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.planet.com",
+          "note": null,
+          "name": "PlanetScope images",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is Planet Labs’ corporate homepage, with general company and product information; it does not provide the specific PlanetScope images acquired for the Mainling study. It is the provider’s homepage rather than the dataset’s own access page, so it does not provide the dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "PlanetScope imagery is collected and distributed by Planet Labs.",
+        "access": "PAID",
+        "access_notes": "Planet offers access to its PlanetScope archive through Planet Access subscriptions and commercial sales. Planet’s free research programmes are limited by eligibility (for example, university affiliation or qualifying federally funded research), so they are not an open route for any researcher to obtain these scenes.",
+        "source_url": "https://www.planet.com/science"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Planet.com link resolves to the provider’s corporate homepage and does not give the study scenes. The dataset-access information gives a paid commercial route to PlanetScope imagery, but not the artifact itself. The paper identifies the Mainling acquisitions as November 14 and December 19, 2017, the 37.8 km² area, and four bands at 3 m resolution. Those dates and location pin down the records to obtain through the provider, so the lack of a direct download link does not prevent retrieval; the source and access conditions are stated. The imagery is not shared by an accessible checked link.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.planet.com is ACCESSIBLE but is Planet’s corporate homepage and provides no study scenes. Researched route: dataset_access identifies Planet’s paid PlanetScope archive access at https://www.planet.com/science; the assessment says the acquisition dates and area identify the records to obtain."
+    },
+    {
+      "name": "reference co-seismic landslide map",
+      "description": "Polygon-based visual interpretation used to assess Mainling results. The paper says the map was acquired based on Hu et al. (2019), whose interpretation used pre-event Landsat 7 ETM+ and Google Earth historical imagery, and post-event SPOT 7 and Sentinel-2 imagery.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Hu et al. (2019), “Landslides and dammed lakes triggered by the 2017 Ms6.9 Milin earthquake in the Tsangpo gorge.”",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is a polygon-based interpretation of landslides from the 2017 Milin earthquake described by Hu and co-authors in their 2019 paper.",
+        "access": "UNKNOWN",
+        "access_notes": "The Hu et al. article and its map are identifiable, but the searches found no definitive public catalogue or downloadable GIS version of the particular reference map. Access to the article’s map does not establish access to the underlying polygon dataset.",
+        "source_url": "https://link.springer.com/article/10.1007/s10346-019-01168-w"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the polygon data. The dataset-access source is the Springer page for Hu et al. (2019), which identifies the earlier interpretation, and the paper says its reference map was acquired based on that work. The paper also names the general pre- and post-event image sources used for Hu et al.’s visual interpretation, but does not give the underlying polygon file or enough detail to reproduce the hand-interpreted boundaries. The access check found no definitive public catalogue or downloadable GIS version of the map; an article or map figure is not the polygon artifact. Thus the cited source is identifiable, but the reference dataset as used cannot be obtained or rebuilt from the information found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link provides the polygon map. Researched route: dataset_access identifies the Hu et al. (2019) article at https://link.springer.com/article/10.1007/s10346-019-01168-w, but access is UNKNOWN and the assessment found no definitive public catalogue or downloadable GIS version of the polygons."
+    },
+    {
+      "name": "polygon-based manual interpretation of co-seismic landslides",
+      "description": "Author-interpreted polygon reference map used to assess the Haiti results. The authors used the locations in the USGS latest landslide point inventory for the Haiti earthquake as a reference while manually interpreting the polygons from pre- and post-earthquake PlanetScope images.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope images",
+        "USGS latest landslide point inventory for the Haiti earthquake"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope images: PlanetScope imagery is collected and distributed by Planet Labs.",
+        "access": "PAID",
+        "access_notes": "PlanetScope images: Planet offers access to its PlanetScope archive through Planet Access subscriptions and commercial sales. Planet’s free research programmes are limited by eligibility (for example, university affiliation or qualifying federally funded research), so they are not an open route for any researcher to obtain these scenes.",
+        "source_url": "https://www.planet.com/science"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides the author-prepared polygons. The paper describes a manual polygon interpretation for Haiti using PlanetScope images from August 10 and 29, 2021, and locations from the USGS latest landslide point inventory, cited as Martinez et al. (2021). The PlanetScope source route is paid and the cited point inventory helps identify locations, but neither supplies the authors’ manually drawn polygon boundaries. The paper does not provide the polygons or a reproducible rule for drawing them; manual interpretation cannot be rebuilt as the same labels from the source imagery and points alone. The checked source route for PlanetScope does not change this for the derived reference map.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link provides the author-prepared polygons. Researched route: dataset_access leads to PlanetScope imagery access, not the manually interpreted boundaries; the assessment says the imagery and USGS point locations do not reproduce those polygons."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CD-EMPES",
+      "description": "CD-EMPES uses paired pre- and post-event imagery. It applies multi-threshold CVA to select definite landslide and non-landslide pixels as training samples, then derives multi-scale extended morphological profiles (EMPs) from the first three principal components of each temporal image. KNN, SVM, RF, and RoF classifiers are trained on those samples, and their predictions are combined by majority voting, with posterior probability resolving ties. The paper evaluates this same method in Jiuzhaigou, Mainling, and Haiti, using different EMP scale settings for the cases; the individual classifiers and parameter variations are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the main workflow: multi-threshold CVA for candidate samples, PCA and EMP features for the first three components of each temporal image, KNN/SVM/RF/RoF classification, and majority voting with posterior probability for ties. It gives EMP scales and disk structuring elements by case, KNN k=1, an RBF SVM with PSO parameter selection, RF/RoF tree and feature/depth settings, and 10 Monte Carlo runs. However, the exact procedure for selecting individual training samples from the definite CVA classes is not given. PSO search settings and resulting SVM parameters are also not reported, and RF/RoF settings are said to be chosen by trial and error without the calibration procedure. The paper mentions necessary radiometric calibration and geometric registration but does not specify those steps operationally. These omissions leave important training and decision settings underspecified, so the workflow cannot be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are provided, and the link checks are empty, so no accessible OWN_ARTIFACT link gives the authors’ code, weights, or configuration. Researched route: no published implementation is identified; the workflow assessment also says important training and decision settings are underspecified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "CD-EMPES and the required training samples, reference co-seismic landslide map, and polygon-based manual interpretation are UNLIKELY to be obtained or rebuilt. Sentinel-2 images and PlanetScope images are LIKELY, but no method or required dataset artifact is directly available; thus some required data may be recovered or rebuilt, while neither methods nor data are fully covered by available artifacts."
+}

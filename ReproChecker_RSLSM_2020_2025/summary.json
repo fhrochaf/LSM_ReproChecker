@@ -1,0 +1,26 @@
+{
+  "records": 2766,
+  "screened": 2766,
+  "included": 314,
+  "full_texts": 313,
+  "analyzed": 313,
+  "assessed": 313,
+  "by_status": {
+    "LEVEL_4": 23,
+    "LEVEL_2": 82,
+    "LEVEL_3A": 26,
+    "LEVEL_3B": 27,
+    "LEVEL_1": 155
+  },
+  "reports_written": 314,
+  "reports_invalid": [],
+  "failed_by_stage": {},
+  "user_corrections": {
+    "Screening_Decision": 130,
+    "Screening_Reason": 130,
+    "LandingPage_Access_Status": 313,
+    "LandingPage_Links": 92,
+    "LandingPage_Author_Statement": 311,
+    "Reproducibility_Status": 0
+  }
+}

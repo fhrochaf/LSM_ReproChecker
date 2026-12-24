@@ -1,0 +1,135 @@
+{
+  "datasets": [
+    {
+      "name": "Landsat-8 OLI input patches",
+      "description": "Landsat-8 OLI imagery for the study sites, with the dates stated in the paper as 2013/09/15 and 2018/04/09. The imagery was cropped to the study-area ranges, resampled to align with the other layers, normalized channel-wise using Z-scores, and made into 64×64 sample patches using a 32-pixel step for sample generation. The imagery-only FC-DenseNet experiment uses the multispectral imagery; inference also uses overlapping 64×64 patches across the study area.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landsat-8 OLI images (2013/09/15, 2018/04/09)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these patches. Section II-B names Landsat-8 OLI and gives the acquisition dates (2013/09/15 and 2018/04/09), and the site descriptions give study areas, dimensions, and 15 m resolution. However, the paper does not specify the image product level or exact crop bounds, and its reference to correction and fusion does not give enough processing detail to reproduce the imagery as prepared. Section III-A gives Z-score normalization, 64×64 patches, and a 32-pixel step, and states that sample blocks were split 30:70 for training and validation. But it does not say how many landslide points were selected as seed pixels or otherwise fully specify the patch selection procedure. Exact split membership is not necessary, but the incomplete selection and preprocessing details leave the derived patches insufficiently specified. The GSCloud URL in Section II-B is a portal, not a record or download page for these patches. This is the UNLIKELY case for derived data whose preparation and selection cannot be reproduced from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link is listed for this dataset, and no checked link provides the patches; the GSCloud URL checked for the factor maps is a portal, not a page for these patches. Researched route: dataset_access is null, so no route to the patches was found."
+    },
+    {
+      "name": "landslide influencing-factor maps",
+      "description": "Additional model inputs for the FC-DenseNet + Influencing factors variant: elevation, aspect, slope, curvature, NDVI, MNDWI, distance to river, distance to fault, and lithology. The paper says the factors were extracted from geological maps, topographic maps, and multisource remote-sensing images; the maps were prepared using ArcGIS 10.3. The layers were cropped, resampled, normalized, stacked, and prepared as sample patches. The paper gives a Global Digital Elevation Model access URL in the data section; that URL is relevant to the elevation source, not a direct download link for the complete prepared factor stack.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Global Digital Elevation Model",
+        "geological maps",
+        "topographic maps",
+        "multisource remote sensing images",
+        "Landsat-8 OLI images (2013/09/15, 2018/04/09)"
+      ],
+      "link": "http://www.gscloud.cn/",
+      "link_assessment": [
+        {
+          "url": "http://www.gscloud.cn/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.gscloud.cn/",
+          "note": null,
+          "name": "GSCloud data portal",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page is the GSCloud portal, operated by the Chinese Academy of Sciences’ Computer Network Information Center. It advertises access to public Landsat and DEM products, but it is a provider portal rather than the record or download page for the paper’s prepared landslide influencing-factor maps; it therefore does not provide that dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared factor maps. Section II-B names nine factors and says they were extracted from geological maps, topographic maps, and multisource remote-sensing images, then prepared using ArcGIS 10.3. The paper does not identify the particular geological or topographic map records, the DEM product/version, or enough extraction details to recreate the maps and their exact spatial extent. Section III-A describes cropping, resampling, normalization, and patch preparation, but does not specify the full inputs and settings for the factor stack. The checked http://www.gscloud.cn/ link resolves to the GSCloud data portal; its link assessment says it advertises products but is not a record or download page for these prepared maps. This is the UNLIKELY case: the source records and preparation of the authors’ derived maps are not sufficiently pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible http://www.gscloud.cn/ link is assessed as THIRD_PARTY and provides no named artifact; it is a portal, not the prepared factor maps. Researched route: dataset_access is null, so no provider record or catalogue entry for these maps was found."
+    },
+    {
+      "name": "Site 1 landslide samples",
+      "description": "Authors’ reference labels for Site 1 (Zigui), annotated from remote-sensing images in combination with field surveys. The sample blocks were partitioned into training and validation sets; the paper states that 30% were used for training and 70% for validation. It describes Site 1 as having 74 landslide points and a total landslide area of 6.82 km². The paper does not specify a separate held-out test-label set.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landsat-8 OLI images (2013/09/15, 2018/04/09)",
+        "field surveys"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these labels. Section II-B says the samples were annotated from remote-sensing images combined with field surveys, and reports 74 landslide points and 6.82 km² of landslide area for Site 1. It does not provide the sample geometries or annotation records. Because these are hand-prepared reference labels, the counts and area do not allow a reader to rebuild them. Section III-A gives a 30:70 training/validation ratio for sample blocks, but that does not reconstruct the missing labels; the paper also does not specify a separate held-out test-label set. This is the UNLIKELY case for author-created, unshared labels that cannot be rebuilt from the stated source and description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the authors’ reference-label geometries or annotation records. Researched route: dataset_access is null, so no route to these samples was found."
+    }
+  ],
+  "methods": [
+    {
+      "name": "FC-DenseNet",
+      "description": "The authors’ semantic-segmentation network uses an encoder-decoder structure with dense blocks, transition-down and transition-up blocks, and bottleneck/compression structures. This variant uses post-disaster Landsat-8 OLI imagery (the paper describes the imagery-only experiment as using seven multispectral bands); the final convolution and sigmoid produce pixel-level landslide/non-landslide predictions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DenseNet [29] and FCN framework [35]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes dense blocks, transition-down and transition-up blocks, bottleneck/compression structures, and pixel-level output, and states the loss (binary cross-entropy), Adam optimizer, initial learning rate (0.0001), dropout rate (0.2), batch size (2), and 100 iterations. However, the supplied paper text refers to Tables III and IV for the block and network architecture details but does not include their contents. It says the number of DenseLayers, DenseBlocks, and growth rate were adjusted without stating those values. Although Fig. 4 is cited, the architecture settings needed to rebuild the authors’ variant are not specified in the supplied text. This is the UNLIKELY case for an adapted network whose defining architecture settings are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the checked-link list is empty, and the landing page is NOT_ACCESSIBLE with no links, so no link provides the authors’ code, weights, or configuration. Researched route: no route to a published implementation of this adapted method is identified."
+    },
+    {
+      "name": "FC-DenseNet + Influencing factors",
+      "description": "This variant adds the landslide-influencing-factor maps to the Landsat-8 OLI imagery used by FC-DenseNet. The factors are elevation, aspect, slope, curvature, NDVI, MNDWI, distance to river, distance to fault, and lithology. The same FC-DenseNet segmentation network makes the pixel-level landslide/non-landslide decision; the influencing factors are additional input channels, not a separate decision method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DenseNet [29] and FCN framework [35]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes this variant as FC-DenseNet with elevation, aspect, slope, curvature, NDVI, MNDWI, distance to river, distance to fault, and lithology added as input channels. It gives training settings including binary cross-entropy, Adam with initial learning rate 0.0001, dropout 0.2, batch size 2, and 100 iterations. But the supplied paper text omits the contents of Tables III and IV, which it identifies as containing architecture and parameter details, and does not state the adjusted DenseLayer count, DenseBlock count, or growth rate. The factor-map inputs also are not fully specified, as noted for that dataset. This is the UNLIKELY case for an adapted method with missing architecture settings and incompletely specified inputs.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the checked-link list is empty, and the landing page is NOT_ACCESSIBLE with no links, so no link provides the authors’ code, weights, or configuration. Researched route: no route to a published implementation of this adapted method is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets—Landsat-8 OLI input patches, landslide influencing-factor maps, and Site 1 landslide samples—are not clearly obtainable and are each assessed UNLIKELY to be reconstructed. Neither method has an available implementation, and both are assessed UNLIKELY to be rebuilt; the GSCloud portal provides none of the required artifacts."
+}

@@ -1,0 +1,295 @@
+{
+  "datasets": [
+    {
+      "name": "NDVI time series from Landsat 5, 7, and 8 Tier-1 surface reflectance (SR) data",
+      "description": "The CCDC input is an NDVI time series derived from Landsat SR observations from 1 January 2000 to 1 January 2020 at 30 m resolution, for the five study areas: Iburi, Kashmir, Karnataka, Porgera, and Pasang Lhamu. The authors mask pixels flagged for cloud, shadow, or snow using the Pixel Quality Assessment band before using NDVI as the breakpoint band.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landsat 5, 7, and 8 Tier-1 surface reflectance (SR) data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper specifies Landsat 5, 7, and 8 Tier-1 SR, 30 m resolution, the period 1 January 2000–1 January 2020, cloud/shadow/snow masking using the QA band, and NDVI as the derived band. The author GitHub repository, CCDC-Landslide, is not a data download: its scripts load Landsat collections and derive NDVI, but the checked-link evidence says its example uses some different dates and Landsat collections from the paper. The paper names the five study areas but does not provide exact boundaries or coordinates for the areas used. Thus the source and preprocessing are partly identifiable, but the exact spatial subset and input records are not pinned down well enough to rebuild the time series as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible CCDC-Landslide GitHub link specifies the time series and loads Landsat collections to derive NDVI, but its example uses different dates and collections and does not provide the paper’s exact time series. Researched route: none is identified for the exact time series; the assessment notes that exact study-area boundaries are not provided."
+    },
+    {
+      "name": "SRTM DEM",
+      "description": "Used to derive slope for the filter that excludes slopes of 10 degrees or less. It is also used to generate slope units for comparisons with reference inventories; the paper reports using r.slopeunits software v1.0 for that step.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The Shuttle Radar Topography Mission DEM is a near-global elevation dataset produced through a NASA-led collaboration and distributed by USGS EROS and NASA Earthdata.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The 1-arc-second global product is available at no cost through USGS EarthExplorer; NASA Earthdata Search also catalogs SRTM products. The identified download routes require an account.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the DEM itself. The paper names SRTM and says it was used to derive slope for the ≤10° filter and to generate slope units with r.slopeunits v1.0. Dataset access identifies a free, registration-required route to the 1-arc-second global product, while the author GitHub repository is reported to load SRTM but does not establish which product resolution or version was used in the paper. Since the paper does not specify the SRTM version or resolution, the identified route does not establish that it provides the same elevation data used for the slope and slope-unit processing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible CCDC-Landslide GitHub link specifies and loads SRTM, providing a route to the dataset but not the DEM itself. Researched route: dataset access identifies a free, registration-required USGS route to the 1-arc-second global product, though the assessment notes that the paper does not specify the version or resolution used."
+    },
+    {
+      "name": "JRC Global Surface Water dataset",
+      "description": "Used to derive the water-body filter applied to the disturbance map.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Pekel et al. (2016), reference 32",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "JRC Global Surface Water is a Landsat-derived global surface-water mapping product produced by the European Commission Joint Research Centre with Google.",
+        "access": "OPEN",
+        "access_notes": "The product is available free of charge through the JRC Global Surface Water download portal and Google Earth Engine; the JRC states it is provided without restriction of use under the Copernicus Programme.",
+        "source_url": "https://global-surface-water.appspot.com/download"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the dataset itself. The paper names the JRC Global Surface Water dataset, cites Pekel et al. (2016), reference 32, and says it is used to derive the water-body filter. Dataset access identifies a free JRC download/GEE route, and the author GitHub repository explicitly loads and specifies the JRC Global Surface Water dataset. The named product and citation identify the source, and the paper describes its use for the water-body filter; a reader can retrieve and subset this global product for the study areas.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible CCDC-Landslide GitHub link specifies and loads JRC Global Surface Water, but does not provide the dataset. Researched route: dataset access identifies the free JRC download portal and Google Earth Engine as routes to the named product."
+    },
+    {
+      "name": "Iburi event-based inventory (2018)",
+      "description": "Polygon inventory for the 2018 Iburi event, based on manual delineation from aerial photographs and ground observations. It is compared with the method’s disturbance mapping using slope units.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Yamagishi and Yamazaki (2018), reference 33",
+      "derived_from": null,
+      "link": "https://www.sciencebase.gov/catalog/item/586d824ce4b0f5ce109fc9a6",
+      "link_assessment": [
+        {
+          "url": "https://www.sciencebase.gov/catalog/item/586d824ce4b0f5ce109fc9a6",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.sciencebase.gov/catalog/item/586d824ce4b0f5ce109fc9a6",
+          "note": null,
+          "name": "USGS ScienceBase landslide inventory catalog",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page is a USGS ScienceBase “Landslide Inventories” folder describing and listing 49 child inventory folders; it is a provider catalog, not the dataset’s own record or download page. It does not identify or provide the paper’s “Iburi event-based inventory (2018),” so the catalog link itself provides no named paper dataset or method.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is the 2018 Hokkaido Eastern Iburi earthquake landslide inventory associated with Yamagishi and Yamazaki and the Geospatial Information Authority of Japan (GSI).",
+        "access": "UNKNOWN",
+        "access_notes": "GSI has a publicly accessible event distribution map, and a separate Iburi inventory is available through Zenodo, but the search did not verify that either is the exact polygon inventory cited here or establish a public download of that exact vector product.",
+        "source_url": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s Table 1 identifies an event-based 2018 polygon inventory, manually delineated from aerial photographs and ground observations, and cites Yamagishi and Yamazaki (2018), reference 33. The checked ScienceBase link resolves, but its link assessment says it is a general landslide-inventory catalog and neither identifies nor provides this Iburi inventory. Dataset access remains unknown: the cited exact vector product was not verified as publicly downloadable, and other Iburi maps or inventories were not verified as the same data. The manually delineated polygons are not shared through the checked source and cannot be reconstructed from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible ScienceBase link is a general landslide-inventory catalog, not the inventory’s record or download page, and does not identify or provide this dataset. Researched route: GSI’s event distribution map and a separate Zenodo inventory were found, but neither was verified as the exact cited polygon inventory."
+    },
+    {
+      "name": "High Mountain Asia Multitemporal Landslide Inventories, Version 1",
+      "description": "The Pasang Lhamu reference data are multi-temporal landslide initiation points from 2009–2018, produced by semi-automatic detection from RapidEye imagery. The authors use the points as ground truth for accuracy assessment; because they are points rather than polygons, they cannot directly compare mapped landslide areas there. The multi-temporal reference points are also used in the chi-square-threshold sensitivity assessment.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Amatya and Kirschbaum, reference 45",
+      "derived_from": null,
+      "link": "https://nsidc.org/data/hma_mtli/versions/1",
+      "link_assessment": [
+        {
+          "url": "https://nsidc.org/data/hma_mtli/versions/1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://nsidc.org/data/hma_mtli/versions/1",
+          "note": null,
+          "name": "High Mountain Asia Multitemporal Landslide Inventories, Version 1",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "High Mountain Asia Multitemporal Landslide Inventories, Version 1"
+          ],
+          "specifies": [
+            "High Mountain Asia Multitemporal Landslide Inventories, Version 1"
+          ],
+          "found_links": null,
+          "evidence": "The NSIDC dataset record identifies the RapidEye-based annual landslide initiation point inventories along Nepal’s Arniko, Karnali, and Pasang Lhamu highways, covering 1 December 2009 to 31 December 2018. This is the external reference dataset cited by the paper; the page says a free NASA Earthdata Login account is required to access the data.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This dataset contains annual landslide-initiation-point inventories along three Nepal highway corridors, produced by Amatya and Kirschbaum and distributed by the NASA National Snow and Ice Data Center DAAC.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Available from NSIDC DAAC and NASA Earthdata; the dataset is free, with access through Earthdata’s registered-user download route.",
+        "source_url": "https://nsidc.org/data/hma_mtli/versions/1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible NSIDC record at https://nsidc.org/data/hma_mtli/versions/1 provides this dataset, so its artifact is given and likelihood is null. The record identifies the RapidEye-based annual initiation-point inventories, including the Pasang Lhamu corridor, for 1 December 2009–31 December 2018, and specifies free access through a NASA Earthdata Login account. The paper’s Table 1 and validation text identify the multi-temporal point inventory as the Pasang Lhamu reference data.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible NSIDC link provides the named dataset, including the Pasang Lhamu reference points; access requires a free NASA Earthdata Login account. Researched route: dataset access identifies the same NSIDC record and registration-required download route."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Global Landslide Finder",
+      "description": "The authors use Landsat 5, 7, and 8 surface-reflectance time series to calculate NDVI, used as CCDC’s breakpoint band. CCDC fits harmonic models over successive temporal segments and flags a change when consecutive observations exceed a chi-squared probability threshold; the workflow requires at least three consecutive observations. After generating disturbance maps, the method filters water bodies and slopes of 10 degrees or less. The authors assess sensitivity to different chi-squared thresholds; these are settings of the same method, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/aufaristama/CCDC-Landslide",
+      "workflow_assessment": {
+        "reasoning": "The accessible author-owned CCDC-Landslide GitHub repository provides the method’s code implementation, so its artifact is given and likelihood is null. The checked link describes JavaScript files implementing the CCDC-based workflow and including CCDC settings; it also loads Landsat, SRTM, and JRC Global Surface Water inputs. Under the requested rule, the available implementation decides this entry, so the paper’s description is not separately assessed for rebuildability.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible CCDC-Landslide GitHub link has OWN_ARTIFACT relevance and provides code for Global Landslide Finder, including the CCDC-based workflow and settings."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Underlying JavaScript code",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": "https://github.com/aufaristama/CCDC-Landslide"
+      },
+      {
+        "name": "All data used in this research",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "USGS ScienceBase landslide inventory catalog",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.sciencebase.gov/catalog/item/586d824ce4b0f5ce109fc9a6"
+      },
+      {
+        "name": "High Mountain Asia Multitemporal Landslide Inventories, Version 1",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://nsidc.org/data/hma_mtli/versions/1"
+      },
+      {
+        "name": "Landsat 5, 7, and 8 Tier-1 surface reflectance data; SRTM DEM; JRC Global Surface Water dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "The underlying JavaScript code is available in Github (https://github.com/aufaristama/CCDC-Landslide, accessed on 19 August 2021). All data used in this research are open data."
+  },
+  "links": [
+    {
+      "url": "https://github.com/aufaristama/CCDC-Landslide",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/aufaristama/CCDC-Landslide",
+      "note": null,
+      "name": "CCDC-Landslide GitHub repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Global Landslide Finder"
+      ],
+      "specifies": [
+        "Global Landslide Finder",
+        "NDVI time series from Landsat 5, 7, and 8 Tier-1 surface reflectance (SR) data",
+        "SRTM DEM",
+        "JRC Global Surface Water dataset"
+      ],
+      "found_links": null,
+      "evidence": "The accessible repository is owned by aufaristama, an author, and describes CCDC-based landslide detection; its JavaScript files implement the workflow and include CCDC settings. The scripts load Landsat collections and derive NDVI, and explicitly load SRTM and JRC Global Surface Water, so they specify those datasets; however, the repository does not contain or link the datasets themselves. The example code uses some different dates and Landsat collections from the paper’s described analysis.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.sciencebase.gov/catalog/item/586d824ce4b0f5ce109fc9a6",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.sciencebase.gov/catalog/item/586d824ce4b0f5ce109fc9a6",
+      "note": null,
+      "name": "USGS ScienceBase landslide inventory catalog",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page is a USGS ScienceBase “Landslide Inventories” folder describing and listing 49 child inventory folders; it is a provider catalog, not the dataset’s own record or download page. It does not identify or provide the paper’s “Iburi event-based inventory (2018),” so the catalog link itself provides no named paper dataset or method.",
+      "found_on": null
+    },
+    {
+      "url": "https://nsidc.org/data/hma_mtli/versions/1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://nsidc.org/data/hma_mtli/versions/1",
+      "note": null,
+      "name": "High Mountain Asia Multitemporal Landslide Inventories, Version 1",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "High Mountain Asia Multitemporal Landslide Inventories, Version 1"
+      ],
+      "specifies": [
+        "High Mountain Asia Multitemporal Landslide Inventories, Version 1"
+      ],
+      "found_links": null,
+      "evidence": "The NSIDC dataset record identifies the RapidEye-based annual landslide initiation point inventories along Nepal’s Arniko, Karnali, and Pasang Lhamu highways, covering 1 December 2009 to 31 December 2018. This is the external reference dataset cited by the paper; the page says a free NASA Earthdata Login account is required to access the data.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The CCDC-Landslide link makes the Global Landslide Finder method available, but the required NDVI time series and Iburi event-based inventory are not clearly obtainable; SRTM and JRC Global Surface Water are obtainable, and the High Mountain Asia inventory is available. The method artifact is available, but the required data are not all available."
+}

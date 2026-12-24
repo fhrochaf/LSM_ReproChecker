@@ -1,0 +1,78 @@
+{
+  "datasets": [
+    {
+      "name": "GVLM dataset",
+      "description": "The Global Very-High-Resolution Landslide Mapping dataset provides bi-temporal images originally at 0.6 m resolution. For Ex. 1, the authors manually downsampled and Gaussian-blurred pre-event images to simulate 1:2, 1:4, and 1:8 resolution ratios, cut the image pairs into 1024 × 1024 patches, and split them into training, validation, and test sets in a 7:1:2 ratio. The images are model inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Zhang et al. (2023), who released the GVLM dataset",
+      "derived_from": [
+        "GVLM dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or dataset-access route is provided for this entry; the checked-links list is empty. The paper identifies GVLM by name and cites Zhang et al. (2023), and describes the original benchmark as publicly available, but the sources supplied here do not provide an accessible record or download. The paper says the 0.6 m bi-temporal images were downsampled and Gaussian-blurred at 1:2, 1:4 and 1:8, cut into 1024 × 1024 patches, and split 7:1:2. It does not give the blur parameters or enough detail to reproduce patch selection and the split. Thus neither the accessible source route nor all steps needed to reconstruct the study-prepared data are established by the supplied sources; the cited release alone is not the artifact used after preparation.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are supplied, so none provides the dataset. Researched route: no dataset-access route is provided; the cited release and public-availability description do not establish an accessible record or download for the study-prepared data."
+    },
+    {
+      "name": "COOLR dataset",
+      "description": "For the Haiti and Indonesia sites, the authors collected pre-event and post-event images from Google Earth Pro. The paper gives dates of 18 February 2020 and 15 December 2022 for Haiti, and 18 July 2014 and 8 July 2019 for Indonesia. The images were cut into 1024 × 1024 patches, split 7:1:2 into training, validation, and test sets, and the pre-event images were manually downsampled and Gaussian-blurred to simulate 1:2, 1:4, and 1:8 resolution ratios. The image pairs are model inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth Pro imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth Pro imagery: Google Earth Pro provides Google Earth satellite and aerial imagery, including historical imagery where available.",
+        "access": "OPEN",
+        "access_notes": "Google Earth Pro imagery: Google Earth Pro imagery can be viewed through the free desktop application without an account. This is viewing access; the imagery is not an open archive of downloadable source scenes, and use is subject to Google’s terms.",
+        "source_url": "https://www.google.com/help/terms_maps"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies COOLR (Juang et al., 2019) as the source of landslide boundaries and specifies Haiti and Indonesia, event dates, and Google Earth Pro image dates: 18 February 2020 and 15 December 2022 for Haiti, and 18 July 2014 and 8 July 2019 for Indonesia. The dataset-access source, https://www.google.com/help/terms_maps, gives Google Maps terms, not the imagery or prepared dataset; access notes say imagery is viewable in the free desktop application but is not an open archive of downloadable scenes. No checked link provides the COOLR labels or the study-prepared images. The paper describes 1024 × 1024 patches, 7:1:2 splits, and downsampling and Gaussian blur, but does not pin down the exact image footprints/records or provide blur parameters and patch/split selection details. The imagery dates and named source help locate the material, but do not suffice to retrieve the exact images and prepared dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are supplied, so none provides the dataset. Researched route: the Google Maps terms page is not the imagery or prepared dataset; the notes say imagery can be viewed in Google Earth Pro but is not an open archive of downloadable scenes, and the exact inputs and prepared data are not established."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CMA-SAM",
+      "description": "The Cross-resolution Multi-scale Auto-prompt Segment Anything Model takes paired pre-event low-resolution and post-event high-resolution images. It extracts features with the pretrained SAM image encoder and a multi-scale CNN, aligns low- and high-resolution features using cross-correlation, and automatically generates mask prompts. A modified SAM decoder combines the aligned and multi-scale features to produce landslide-change masks. The reported ablations switch modules on or off; they are not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segment Anything Model (SAM), Kirillov et al. (2023)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration (the checked-links list is empty), so the paper description decides this assessment. It gives the main workflow and substantial details: paired images; pretrained SAM encoders; cross-scale feature fusion by patch-wise cross-correlation, including example tensor shapes and convolution settings; a ResNet-50 multi-scale CNN and cascaded upsampling decoder; automatic mask prompts; focal-plus-dice prediction loss and prompt loss with α = 0.5; and SGD training with batch size 4, momentum 0.9, weight decay 0.0005, initial learning rate 0.01 and 100 epochs. However, it does not fully specify the implementation-defining details: the exact SAM checkpoint/variant, the auto-prompt convolution configuration, and all focal-loss parameters (including γ) and the precise class weighting. Input normalization/augmentation details are also absent. These gaps mean a reader cannot rebuild an equivalent CMA-SAM workflow from the description alone; the paper’s detailed module overview does not compensate for the unspecified component and training settings.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are supplied, so no accessible paper link provides CMA-SAM code, weights, or configuration. No published implementation of CMA-SAM is identified as a researched route; the cited SAM is the base method, not the authors’ implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "CMA-SAM has no available implementation and is assessed unlikely to be rebuilt from the incomplete specifications. Both required MAIN INPUT datasets, GVLM dataset and COOLR dataset, are not clearly obtainable and are assessed unlikely to be reconstructed from the supplied routes and preparation details."
+}

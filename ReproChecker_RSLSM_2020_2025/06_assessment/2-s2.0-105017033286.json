@@ -1,0 +1,157 @@
+{
+  "datasets": [
+    {
+      "name": "Lushan landslide dataset",
+      "description": "Training-domain imagery from RapidEye at 5 m resolution. The authors crop images into 256 × 256 pixel patches, apply Z-score normalization, and use the imagery in the style-synchronization workflow. Training patches are augmented with horizontal and vertical flips and 90° rotations; the paper reports increasing the sample size from 529 to 1587. For balanced sampling, all landslide patches are retained and an equal number of background patches are selected randomly.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye"
+      ],
+      "link": "https://zenodo.org/records/15307368",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/records/15307368",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/15307368",
+          "note": null,
+          "name": "Landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Lushan landslide dataset",
+            "Taiwan landslide inventory"
+          ],
+          "specifies": [
+            "Lushan landslide dataset",
+            "Taiwan landslide inventory"
+          ],
+          "found_links": [
+            "/records/15307368/files/lushan_image.rar?download=1",
+            "/records/15307368/files/taiwan.rar?download=1"
+          ],
+          "evidence": "The Zenodo record is titled “Landslide dataset” and lists downloadable files named `lush an_image.rar` and `taiwan.rar` (shown as `lushan_image.rar` and `taiwan.rar` in the links), matching the Lushan and Taiwan datasets cited by the paper. The file listing specifies those datasets, and the record provides their data.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://zenodo.org/records/15307368 lists and provides the `lushan_image.rar` download, which the checked link assessment identifies as the Lushan landslide dataset. That download is the dataset artifact, so its likelihood is null; the paper’s account of imagery processing and patch preparation is not being used to judge a shared artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible OWN_ARTIFACT Zenodo record, https://zenodo.org/records/15307368, provides the Lushan landslide dataset through `lushan_image.rar`. Researched route: none is specified in the dataset access."
+    },
+    {
+      "name": "Taiwan landslide inventory",
+      "description": "Test reference labels for the Taiwan evaluation imagery. The same three experienced researchers visually interpreted the inventory, using supplementary high-resolution images from Google Earth. The evaluation datasets are divided equally into eight groups for reporting statistics.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": "https://zenodo.org/records/15307368",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/records/15307368",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/15307368",
+          "note": null,
+          "name": "Landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Lushan landslide dataset",
+            "Taiwan landslide inventory"
+          ],
+          "specifies": [
+            "Lushan landslide dataset",
+            "Taiwan landslide inventory"
+          ],
+          "found_links": [
+            "/records/15307368/files/lushan_image.rar?download=1",
+            "/records/15307368/files/taiwan.rar?download=1"
+          ],
+          "evidence": "The Zenodo record is titled “Landslide dataset” and lists downloadable files named `lush an_image.rar` and `taiwan.rar` (shown as `lushan_image.rar` and `taiwan.rar` in the links), matching the Lushan and Taiwan datasets cited by the paper. The file listing specifies those datasets, and the record provides their data.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://zenodo.org/records/15307368 lists and provides the `taiwan.rar` download, which the checked link assessment identifies as the Taiwan landslide inventory. That download is the dataset artifact, so its likelihood is null; the paper’s account of visual interpretation and Google Earth imagery is not being used to judge a shared artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible OWN_ARTIFACT Zenodo record, https://zenodo.org/records/15307368, provides the Taiwan landslide inventory through `taiwan.rar`. Researched route: Google Earth imagery is named as the source, but the stated route is to imagery viewing, not to the prepared inventory; it is unnecessary for obtaining the inventory artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "style-aware spatial-frequency spiking convolution (SSFSC)",
+      "description": "SSFSC first harmonizes source images toward the Lushan training style using a CycleGAN-based style-synchronization component. A dual-branch encoder then extracts spatial features with ResNet-101 and frequency features using DCT and a Multi-Frequency Enhancement module with independently learned scaling factors for separable spiking convolution. The spatial- and frequency-branch features are fused and passed to transformer decoders to generate landslide masks. The reported SSFSC-SBE, SSFSC-FBE, and SSFSC-TSF results are ablations of the full method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Mask2Former (Cheng et al. 2022) backbone; CycleGAN (J-Y et al. 2017) architecture for style synchronization.",
+      "link": "https://github.com/cc-cwl/Landslide-Mapping/tree/master",
+      "workflow_assessment": {
+        "reasoning": "The checked GitHub repository at https://github.com/cc-cwl/Landslide-Mapping/tree/master is accessible and provides related authors’ code, including Mask2Former/Detectron2 code and `train_lushan.py`. But the link assessment says the visible code does not show the described style-synchronization or spatial-frequency spiking components and has no trained weights; it therefore does not provide the complete SSFSC implementation, so the likelihood is judged from the paper’s description. The paper specifies several parts of the workflow: CycleGAN-based style synchronization; generators with reflection padding of 3 pixels and nine residual blocks; ResNet-101 spatial features; DCT/IDCT and independently learnable scaling factors in the MFE; transformer decoders with N=100; CE-plus-Dice loss; and training settings including AdamW, learning rate, weight decay, scheduler, 200 epochs, batch size 8, 256×256 patches, normalization, and stated augmentations. However, key method-specific details remain insufficiently pinned down to rebuild an equivalent: the style-synchronization loss includes a weight λ whose value is not given, and the detailed MFE/spiking operations, frequency-component assignments, and fusion/decoder implementation are not fully specified. The paper also does not give a precise training/validation partition for the training patches. The missing definitions of the method’s added components, rather than the availability of the public Mask2Former and CycleGAN bases, decide the result. This is the case where an own method’s added modules and settings are not described sufficiently for reconstruction.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible OWN_ARTIFACT GitHub link, https://github.com/cc-cwl/Landslide-Mapping/tree/master, provides CODE and names SSFSC in its provides field, so it counts as the method artifact. The check notes that the visible repository code does not show the described style-synchronization or spatial-frequency spiking components and has no trained weights, limiting what the repository substantiates."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/cc-cwl/Landslide-Mapping/tree/master",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/cc-cwl/Landslide-Mapping/tree/master",
+      "note": null,
+      "name": "Landslide-Mapping code repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "style-aware spatial-frequency spiking convolution (SSFSC)"
+      ],
+      "specifies": [
+        "Lushan landslide dataset"
+      ],
+      "found_links": [],
+      "evidence": "The repository contains Mask2Former/Detectron2 code and a `train_lushan.py` script that registers Lushan landslide imagery and masks for semantic-segmentation training, supporting its relation to the paper. However, the visible code does not show the described style-synchronization or spatial-frequency spiking components, and the repository page shows no trained weights or dataset files; the code therefore does not substantiate the full SSFSC implementation or provide the named datasets.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The required Lushan landslide dataset and Taiwan landslide inventory are directly provided by the Zenodo record, and the accessible GitHub link provides CODE naming SSFSC. These paper-linked artifacts cover the required data and method under the stated availability criteria."
+}

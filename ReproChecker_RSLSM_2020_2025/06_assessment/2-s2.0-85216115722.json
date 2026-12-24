@@ -1,0 +1,191 @@
+{
+  "datasets": [
+    {
+      "name": "Shuttle Radar Topography Mission digital elevation data",
+      "description": "The paper identifies Shuttle Radar Topography Mission elevation data as the DEM used for terrain-effects correction in Sentinel-1 preprocessing. It does not state the DEM version or resolution.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Shuttle Radar Topography Mission",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "SRTM elevation data were produced by the Shuttle Radar Topography Mission and are distributed by the U.S. Geological Survey (USGS).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "USGS EROS provides SRTM 1 Arc-Second Global data at no cost through EarthExplorer; downloading through that portal requires a user account. The paper does not identify a version or resolution.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link gives the study’s DEM artifact. The USGS SRTM access page listed in dataset_access (https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1) offers an open-registration route to SRTM 1 Arc-Second Global data, but is a provider page rather than the study’s data. Section 2.1 identifies SRTM elevation data for Sentinel-1 terrain-effects correction and the paper identifies the Mount Pelion study area, but it does not specify the SRTM version or resolution. Since the available SRTM variants can differ in content, the paper does not pin down which product was used. This is the UNLIKELY case: a route exists, but the product used cannot be identified with enough precision.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none of the paper’s checked links provides the DEM. Researched route: the USGS SRTM 1 Arc-Second Global page (https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1) is an open-registration route to the named SRTM product, so the data are obtainable, though the paper does not identify the version or resolution it used."
+    },
+    {
+      "name": "Historical landslide inventory",
+      "description": "Approximately 180 landslides recorded from past events are split into a 70% subset used to develop and calibrate the WofE model and a 30% held-out subset. The methods call the held-out subset validation data, while the results refer to a test database.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link or dataset access provides this inventory. Section 2.4.3 describes approximately 180 landslides from past events and a 70% development/calibration subset and 30% validation subset; Figure 2 shows the subsets but does not provide their individual records. The paper does not identify an original source for the inventory or say how events were selected or assigned to subsets. The data-availability statement says the data are available on request, which is not an access route. This is the UNLIKELY case: the hand-assembled records and exact partition cannot be retrieved or rebuilt from the information given.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the inventory; the data-availability statement offers it only on request. Researched route: no dataset access or other route is given, and the described event records and 70/30 split are not supplied."
+    },
+    {
+      "name": "Field surveys",
+      "description": "Field investigations conducted in December 2023 provide ground-truth landslide locations for evaluating the detection models. The evaluation focuses on a 50 m buffer around the road network where the surveys were conducted.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link or dataset access provides the survey records. Sections 2.5 and 4.3 state that field investigations were conducted in December 2023 and that evaluation focused on a 50 m road buffer. Figures 9–10 show example locations and photographs, but not the complete coordinates or survey records. The survey timing and general location are given, but the individual ground-truth records cannot be reconstructed. The data-availability statement offers data only on request. This is the UNLIKELY case: the authors’ field observations are not shared or rebuildable from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the survey records; the data-availability statement offers data only on request. Researched route: none is given, and the figures show examples rather than the complete ground-truth records."
+    },
+    {
+      "name": "Random non-landslide points",
+      "description": "An equal number of non-landslide points were randomly generated using the ArcGIS Create Random Points tool to balance the field-identified landslide locations for ROC analysis and model evaluation.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link or dataset access provides these points. Section 2.5 says an equal number of points to the field-identified landslide locations were randomly generated with ArcGIS 10.5’s Create Random Points tool. The paper does not give the exact number, the precise generation area or constraints, or the resulting points; the field locations needed to determine the count are also not shared. Naming the tool and balance rule does not identify the samples used. The data-availability statement is only on request. This is the UNLIKELY case: the point set cannot be retrieved or reconstructed from the stated procedure.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the generated points; the data-availability statement offers data only on request. Researched route: none is given, and the stated ArcGIS procedure does not identify the exact points or enough details to recreate them."
+    },
+    {
+      "name": "Sentinel-2 images",
+      "description": "Sentinel-2 multispectral images for the study area were used to calculate NDVI, NDMI and BSI and their pre/post-event changes. The pre-event period was 1 August–1 September 2023 (12 images); the post-event period was 10 September–30 October 2023 (20 images). The paper describes stacking imagery for the periods but does not specify a Sentinel-2 product level or archive retrieval record. Study data are available on request from the corresponding author; no retrieval URL is provided.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Sentinel-2 sensors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Sentinel-2 multispectral satellite imagery is produced for the Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Copernicus Sentinel data are free and open, with access through the Copernicus Data Space Ecosystem using a registered account. The paper does not specify a product level or retrieval record, so this judgement is for Sentinel-2 imagery as normally distributed.",
+        "source_url": "https://sentinels.copernicus.eu/sentinel-data-access/registration"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link gives the study’s image artifact. The Copernicus Data Space registration page in dataset_access (https://sentinels.copernicus.eu/sentinel-data-access/registration) provides an access route to Sentinel data, not a study-specific download. Sections 2.1–2.2 identify Sentinel-2 imagery for the Mount Pelion study area, give the pre-event period as 1 August–1 September 2023 with 12 images and the post-event period as 10 September–30 October 2023 with 20 images, and describe stacking imagery for the periods. The product level and individual scene records are not supplied, and the stacking/compositing details are limited. However, the sensor, area, exact periods, and image counts give a reader a basis to retrieve the relevant archive imagery and check the counts using the open-registration Copernicus route. This is the LIKELY case: the archive records are sufficiently identifiable despite the missing product-level and scene-level details.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the study’s image artifact. Researched route: the Copernicus Data Space registration page (https://sentinels.copernicus.eu/sentinel-data-access/registration) is a generic access route, not a product page or catalogue entry identifying the study scenes; the supplied assessment nevertheless judges the archive imagery likely to be reconstructed from the sensor, study area, periods, and image counts."
+    },
+    {
+      "name": "Landslide-related variables",
+      "description": "Terrain conditioning layers used by the WofE model: slope, aspect, plan curvature, profile curvature and stream power index. The text also mentions altitude among selected variables, but the WofE results table lists five factors and does not include altitude. The paper does not identify the source DEM for these conditioning layers. Study data are available on request from the corresponding author; no retrieval URL is provided.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link or dataset access provides these conditioning layers. Sections 2.4.1–2.4.2 name slope, aspect, plan curvature, profile curvature, and stream power index; altitude is also mentioned, though it is absent from the five-factor WofE results table. Table 3 provides some classes and contrast values, but the paper does not identify the source DEM or other source layers, their resolution, or the derivation settings for the rasters. The prepared layers are not shared, and the data-availability statement is only on request. This is the UNLIKELY case: the source inputs and preparation are not specified sufficiently to rebuild the layers as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the conditioning layers; the data-availability statement offers data only on request. Researched route: none is given, and the paper does not identify the source DEM, source layers, resolution, or raster derivation settings."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Rapid Landslide Detection (RLD)",
+      "description": "The authors calculate pre- to post-event changes in NDVI, NDMI, BSI, and Sentinel-1 SAR amplitude. They normalize the four change layers, aggregate them into one raster, and classify it into five landslide-detection-potential classes using Natural Breaks. This index-based workflow produces the detection map.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. Sections 2.1–2.3 and 2.4 describe the input indices and broad sequence: calculate pre/post changes in NDVI, NDMI, BSI, and SAR amplitude; min–max normalize the four layers; aggregate them; and classify the resulting raster into five Natural Breaks classes. Index formulas and date periods are given, but the aggregation rule or weights and the resulting class breaks are not. The text also conflicts on Sentinel-1 polarization: Section 2.1 says VH, while Section 2.2 says VV. These omissions leave the decision rule and an input choice unresolved. This is the UNLIKELY case: key decision values and processing details needed to rebuild the rule-based workflow are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the checked-link list is empty; no paper link provides the authors’ code, weights, or configuration. No cited published implementation or other route is given, and the supplied assessment finds key workflow details unresolved."
+    },
+    {
+      "name": "Rapid Landslide Detection-WofE (RLD-WofE)",
+      "description": "This variant combines the RLD index-change output with a Weight of Evidence susceptibility map. WofE weights are calculated from a historical landslide inventory and geomorphological variables; the RLD output is then restricted to high and very high susceptibility zones. The index-based detection and the probabilistic susceptibility model both contribute to the final mapped potential.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. Sections 2.4.1–2.4.4 describe the WofE approach, its factors, a 70/30 inventory split, and the use of summed contrast values; Table 3 supplies factor classes and contrast values. However, the inventory records and split membership are not provided, the source and derivation of the conditioning layers are not specified, and the susceptibility-class break values needed to identify the high and very high zones used to mask RLD are absent. The workflow also inherits RLD’s unspecified aggregation and class breaks and the conflicting Sentinel-1 polarization descriptions. This is the UNLIKELY case: the data and decision details required to rebuild the combined workflow are incomplete.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the checked-link list is empty; no paper link provides the authors’ code, weights, or configuration. No cited published implementation or other route is given, and the supplied assessment finds the data and decision details insufficient to rebuild the workflow."
+    },
+    {
+      "name": "Rapid Landslide Detection-Slope (RLD-Slope)",
+      "description": "This variant applies a topographic mask to the RLD index-change output, excluding areas with slope angles below 15 degrees. The index-based detection and fixed slope threshold produce the mapped potential.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. Section 2.5 specifies the added rule—exclude areas with slope angles below 15 degrees—and says it is applied to the RLD output. But the inherited RLD description does not specify how the four normalized change layers are aggregated or give the Natural Breaks class values, and the Sentinel-1 polarization is inconsistent between Sections 2.1 and 2.2. This is the UNLIKELY case: the added threshold is clear, but the underlying decision workflow is not fully specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the checked-link list is empty; no paper link provides the authors’ code, weights, or configuration. No cited published implementation or other route is given, and the supplied assessment finds the inherited RLD workflow incompletely specified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "None of the three method artifacts or the required dataset artifacts was made available through paper links. The supplied assessments rate Sentinel-2 images as likely to be reconstructed, while the other required datasets and all methods are unlikely to be obtained or rebuilt; this leaves some data likely but no readily available method or dataset artifact."
+}

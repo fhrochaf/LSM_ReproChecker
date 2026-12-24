@@ -1,0 +1,96 @@
+{
+  "datasets": [
+    {
+      "name": "Planet Satellite images",
+      "description": "Post-earthquake Planet imagery at 3 m resolution, level 3B, orthographic after sensor and radiometric calibration and orthorectification. The paper identifies the post-event acquisition as 11 September 2018 and describes mosaicking a true-colour RGB image. The study-area imagery was divided spatially: the northern 60% was used for training and the southern 40% for validation; the trained model was also applied to imagery covering the study area.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Planet Company",
+      "derived_from": null,
+      "link": "https://api.planet.com",
+      "link_assessment": [
+        {
+          "url": "https://api.planet.com",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://docs.planet.com/",
+          "note": null,
+          "name": "Planet API documentation",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolved to Planet’s general documentation homepage, describing its platform, imagery, and APIs. It is a third-party provider resource, not a specific imagery record or download page, so it does not provide the dataset “Planet Satellite images.”",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "These are PlanetScope imagery products maintained and distributed by Planet Labs.",
+        "access": "RESTRICTED",
+        "access_notes": "Planet’s Education and Research Program offers limited, non-commercial PlanetScope imagery to eligible university-affiliated researchers, but Planet notes that not all institutions are eligible. Commercial access is also available from Planet; the paper’s 2018 acquisition and exact L3B image are not confirmed as available through the research program.",
+        "source_url": "https://support.planet.com/hc/en-us/articles/360016570538-Registering-for-the-Education-and-Research-Basic-program"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link itself provides the imagery: the checked Planet API link (https://api.planet.com, resolving to https://docs.planet.com/) is general documentation, not an image record or download. However, dataset_access says commercial access to Planet imagery is available. The paper identifies the post-event acquisition as 11 September 2018, specifies 3 m, level 3B imagery, and gives the study-area coordinates and extent; Figure 3 also identifies the pre-event date as 3 August 2018. It describes mosaicking RGB bands and the spatial training/validation split. Together these details identify the acquisitions to seek from Planet. The source notes that availability through the research program is unconfirmed, but that does not remove the commercial route. This fits the LIKELY case: a paid route exists and the records used are sufficiently pinned down.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://api.planet.com resolves to Planet API documentation, an accessible third-party resource that provides no specific imagery record or download. Researched route: dataset access identifies a restricted research program and commercial access, but the exact 11 September 2018 acquisition is not confirmed through the program and no specific product page or qualifying open, registration, or paid access route is given."
+    },
+    {
+      "name": "training raster",
+      "description": "Author-prepared training reference data. Landslide polygons from the authors’ visual interpretation were converted to ROIs and rasterized as a binary mask (DN 1 for landslide and 0 for non-landslide). The northern 60% of the study area is used for training and contains 7,019 landslide samples. The raster includes the original red, green and blue image bands as well as the mask band.",
+      "roles": [
+        "INPUT",
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Iburi earthquake’s landslide inventory map"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this author-prepared raster. In the Data section, the paper says the authors visually interpreted the Iburi landslide inventory from Planet imagery, converted the landslide vectors to polygonal ROIs, and rasterized them with a binary mask. It gives the RGB bands, the north 60% training region, raster dimensions, and 7,019 landslide samples. But the individually interpreted polygon boundaries and resulting raster are not shared, and visual interpretation cannot be mechanically recreated from the description. This fits the UNLIKELY case: the authors’ hand-prepared labels are not available or rebuildable as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the author-prepared raster. Researched route: none is identified; the paper describes the authors’ visual interpretation and rasterization, but the resulting labels and raster are not shared and the supplied assessment says they are unlikely to be rebuilt as used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ENVINet5",
+      "description": "The authors use ENVINet5 through the ENVI Deep Learning Module. This U-Net-based encoder–decoder performs pixel segmentation on three-band RGB Planet imagery and produces a landslide-probability raster. Pixels are classified as landslides using a threshold of 0.56, with the resulting classification convertible to polygons. The authors report no separate mapping method or evaluated model variant.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ENVI Deep Learning Module",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes ENVINet5 as a five-level, 23-convolution-layer U-Net-based encoder–decoder and provides a network diagram. It specifies 572 × 572 patches, three RGB bands, weighted binary cross-entropy, SGD with momentum 0.99, approximate class and loss weights and blur distance, 30 epochs, 500 patches per epoch, batch size 1, and a 0.56 classification threshold. It also says training uses randomly assigned rotation angles and scale factors. However, it does not give the ranges for those augmentations; it leaves other parameters to defaults or automatic selection, and the text does not fully specify the network’s layer configuration. These omissions prevent an equivalent workflow from being rebuilt from the description alone. This fits the UNLIKELY case for a method with missing configuration and implementation details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links provide ENVINet5 code, weights, or configuration, and the landing page has no links. The paper names the ENVI Deep Learning Module and describes some settings, but no author-specific configuration or other implementation artifact is supplied; the assessment says omitted augmentation ranges and network details make the workflow unlikely to be rebuilt equivalently."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method or required dataset artifact is directly available. Planet Satellite images are assessed as likely to be obtained, but the required training raster and ENVINet5 implementation are assessed as unlikely to be reconstructed, so some components are likely while others are not."
+}

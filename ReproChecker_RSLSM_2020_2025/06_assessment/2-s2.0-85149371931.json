@@ -1,0 +1,98 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2A image data",
+      "description": "The study downloaded Sentinel-2A L1C imagery covering Lanzhou in December 2021, processed it with Sen2cor to L2A, resampled it to 10 m with SNAP, and mosaicked images to cover the study area. The authors used 12 preprocessed bands, cut into 256 × 256 patches with a step size of 128, normalized, and augmented by mirroring and 90° counterclockwise rotation. The resulting 5,448 samples were randomly divided into mutually exclusive training, validation and test sets in a 6:2:2 ratio; the input portions were used as model imagery.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "USGS",
+      "derived_from": [
+        "Sentinel-2A L1C data"
+      ],
+      "link": "http://www.usgs.gov",
+      "link_assessment": [
+        {
+          "url": "http://www.usgs.gov",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.usgs.gov/",
+          "note": null,
+          "name": "USGS",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The URL resolves to the U.S. Geological Survey homepage, which describes USGS science and links to general mapping and data resources, but does not provide the Sentinel-2A image data used in the study. It is a third-party provider portal, not the dataset’s own access page; the dataset access reference would be needed to judge whether the imagery is available.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery. The checked USGS link (http://www.usgs.gov) resolves to a general USGS homepage; its link assessment says it does not provide the Sentinel-2A data used. The paper identifies Sentinel-2A L1C imagery for Lanzhou in December 2021, specifies a 0% cloud-cover filter, and says two images were selected to cover the study area. It describes processing with Sen2cor to L2A, resampling to 10 m in SNAP, mosaicking, use of 12 bands, and patching and augmentation; it also gives a random 6:2:2 split. But it does not give exact acquisition dates or scene identifiers. The month, area and cloud filter do not pin down which two images were used, so the exact input imagery cannot be reliably retrieved as used from the USGS homepage and paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the checked USGS link (http://www.usgs.gov) resolves to the USGS homepage and does not provide this imagery. Researched route: no dataset-access route is supplied, so there is no identified route to the specific imagery."
+    },
+    {
+      "name": "ground truth",
+      "description": "The authors used historical landslide data to vectorize and label landslides by visual interpretation on Google Earth, converted the vectors to raster binary masks, and used white for landslide and black for non-landslide. They cut and augmented the masks in the same way as the imagery, then randomly split the resulting 5,448 samples into mutually exclusive training (3,270), validation (1,089) and test (1,089) sets in a 6:2:2 ratio. The data-availability statement says the study data are available from the corresponding author upon reasonable request.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "historical landslide data",
+        "Google Earth images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared labels. The paper says historical landslide data were vectorized and landslides labelled by visual interpretation on Google Earth, then rasterized into binary masks. It does not identify a specific historical inventory, the dates of the Google Earth imagery, or provide the resulting label files. The dataset-access source, Google Earth historical-imagery documentation (https://developers.google.com/maps/documentation/earth/historical-imagery), describes viewing imagery, not obtaining the authors’ hand-drawn labels or the underlying imagery as standalone files. The paper gives the patching and augmentation procedure, the 5,448-sample total, and random 6:2:2 split sizes, but these do not reproduce the hand-drawn labels or specify their source imagery precisely. The data-availability statement says the study data are available from the corresponding author upon reasonable request, which is not an access route here.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is provided; the statement that study data are available from the corresponding author upon reasonable request is not an access route. Researched route: the Google Earth historical-imagery documentation (https://developers.google.com/maps/documentation/earth/historical-imagery) provides information about viewing imagery, not the prepared labels or underlying imagery as standalone files."
+    }
+  ],
+  "methods": [
+    {
+      "name": "channel attention mechanism U-Net network",
+      "description": "The authors add SENet squeeze-and-excitation channel-attention blocks after each U-Net skip connection. The network uses 12 bands of preprocessed Sentinel-2A imagery and fused encoder/decoder features; the SE blocks learn channel weights to emphasize features useful for distinguishing landslide from non-landslide pixels, and the network makes the pixel-level landslide decision. U-Net and U-Net Backbone are comparison models, not separate contributions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net (Ronneberger, Fischer, and Brox 2015), SENet (Hu, Shen, and Sun 2018), and TensorFlow",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The paper describes adding SENet squeeze-and-excitation blocks after each U-Net skip connection and gives the squeeze, excitation and reweight operations and equations. It specifies 12-band inputs, preprocessing, 256 × 256 patches, mirroring and 90° rotation, a random 6:2:2 split, batch size 64, 128 epochs, learning rate 0.00001, Adam, binary cross-entropy, and training from scratch. It describes the U-Net generally and states that its channel count increases from 32 to 512 over four downsampling iterations, while referring to figures for the network structure. However, the SE equations use a reduction ratio r without giving its value; the detailed base-network configuration is also not fully enumerated in the text. Because the authors’ added SE component is not completely specified, a reader cannot rebuild an equivalent implementation from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper links provide no code, weights, or configuration for the authors’ adapted method; the landing page is NOT_ACCESSIBLE and the link checks contain no links. No published implementation of this author-specific adaptation is identified as an alternative route."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets, Sentinel-2A image data and ground truth, are not available and are assessed UNLIKELY to be reconstructed; the method’s implementation is also not available and is assessed UNLIKELY to be rebuilt. No accessible paper link provides an artifact that changes these assessments."
+}

@@ -1,0 +1,114 @@
+{
+  "datasets": [
+    {
+      "name": "AHI NDVI data",
+      "description": "The study uses Himawari-8 AHI apparent-reflectance data covering Japan from 1 January 2016 to 31 December 2017. The authors aggregate the red band to 0.01-degree pixels, convert apparent reflectance to TOA reflectance, and calculate NDVI from the red and near-infrared bands. They retain observations from 9:00 to 15:00 JST, filter and smooth the time series, and calculate pre- and post-event values and ΔNDVI.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Center for Environmental Remote Sensing (CEReS), Chiba University",
+      "derived_from": [
+        "Himawari-8 AHI apparent reflectance data"
+      ],
+      "link": "http://www.cr.chiba-u.jp/databases/GEO/H8_9/FD/index.html",
+      "link_assessment": [
+        {
+          "url": "http://www.cr.chiba-u.jp/databases/GEO/H8_9/FD/index.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.cr.chiba-u.jp/databases/GEO/H8_9/FD/index.html",
+          "note": null,
+          "name": "HIMAWARI 8/9 gridded full-disk data",
+          "artifact_kind": [
+            "DATA",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "AHI NDVI data"
+          ],
+          "specifies": [],
+          "found_links": [
+            "ftp://hmwr829gr.cr.chiba-u.ac.jp/gridded/FD/V20190123/"
+          ],
+          "evidence": "The page is CEReS, Chiba University’s release note for its Himawari 8/9 gridded full-disk data, with specifications and an FTP link to the data. This is the third-party AHI source used for the paper’s AHI NDVI data, but the page does not specify the study’s particular date selection or derived NDVI processing.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible CEReS page, “HIMAWARI 8/9 gridded full-disk data” (http://www.cr.chiba-u.jp/databases/GEO/H8_9/FD/index.html), links to the source AHI data, not the study’s prepared NDVI artifact; the link assessment explicitly notes that it does not specify the study’s date selection or derived NDVI processing. The paper does pin down the source period (1 January 2016–31 December 2017), coverage (Japan, N 20°–50° and E 120°–150°), bands, red-band aggregation, TOA conversion and NDVI calculation, and 9:00–15:00 JST selection (Sections 2.4 and 2.5). Appendix A gives the filtering and smoothing sequence and its stated windows and thresholds. Thus the source observations and the study’s processing can be identified and rebuilt; the CEReS page provides the retrieval route, though not the derived dataset itself.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible CEReS page, http://www.cr.chiba-u.jp/databases/GEO/H8_9/FD/index.html, is a THIRD_PARTY DATA link whose provides names “AHI NDVI data”; it links to the source AHI data, though it does not specify the study’s date selection or NDVI processing. Researched route: dataset_access is null, so no separate route was recorded."
+    },
+    {
+      "name": "Vector dataset of the study area delineating landslide areas",
+      "description": "The GSI vector layer delineates landslide areas along with damaged roads, flooded areas, and unassessed areas. The authors aggregate the landslide polygons into overlapping 0.02° by 0.02° grid cells spaced at 0.01° intervals and calculate the percentage of landslide area in each cell. Those percentages are compared with ΔNDVI in the main analysis.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Geospatial Information Authority of Japan (GSI)",
+      "derived_from": [
+        "GSI 2017 vector dataset delineating landslide areas, damaged roads, and flooded areas"
+      ],
+      "link": "https://www.gsi.go.jp/common/000194860.zip",
+      "link_assessment": [
+        {
+          "url": "https://www.gsi.go.jp/common/000194860.zip",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Vector dataset of the study area delineating landslide areas",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the check was UNCHECKED and the request failed with a ConnectError. Its contents could not be inspected.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The cited GSI 2017 vector dataset is identified in Section 2.3 and reference [24], and the paper describes its origin (visual digitizing of aerial-photo mosaics, with acquisition dates and providers) and the mechanical aggregation into overlapping 0.02° cells and calculation of landslide-area percentages. However, the only checked download link, https://www.gsi.go.jp/common/000194860.zip, was not accessible (ConnectError); no other checked link provides the vector data. The paper describes the source and conversion but cannot itself provide the manually delineated polygons, and no accessible route to that source artifact is established in the supplied checks. The case is therefore a named, author-prepared derivative whose source data are not accessible here.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.gsi.go.jp/common/000194860.zip was UNCHECKED and NOT_ACCESSIBLE, so it did not provide a verifiable artifact. Researched route: dataset_access is null, and the assessment establishes no accessible route to the vector data."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Himawari-8 AHI NDVI-based landslide detection",
+      "description": "The authors derive TOA reflectance from Himawari-8 AHI red and near-infrared apparent reflectance, calculate NDVI, and filter and smooth the NDVI time series. They calculate ΔNDVI from five-day local means centered on 8 June and 23 August 2017, then compare it with reference landslide-area percentages using a linear regression. They interpret ΔNDVI greater than 0.005 as indicating landslides, with about 7% average landslide area. The separately discussed Hiroshima application uses the same method, not a distinct method variant.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives the main sequence: derive TOA reflectance from red and NIR AHI bands, calculate NDVI, retain 9:00–15:00 JST observations, filter and smooth the series, compute pre/post five-day local means centered on 8 June and 23 August 2017, calculate ΔNDVI, compare with landslide-area percentages by linear regression, and interpret ΔNDVI > 0.005 as indicating landslides. Appendix A specifies several filter thresholds and window lengths, interpolation, and a 31-day Savitzky–Golay filter. However, the authors describe the filtering as an adapted combination and do not give all settings needed to reproduce it, including the BISE settings and the Savitzky–Golay polynomial/order details. The method’s specific smoothing workflow is therefore not fully rebuildable from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the method link is null, the landing page has no links, and the link checks are empty; no accessible link provides the authors’ implementation. Researched route: no published implementation is identified, and the workflow assessment rates reconstruction UNLIKELY because some smoothing settings are missing."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The AHI NDVI data artifact is available, but the required vector dataset is not clearly obtainable and is assessed UNLIKELY; the method artifact is also not clearly obtainable and is assessed UNLIKELY. Thus the artifacts do not cover all required data and the method, while the available AHI NDVI data rules out the case where none of the required data is available."
+}

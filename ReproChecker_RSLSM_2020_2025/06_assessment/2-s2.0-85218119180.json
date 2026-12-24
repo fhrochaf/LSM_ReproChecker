@@ -1,0 +1,135 @@
+{
+  "datasets": [
+    {
+      "name": "compclip",
+      "description": "The authors clipped this prepared input dataset to the region of interest. It combines a median composite of Sentinel-2 MSI Level-2A imagery (189 images filtered for January 1, 2016–December 31, 2022) with derived vegetation-index statistics and terrain information derived from NASADEM, including elevation, slope, aspect, and hillshade. The resulting feature stack is used in the GEOBIA workflow. The paper says study data are available from the corresponding author upon reasonable request; it gives no retrieval URL for compclip.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 MSI: MultiSpectral Instrument, Level-2A",
+        "NASADEM Merged DEM Global 1 arc second V001"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): NASADEM Merged DEM Global 1 arc second V001: NASADEM is a global 1-arc-second elevation product derived from SRTM data and distributed by NASA’s Land Processes Distributed Active Archive Center (LP DAAC).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "NASADEM Merged DEM Global 1 arc second V001: LP DAAC’s NASA Earthdata catalogue provides the named NASADEM HGT product; NASA Earthdata Login is required for downloads, but the data are free and available to the public.",
+        "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the prepared compclip artifact. The paper’s “Preparation of dataset” passage identifies Sentinel-2 MSI Level-2A imagery for January 1, 2016–December 31, 2022, reports 189 images and a median composite, and describes vegetation-index statistics, selected spectral bands, terrain variables, and clipping to the ROI. It also identifies the study area as a 5 km buffer along the Nyalam–Tatopaani–Dolalghat highway, but does not provide the exact ROI geometry or a complete, unambiguous recipe for the final stack. The NASA Earthdata LP DAAC catalog link in dataset_access (https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001) gives access to NASADEM Merged DEM Global 1 arc second V001, not compclip; the paper identifies NASADEM as the terrain source. The data availability statement offers the study data only from the corresponding author upon reasonable request. The source products and broad preparation are described, but the exact derived input cannot be pinned down or rebuilt with confidence. This is the case where authors’ derived data are not shared and the preparation is not sufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides compclip; the landing page is NOT_ACCESSIBLE and has no links. Researched route: https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001 provides the NASADEM source product, not the prepared compclip feature stack; the paper’s upon-request statement does not provide an artifact."
+    },
+    {
+      "name": "Training and validation sample data",
+      "description": "The authors manually selected and labelled landslide and non-landslide samples and prepared shapefiles for use in GEE. The paper reports 177 landslide and 219 non-landslide training samples, and 76 landslide and 95 non-landslide validation samples, describing a 70/30 training-validation split. It also reports 569 total selected samples, a total that does not match the listed training and validation counts. The data availability statement says the study data are available from the corresponding author upon reasonable request; no retrieval URL is provided.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth historical satellite images captured between January 2016 and December 2022"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the sample data, and the paper’s data availability statement says study data are available from the corresponding author upon reasonable request. The paper reports manual selection and labelling, with 177 landslide and 219 non-landslide training samples and 76 landslide and 95 non-landslide validation samples, and states a 70/30 split. However, it also reports 569 total samples, which does not match the 567 samples in those listed sets. It gives no sample locations, shapefiles, or exact split membership. The samples were prepared from historical Google Earth imagery between January 2016 and December 2022, but individual image dates and the manually interpreted labels cannot be recovered from that date range. The paper therefore does not allow the authors’ sample dataset to be rebuilt. This is the case of hand-labelled data not shared, with only an upon-request statement.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the sample data; the landing page is NOT_ACCESSIBLE and has no links. Researched route: none is identified, and the paper’s upon-reasonable-request statement is not an artifact or a route to one."
+    },
+    {
+      "name": "Google Earth",
+      "description": "The authors visually interpreted historical satellite images captured between January 2016 and December 2022 to map landslide scars and prepare the landslide inventory and samples. These images support manual label creation; the classifiers do not read them as model inputs. The paper names CNES/Airbus, DigitalGlobe, and SPOT as sources of imagery available in Google Earth, but provides no retrieval URL or dates for individual images.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth; the paper names CNES/Airbus, DigitalGlobe, and SPOT as imagery sources",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth provides a viewer for historical satellite and aerial imagery from multiple imagery providers, including the named commercial sources.",
+        "access": "OPEN",
+        "access_notes": "Google Earth’s historical-imagery viewer lets users inspect available historical imagery at no charge. This is viewer access; it does not provide unrestricted downloads of the original CNES/Airbus, DigitalGlobe, or SPOT scene files.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the specific imagery used for interpretation. Dataset_access links to Google Earth’s historical-imagery viewer (https://developers.google.com/maps/documentation/earth/historical-imagery), which provides viewer access, not unrestricted copies of the source scenes. The paper says the authors visually mapped scars from imagery captured between January 2016 and December 2022 and names CNES/Airbus, DigitalGlobe, and SPOT as imagery sources, but does not identify individual acquisition dates or scenes. The study area is described as a 5 km highway buffer, but the exact image records used cannot be selected from the broad period and area description. The viewer is a route to inspect imagery, not an artifact containing the imagery as used. This is the case where historical imagery is named but exact acquisitions cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the imagery used; the landing page is NOT_ACCESSIBLE and has no links. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery provides viewer access, but not the specific source scenes or records used in the study."
+    }
+  ],
+  "methods": [
+    {
+      "name": "GEOBIA with SVM",
+      "description": "The authors prepare a feature stack from Sentinel-2 imagery and NASADEM, apply SNIC segmentation, extract GLCM texture features, and use PCA for dimensionality reduction. The SVM classifier then makes the final landslide/non-landslide decision. This is the SVM variant of the GEOBIA workflow evaluated alongside RF and CART.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes a general sequence of feature-stack preparation, SNIC segmentation, GLCM feature extraction, PCA, and SVM classification, and gives grayscale weights and the GLCM feature names. It reports tested SNIC segment sizes and compactness values, as well as connectivity 8 and neighbourhood size 128, but does not fully specify the final inputs and settings: the GLCM neighbourhood size and rescaling, exact PCA input and selected prediction bands, and the exact sampling procedure are unclear. The paper describes an SVM kernel conceptually, including a radial-kernel equation, but does not give the selected kernel configuration or its tuning parameters. The sample counts and 70/30 split are also inconsistent with the stated total. These missing method-defining settings and data details prevent rebuilding an equivalent workflow. This is the case of a new method whose implementation details are not sufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ code, weights, or configuration for GEOBIA with SVM; the landing page is NOT_ACCESSIBLE and has no links. No published implementation route is identified for this new method, and the workflow description is not an implementation artifact."
+    },
+    {
+      "name": "GEOBIA with RF",
+      "description": "The authors prepare a feature stack from Sentinel-2 imagery and NASADEM, apply SNIC segmentation, extract GLCM texture features, and use PCA for dimensionality reduction. A Random Forest classifier (100 trees) then makes the final landslide/non-landslide decision. This is the RF variant of the GEOBIA workflow evaluated alongside SVM and CART.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the shared sequence of feature-stack preparation, SNIC segmentation, GLCM feature extraction, PCA, and Random Forest classification, and specifies 100 trees. It reports tested SNIC segment sizes and compactness values, connectivity 8, neighbourhood size 128, and identifies segment size 5 with compactness 0.1 as the best combination. However, it does not fully specify the final prediction bands, GLCM neighbourhood size and rescaling, exact PCA inputs, or the detailed sample extraction and split membership. The training and validation sample counts also conflict with the reported total. Thus, despite the RF tree count and some segmentation settings, the feature and data preparation workflow cannot be rebuilt sufficiently from the paper. This is the case of a new method with key workflow details missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ code, weights, or configuration for GEOBIA with RF; the landing page is NOT_ACCESSIBLE and has no links. No published implementation route is identified for this new method, and the workflow description is not an implementation artifact."
+    },
+    {
+      "name": "GEOBIA with CART",
+      "description": "The authors prepare a feature stack from Sentinel-2 imagery and NASADEM, apply SNIC segmentation, extract GLCM texture features, and use PCA for dimensionality reduction. The CART classifier then makes the final landslide/non-landslide decision. This is the CART variant of the GEOBIA workflow evaluated alongside SVM and RF.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the same broad GEOBIA sequence—feature stack, SNIC segmentation, GLCM, PCA, and CART—and provides some SNIC settings and tested parameter combinations. It does not specify the final prediction bands, the GLCM neighbourhood size and rescaling, exact PCA inputs, or sufficient details of the sampling and data split. It also gives no CART-specific classifier settings. The reported training and validation counts do not match the stated total sample count. These omissions leave both the inputs and the classification workflow insufficiently pinned down. This is the case of a new method whose steps and settings are not described well enough to reproduce.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ code, weights, or configuration for GEOBIA with CART; the landing page is NOT_ACCESSIBLE and has no links. No published implementation route is identified for this new method, and the workflow description is not an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets compclip and Training and validation sample data are not clearly obtainable and are assessed UNLIKELY to be rebuilt; the three GEOBIA methods have no available implementation and are also assessed UNLIKELY to be reconstructed. Google Earth is SUPPORT-only and does not change the status."
+}

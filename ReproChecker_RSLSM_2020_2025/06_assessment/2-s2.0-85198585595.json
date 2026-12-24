@@ -1,0 +1,204 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4Sense training images (five-fold partitions)",
+      "description": "The model inputs are the 3,799 training patches, each 128 × 128 pixels with 14 bands: 12 Sentinel-2 optical bands and DEM and slope bands from ALOS PALSAR. The paper says the bands have varying original resolutions, the ALOS PALSAR DEM and slope are 12.5 m, and all bands are resampled to 10 m. The authors partition the training set into five folds; in each run, four folds are used for fitting and the remaining fold for testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; prepared from the Landslide4Sense dataset released by Ghorbanzadeh et al. [42, 43]",
+      "derived_from": [
+        "Landslide4Sense (L4S) dataset"
+      ],
+      "link": "https://zenodo.org/records/10463239",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/records/10463239",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10463239",
+          "note": null,
+          "name": "Landslide4Sense (L4S) dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [
+            "Landslide4Sense training images (five-fold partitions)"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10463239/files/ValidData.zip?download=1",
+            "https://zenodo.org/records/10463239/files/TestData.zip?download=1",
+            "https://zenodo.org/records/10463239/files/TrainData.zip?download=1"
+          ],
+          "evidence": "The Zenodo record identifies this as the Landslide4Sense dataset by Ghorbanzadeh and co-authors, and lists the original training, validation, and test splits, including 3,799 training patches. It is a third-party dataset, not the authors’ five-fold partitioned training set: the record does not show those fold partitions, so it does not provide that exact dataset. The record lists the three ZIP files as data downloads.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/10463239/files/TrainData.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10463239/files/TrainData.zip?download=1",
+          "note": null,
+          "name": "TrainData.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Landslide4Sense training images (five-fold partitions)"
+          ],
+          "specifies": [
+            "Landslide4Sense training images (five-fold partitions)"
+          ],
+          "found_links": null,
+          "evidence": "The Zenodo record identifies TrainData.zip as the Landslide4Sense training split and describes 3,799 128×128, 14-band patches with image and mask files; the archive itself was not downloaded for inspection. Landslide4Sense was released by Ghorbanzadeh et al., so this is third-party source data used for the paper’s training images, not the authors’ five-fold partition assignments.",
+          "found_on": "https://zenodo.org/records/10463239"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense dataset: Landslide4Sense is a multisource landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence (IARAI), with Sentinel-2 and ALOS PALSAR-derived inputs.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense dataset: The benchmark data are publicly downloadable from the dataset’s Zenodo record; IARAI also provides the benchmark description and baseline materials on GitHub.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record for Landslide4Sense (https://zenodo.org/records/10463239), including TrainData.zip, provides the original 3,799-patch training split, not the authors’ five-fold partitioned dataset. The accessible GitHub repository (https://github.com/manhhv87/LandSlideMapping) has a five-fold training script, test-list image IDs, and only a small sample of H5 images and masks; it does not provide the full dataset with its fold assignments. The paper’s §2.1 identifies the source benchmark, its four study locations and event periods, its 128 × 128 patches, 14 bands, and resampling of all bands to 10 m. Section 3.1 states that the 3,799 training patches are divided into five equal subsets, with four used for training and one for testing in each run. Exact fold membership and a seed are not stated, but the original training records are pinned by the Zenodo release and the paper gives the five-fold procedure, so an equivalent partition can be rebuilt.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://zenodo.org/records/10463239 has no dataset in `provides`, but its accessible TrainData.zip link, https://zenodo.org/records/10463239/files/TrainData.zip?download=1, is THIRD_PARTY and names this dataset in `provides`; the authors’ GitHub link has only sample images, not the full dataset. Researched route: dataset access points to the open Zenodo record for the source Landslide4Sense data; the assessment says the original records and described procedure allow an equivalent five-fold partition to be rebuilt."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CResU-Net",
+      "description": "CResU-Net performs pixel-level landslide segmentation on 128 × 128 patches with 14 bands: 12 Sentinel-2 optical bands plus DEM and slope bands. It modifies ResU-Net by adding CBAM attention modules in the encoder and decoder and using ASPP as the encoder–decoder bridge; the neural network makes the landslide decision. The paper implements the experiment in PyTorch. The ResU-Net-ASPP component ablation is not a separate contributed method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResU-Net [51], CBAM [52], and ASPP [53]",
+      "link": "https://github.com/manhhv87/LandSlideMapping.git",
+      "workflow_assessment": {
+        "reasoning": "The accessible authors’ GitHub link (https://github.com/manhhv87/LandSlideMapping) provides the method artifact: implementation files including CBAM_ResUNet.py and a model checkpoint. Under the artifact rule, likelihood is null; the method is not judged from its description here.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible authors’ GitHub link, https://github.com/manhhv87/LandSlideMapping.git, is OWN_ARTIFACT and names CResU-Net in `provides`; it contains implementation files and a model checkpoint."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Source code",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": "https://github.com/manhhv87/LandSlideMapping.git"
+      },
+      {
+        "name": "Landslide4Sense (L4S) dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://zenodo.org/records/10463239"
+      }
+    ],
+    "author_statement": "“The source code is available at https://github.com/manhhv87/LandSlideMapping.git.” Data availability statement: “No new data were created or analysed in this study.”"
+  },
+  "links": [
+    {
+      "url": "https://github.com/manhhv87/LandSlideMapping.git",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/manhhv87/LandSlideMapping",
+      "note": null,
+      "name": "Source code",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "CResU-Net"
+      ],
+      "specifies": [
+        "Landslide4Sense training images (five-fold partitions)",
+        "CResU-Net"
+      ],
+      "found_links": [],
+      "evidence": "The repository contains implementation files, including `models/ResUNet/CBAM_ResUNet.py`, and a `model_CBAM_ResUNet.pth` checkpoint, matching the paper’s CResU-Net source-code link. It also contains a five-fold training script, a test list with image IDs, and a small set of sample H5 images and masks; these do not provide the full named training-image dataset. The model code specifies architectural details such as CBAM blocks, an ASPP bridge, and a 14-channel input.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/10463239",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10463239",
+      "note": null,
+      "name": "Landslide4Sense (L4S) dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [
+        "Landslide4Sense training images (five-fold partitions)"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/10463239/files/ValidData.zip?download=1",
+        "https://zenodo.org/records/10463239/files/TestData.zip?download=1",
+        "https://zenodo.org/records/10463239/files/TrainData.zip?download=1"
+      ],
+      "evidence": "The Zenodo record identifies this as the Landslide4Sense dataset by Ghorbanzadeh and co-authors, and lists the original training, validation, and test splits, including 3,799 training patches. It is a third-party dataset, not the authors’ five-fold partitioned training set: the record does not show those fold partitions, so it does not provide that exact dataset. The record lists the three ZIP files as data downloads.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/10463239/files/ValidData.zip?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10463239/files/ValidData.zip?download=1",
+      "note": null,
+      "name": "ValidData.zip",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Zenodo record identifies this as part of the Landslide4Sense dataset released by Ghorbanzadeh et al.; its archive preview lists 245 image files and 245 mask files under ValidData. This is third-party validation-split data, not the paper’s listed dataset of 3,799 training images partitioned into five folds, so it does not provide that named analysis dataset.",
+      "found_on": "https://zenodo.org/records/10463239"
+    },
+    {
+      "url": "https://zenodo.org/records/10463239/files/TestData.zip?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10463239/files/TestData.zip?download=1",
+      "note": null,
+      "name": "TestData.zip",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The resolved URL serves a 470,899,132-byte data archive named TestData.zip from the Landslide4Sense Zenodo record, whose description identifies the test split as 800 image patches. This is a third-party Landslide4Sense dataset artifact, not the paper's named “Landslide4Sense training images (five-fold partitions)” (3,799 training patches); the archive does not provide that training data or its five-fold partitions.",
+      "found_on": "https://zenodo.org/records/10463239"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The required Landslide4Sense training images (five-fold partitions) and CResU-Net both have artifacts available through checked publication links: TrainData.zip provides the named dataset, and the authors’ GitHub link provides the method implementation and checkpoint."
+}

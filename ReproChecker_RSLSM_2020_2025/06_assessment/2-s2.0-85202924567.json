@@ -1,0 +1,129 @@
+{
+  "datasets": [
+    {
+      "name": "bounding box labels",
+      "description": "Landslide bounding-box annotations used to train the Dynahead-YOLO detector. The paper describes an image dataset with bounding-box labels but does not specify the annotation split or clearly distinguish the provenance of the labels for the different study areas. The Bijie data source includes landslide boundary shapefiles; the authors state that they collected and labelled images for Ludian and Beichuan.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Ji et al. (2020) for the Bijie landslide boundary shapefiles",
+      "derived_from": [
+        "Bijie City open-source database",
+        "Landsat 8"
+      ],
+      "link": "https://github.com/Abbott-max/dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Abbott-max/dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Abbott-max/dataset",
+          "note": null,
+          "name": "dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "bounding box labels",
+            "human-generated ground truth labels"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The repository page was accessible and lists `annotations.zip` and four image archives (`images1.zip`–`images4.zip`), which match the paper’s linked image-and-label dataset. It has no README, releases, or file-level details, so the page does not specify label contents, records, or splits.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landsat-8: Landsat-8 OLI/TIRS imagery is part of the Landsat archive maintained and distributed by the U.S. Geological Survey (USGS).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Landsat-8: USGS EarthExplorer distributes Landsat scenes at no charge, but downloading through EarthExplorer requires an account; USGS also documents cloud access routes, which require an AWS account. The searched USGS pages did not establish a no-account route for downloading this scene.",
+        "source_url": "https://www.usgs.gov/landsat-missions/landsat-data-access"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub page at https://github.com/Abbott-max/dataset is ACCESSIBLE and lists annotations.zip and four image archives. The link assessment says these match the paper’s linked image-and-label dataset and provide bounding box labels. Although the page does not detail the archive contents or splits, the dataset artifact is provided by this accessible link, so its likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub link, https://github.com/Abbott-max/dataset, lists annotations.zip and image archives and names “bounding box labels” in its provides; it is assessed as matching the linked image-and-label dataset. Researched route: the USGS Landsat data-access page is a route to Landsat imagery, not these prepared labels."
+    },
+    {
+      "name": "human-generated ground truth labels",
+      "description": "Reference labels used to assess the semantic-segmentation results on the test images. Figure 4 describes human-generated ground-truth labels, and the paper reports results on 200 randomly selected test images. The paper does not fully specify how these pixel-level labels were prepared or whether they were derived from the boundary shapefiles, nor does it clearly describe their split beyond the test evaluation.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Ji et al. (2020) is cited as the source of the Bijie landslide boundary shapefiles",
+      "derived_from": [
+        "Bijie City open-source database",
+        "Landsat 8"
+      ],
+      "link": "https://github.com/Abbott-max/dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Abbott-max/dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Abbott-max/dataset",
+          "note": null,
+          "name": "dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "bounding box labels",
+            "human-generated ground truth labels"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The repository page was accessible and lists `annotations.zip` and four image archives (`images1.zip`–`images4.zip`), which match the paper’s linked image-and-label dataset. It has no README, releases, or file-level details, so the page does not specify label contents, records, or splits.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landsat-8: Landsat-8 OLI/TIRS imagery is part of the Landsat archive maintained and distributed by the U.S. Geological Survey (USGS).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Landsat-8: USGS EarthExplorer distributes Landsat scenes at no charge, but downloading through EarthExplorer requires an account; USGS also documents cloud access routes, which require an AWS account. The searched USGS pages did not establish a no-account route for downloading this scene.",
+        "source_url": "https://www.usgs.gov/landsat-missions/landsat-data-access"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub page at https://github.com/Abbott-max/dataset is ACCESSIBLE and lists annotations.zip and four image archives. The link assessment says these match the paper’s linked image-and-label dataset and provide human-generated ground truth labels. Although the page does not specify label contents or splits, the dataset artifact is provided by this accessible link, so its likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub link, https://github.com/Abbott-max/dataset, lists annotations.zip and image archives and names “human-generated ground truth labels” in its provides. Researched route: the USGS Landsat data-access page is a route to Landsat imagery, not these ground-truth labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Dynahead-YOLO-Otsu",
+      "description": "The authors combine their earlier Dynahead-YOLO detector with Otsu binarization and mean-shift denoising. Dynahead-YOLO, based on YOLOv3, locates potential landslide areas in RGB images with bounding boxes. The cropped regions are segmented into landslide and background pixels using Otsu thresholding, then denoised with mean shift and returned as masks. The detector is the learned component, while Otsu thresholding makes the pixel-level segmentation decision, so the workflow combines deep learning and rule-based processing.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": true,
+      "source": "Dynahead-YOLO, Han et al. (2023)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "The checked method links are empty, so no author implementation, weights, or configuration are provided. The paper describes the overall sequence: Dynahead-YOLO detects bounding boxes, Otsu binarizes each cropped region, and mean shift denoises the result before outputting a mask. It identifies a YOLOv3/Darknet53 base and broadly describes the neck and task-, spatial-, and scale-awareness components, but does not give enough structural detail about the detector’s added components to rebuild them. It also leaves the mean-shift bandwidth and stopping threshold unspecified. Training is described as 200 epochs (100 frozen and 100 unfrozen), and the split counts and general augmentation types are given, but important training settings such as input size, batch size, optimizer, and learning rate are not. Thus, the public base and named components do not suffice to reconstruct the adapted detector and full workflow; missing method-defining details make reproduction unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked method links are provided, and the landing page is NOT_ACCESSIBLE with no links, so no author implementation, adapted code, weights, or configuration is available through the publication. Researched route: none is identified for the authors’ adapted Dynahead-YOLO-Otsu implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "Both required MAIN datasets—bounding box labels and human-generated ground truth labels—are available through the accessible GitHub dataset link. The Dynahead-YOLO-Otsu implementation is not clearly obtainable, and its supplied likelihood is UNLIKELY, so the data are available but the method artifact is not."
+}

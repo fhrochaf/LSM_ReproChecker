@@ -1,0 +1,154 @@
+{
+  "datasets": [
+    {
+      "name": "satellite images",
+      "description": "The authors collected satellite images for 150 loess landslide cases in northern China, at a stated ground resolution of 0.49 m × 0.49 m per pixel. For detection, images were cropped to 2000 × 2000 pixels; for segmentation, 800 × 800 crops were made around detected bounding-box centers. Segmentation training images were augmented by rotation and translation, producing 2640 training images. Experts used Google Earth to locate cases, then used 91 Weitu to acquire the satellite images.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; acquired using 91 Weitu.",
+      "derived_from": null,
+      "link": "http://www.91weitu.com",
+      "link_assessment": [
+        {
+          "url": "http://www.91weitu.com",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.91weitu.com/",
+          "note": null,
+          "name": "91 Weitu satellite imagery service",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page describes 91 Weitu Assistant as a third-party service/software for downloading satellite imagery and other geospatial products; it does not provide the study's satellite images or identify specific image records, dates, or selections. It is a provider homepage, not the dataset's own access page.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper’s Data collection passage identifies 91 Weitu as the acquisition service, gives 0.49 m × 0.49 m ground resolution, and says images cover landslides in northern China that occurred within the recent 10 years. It also describes 2000 × 2000 detection crops and 800 × 800 segmentation crops. However, the checked 91 Weitu homepage resolves but provides only service documentation, not the study’s imagery or specific image records. The paper does not give exact acquisition dates, locations or extents, or a reproducible selection of image records. The known crop sizes and resolution are not enough to retrieve the same images.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible 91 Weitu homepage (http://www.91weitu.com) is a THIRD_PARTY service page and provides no study imagery or specific image records. Researched route: none is specified in dataset access; the checked homepage is not the dataset, and the given assessment says the images are unlikely to be retrieved from the reported details."
+    },
+    {
+      "name": "roughly labeled ground truth",
+      "description": "Expert-provided rough landslide-location labels for the 2000 × 2000 images, used as reference labels for Faster-RCNN. The paper reports detector training, validation, and testing results but does not specify the detection split proportions.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors, with landslide cases confirmed by geology experts via on-site investigations.",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper’s Proposed framework and Detecting loess landslides passages say experts roughly labeled landslide occurrences on the 2000 × 2000 images, with the cases confirmed by geology experts. No checked link or access route provides these labels. The paper reports training, validation, and testing results but does not state the detection split proportions or how the expert labels were recorded. Because the labels are expert-created and not shared, they cannot be reconstructed from a described mechanical conversion.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are supplied or checked for these labels. Researched route: none is specified; the given assessment says the expert-created labels cannot likely be reconstructed from the described information."
+    },
+    {
+      "name": "binary masks",
+      "description": "Expert-drawn pixel-level binary ground-truth masks for the 800 × 800 segmentation images. The 150 landslides were divided 80/20 into training and testing sets; training images and masks were augmented together by rotation and translation, and cross-validation was used during training.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors, with expert judgement.",
+      "derived_from": [
+        "satellite images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper’s Proposed framework and Data augmentation passages describe expert pixel-to-pixel binary labeling of the 800 × 800 crops, an 80/20 training/testing division of 150 landslides, and rotation and translation augmentation of the training images and masks. No checked link or access route provides the masks. The augmentation and split proportion are described, but the underlying pixel labels were drawn using expert judgment and cannot be rebuilt from the source imagery alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are supplied or checked for these masks. Researched route: none is specified; the given assessment says the expert-drawn pixel labels cannot likely be rebuilt from the source imagery and described workflow."
+    },
+    {
+      "name": "Google Earth",
+      "description": "Experts used Google Earth to locate the loess landslides' longitude and latitude before acquiring the satellite images. The paper does not report dates for the Google Earth imagery; it served as expert-support imagery, not as an input read by either network.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth provides a viewer for historical satellite and aerial imagery from multiple imagery providers, including the named commercial sources.",
+        "access": "OPEN",
+        "access_notes": "Google Earth’s historical-imagery viewer lets users inspect available historical imagery at no charge. This is viewer access; it does not provide unrestricted downloads of the original CNES/Airbus, DigitalGlobe, or SPOT scene files.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s Data collection passage says experts used Google Earth to locate landslide coordinates before acquiring the satellite images, but gives no imagery dates or specific records. The dataset_access source, Google Earth’s historical-imagery viewer, offers free viewing rather than unrestricted downloads of the original scene files; it does not identify the imagery the experts viewed. Without dates or precise case locations, the imagery used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the imagery the experts viewed. Researched route: dataset access names Google Earth’s historical-imagery viewer (https://developers.google.com/maps/documentation/earth/historical-imagery), but it does not identify the imagery used or provide unrestricted downloads of the specific scene files, so it is not a clear route to this dataset artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Faster-RCNN",
+      "description": "In phase I, the authors use transfer learning to retrain Faster-RCNN on 2000 × 2000 satellite-image crops. Its region proposal network and detection head classify candidate regions and regress bounding boxes, locating loess landslides. Those boxes are used to center the phase-II crops.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ren et al. (2016)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the general Faster-RCNN backbone, RPN, ROI pooling, classification and bounding-box regression, and gives the loss formulation. It says transfer learning was used and reports 400 epochs with early stopping, but does not specify the actual backbone and pretrained checkpoint, optimizer, learning rate, batch size, or full training configuration. The detector’s training/validation/testing split is also unspecified. The description therefore does not pin down enough of the implementation and training workflow to rebuild an equivalent detector.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the authors’ adapted code, weights, or configuration; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: none is provided, and the given assessment rates reconstruction as UNLIKELY."
+    },
+    {
+      "name": "U-Net with data fusion",
+      "description": "In phase II, the authors crop 800 × 800 satellite-image patches around the detector's bounding boxes and use a modified U-Net to predict pixel-level landslide masks. The encoder-decoder follows the vanilla U-Net structure, but its skip connections are replaced with inception blocks using 1 × 1, 3 × 3, and 5 × 5 filters; the paper also describes the blocks as using dilation. The network's pixel classifications produce the segmentation, and boundaries are extracted from the predicted masks.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ronneberger et al. (2015); Zhang et al. (2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives the vanilla U-Net encoder-decoder structure, states that skip connections are replaced by inception blocks, and describes 1 × 1, 3 × 3, and 5 × 5 filters, zero-padding, concatenation, and binary cross-entropy loss. It also describes 800 × 800 crops, resizing to 256 × 256, 80/20 training/testing division, cross-validation, rotation and translation augmentation, and model selection by peak validation performance. But the dilation rates/settings for the claimed dilation, and key training settings including optimizer, learning rate, and batch size, are not given. The added block and training workflow are therefore not specified well enough to rebuild the method as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the authors’ adapted code, weights, or configuration; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: none is provided, and the given assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets—satellite images, roughly labeled ground truth, and binary masks—are not available and each is assessed as UNLIKELY; satellite images are not available or likely, so their derived masks remain required. Neither Faster-RCNN nor U-Net with data fusion has an available implementation, and both are assessed as UNLIKELY to rebuild."
+}

@@ -1,0 +1,53 @@
+{
+  "datasets": [
+    {
+      "name": "Diverse Landslide Dataset (DLD)",
+      "description": "The main experiment uses DLD remote-sensing images as model inputs. The authors report 2,000 images before augmentation and 5,200 after geometric and color augmentation, with the augmented dataset divided into training, validation, and testing sets at an 8:1:1 ratio. The model input resolution is 640 × 640 RGB. DLD combines the Southwest landslide dataset, CAS landslide dataset, and Taiwan landslide dataset; redundant samples and low-quality images were removed. The paper says the data are available from the corresponding author upon request.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Southwest landslide dataset",
+        "CAS landslide dataset",
+        "Taiwan landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the DLD; the paper’s Data availability statement says it is available from the corresponding author upon request, which is not an access route. The paper gives aggregate details: 2,000 images from the Southwest, CAS and Taiwan sub-datasets; source/type counts in Table 1; removal of redundant and low-quality images; augmentation to 5,200; and an 8:1:1 split. It identifies broad source geography and says the Taiwan images came from Google Earth at 1–2 m resolution, but does not give individual image records or acquisition dates. It also does not provide a reproducible selection/filtering procedure or explain how the landslide bounding-box labels were created or refined. The CAS citation [28] is a publication reference, not an accessible checked link to the data used, and does not identify the authors’ chosen DLD samples. The paper therefore does not pin down the derived dataset well enough to obtain it as used; this is the case of authors’ data available only upon request and not rebuildable from the provided details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides DLD. Researched route: none is identified; the paper’s statement that DLD is available from the corresponding author upon request is not an access route."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CTL-DETR",
+      "description": "CTL-DETR adapts the RT-DETR object-detection architecture for landslide detection. It processes 640 × 640 RGB remote-sensing images using a modified backbone with C2f-SMAG, multi-scale feature fusion with MA-Fusion, context-guided downsampling with CG-Down, and an RT-DETR hybrid encoder and decoder. The decoder produces bounding boxes and class-confidence scores, with the trained neural network making the landslide detection decision. The paper evaluates the complete method; module on/off combinations are ablations, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "RT-DETR [24] (Zhao et al., 2024)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights or configuration, so the description alone must support reconstruction. The paper gives the overall flow, names RT-DETR as its basis and describes C2f-SMAG, MA-Fusion and CG-Down with some equations and diagrams. It also reports several training settings, including 640 × 640 inputs, 150 epochs, AdamW, batch size 8, learning rate, momentum and weight decay. However, important details of the contributed architecture remain unspecified: for example, attention dimensions/head settings and the number of cascaded Faster Blocks are not pinned down, and the CG-Down convolution settings are incomplete. The paper also gives conflicting backbone descriptions: the workflow calls it based on CSPDarknet, while the RT-DETR section says ResNet18 is selected. It does not specify the loss or the exact augmentation settings, and gives only the 8:1:1 split ratio without stating how samples were assigned. The DLD images and labels are not shared through an accessible checked link. These omissions prevent a reader from rebuilding an equivalent workflow; this is the case of an adapted network whose defining implementation details are not fully specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides CTL-DETR’s authors’ code, weights, or configuration. No researched route to its implementation is given; the cited RT-DETR is the base architecture, not the authors’ CTL-DETR adaptations."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "DLD is a required MAIN input dataset, but is available only upon request and is assessed as unlikely to be reconstructed. CTL-DETR’s implementation is also not clearly obtainable, and its defining details are assessed as insufficient for likely reconstruction."
+}

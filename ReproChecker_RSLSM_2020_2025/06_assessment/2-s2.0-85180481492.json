@@ -1,0 +1,306 @@
+{
+  "datasets": [
+    {
+      "name": "Luding multi-channel landslide dataset",
+      "description": "The authors prepared the model input from Sentinel-2 multispectral data acquired on 2022/03/15 and 2022/11/25 and NASADEM. They stacked the Sentinel-2 bands with four derived spectral index factors (NDVI, NDWI, BI, and BSI) and six topographic factors (slope, aspect, curvature, hillshade, and TWI, with the paper reporting six TF channels), normalized the layers with min-max normalization, removed B8a and B10 for the reported experiments, and split the data into non-overlapping 128 × 128 patches. The resulting experimental input has 21 channels. Luding patches are divided into training, validation, and two test areas in a 6:2:1:1 ratio. The paper gives these raw-data retrieval URLs: https://scihub.copernicus.eu/dhus/#/home and https://lpdaac.usgs.gov/products/nasadem_hgtv001/ . The prepared dataset is not linked; the paper says data will be made available on request.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; raw Sentinel-2 data downloaded from the Copernicus Open Access Hub and NASADEM data obtained from LP DAAC",
+      "derived_from": [
+        "Sentinel-2",
+        "NASADEM"
+      ],
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://github.com/lewuu/SCDUNetPP",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/lewuu/SCDUNetPP",
+          "note": null,
+          "name": "SCDUNet++ implementation code",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Luding multi-channel landslide dataset",
+            "Jiuzhaigou landslide inventory",
+            "SCDUNet++"
+          ],
+          "specifies": [
+            "Luding multi-channel landslide dataset",
+            "SCDUNet++"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/17543956"
+          ],
+          "evidence": "The README calls this the official implementation of the cited paper; the repository contains training/testing scripts, model files, a Luding configuration, and HDF5 image/label files. The config sets the Luding dataset path, 128 × 128 inputs and 21 channels, and the code implements the SCDUNet++ architecture. The README links the Zenodo record, which describes the datasets used in the paper and lists Luding and Jiuzhaigou image/label files; the repository does not provide trained weights or code for the network-based DTL method.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/17543956",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17543956",
+          "note": null,
+          "name": "Landslide Datasets of the 2022 Luding and 2017 Jiuzhaigou Earthquakes",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Luding multi-channel landslide dataset",
+            "Jiuzhaigou landslide inventory"
+          ],
+          "specifies": [
+            "Luding multi-channel landslide dataset",
+            "Jiuzhaigou landslide inventory"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/17543956/files/luding_label.h5?download=1",
+            "https://zenodo.org/records/17543956/files/jiuzhaigou_img.h5?download=1",
+            "https://zenodo.org/records/17543956/files/jiuzhaigou_label.h5?download=1",
+            "https://zenodo.org/records/17543956/files/luding_img.h5?download=1"
+          ],
+          "evidence": "The Zenodo record is an open dataset by Lei Wu, titled for the Luding and Jiuzhaigou earthquake landslide datasets, and its description identifies the cited paper by DOI. Its four HDF5 files list image and label data for both areas, so it provides and specifies the two corresponding datasets; the page does not provide code or model weights.",
+          "found_on": "https://github.com/lewuu/SCDUNetPP"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN",
+        "access_notes": "Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record, https://zenodo.org/records/17543956, identifies the paper and provides HDF5 image and label files for Luding; the checked GitHub repository, https://github.com/lewuu/SCDUNetPP, also contains HDF5 data files and a Luding configuration. These links provide the dataset artifact, so its likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible https://github.com/lewuu/SCDUNetPP provides the Luding HDF5 data; the paper’s Sentinel-2 link was unchecked and its NASADEM link was inaccessible. Researched route: https://zenodo.org/records/17543956, found through GitHub, also provides the Luding files; the dataset-access route points to raw Sentinel-2 imagery, not the prepared stack."
+    },
+    {
+      "name": "Jiuzhaigou landslide inventory",
+      "description": "The authors interpreted co-seismic and a few historical landslides from pre- and post-earthquake Sentinel-2 imagery. Two experts labeled, checked, and revised the inventory; its vectors were converted to 10 m raster maps aligned with the Sentinel-2 and NASADEM inputs. These labels are used for direct testing and, in the separate DTL experiment, for fine-tuning and testing.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2",
+        "Google Earth images"
+      ],
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://github.com/lewuu/SCDUNetPP",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/lewuu/SCDUNetPP",
+          "note": null,
+          "name": "SCDUNet++ implementation code",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Luding multi-channel landslide dataset",
+            "Jiuzhaigou landslide inventory",
+            "SCDUNet++"
+          ],
+          "specifies": [
+            "Luding multi-channel landslide dataset",
+            "SCDUNet++"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/17543956"
+          ],
+          "evidence": "The README calls this the official implementation of the cited paper; the repository contains training/testing scripts, model files, a Luding configuration, and HDF5 image/label files. The config sets the Luding dataset path, 128 × 128 inputs and 21 channels, and the code implements the SCDUNet++ architecture. The README links the Zenodo record, which describes the datasets used in the paper and lists Luding and Jiuzhaigou image/label files; the repository does not provide trained weights or code for the network-based DTL method.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/17543956",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17543956",
+          "note": null,
+          "name": "Landslide Datasets of the 2022 Luding and 2017 Jiuzhaigou Earthquakes",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Luding multi-channel landslide dataset",
+            "Jiuzhaigou landslide inventory"
+          ],
+          "specifies": [
+            "Luding multi-channel landslide dataset",
+            "Jiuzhaigou landslide inventory"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/17543956/files/luding_label.h5?download=1",
+            "https://zenodo.org/records/17543956/files/jiuzhaigou_img.h5?download=1",
+            "https://zenodo.org/records/17543956/files/jiuzhaigou_label.h5?download=1",
+            "https://zenodo.org/records/17543956/files/luding_img.h5?download=1"
+          ],
+          "evidence": "The Zenodo record is an open dataset by Lei Wu, titled for the Luding and Jiuzhaigou earthquake landslide datasets, and its description identifies the cited paper by DOI. Its four HDF5 files list image and label data for both areas, so it provides and specifies the two corresponding datasets; the page does not provide code or model weights.",
+          "found_on": "https://github.com/lewuu/SCDUNetPP"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine. | Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed. | Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record, https://zenodo.org/records/17543956, lists and provides Jiuzhaigou image and label HDF5 files. The paper describes the expert-interpreted inventory and its conversion to 10 m raster labels, but the accessible Zenodo files provide the artifact; likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible https://github.com/lewuu/SCDUNetPP provides Jiuzhaigou HDF5 data. Researched route: https://zenodo.org/records/17543956, found through GitHub, also provides the image and label files; the dataset-access route points to imagery sources, not a separate inventory."
+    },
+    {
+      "name": "Luding Google Earth images",
+      "description": "Post-earthquake Google Earth imagery dated 2022/09/10 was used to verify the authors’ interpretation of the Luding landslide inventory; the model does not read these images.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "These are Google Earth imagery products displayed through Google’s Earth service.",
+        "access": "OPEN",
+        "access_notes": "Google provides a free Earth viewer and instructions for selecting historical imagery. The dated Luding view can be accessed there if that date is available in the location’s timeline; I found no separate public download catalogue for the specific view.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "Section 2.2.3 identifies the post-earthquake Google Earth imagery as dated 2022/09/10, and the study-area description gives the Luding extent. The Google Earth historical-imagery source, https://developers.google.com/maps/documentation/earth/historical-imagery, provides a route to view historical imagery. Because the paper identifies the date and area of the view it used, the imagery can be sought in that location’s timeline. The access notes caution that availability varies by location, and there is no separate verified download catalogue, but that does not prevent retrieving the dated view through Google Earth.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides these images. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery offers a way to view historical imagery, and the stated date and area make the view seekable, though availability varies by location."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SCDUNet++",
+      "description": "The authors’ semantic-segmentation network takes the prepared multispectral, spectral-index, and topographic-factor stack as input. Its Global Local Feature Extraction (GLFE) encoder combines shallow CNN feature extraction with Swin Transformer blocks; the Detailed Spatial Spectral Aggregation (DSSA) block fuses spatial and spectral features, and a nested decoder with dense skip connections restores and fuses features. The trained network produces the landslide segmentation. Ablation variants with GLFE or DSSA removed are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/lewuu/SCDUNetPP",
+      "workflow_assessment": {
+        "reasoning": "The accessible authors’ repository, https://github.com/lewuu/SCDUNetPP, provides the implementation code and configuration for SCDUNet++, including model files and a Luding configuration. Because the method artifact is given by this checked link, likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible paper link https://github.com/lewuu/SCDUNetPP is an OWN_ARTIFACT link providing SCDUNet++ code and configuration, including model files and a Luding configuration."
+    },
+    {
+      "name": "network-based deep transfer learning (DTL) method",
+      "description": "The authors transfer parameters from a model trained in the Luding source domain to a target-domain model, fine-tune it with a small amount of Jiuzhaigou data, and test it on the other Jiuzhaigou area. They report this procedure for eight segmentation models, including SCDUNet++; the different base architectures are not separate methods contributed by this paper.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "Section 3.2 describes transferring parameters from a Luding source model, fine-tuning on Jiuzhaigou data, and testing on the other Jiuzhaigou area. However, it does not specify which layers’ parameters are transferred or precisely how much Jiuzhaigou data is used for fine-tuning. Although the paper gives general training settings in Section 3.3.3, the checked GitHub repository explicitly does not provide code for this DTL method. The description and sources therefore do not suffice to rebuild an equivalent workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible https://github.com/lewuu/SCDUNetPP provides SCDUNet++ but explicitly does not provide code for the DTL method; no other implementation route is identified. The paper describes the procedure, but its given assessment rates an equivalent workflow as unlikely to be rebuilt."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://scihub.copernicus.eu/dhus/#/home",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectTimeout",
+      "name": "Sentinel-2 data",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was unchecked because the request timed out, so its content could not be inspected. It is not evidence that the data or artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://lpdaac.usgs.gov/products/nasadem_hgtv001/",
+      "status": "BROKEN",
+      "http_status": 503,
+      "final_url": "https://lpdaac.usgs.gov/products/nasadem_hgtv001/",
+      "note": null,
+      "name": "NASADEM data",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link returned HTTP 503 and was not accessible, so its contents could not be inspected. The paper identifies it as the NASADEM data reference for the Luding multi-channel landslide dataset, but the page contents could not be verified.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/lewuu/SCDUNetPP",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/lewuu/SCDUNetPP",
+      "note": null,
+      "name": "SCDUNet++ implementation code",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Luding multi-channel landslide dataset",
+        "Jiuzhaigou landslide inventory",
+        "SCDUNet++"
+      ],
+      "specifies": [
+        "Luding multi-channel landslide dataset",
+        "SCDUNet++"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/17543956"
+      ],
+      "evidence": "The README calls this the official implementation of the cited paper; the repository contains training/testing scripts, model files, a Luding configuration, and HDF5 image/label files. The config sets the Luding dataset path, 128 × 128 inputs and 21 channels, and the code implements the SCDUNet++ architecture. The README links the Zenodo record, which describes the datasets used in the paper and lists Luding and Jiuzhaigou image/label files; the repository does not provide trained weights or code for the network-based DTL method.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The required MAIN datasets, Luding multi-channel landslide dataset and Jiuzhaigou landslide inventory, are available through the checked links, and SCDUNet++ code is available. The DTL implementation is not clearly obtainable and is assessed as unlikely to be rebuilt; the method-artifact level is the first applicable level."
+}

@@ -1,0 +1,52 @@
+{
+  "datasets": [
+    {
+      "name": "600 landslide images",
+      "description": "The study’s collection combines useful landslide images selected from an existing Fujian Province geohazard image set in participating projects with a collected public remote-sensing satellite landslide image set. Images were resized to 224 × 224 pixels and enhanced using gamma transformation and Gaussian filtering before detection. The paper does not provide a retrieval link for this prepared collection.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "existing geohazard image set of Fujian Province in the participating projects",
+        "public remote sensing satellite landslide image set"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access is provided, so the dataset artifact was not given. Section 4.1 identifies two sources: useful images selected from a Fujian Province geohazard image set used in participating projects, covering images since 2015, and a collected public remote-sensing satellite landslide image set. The paper gives no record, provider, acquisition dates or individual image identifiers for either source; the public collection’s time period is not stated. Although Fujian Province is named as the study area, the exact locations and image extents are not specified. The paper says images were selected for usefulness or clear landslide boundaries, but does not explain the selection procedure. It reports resizing to 224 × 224, LabelImg annotation in VOC2012 format, and an 80/20 train/test split, but does not share the prepared images or labels, explain how the images were selected from the sources, or specify split membership or assignment. As the named source collections do not pin down the records and the study’s derived, hand-annotated data are unavailable, a reader cannot obtain or rebuild the dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for this dataset; the landing page is NOT_ACCESSIBLE and has no links, and the link checks are empty. Researched route: dataset_access is null, and no other route to the prepared images and labels is given."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Improved Faster R-CNN",
+      "description": "The method enhances UAV remote-sensing images with adaptive gamma transformation and Gaussian filtering, then uses Faster R-CNN with group normalization in place of batch normalization. It incorporates channel-wise residual shrinkage units into a ResNet50 backbone to form DRSN50 and adds an FPN to fuse multiscale features. Faster R-CNN’s region proposal network and classification and bounding-box regression stages make the landslide detection decision. The paper evaluates this improved configuration; ablations and comparison models are not separate method entries.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Faster R-CNN (Girshick et al., 2017)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "There is no checked link providing the authors’ code, weights or configuration, so the method must be judged from its description. The paper gives the main workflow: gamma enhancement and Gaussian filtering; group normalization in place of batch normalization; a ResNet50 backbone incorporating channel-wise residual shrinkage units to form DRSN50; FPN feature fusion; and Faster R-CNN region proposals, classification and bounding-box regression. It also gives the training split (80/20) and several settings in Section 4.1, including SGD, initial learning rate 0.02, a 0.33 multiplier every six epochs, momentum 0.9, 20 iterations and batch size 2. It describes the loss as the sum of classification and regression losses for the model and RPN, and gives Smooth L1 for Faster R-CNN’s bounding-box regression. However, key reproducibility details remain unspecified: the adaptive gamma rule and values, Gaussian filter kernel and σ, and the number of groups used for group normalization. The paper also describes the dataset as resized to 224 × 224 while Fig. 6 shows a 640 × 640 input, without resolving that discrepancy; it does not specify the exact train/test allocation or state the pretrained weights, if any, used. These omissions leave important preprocessing and configuration choices open, so the described workflow cannot be rebuilt as stated. This is an adapted deep-learning method whose added components are described in outline, but whose necessary settings and some data details are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The method’s link is null, the landing page is NOT_ACCESSIBLE with no links, and the link checks are empty; thus no accessible paper link provides the authors’ code, weights, or configuration. No researched published implementation of this adapted method is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN INPUT dataset, 600 landslide images, and the Improved Faster R-CNN implementation are both assessed as UNLIKELY to be obtained or rebuilt, and neither has a provided artifact or identified alternative route."
+}

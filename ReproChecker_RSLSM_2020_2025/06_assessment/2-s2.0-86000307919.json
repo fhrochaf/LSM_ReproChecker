@@ -1,0 +1,84 @@
+{
+  "datasets": [
+    {
+      "name": "high-precision image dataset",
+      "description": "The study-prepared image inputs for the main Sichuan experiment. The authors collected UAV aerial orthophotos of landslide disasters in Sichuan since 2008 and also selected aerial imagery for significant disaster events from a historical image database. They describe criteria including acquisition within 10 days after the disaster, resolution better than 1 m (mostly better than 0.5 m), and no clouds or other obstructions. Imagery was coordinate-transformed, matched, stitched and fused, then cropped into aligned samples with corresponding labels. The paper reports 118 landslide disaster datasets and lists a 512 × 512 model input size. The data are not publicly available; access is by reasonable request to the corresponding author, subject to data-use agreements.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "aerial orthophoto data of landslide disasters in Sichuan Province since 2008",
+        "aerial imagery data selected from the historical image database"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the dataset. The paper says the authors used UAV orthophotos of Sichuan landslides since 2008 and imagery selected from a historical image database; Table 2 lists eight acquisition dates, resolutions, and disaster events, and the text gives criteria including acquisition within 10 days, resolution better than 1 m, and no clouds or obstructions. It also describes coordinate transformation, matching, stitching, fusion, and cropping, and reports 118 disaster datasets. However, the individual UAV acquisitions and historical-database records are not identified or linked, and the paper does not specify the full spatial extents or which records contributed to the 118 datasets. The data-availability statement says the data are not public and access is only on reasonable request subject to data-use agreements; that is not an available route. The specific imagery as used therefore cannot be retrieved or rebuilt from the described sources and processing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides this dataset; the landing-page entry “Datasets generated and/or analyzed during this study” has no link, and the statement says access is only upon reasonable request. Researched route: dataset access is null, and no provider page or catalogue route is given."
+    },
+    {
+      "name": "interpretation sample annotations",
+      "description": "Study-created reference data for the main experiment. The authors visually interpreted landslide and debris-flow bodies with assistance from geological-disaster experts, outlined their boundaries as vector polygons, and converted the polygons to binary rasters (1 = landslide, 0 = other objects). The labels were cropped to match the corresponding image samples. The paper describes training and testing data but does not state the partition proportions or counts.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "aerial orthophoto data of landslide disasters in Sichuan Province since 2008",
+        "aerial imagery data selected from the historical image database"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies these annotations. The paper describes authors’ visual interpretation with geological-expert assistance, vector outlines in ArcGIS, conversion to binary rasters, and cropping to match the image samples. These operations identify the general process, but the labels are hand-drawn and cannot be reconstructed from the description alone. The data-availability statement says the datasets are not publicly available and can only be requested subject to data-use agreements. The paper also says training and testing were used but gives no split proportions or sample counts. Thus neither the labels nor the exact data partition can be obtained as used from a checked source or recreated from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these annotations; the landing-page entry “Datasets generated and/or analyzed during this study” has no link, and the statement says access is only upon reasonable request. Researched route: dataset access is null, and no provider page or catalogue route is given."
+    }
+  ],
+  "methods": [
+    {
+      "name": "LDNet",
+      "description": "LDNet is the paper’s DeepLabv3+ adaptation for pixelwise landslide segmentation. It replaces the Xception backbone with MobileNetv2 and adds CBAM, whose channel and spatial attention modules reweight features. It reads high-resolution aerial imagery and predicts landslide/non-landslide pixels.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DeepLabv3+",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides authors’ code, weights, or configuration. The paper describes adapting DeepLabv3+ by replacing Xception with MobileNetv2 and adding CBAM, and gives a high-level account of MobileNetv2 and CBAM. Table 4 specifies input size (512 × 512), down-sampling factor, epochs, batch size, learning rates, AdamW, momentum, and weight decay. But the LDNet-specific architecture is not fully specified: the precise placement and integration of CBAM, the exact modified MobileNetv2 configuration and connections to the DeepLabv3+ decoder are not stated in sufficient detail to rebuild an equivalent network. The loss is not given. The paper describes the imagery and labels generally, but not the training/testing split or sample selection, and gives no augmentation or full preprocessing specification. These missing architecture, loss, and data-protocol details make the workflow insufficiently reproducible; the case of an adapted network with an incompletely specified added component applies.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are provided, and none gives LDNet code, weights, or configuration. The paper describes its DeepLabv3+ adaptation, but no route to a published implementation of LDNet is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Datasets generated and/or analyzed during this study",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "The datasets generated and/or analyzed during this study are not publicly available due to confidentiality restrictions. Access to these datasets can be granted upon reasonable request from the corresponding author, subject to appropriate data use agreements."
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Both required MAIN datasets—the high-precision image dataset and interpretation sample annotations—and LDNet have no available artifact and are assessed UNLIKELY to be obtained or rebuilt. The landing-page statement offers only reasonable-request access, which does not make the datasets obtainable under these criteria."
+}

@@ -1,0 +1,282 @@
+{
+  "datasets": [
+    {
+      "name": "PALSAR-2 intensity images",
+      "description": "The method receives pre- and post-event ALOS-2 PALSAR-2 intensity images, prepared from HH-polarized, Stripmap ultra-fine mode, product level 1.1 SLC scenes. Hiroshima uses scenes acquired on 19 May 2015 and 8 July 2018 (descending track, 48.4° incidence angle); Hokkaido uses scenes acquired on 23 August 2018 and 6 September 2018 (ascending track, 37.8° incidence angle). The authors coregistered the SLC scenes, generated intensity images, applied radiometric correction and a 3 × 3 enhanced Lee filter, terrain-corrected and geocoded them using SRTM to 2.5 m ground sampling distance, and applied a bilateral filter. The scenes were provided by JAXA through the 2nd Research Announcement on the Earth Observations (EO-RA2).",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the source SLC scenes were provided by JAXA through the 2nd Research Announcement on the Earth Observations (EO-RA2)",
+      "derived_from": [
+        "ALOS-2 PALSAR-2 SLC scenes"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access information provides the scenes. The Materials section and Table 1 identify the source as ALOS-2 PALSAR-2 level 1.1 SLC, HH, Stripmap ultra-fine, and give the acquisition dates for both events (19 May 2015 and 8 July 2018 for Hiroshima; 23 August and 6 September 2018 for Hokkaido), tracks and incidence angles. The paper also describes the processing used to make the intensity images: coregistration, radiometric correction, a 3 × 3 enhanced Lee filter, terrain correction and geocoding to 2.5 m using SRTM, and bilateral filtering. These details identify the scene records and preparation, but the paper says the scenes were provided by JAXA through the 2nd Research Announcement on the Earth Observations (EO-RA2), and the checked sources provide no access route or conditions. This is the case where the paper identifies the source data but no route to obtain it is established.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these images. Researched route: the paper identifies JAXA EO-RA2 as the source of the SLC scenes, but no access route or conditions for those scenes were established."
+    },
+    {
+      "name": "JAXA land cover classification",
+      "description": "JAXA land-use and land-cover map, with approximately 30 m ground sampling distance and 11 land-surface categories, used to mask out classes such as rice paddies, urban areas, and crops when constraining likely landslide areas.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Japan Aerospace Exploration Agency (JAXA)",
+      "derived_from": null,
+      "link": "https://www.eorc.jaxa.jp/ALOS/en/lulc/lulc_index.htm",
+      "link_assessment": [
+        {
+          "url": "https://www.eorc.jaxa.jp/ALOS/en/lulc/lulc_index.htm",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.eorc.jaxa.jp/ALOS/en/lulc/lulc_index.htm",
+          "note": null,
+          "name": "JAXA land cover classification",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The JAXA page could be inspected, but it only displays a notice that the website and related FTP sites are currently unavailable; it does not provide the land-cover dataset or show its records or specifications. The page is from the dataset provider, so it is third-party content, but the linked JAXA service-status page is not a dataset access link.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "JAXA’s High-Resolution Land-Use and Land-Cover Map is produced and maintained by its Earth Observation Research Center (EORC).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "JAXA provides the map through its HRLULC product site; its download instructions require user registration. The paper’s approximately 30 m, 11-category description is consistent with an older Japan HRLULC product, but does not identify its version.",
+        "source_url": "https://www.eorc.jaxa.jp/ALOS/jp/dataset/lulc/lulc_jindex"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked JAXA page at https://www.eorc.jaxa.jp/ALOS/en/lulc/lulc_index.htm is accessible but provides documentation only; its link assessment says the site and related FTP services are currently unavailable and that the page does not provide the data. Dataset access describes a registration-based route through JAXA’s HRLULC product site. The paper identifies a Japan-wide map at approximately 30 m with 11 categories and names the JAXA classification, but does not state its version. The dataset-access notes say the description is consistent with an older product but does not identify which release was used. The broad product and study areas are identifiable, but the version and thus the exact map records used cannot be pinned down from the paper and checked sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the checked JAXA page at https://www.eorc.jaxa.jp/ALOS/en/lulc/lulc_index.htm is accessible but provides no dataset; it reports the service is unavailable. Researched route: JAXA’s HRLULC product site, https://www.eorc.jaxa.jp/ALOS/jp/dataset/lulc/lulc_jindex, offers registration-based access, though the release used is not identified."
+    },
+    {
+      "name": "SRTM",
+      "description": "The 1 arcsecond SRTM DEM was used for terrain correction and geocoding of the SAR images and to compute slope angles. Pixels in areas with slopes gentler than 18 degrees were masked from the increasing and decreasing intensity images.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Rabus et al. (2003) [43]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The 1-arc-second Shuttle Radar Topography Mission elevation product is maintained and distributed by the USGS EROS archive.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "USGS describes the product as openly distributed and directs users to search and download it through EarthExplorer; download access is through the USGS portal.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies the input as the globally available 1 arcsecond SRTM DEM, cites Rabus et al. (2003) [43], and shows the two study areas in Figures 1–2. The dataset-access source, the USGS EROS SRTM 1-arc-second product page, describes an open-registration download route. As a standard global elevation product, it can be subset to the stated study areas; the named product, resolution and citation identify it sufficiently. The paper also explains its use for terrain correction, geocoding and slope masking. This is the named global-product case.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link directly provides the DEM. Researched route: the USGS EROS SRTM 1-arc-second product page, https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1, provides an open-registration route to the named product."
+    },
+    {
+      "name": "AJG dataset",
+      "description": "Reference data for the Hiroshima 2018 torrential-rain debris flows. The Association of Japanese Geographers visually identified debris-flow segments using high-resolution aerial photogrammetry; the authors used this inventory to evaluate the mapped results.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "The Association of Japanese Geographers",
+      "derived_from": null,
+      "link": "http://ajg-disaster.blogspot.com/2018/07/3077.html",
+      "link_assessment": [
+        {
+          "url": "http://ajg-disaster.blogspot.com/2018/07/3077.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://ajg-disaster.blogspot.com/2018/07/3077.html",
+          "note": null,
+          "name": "AJG dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "AJG dataset"
+          ],
+          "specifies": [
+            "AJG dataset"
+          ],
+          "found_links": [
+            "http://www.ajg.or.jp/disaster/files/201807Hiroshima_map1906.zip",
+            "http://www.ajg.or.jp/disaster/files/201807Hiroshima_kml1906.zip",
+            "http://www.ajg.or.jp/disaster/files/201807Hiroshima_geojson1906.zip",
+            "http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip"
+          ],
+          "evidence": "The page describes the final Hiroshima landslide-distribution map and offers downloadable PDF, KML, GeoJSON, and shapefile archives. It identifies the map as produced by a Hiroshima University disaster-survey group; this is the external reference inventory used by the paper, not an artifact produced by the paper’s authors.",
+          "found_on": null
+        },
+        {
+          "url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_map1906.zip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_map1906.zip",
+          "note": null,
+          "name": "AJG dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "AJG dataset"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to a 202,785,118-byte ZIP file on the Association of Japanese Geographers’ site, named “201807Hiroshima_map1906.zip.” In the publication’s context, this is the AJG Hiroshima debris-flow reference dataset; it is third-party data, not an author-produced artifact. The ZIP contents could not be inspected as text, and the linked page shows no further data or code links.",
+          "found_on": null
+        },
+        {
+          "url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_kml1906.zip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_kml1906.zip",
+          "note": null,
+          "name": "AJG dataset (Hiroshima landslide distribution KML)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "AJG dataset"
+          ],
+          "specifies": [
+            "AJG dataset"
+          ],
+          "found_links": [],
+          "evidence": "The ZIP resolves and the linked Association of Japanese Geographers page identifies it as the KML download for the final detailed distribution map of slope failures in Hiroshima following the July 2018 heavy rain. The page credits a Hiroshima University disaster survey group, and the publication uses this inventory as reference data; it is therefore the third-party AJG dataset, not the authors’ method or code.",
+          "found_on": null
+        },
+        {
+          "url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_geojson1906.zip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_geojson1906.zip",
+          "note": null,
+          "name": "AJG Hiroshima debris-flow inventory (GeoJSON)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "AJG dataset"
+          ],
+          "specifies": [
+            "AJG dataset"
+          ],
+          "found_links": [],
+          "evidence": "The ZIP download resolves and its URL identifies a GeoJSON file. The linked AJG page describes it as the final detailed distribution map of slope failures in Hiroshima, produced by a Hiroshima University disaster survey group; this is the third-party reference inventory used to evaluate the paper’s Hiroshima results, not the authors’ method or result map.",
+          "found_on": null
+        },
+        {
+          "url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip",
+          "note": null,
+          "name": "AJG dataset (201807Hiroshima_shp1906.zip)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "AJG dataset"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolved to a 4.2 MB ZIP file, and its filename identifies a Hiroshima 2018 shapefile; the archive contents could not be inspected as text. The publication identifies the AJG inventory as reference data produced by the Association of Japanese Geographers, so this is third-party data provided for evaluating the Hiroshima debris-flow results.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "A Hiroshima 2018 landslide/debris-flow inventory compiled by the Hiroshima University disaster survey group and distributed through the Association of Japanese Geographers’ disaster-response site.",
+        "access": "OPEN",
+        "access_notes": "The AJG disaster-response page provides public download links for the final Hiroshima Prefecture distribution map and its KML, GeoJSON, and shapefile files; downloads are offered without registration.",
+        "source_url": "http://ajg-disaster.blogspot.com/2018/07/3077.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The artifact is provided by the accessible AJG disaster-response page at http://ajg-disaster.blogspot.com/2018/07/3077.html and its downloadable map, KML, GeoJSON and shapefile archives, including the checked GeoJSON and shapefile ZIP links. The paper identifies the AJG Hiroshima 2018 inventory as its reference data, and the linked page describes the final map of slope failures following the July 2018 heavy rain. The checked download links provide the third-party inventory used by the paper, so the artifact decides this entry.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible AJG page at http://ajg-disaster.blogspot.com/2018/07/3077.html and its linked map, KML, GeoJSON, and shapefile downloads provide the third-party reference inventory; checked downloads include http://www.ajg.or.jp/disaster/files/201807Hiroshima_geojson1906.zip and http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip. Researched route: the same AJG disaster-response page provides public downloads."
+    },
+    {
+      "name": "Sentinel-2 imagery",
+      "description": "Optical imagery shown for visual reference alongside the Hiroshima debris-flow detections; it is not described as an input to the detection method or as the reference inventory.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Sentinel missions",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "These are the Sentinel-2 multispectral patches included in Landslide4Sense, a benchmark dataset maintained by IARAI.",
+        "access": "OPEN",
+        "access_notes": "The IARAI GitHub repository provides download links for the Landslide4Sense training and validation data, including the Sentinel-2 bands in the 128 × 128, 14-layer patches; the search results did not identify an account requirement for those links.",
+        "source_url": "https://github.com/iarai/landslide4sense-2022"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the Sentinel-2 imagery used as visual reference in this paper. The dataset-access source is the IARAI Landslide4Sense repository, whose linked data are benchmark patches rather than the specific imagery shown for this study; it does not provide this dataset as used. The paper identifies Sentinel-2 imagery as visual reference and the acknowledgments credit the Sentinel missions, but does not give acquisition dates, product level or scene identifiers. The imagery for the displayed study areas and dates therefore cannot be pinned down from the paper or the checked source.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the study imagery. Researched route: https://github.com/iarai/landslide4sense-2022 provides Landslide4Sense benchmark patches, not the Sentinel-2 imagery used as visual reference in this study."
+    }
+  ],
+  "methods": [
+    {
+      "name": "A Semiautomatic Pixel-Object Method for Detecting Landslides Using Multitemporal ALOS-2 Intensity Images",
+      "description": "The method preprocesses pre- and post-event ALOS-2 PALSAR-2 SLC scenes into coregistered, terrain-corrected intensity images, then applies adaptive local thresholding to identify increasing- and decreasing-intensity pixels. Slope and land-cover masks constrain candidate areas; object-size thresholds, proximity pairing of increasing and decreasing segments, and morphological closing produce the mapped landslide segments. The same workflow is applied to Hiroshima and Hokkaido with event-specific threshold and object-size settings. Rule-based image-analysis operations make the final detection decisions.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides author code, weights or configuration. The paper gives the broad workflow and many settings: preprocessing in SARscape v5.5/ENVI 5.5; adaptive thresholding with event-specific kernel sizes; masking pixels below 18° slope and selected non-forest/non-grassland land-cover classes; event-specific object-size percentile thresholds and approximate areas; centroid pairing within 70 pixels; and 5 × 5 morphological closing. It also names Python 3.6, NumPy 1.17 and OpenCV 3.4. However, the Gaussian-weighted adaptive threshold in Equation (2) depends on σ, which is not specified. Equation (1)'s thresholding operation is also not expressed clearly enough to determine the precise pixel decision. The bilateral-filter settings are not provided either. Because the missing threshold parameter and ambiguous decision rule affect the rule-based detection itself, a reader cannot reliably rebuild an equivalent workflow from the description. This is the missing rule/parameter case.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides the authors’ code, configuration, or other implementation artifact; the landing page has no links and the link checks are empty. No published implementation route was identified for this new-code method."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The A Semiautomatic Pixel-Object Method for Detecting Landslides Using Multitemporal ALOS-2 Intensity Images has no available implementation artifact and is unlikely to be rebuilt; PALSAR-2 intensity images and JAXA land cover classification are also unlikely to be obtained exactly. SRTM is likely obtainable through the USGS route, while the AJG dataset is directly available."
+}

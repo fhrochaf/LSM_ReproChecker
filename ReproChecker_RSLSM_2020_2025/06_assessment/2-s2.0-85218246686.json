@@ -1,0 +1,245 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 Level-1C scenes",
+      "description": "Two cloud-free-at-the-landslide-site scenes, tile 33TXE, acquired on 20 January 2019 before the event and 9 February 2019 after it. The authors calculate TCT indices from the specified bands, upsample the 20 m bands used in the formulas to 10 m by nearest neighbour, and form the pre/post difference RGB composite used for mapping. The paper’s data-availability statement says datasets used or analysed are available from the corresponding author on reasonable request; the scenes are also linked to the Sentinel Scientific Data Hub.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Sentinel Scientific Data Hub",
+      "derived_from": null,
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel Scientific Data Hub",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the resolution check reported a connection timeout. It was therefore not inspected; this does not establish that the data or service is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Sentinel-2 Level-1C satellite imagery is produced under the EU Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The named scenes are freely obtainable as Sentinel-2 Level-1C products through the Copernicus Data Space Ecosystem; downloading through its portal requires a free account. The former Sentinel Scientific Data Hub is no longer operating.",
+        "source_url": "https://sentinels.copernicus.eu/web/sentinel/-/copernicus-open-access-hub-is-closing-copernicus-sentinel-data-access-is-now-fully-available-through-the-copernicus-data-space-ecosystem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the scenes: the Sentinel Scientific Data Hub URL timed out, and the paper says the data are available on reasonable request. However, the paper’s “Satellite images” section pins down the products as Sentinel-2 Level-1C, tile 33TXE, acquired at 9:43:19 UTC on 20 January and 9 February 2019; it also specifies the study site and that the scenes are cloud-free over it. The dataset-access note gives a free, registration-based route through the Copernicus Data Space Ecosystem. The paper describes the relevant preparation—upsampling the 20 m bands used in the TCT to 10 m by nearest neighbour—so the scenes used can be identified and retrieved despite the old link being inaccessible.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the Sentinel Scientific Data Hub link (https://scihub.copernicus.eu/) timed out and is NOT_ACCESSIBLE, so it does not provide the scenes; the paper offers data only on reasonable request. Researched route: the dataset access identifies the Copernicus Data Space Ecosystem, where the specified scenes are available with free registration."
+    },
+    {
+      "name": "visual reference map produced by manually digitizing the landslide scar",
+      "description": "The authors manually digitized the reference scar from the UAS orthophoto. It was compared with the satellite-derived binary map for performance evaluation; both maps were resampled to 10 cm, the orthophoto’s spatial resolution. The paper’s data-availability statement says datasets used or analysed are available from the corresponding author on reasonable request.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAS orthophoto"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this map; the accessible RSDI Regione Basilicata page is a general geodata portal and does not provide the specific orthophoto or reference map. The paper’s “Performance evaluation” section says the scar was manually digitized from the UAS orthophoto and that the resulting map was resampled to 10 cm. The data-availability statement offers the datasets only on reasonable request. The source orthophoto and general procedure are identified, but the hand-drawn scar boundary itself is not shared and cannot be reconstructed mechanically from that description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the map; the RSDI Regione Basilicata page (https://rsdi.regione.basilicata.it/) is a general portal, not the map, and the paper says data are available on reasonable request. Researched route: none was identified for the hand-digitized map."
+    },
+    {
+      "name": "UAS orthophoto",
+      "description": "A 10 cm-resolution orthomosaic produced from the authors’ UAS survey flown on 31 January 2019. It was used to digitize the reference landslide scar and to guide visual inspection of errors, not as an input to the TCT mapping procedure. The paper’s data-availability statement says datasets used or analysed are available from the corresponding author on reasonable request.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the specific orthophoto. The accessible RSDI Regione Basilicata page is a regional geodata portal, not a record or download for this study’s UAS orthophoto. The paper identifies a DJI Phantom 4 Pro survey flown on 31 January 2019 and a final orthomosaic resolution of 10 cm, and says the imagery was used for reference mapping and visual inspection. Those details do not provide the acquired imagery or orthomosaic, and the data-availability statement offers them only on reasonable request; the flight description alone does not reconstruct the actual images.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the orthophoto; the RSDI Regione Basilicata page (https://rsdi.regione.basilicata.it/) is a general portal, not the study’s orthophoto, and the paper says data are available on reasonable request. Researched route: none was identified for the specific orthophoto."
+    },
+    {
+      "name": "geomorphological map",
+      "description": "Used as supporting information for visual interpretation and described as based on in-situ geomorphological surveys, inventory mapping data and previous studies. The paper identifies it as the map by Perrone et al. (2021), reference 78.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Perrone et al. (2021), reference 78",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The map is identified as Perrone et al. (2021), but the search did not establish a definitive map catalogue or distribution provider.",
+        "access": "UNKNOWN",
+        "access_notes": "No definitive public catalogue or provider for the specific map was found in the live search; the paper’s description and citation do not establish how to obtain the map itself.",
+        "source_url": null
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the map, and dataset access is recorded as unknown; the checked IFFI link is a general inventory portal, not this map. The paper identifies the map as Perrone et al. (2021), reference 78, and says it draws on in-situ geomorphological surveys, inventory mapping data and earlier studies. This identifies the cited source but the available checked sources do not establish a route to obtain the specific map. The paper does not provide the map itself or enough survey and mapping data to recreate it.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none provides the map; the checked IFFI landslide inventory page (http://www.progettoiffi.isprambiente.it/cartanetiffi/) is a general inventory portal, not the map. Researched route: dataset access is UNKNOWN and did not establish a provider or catalogue entry for Perrone et al. (2021), reference 78."
+    }
+  ],
+  "methods": [
+    {
+      "name": "TCT-based approach to landslide detection",
+      "description": "The procedure applies the Tasseled Cap Transformation to pre- and post-event Sentinel-2 Level-1C imagery, upsampling the 20 m bands used in the transformation to 10 m. It differences the Brightness, Greenness and Wetness indices and displays them as an RGB composite. A person visually identifies the high-change foreground pixels and produces a binary landslide map; the paper does not describe a learned classifier or a fully automated decision step.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": null,
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights or configuration. The checked Index Data Base landing page is accessible but does not supply an implementation or identify records for this method. The paper does give much of the workflow: the two Sentinel-2 acquisition dates and tile, the seven bands, TCT equations and coefficients (Table 2), nearest-neighbour upsampling of the 20 m bands to 10 m, post-minus-pre differencing, and the RGB channel order. But the decision is manual visual identification of the landslide cluster and foreground pixels. Descriptions such as high intensity change, magenta/red colours and setting foreground to one do not specify a reproducible boundary-selection rule or values for deciding which pixels count as foreground. Thus the workflow’s central decision cannot be rebuilt to behave as described consistently from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Index Data Base link (https://www.indexdatabase.de/) is THIRD_PARTY and provides no TCT coefficients or records for this method; no checked link provides the authors’ implementation, configuration, or code. No cited published implementation route was identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Datasets used and/or analysed during the current study",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "Sentinel Scientific Data Hub",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://scihub.copernicus.eu/"
+      },
+      {
+        "name": "RSDI Regione Basilicata orthophoto",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://rsdi.regione.basilicata.it/"
+      },
+      {
+        "name": "IFFI landslide inventory",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://www.progettoiffi.isprambiente.it/cartanetiffi/"
+      },
+      {
+        "name": "Index Data Base (TCT coefficients)",
+        "artifact_kind": [
+          "CONFIGURATION"
+        ],
+        "link": "https://www.indexdatabase.de/"
+      }
+    ],
+    "author_statement": "The datasets used and/or analysed during the current study available from the corresponding author on reasonable request."
+  },
+  "links": [
+    {
+      "url": "https://scihub.copernicus.eu/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectTimeout",
+      "name": "Sentinel Scientific Data Hub",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible: the resolution check reported a connection timeout. It was therefore not inspected; this does not establish that the data or service is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://rsdi.regione.basilicata.it/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://rsdi.regione.basilicata.it/",
+      "note": null,
+      "name": "RSDI Regione Basilicata orthophoto",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page identifies itself as the Geoportale of Basilicata’s regional spatial data infrastructure and describes a geodata catalogue for searching, consulting, and downloading regional spatial data. This is a third-party portal, not the specific orthophoto’s dataset page, so it does not itself provide the UAS orthophoto.",
+      "found_on": null
+    },
+    {
+      "url": "http://www.progettoiffi.isprambiente.it/cartanetiffi/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.progettoiffi.isprambiente.it/cartanetiffi/",
+      "note": null,
+      "name": "IFFI landslide inventory",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page identifies IFFI as ISPRA’s national landslide inventory and says its data are published online, but the inspected page is a general portal page and does not expose a dataset record or download. It is a third-party inventory portal, not an artifact produced for this paper; the link therefore does not itself provide the IFFI dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.indexdatabase.de/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.indexdatabase.de/",
+      "note": null,
+      "name": "Index Data Base (TCT coefficients)",
+      "artifact_kind": [
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible page describes the Index Data Base as a third-party database of remote-sensing indices and satellite sensors, with links to query the database. The landing page itself does not display TCT coefficients or identify records for this paper’s TCT-based approach to landslide detection, so it does not establish that those coefficients are provided here.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required Sentinel-2 Level-1C scenes are obtainable and assessed LIKELY, but not directly provided; the required visual reference map is not clearly obtainable and is assessed UNLIKELY. The method is not clearly obtainable and is assessed UNLIKELY, so the likely route to the scenes is what supports this level."
+}

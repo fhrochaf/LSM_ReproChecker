@@ -1,0 +1,77 @@
+{
+  "datasets": [
+    {
+      "name": "multidimensional feature dataset",
+      "description": "The authors construct model inputs from cloudless Sentinel-2A imagery acquired April 29, 2021, and ALOS DEM data. The Sentinel-2A data are Level-1C; the authors apply Sen2cor atmospheric correction and use bands 2, 3, 4, and 8. They derive NR, NG, NB, and NGRDI; use DEM, slope, and aspect as terrain factors; and calculate Correlation, Entropy, Homogeneity, Mean, and ASM texture indexes from Sentinel-2A using GLCM in ENVI 5.6. The layers are cut into 256 × 256-pixel patches at a 128-pixel step, augmented by mirroring and rotation, and patches without landslides are removed. The evaluated combinations S1–S4 vary which feature groups are included; S4 combines the spectral bands, spectral indexes, terrain factors, and texture indexes.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2A Level-1C image, April 29, 2021",
+        "ALOS DEM data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides this derived dataset. The paper’s “Sentinel-2A Image and DEM” section specifies cloudless Sentinel-2A Level-1C imagery from April 29, 2021, bands 2, 3, 4 and 8, and the Bailongjiang River Basin. This identifies the acquisition date and general study area, but not exact scene records or a precise processing extent. The paper names ALOS DEM data and says it is 12.5 m, but does not identify a release or product version. It gives formulas for the spectral indices and says DEM, slope and aspect are used; for texture, it names the GLCM measures and ENVI 5.6 but does not give the processing settings needed to reproduce them. “Dataset Making” specifies 256 × 256 patches, a 128-pixel step, mirroring and rotation, and removal of patches without landslides. The 8:2 random split is described, but the exact membership is not supplied. This is the case where authors’ derived data cannot be fully rebuilt because source identification and preparation details are incomplete; the paper’s “Sentinel-2A Image and DEM,” “Multidimensional Feature Dataset Construction,” and “Dataset Making” sections decide the judgment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides this dataset; the link checks are empty. Researched route: dataset_access is null, and no route or accessible script is identified."
+    },
+    {
+      "name": "real landslide samples",
+      "description": "The authors delineate 732 landslide boundaries using historical landslide data, field-investigation verification, and visual interpretation of high-resolution images from the Google Earth platform. They vectorize the annotations, rasterize them in ArcMap 10.7, and export binary PNG labels (1 = landslide, 0 = nonlandslide). The labels are cut into patches corresponding to the inputs and augmented by mirroring and rotation. The paper says the resulting data are randomly divided 8:2 into mutually exclusive training and verification sets, and reports results for a test area; it does not clearly explain whether that test-area evaluation is separate from the stated split.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "historical landslide data",
+        "high-resolution images from the Google Earth platform"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides these labels. In “Landslide Database,” the paper says the authors delineated 732 landslides using historical landslide data, field-investigation verification and visual interpretation of high-resolution Google Earth imagery, then vectorized and rasterized the annotations in ArcMap 10.7 to make binary PNG labels. It does not identify the historical records or the dates and specific images viewed in Google Earth, and it does not share the hand-drawn boundaries. The paper’s “Dataset Making” section does specify patch size, stride, mirroring, rotation, removal of patches without landslides, and a random 8:2 training/verification split. But these details cannot reconstruct the missing hand-interpreted labels, and the paper does not clearly establish whether its test-area results are separate from that split. This is the case of the authors’ own hand-labelled data not being shared or reproducible from the described sources; the “Landslide Database” and “Dataset Making” sections decide the judgment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these labels; the link checks are empty. Researched route: dataset_access is null, and no route or accessible script is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "heterogeneous ensemble learning method",
+      "description": "The authors construct inputs from Sentinel-2A spectral bands and derived spectral and texture indexes, together with ALOS DEM terrain factors. FCN, U-Net, and attention U-Net produce base segmentation predictions; these predictions are stacked as features, and a CNN metaclassifier trained with real labels produces the final landslide segmentation. The paper evaluates combinations of input features and compares the ensemble with its base classifiers; these are configurations and comparisons, not separate proposed methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights or configuration. The paper describes the broad workflow: FCN-8s, U-Net and attention U-Net generate segmentation predictions; these predictions are stacked as features; and a CNN metaclassifier is trained using real labels. It gives base-model training values (128 epochs, batch size 4, learning rate 0.0001, weight decay 0.5, Adam and BCE) and metaclassifier values (256 epochs, batch size 8, learning rate 0.0001, Adam and BCE), and says a four-fold cross-validation strategy is used. However, it does not specify the CNN metaclassifier’s architecture, and its attention-module description and equations do not sufficiently specify the component to build an equivalent. It also leaves unclear how the base predictions used to train the stack are generated across folds, and how the 8:2 training/verification split relates to the test-area evaluation. Thus the method fits the UNLIKELY case: an own component is not specified sufficiently, and important steps of the training/evaluation workflow are unclear. The deciding passages are “Dataset Making” and “Development of Landslide Identification Method,” particularly the attention U-Net and ensemble-learning sections.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the link checks are empty, so no accessible link provides the authors’ code, weights, or configuration. Researched route: no cited published implementation is identified; the workflow assessment rates reconstruction UNLIKELY because important architecture and training details are underspecified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The heterogeneous ensemble learning method, multidimensional feature dataset, and real landslide samples have no provided or researched artifacts, and their assessments rate reconstruction UNLIKELY. Thus neither the method nor the required MAIN-experiment data is available or likely to be rebuilt."
+}

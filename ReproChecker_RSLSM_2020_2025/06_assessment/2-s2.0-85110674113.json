@@ -1,0 +1,218 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2A imagery, Japan",
+      "description": "Sentinel-2A Level-1C imagery for Eastern Iburi acquired 06.08.2019 (2% scene cloud cover), using bands 2, 3, 4, and 8 at 10 m. The authors selected and masked imagery in Google Earth Engine, applied atmospheric correction with Sen2Cor in SNAP, and generated non-overlapping grid patches of 32 × 32, 64 × 64, or 128 × 128 pixels. The regional image was divided into training and holdout test areas at a 3:2 ratio.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Copernicus Sentinel-2 imagery accessed through Google Earth Engine; patches prepared by the authors.",
+      "derived_from": [
+        "Sentinel-2A Level-1C"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Copernicus Open Access Hub",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a connection timeout. Its contents could not be inspected, so it is not possible to determine whether it provides either cited Sentinel-2 dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared imagery or patches: the Copernicus Open Access Hub link timed out. The paper identifies Sentinel-2A Level-1C imagery for Eastern Iburi, acquired 6 August 2019 (Table 1; 2% cloud cover), and specifies bands 2, 3, 4 and 8 at 10 m. It describes calling and masking Level-1C imagery in Google Earth Engine, applying Sen2Cor in SNAP, and generating non-overlapping grid patches. It gives the patch sizes and a 3:2 training/holdout split, with the areas illustrated in the figures. Exact grid alignment and split boundaries are not fully specified, but the named product, date, study area and preparation procedure make the source imagery and workflow reasonably recoverable. The paper’s Google Earth Engine description, not the timed-out SciHub link, supports retrieval.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu/ timed out and is NOT_ACCESSIBLE, so it provides no verified imagery artifact. Researched route: none is listed in dataset access; the paper's Google Earth Engine description supports likely recovery but is not a found provider page or catalogue route."
+    },
+    {
+      "name": "Topographic slope data",
+      "description": "The paper says topographic slope data helped distinguish landslides from bare land, and describes using an ALOS DEM. It does not specify the DEM version, resolution, or exactly how the slope layer was incorporated; the network architecture tables separately give four Sentinel-2 input channels. The slope data are treated here as a DEM-derived input, with that ambiguity noted.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors derived the slope data from an ALOS DEM; the DEM provider or release is not identified.",
+      "derived_from": [
+        "ALOS DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): ALOS DEM: The paper’s unspecified JAXA ALOS DEM is an elevation product; the JAXA product catalogue identifies AW3D30 as its global 30 m ALOS-derived DSM product.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ALOS DEM: The paper gives no product version or retrieval record, so the exact ALOS DEM cannot be identified definitively. For the standard global 30 m ALOS elevation product, JAXA’s AW3D30 is free but file download requires user registration.",
+        "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link gives the prepared slope layer. The dataset access information points to JAXA’s AW3D30 catalogue (https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30), where downloads require registration, but it notes that the paper does not identify the DEM version or retrieval record; AW3D30 therefore cannot be confirmed as the product used. The paper names only an ALOS DEM and says slope helped distinguish landslides from bare land. It does not give the DEM version or resolution, or explain how slope was incorporated. The network tables specify four Sentinel-2 input channels, leaving the role of slope unresolved. The source route and description do not pin down the elevation data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none provide the slope layer. Researched route: the dataset access names JAXA's AW3D30 catalogue (https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30), with OPEN_REGISTRATION access to a possible source DEM, but the paper does not identify its DEM product and the catalogue does not provide the prepared slope data."
+    },
+    {
+      "name": "Western Taitung County landslide inventory",
+      "description": "The authors manually digitized 895 landslides (total area 31.33 km²) within the selected study area from Google Earth archive imagery dated 2011–2013. The resulting labels were used in the 3:2 regional training/holdout-test split and in the paper’s regional training and testing scenarios.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth archive images (2011–2013)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible link provides this author-created inventory. The paper says the authors manually digitized 895 landslides (31.33 km²) in the selected area from Google Earth archive imagery dated 2011–2013, then used the labels in a 3:2 training/holdout split. It gives a general image period and study area, but not the specific archive image dates or the hand-drawn polygon labels. Those labels cannot be reconstructed from the description, and no dataset-access route or shared inventory is listed.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none provide the author-created inventory. Researched route: none is listed; the described Google Earth archive period does not provide the manually digitized polygon labels."
+    },
+    {
+      "name": "Shuzheng Valley landslide inventory",
+      "description": "The authors manually digitized 212 landslides (total area 2.74 km²) in the selected study area from Google Earth archive imagery dated 2018–2019. The resulting labels were used in the 3:2 regional training/holdout-test split and in the paper’s regional training and testing scenarios.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth archive images (2018–2019)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible link provides this author-created inventory. The paper says the authors manually digitized 212 landslides (2.74 km²) in the selected area from Google Earth archive imagery dated 2018–2019, then used the labels in a 3:2 training/holdout split. It gives a general image period and study area, but not the exact archive images or the manually interpreted polygon labels. Those labels cannot be reconstructed from the description, and no dataset-access route or shared inventory is listed.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none provide the author-created inventory. Researched route: none is listed; the described Google Earth archive period does not provide the manually digitized polygon labels."
+    },
+    {
+      "name": "Eastern Iburi landslide geodatabase",
+      "description": "The authors used the Eastern Iburi inventory in ESRI shapefile format and selected landslides within their predefined study area (almost 4,940 features, total area 43.17 km²). The selected labels were used in the 3:2 regional training/holdout-test split and in the paper’s regional training and testing scenarios.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Zhang et al. (reference 43), who updated the Eastern Iburi inventory using spatial analysis of very-high-resolution aerial images and a 10-m DEM.",
+      "derived_from": [
+        "Eastern Iburi landslide inventory map"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the geodatabase. The paper identifies Zhang et al. (reference 43) as the source of an updated Eastern Iburi inventory in ESRI shapefile format, then says it selected almost 4,940 features (43.17 km²) within a predefined study area from the reported 5,625 features. The citation and passage identify the source and describe the study-area selection, but no checked link or dataset-access route provides the inventory itself. Thus the source labels cannot be obtained from the sources found, even though the subset size and selection context are reported.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none provide the geodatabase. Researched route: none is listed; the cited source and description of the study-area subset do not provide the inventory itself."
+    },
+    {
+      "name": "Sentinel-2A Level-1C imagery — Taiwan",
+      "description": "Sentinel-2A Level-1C imagery for Western Taitung County, acquired 20.07.2016, with 4% scene cloud cover. The authors masked the imagery and applied atmospheric correction with Sen2Cor in SNAP; they used bands 2, 3, 4, and 8 at 10-m resolution. The imagery was split into training and holdout test areas in a 3:2 ratio and tiled into non-overlapping patches of 32 × 32, 64 × 64, or 128 × 128 pixels. It served as input in Taiwan-only and combined-area training, and in testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the study-area imagery from Sentinel-2A Level-1C",
+      "derived_from": [
+        "Sentinel-2A Level-1C"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Copernicus Open Access Hub",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a connection timeout. Its contents could not be inspected, so it is not possible to determine whether it provides either cited Sentinel-2 dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared imagery or patches: the Copernicus Open Access Hub link timed out. The paper identifies Sentinel-2A Level-1C imagery for Western Taitung County, acquired 20 July 2016 (Table 1; 4% cloud cover), and specifies bands 2, 3, 4 and 8 at 10 m. It describes calling and masking Level-1C imagery in Google Earth Engine, applying Sen2Cor in SNAP, generating non-overlapping grid patches, and splitting the regional image into training and holdout areas at 3:2; the areas are illustrated in the figures. Exact grid alignment and split boundaries are not fully specified, but the named product, date, study area and preparation procedure make the source imagery and workflow reasonably recoverable. The paper’s Google Earth Engine description, not the timed-out SciHub link, supports retrieval.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu/ timed out and is NOT_ACCESSIBLE, so it provides no verified imagery artifact. Researched route: none is listed in dataset access; the paper's Google Earth Engine description supports likely recovery but is not a found provider page or catalogue route."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The authors adapt U-Net for pixelwise landslide segmentation. Its encoder–decoder uses convolutional blocks and skip connections, with an output layer assigning landslide probabilities to pixels. It is evaluated with 32 × 32, 64 × 64, and 128 × 128 pixel patches under scenarios using combined regional training data or data from one region. The paper identifies four Sentinel-2 bands as the network input, but also says the study uses an ALOS DEM and topographic slope; it does not clearly reconcile those statements.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net architecture described by Ronneberger, Fischer & Brox (reference 51); no code framework is named.",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The paper describes an encoder–decoder with skip connections, and Table 2 gives layer counts, kernels, strides and feature-map sizes. It identifies four Sentinel-2 input bands and describes regular non-overlapping patches, patch sizes, training scenarios, binary cross-entropy, Adam and its learning rate and betas, batch size four, and early stopping based on evaluation loss. However, it does not reconcile the four-band network input with its claims that an ALOS DEM-derived slope was used. The exact train/test area boundaries and some preprocessing details are also not stated, and the paper does not specify how pixel probabilities were thresholded into the binary maps evaluated. These omissions leave important parts of the workflow uncertain, so it cannot be rebuilt reliably as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the method has no link, and the link checks are empty, so no accessible link provides the authors' code, weights, or configuration. Researched route: none is identified for the authors' adaptation; reference 51 describes the architecture but no implementation route is given."
+    },
+    {
+      "name": "ResU-Net",
+      "description": "The authors adapt a residual U-Net for pixelwise landslide segmentation. It uses residual learning blocks, batch normalization, strided convolutions for downsampling, and an encoder–decoder structure with upsampling; an output layer assigns landslide probabilities to pixels. It is evaluated with the same patch sizes and regional training scenarios as U-Net. The paper identifies four Sentinel-2 bands as the network input, but also says the study uses an ALOS DEM and topographic slope; it does not clearly reconcile those statements.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Residual U-Net design and residual blocks discussed with reference to Zhang, Liu & Wang (reference 58); no code framework is named.",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The paper describes residual learning blocks, batch normalization, strided-convolution downsampling, upsampling and a sigmoid output; Table 3 lists layer sizes. It also gives the loss, optimizer and its settings, batch size, early-stopping approach, patch sizes and training scenarios. However, it does not reconcile the four-band network input with its claims that an ALOS DEM-derived slope was used. The exact train/test area boundaries and some preprocessing details are not stated, and the paper does not specify how probability outputs were thresholded for binary-map evaluation. Those omissions leave important workflow inputs and evaluation steps uncertain, making a reliable rebuild unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the method has no link, and the link checks are empty, so no accessible link provides the authors' code, weights, or configuration. Researched route: none is identified for the authors' adaptation; reference 58 discusses the design but no implementation route is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither method artifact nor any required dataset artifact was made available through the paper links. U-Net and ResU-Net and the slope data, three inventories, and related labels are assessed UNLIKELY, but both Sentinel-2 imagery datasets are assessed LIKELY to be recovered or rebuilt, so some required data is likely."
+}

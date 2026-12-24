@@ -1,0 +1,96 @@
+{
+  "datasets": [
+    {
+      "name": "LS dataset SPOT6 image patches",
+      "description": "The model input consists of 512 × 512 patches cut at stride 256, giving 50% overlap, from 28 original 2.5 m SPOT6 images acquired between 2004 and 2008 in ten Taiwan watersheds. The authors report 43,174 patches before removing patches whose ground-truth labels contained only background, and 13,612 patches afterward. The images are 8-bit TIF with three bands corresponding to near-infrared, red, and green. The LS dataset was provided by Sinotech Engineering Consultants, Inc. and the Geological Survey and Mining Management Agency, Taiwan; the prepared patches are not publicly available and the paper says the data are available on request from the corresponding author, subject to privacy restrictions.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Sinotech Engineering Consultants, Inc. and the Geological Survey and Mining Management Agency, Taiwan; patches prepared by the authors.",
+      "derived_from": [
+        "SPOT6 imagery in the LS dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these patches. Section 4 identifies the source as Sinotech Engineering Consultants, Inc. and describes 28 SPOT6 images at 2.5 m resolution, acquired between 2004 and 2008 across ten named Taiwan watersheds. It specifies 512 × 512 patches with stride 256 and removal of background-only patches, but the exact image acquisition dates or individual scenes are not identified. The prepared patches are not shared: the Data Availability Statement says the data are available on request and are not publicly available due to privacy restrictions. The Acknowledgments name the providers but give no dataset record or download route. The checked links list is empty, so the source and preparation details do not suffice to retrieve the exact images and patches used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the dataset link and link assessment are null, and the checked-links list is empty, so no paper link provides the patches. Researched route: dataset access is null and no provider record or download route is identified; the paper says the data are available only on request and restricted by privacy, while the supplied assessment rates reconstruction UNLIKELY."
+    },
+    {
+      "name": "LS dataset slope maps",
+      "description": "Slope maps supplied as part of the LS dataset are normalized to values between 0 and 1, cut into corresponding 512 × 512 patches, and concatenated with the image patches as model inputs. The paper does not state how the original slope maps were produced. The data are not publicly available and are available on request from the corresponding author, subject to privacy restrictions.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Sinotech Engineering Consultants, Inc. and the Geological Survey and Mining Management Agency, Taiwan; patch preparation and normalization by the authors.",
+      "derived_from": [
+        "Slope maps in the LS dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the slope maps. Section 4 says they are included in the LS dataset, normalized to values between 0 and 1, and concatenated with the image inputs. But the paper does not state how the original slope maps were produced, and the Data Availability Statement says the data are available only on request and are not publicly available due to privacy restrictions. No record or download route is given in the checked links. The normalization and patching steps do not identify or recreate the original slope data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the dataset link and link assessment are null, and the checked-links list is empty, so no paper link provides the slope maps. Researched route: dataset access is null and no provider record or download route is identified; the paper says the data are available only on request and restricted by privacy, and the supplied assessment rates reconstruction UNLIKELY."
+    },
+    {
+      "name": "LS dataset landslide annotations",
+      "description": "The LS dataset includes binary ground-truth annotations, with 0 for background and 1 for landslide. The authors cut annotations into overlapping 512 × 512 patches and remove patches containing only background, leaving 13,612 patches. The annotations are used in model training and evaluation, but the paper does not state the train/test split or how patches were assigned to those sets. The data are not publicly available and are available on request from the corresponding author, subject to privacy restrictions.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Sinotech Engineering Consultants, Inc. and the Geological Survey and Mining Management Agency, Taiwan; patch preparation by the authors.",
+      "derived_from": [
+        "Landslide annotations in the LS dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the annotations. Section 4 describes binary labels, 512 × 512 patches with stride 256, and removal of patches containing only background, but it does not identify a public source for the labels or describe how the annotations were created or refined. The Data Availability Statement says the data are available on request and are not publicly available due to privacy restrictions. The paper also does not state how patches were assigned to training and test sets. The checked links list is empty, so the exact annotations and their partition cannot be retrieved or rebuilt from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the dataset link and link assessment are null, and the checked-links list is empty, so no paper link provides the annotations. Researched route: dataset access is null and no public record or download route is identified; the paper says the data are available only on request and restricted by privacy, and the supplied assessment rates reconstruction UNLIKELY."
+    }
+  ],
+  "methods": [
+    {
+      "name": "foreground-aware remote sensing semantic segmentation model",
+      "description": "The model divides the input images into overlapping 512 × 512 patches and concatenates normalized slope maps with the image channels. A four-stage SegNeXt MSCAN encoder extracts features; an FPN fuses multi-scale features, and a Foreground–Scene Relation Module reweights them using a scene embedding. An MLP decoder produces pixel-level predictions, trained with the paper’s normalized Soft Focal Loss and cosine annealing. The neural network makes the landslide/background decision. SegNeXt is used as the backbone; the paper does not state that its code was reused.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked methods and landing-page links list is empty. The paper describes the main architecture and components in useful detail: a four-stage SegNeXt MSCAN encoder, stage channels and block counts, MSCA kernel sizes, FPN operations, the Foreground–Scene Relation Module and its equations, a multi-scale MLP decoder, and Soft Focal Loss with cosine annealing. Section 6 gives the optimizer, learning rate, epochs, batch size, weight decay, patch size, augmentation, and software versions. However, the paper does not specify how the 13,612 patches were assigned to training, validation, and test sets or give the evaluation split protocol. It also leaves some decoder implementation settings, such as the MLP/channel dimensions, unspecified. The missing split is a decisive gap in the training and evaluation protocol; the decoder omissions further limit rebuilding an equivalent workflow. The dataset’s restricted access is a separate obstacle to running the method on the same data, not the basis for this method-description judgment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked paper and landing-page link lists are empty, so no accessible link provides the authors’ code, weights, or configuration; the landing page shows no availability-statement text. No published implementation route is identified for this NEW_CODE method, and its supplied likelihood assessment is UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": "The page includes a “Data Availability Statement” heading, but no availability statement text is shown."
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment data—LS dataset SPOT6 image patches, LS dataset slope maps, and LS dataset landslide annotations—are not clearly obtainable and are assessed UNLIKELY; no available or likely derived dataset removes any of them from the requirements. The foreground-aware remote sensing semantic segmentation model has no provided implementation and is also assessed UNLIKELY."
+}

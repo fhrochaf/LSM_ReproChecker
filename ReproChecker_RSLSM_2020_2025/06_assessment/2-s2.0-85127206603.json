@@ -1,0 +1,143 @@
+{
+  "datasets": [
+    {
+      "name": "A_BA_S",
+      "description": "Ascending-orbit composite with VV amplitude from 5 September 2018 (pre-event), VV amplitude from 17 September 2018 (post-event), and slope angle. Sentinel-1 GRD imagery was reprojected to the ground using SRTM; the slope layer was resampled to the SAR imagery’s 10 m resolution using cubic interpolation. The composite and rasterized inventory were divided into non-overlapping 64 × 64 patches; only patches containing at least one landslide pixel were retained. Patches were shuffled and split for training, validation, and testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the composite from Sentinel-1 imagery downloaded from ESA Copernicus Open Access Hub and a DEM downloaded from USGS Earth Explorer.",
+      "derived_from": [
+        "Sentinel-1 Level-1 Ground Range Detected (GRD) mode, VV polarization, Interferometric Wide (IW) acquisition mode",
+        "30 m resolution 1 Arc-Second Global DEM from the Shuttle Radar Topography Mission (SRTM)"
+      ],
+      "link": "https://scihub.copernicus.eu/dhus/#/home",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/dhus/#/home",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "ESA Copernicus Open Access Hub",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a connection timeout. Its content could not be inspected, so this does not establish whether the referenced Sentinel-1 data are available or whether the page provides them.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1 Interferometric Wide (IW) swath SLC: Sentinel-1 IW SLC products are Copernicus radar satellite data distributed by the European Union’s Copernicus programme. | SRTM: The 1-arc-second Shuttle Radar Topography Mission elevation product is maintained and distributed by the USGS EROS archive.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1 Interferometric Wide (IW) swath SLC: The Copernicus Data Space Ecosystem provides Sentinel-1 products, including SLC data, free of charge; portal download requires a user account. This route covers the product type and acquisition period described in the paper. | SRTM: USGS describes the product as openly distributed and directs users to search and download it through EarthExplorer; download access is through the USGS portal.",
+        "source_url": "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared composite or patches. The paper identifies the inputs as Sentinel-1 Level-1 GRD, IW, VV, with ascending acquisitions on 5 September 2018 and 17 September 2018, and SRTM 1-arc-second/30 m DEM. It describes reprojection using SRTM, slope resampling to 10 m by cubic interpolation, patching into non-overlapping 64 × 64 tiles, retaining patches with landslide pixels, and shuffling and splitting them. The study area and acquisition dates are given; exact random split membership is not, but the stated procedure is enough to recreate an equivalent split. SRTM has a USGS EarthExplorer route. However, the paper’s ESA Copernicus Open Access Hub link was not accessible, and the dataset_access route describes Sentinel-1 IW SLC products, while the paper says it used IW GRD. Although the access notes say the route covers the paper’s product type and acquisition period, they do not resolve this SLC/GRD discrepancy. The available sources therefore do not establish a route to the Sentinel-1 records as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the ESA Copernicus Open Access Hub link was unchecked after a connection timeout and provides no verified artifact. Researched route: the Copernicus Data Space Sentinel-1 collection page describes IW SLC products, not the GRD imagery used here; the USGS EarthExplorer route covers SRTM only, and neither route provides the prepared composite or patches."
+    },
+    {
+      "name": "D_BAA_S",
+      "description": "Descending-orbit composite with VV amplitude from 1 September 2018 (pre-event), and from 13 and 25 September 2018 (post-event), plus slope angle. Sentinel-1 GRD imagery was reprojected to the ground using SRTM; the slope layer was resampled to the SAR imagery’s 10 m resolution using cubic interpolation. The composite and rasterized inventory were divided into non-overlapping 64 × 64 patches; only patches containing at least one landslide pixel were retained. Patches were shuffled and split for training, validation, and testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the composite from Sentinel-1 imagery downloaded from ESA Copernicus Open Access Hub and a DEM downloaded from USGS Earth Explorer.",
+      "derived_from": [
+        "Sentinel-1 Level-1 Ground Range Detected (GRD) mode, VV polarization, Interferometric Wide (IW) acquisition mode",
+        "30 m resolution 1 Arc-Second Global DEM from the Shuttle Radar Topography Mission (SRTM)"
+      ],
+      "link": "https://scihub.copernicus.eu/dhus/#/home",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/dhus/#/home",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "ESA Copernicus Open Access Hub",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a connection timeout. Its content could not be inspected, so this does not establish whether the referenced Sentinel-1 data are available or whether the page provides them.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1 Interferometric Wide (IW) swath SLC: Sentinel-1 IW SLC products are Copernicus radar satellite data distributed by the European Union’s Copernicus programme. | SRTM: The 1-arc-second Shuttle Radar Topography Mission elevation product is maintained and distributed by the USGS EROS archive.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1 Interferometric Wide (IW) swath SLC: The Copernicus Data Space Ecosystem provides Sentinel-1 products, including SLC data, free of charge; portal download requires a user account. This route covers the product type and acquisition period described in the paper. | SRTM: USGS describes the product as openly distributed and directs users to search and download it through EarthExplorer; download access is through the USGS portal.",
+        "source_url": "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared composite or patches. The paper identifies the inputs as Sentinel-1 Level-1 GRD, IW, VV, with descending acquisitions on 1 September 2018, 13 September 2018 and 25 September 2018, and SRTM 1-arc-second/30 m DEM. It describes reprojection using SRTM, slope resampling to 10 m by cubic interpolation, patching into non-overlapping 64 × 64 tiles, retaining patches with landslide pixels, and shuffling and splitting them. The study area and acquisition dates are given; exact random split membership is not, but the stated procedure is enough to recreate an equivalent split. SRTM has a USGS EarthExplorer route. However, the paper’s ESA Copernicus Open Access Hub link was not accessible, and the dataset_access route describes Sentinel-1 IW SLC products, whereas the paper says it used IW GRD. The access notes claim coverage of the paper’s product type and period but do not resolve that product-level inconsistency. The sources found therefore do not establish a route to the Sentinel-1 records as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the ESA Copernicus Open Access Hub link was unchecked after a connection timeout and provides no verified artifact. Researched route: the Copernicus Data Space Sentinel-1 collection page describes IW SLC products, not the GRD imagery used here; the USGS EarthExplorer route covers SRTM only, and neither route provides the prepared composite or patches."
+    },
+    {
+      "name": "detailed inventory of 7837 co-seismic landslides",
+      "description": "Reference inventory for the Hokkaido Eastern Iburi Earthquake, based on manual interpretation and cross-checking of pre- and post-event PlanetScope imagery by Wang et al. The authors converted the landslide shapefile to a raster mask at the SAR-image resolution using nearest-neighbour resampling, then divided it into 64 × 64 non-overlapping patches and retained patches containing at least one landslide pixel. Of the 941 retained patches, 80% were used for training and 20% for testing; 20% of the training portion was used for validation. Patches were shuffled before the split.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Wang et al., “Coseismic Landslides Triggered by the 2018 Hokkaido, Japan (Mw 6.6), Earthquake: Spatial Distribution, Controlling Factors, and Possible Failure Mechanism” [6]",
+      "derived_from": [
+        "inventory of 7837 co-seismic landslides"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset_access route provides the inventory. The paper identifies Wang et al. [6] as its source and describes 7,837 landslides manually digitized by cross-checking pre- and post-event PlanetScope imagery. It explains conversion of the shapefile to a raster mask with nearest-neighbour resampling and gives the subsequent patching and split procedure: retain patches with at least one landslide pixel, use 80% for training and 20% for testing, and use 20% of the training portion for validation. The patches are shuffled, so exact split membership is not pinned down, but the procedure and proportions are specified. The limiting issue is the source inventory itself: the cited publication is identified, but no checked link or access route supplies its hand-interpreted polygons. Those labels cannot be reconstructed from the described conversion and splitting steps.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link was provided or checked for the inventory. Researched route: none is identified; the cited Wang et al. publication identifies the source, but no route to the hand-interpreted inventory is supplied."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Attn-U-Net",
+      "description": "The authors adapt Attn-U-Net for pixel-wise binary landslide segmentation. Its U-Net encoder–decoder and skip connections are augmented with soft attention gates that suppress activations in irrelevant regions. It classifies pixels using Sentinel-1 VV-amplitude composites with slope angle as an input channel. The paper evaluates four orbit and band-combination configurations, with and without horizontal and vertical flips; these are configurations of the method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Abraham, N.; Khan, N.M. (2019), “A Novel Focal Tversky Loss Function With Improved Attention U-Net for Lesion Segmentation.”",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration, so the method must be judged from the paper’s description. The paper gives the broad workflow and inputs: 64 × 64 Sentinel-1 VV-amplitude composites plus slope, per-patch min–max normalization, binary pixel segmentation, and horizontal/vertical flip augmentation variants. It describes a U-Net encoder–decoder with skip connections and soft attention gates, gives Dice loss and Adam, and reports a learning rate of 0.001, 32 first-layer filters, and selected batch sizes in the results tables. It also describes the patch split and evaluation metrics. The description does not specify the network topology and layer settings in enough detail to rebuild an equivalent architecture; the attention-gate explanation does not fully define its operations or parameters. It also omits the number of epochs or a stopping rule and precise augmentation settings. These gaps prevent rebuilding the method as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and there are no checked links that provide Attn-U-Net code, weights, or configuration; the method’s workflow assessment also reports no checked implementation link. Abraham and Khan (2019) is cited as the base method, but no route to the authors’ Attn-U-Net adaptation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Attn-U-Net and all required datasets—A_BA_S, D_BAA_S, and the detailed inventory of 7837 co-seismic landslides—lack available artifacts and are assessed as UNLIKELY to be reconstructed. The source-data routes do not establish access to the Sentinel-1 GRD inputs used, and no route supplies the inventory."
+}

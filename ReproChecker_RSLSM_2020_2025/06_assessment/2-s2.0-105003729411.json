@@ -1,0 +1,232 @@
+{
+  "datasets": [
+    {
+      "name": "DMLD dataset",
+      "description": "Source-domain remote-sensing imagery used as model input. The paper specifies three-channel 512 × 512 model inputs, while describing the DMLD images as 1000 × 1000 at 1 m resolution; it does not explain whether the model inputs were cropped or resized. The dataset contains imagery from before and after landslide events in southwestern China.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "DMLD dataset"
+      ],
+      "link": "https://github.com/RS-CSU/DMLD-Dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/RS-CSU/DMLD-Dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ChenjieCSU/DMLD-Dataset",
+          "note": null,
+          "name": "DMLD-Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "DMLD dataset",
+            "DMLD landslide labels"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://drive.google.com/file/d/13m-XKye-R7eQJj7A2pvplztjEv6oUBVh/view?usp=sharing",
+            "https://pan.baidu.com/s/1fYiMJ56VLU3MNFUlh2ptQg?pwd=z3db"
+          ],
+          "evidence": "The link resolves to the ChenjieCSU/DMLD-Dataset GitHub repository. Its README describes DMLD as a 1 m high-resolution landslide dataset with 990 instances and manually labeled boundaries, and provides Google Drive and Baidu Netdisk download links; this matches the paper’s imagery and landslide labels.",
+          "found_on": null
+        },
+        {
+          "url": "https://drive.google.com/file/d/13m-XKye-R7eQJj7A2pvplztjEv6oUBVh/view?usp=sharing",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/file/d/13m-XKye-R7eQJj7A2pvplztjEv6oUBVh/view?usp=sharing",
+          "note": null,
+          "name": "DMLD dataset download",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "DMLD dataset",
+            "DMLD landslide labels"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The linked DMLD-Dataset README labels this exact Google Drive URL as a dataset download and describes DMLD as a landslide imagery dataset with manually labeled boundaries. The Drive page displays a Google sign-in prompt; it is a specific file on Google Drive, which can be accessed with a free account. This is the pre-existing DMLD dataset used by the publication, not an artifact produced specifically for this paper.",
+          "found_on": "https://github.com/RS-CSU/DMLD-Dataset"
+        },
+        {
+          "url": "https://pan.baidu.com/s/1fYiMJ56VLU3MNFUlh2ptQg?pwd=z3db",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://pan.baidu.com/share/init?surl=fYiMJ56VLU3MNFUlh2ptQg&pwd=z3db",
+          "note": null,
+          "name": "DMLD dataset Baidu Netdisk download",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "DMLD dataset",
+            "DMLD landslide labels"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Baidu page loaded but shows a request to provide verification information to add the owner as a friend; it exposes no file list or dataset details. The linked repository identifies this Baidu share as a DMLD dataset download, and describes DMLD as a previously established dataset with manually labeled landslide boundaries, so it corresponds to the dataset and labels used in the paper, rather than an artifact created for this publication.",
+          "found_on": "https://github.com/RS-CSU/DMLD-Dataset"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The artifact is provided: the checked DMLD-Dataset GitHub repository links to a specific Google Drive dataset download, which is reported accessible with a free account and described as containing the DMLD imagery. The paper identifies DMLD as the source dataset, gives its 1 m resolution, image dimensions and broad source regions, and states that it contains 490 images; the download itself supplies the dataset records. The Baidu route’s verification barrier does not prevent access through the Drive route. The checked GitHub/Drive source therefore decides this entry; likelihood is null because the data artifact is given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the checked DMLD-Dataset repository at https://github.com/RS-CSU/DMLD-Dataset is accessible and provides the DMLD dataset; its linked Google Drive download is also accessible and names the dataset. The landing-page check of https://github.com/ is unrelated and provides no artifact. Researched route: no separate route is needed; the checked repository and download provide the dataset."
+    },
+    {
+      "name": "DMLD landslide labels",
+      "description": "Source-domain reference labels used to fit IMMDA. The paper says DMLD landslide areas were identified through change detection and manual labeling. The paper does not specify how the labels were converted or prepared to correspond to the 512 × 512 model inputs.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "DMLD dataset"
+      ],
+      "link": "https://github.com/RS-CSU/DMLD-Dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/RS-CSU/DMLD-Dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ChenjieCSU/DMLD-Dataset",
+          "note": null,
+          "name": "DMLD-Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "DMLD dataset",
+            "DMLD landslide labels"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://drive.google.com/file/d/13m-XKye-R7eQJj7A2pvplztjEv6oUBVh/view?usp=sharing",
+            "https://pan.baidu.com/s/1fYiMJ56VLU3MNFUlh2ptQg?pwd=z3db"
+          ],
+          "evidence": "The link resolves to the ChenjieCSU/DMLD-Dataset GitHub repository. Its README describes DMLD as a 1 m high-resolution landslide dataset with 990 instances and manually labeled boundaries, and provides Google Drive and Baidu Netdisk download links; this matches the paper’s imagery and landslide labels.",
+          "found_on": null
+        },
+        {
+          "url": "https://drive.google.com/file/d/13m-XKye-R7eQJj7A2pvplztjEv6oUBVh/view?usp=sharing",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/file/d/13m-XKye-R7eQJj7A2pvplztjEv6oUBVh/view?usp=sharing",
+          "note": null,
+          "name": "DMLD dataset download",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "DMLD dataset",
+            "DMLD landslide labels"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The linked DMLD-Dataset README labels this exact Google Drive URL as a dataset download and describes DMLD as a landslide imagery dataset with manually labeled boundaries. The Drive page displays a Google sign-in prompt; it is a specific file on Google Drive, which can be accessed with a free account. This is the pre-existing DMLD dataset used by the publication, not an artifact produced specifically for this paper.",
+          "found_on": "https://github.com/RS-CSU/DMLD-Dataset"
+        },
+        {
+          "url": "https://pan.baidu.com/s/1fYiMJ56VLU3MNFUlh2ptQg?pwd=z3db",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://pan.baidu.com/share/init?surl=fYiMJ56VLU3MNFUlh2ptQg&pwd=z3db",
+          "note": null,
+          "name": "DMLD dataset Baidu Netdisk download",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "DMLD dataset",
+            "DMLD landslide labels"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Baidu page loaded but shows a request to provide verification information to add the owner as a friend; it exposes no file list or dataset details. The linked repository identifies this Baidu share as a DMLD dataset download, and describes DMLD as a previously established dataset with manually labeled landslide boundaries, so it corresponds to the dataset and labels used in the paper, rather than an artifact created for this publication.",
+          "found_on": "https://github.com/RS-CSU/DMLD-Dataset"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The artifact is provided: the checked DMLD-Dataset GitHub repository and its linked, accessible Google Drive download provide the DMLD landslide labels, described in the repository as manually labeled boundaries. The paper says DMLD landslide areas were identified through change detection and manual labeling, but does not explain conversion to the 512 × 512 model inputs; that description gap does not alter this assessment because the accessible download supplies the labels. The Baidu route is not needed. Likelihood is null because the label artifact is given by the checked repository/download route.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the checked DMLD-Dataset repository at https://github.com/RS-CSU/DMLD-Dataset is accessible and names the DMLD landslide labels; its linked Google Drive download is also accessible and provides them. The landing-page check of https://github.com/ is unrelated and provides no artifact. Researched route: no separate route is needed; the checked repository and download provide the labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "IMMDA",
+      "description": "IMMDA uses a teacher–student domain-adaptation workflow with DeepLabV3+ and a ResNet-101 backbone. The teacher processes complete, unlabeled target-domain images to generate pseudo-labels; the student learns from randomly masked target images, and the teacher is updated by exponential moving average. A morphological module thresholds target-image intensities, applies dilation and closing, and filters regions using area and shape rules; its pseudo-labels are combined with teacher pseudo-labels to guide student training. The learned segmentation network makes the final landslide predictions. The reported method combines image masking and morphological enhancement; ablation settings are not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "MMSegmentation framework; DeepLabV3+ with ResNet-101 backbone",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides IMMDA code, weights, or configuration: the checked GitHub homepage is unrelated, and the method entry has no implementation link. The paper gives a useful outline—DeepLabV3+ with ResNet-101 teacher/student models, teacher EMA updates, randomly masked target images, 64 × 64 mask blocks at ratio 0.7, loss descriptions, batch size 2, 512 × 512 inputs, AdamW settings, and 20,000 iterations. However, key workflow details remain unspecified: the EMA coefficient and pseudo-label confidence weighting/thresholding; the exact implementation and parameters of the adaptive grayscale threshold and morphological dilation/closing (including structuring elements); how the threshold is initialized and optimized in operational terms; and the complete combination/weighting of the losses. The paper also does not explain how the 1000 × 1000 DMLD images and labels are prepared to match the 512 × 512 inputs, or give a training/evaluation split protocol. These missing method-defining and data-preparation details mean an equivalent IMMDA workflow cannot be rebuilt reliably from the description alone. The paper’s Methodology and Experimental Setting sections decide this assessment: UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked GitHub homepage link, https://github.com/, is ACCESSIBLE but UNRELATED and provides no IMMDA implementation; no other checked link provides IMMDA code, weights, or configuration. No published implementation route is identified, and the supplied assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "DMLD dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://github.com/"
+      }
+    ],
+    "author_statement": "The DMLD dataset is available for download at https://github.com/RS-CSU/DMLD-Dataset, accessed on 18 July 2024."
+  },
+  "links": [
+    {
+      "url": "https://github.com/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/",
+      "note": null,
+      "name": "DMLD dataset",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to GitHub’s general homepage, which describes the platform but does not show the DMLD dataset or a repository for it. It therefore provides no dataset or method content relevant to the publication.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The available DMLD landslide labels list the DMLD dataset in their derived_from field, so the source dataset is excluded and the labels remain the required data; those labels are available through the checked repository and download. IMMDA’s implementation is not clearly obtainable and is assessed as unlikely to be reconstructed, so the required available data determines the level."
+}

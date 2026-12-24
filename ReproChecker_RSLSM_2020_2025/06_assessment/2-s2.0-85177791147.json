@@ -1,0 +1,95 @@
+{
+  "datasets": [
+    {
+      "name": "homemade Baoji landslide dataset",
+      "description": "Input images for the main experiment. The authors acquired remote-sensing images through Google Earth Engine, interpreted landslide areas, and cropped the images into 640×640-pixel samples. The dataset-making section reports 600 landslide images (215 old and 385 new) and 500 negative images. It also reports augmentation by random brightness, cropping, and mosaic, resulting in 1,690 images. Baoji data were divided 8:1:1 into training, validation, and test sets before being merged with the Bijie dataset.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; imagery acquired through Google Earth Engine (GEE). The data-availability statement also names the Data Center for Resources and Environmental Sciences, Chinese Academy of Sciences (RESDC).",
+      "derived_from": [
+        "Google Earth Engine imagery"
+      ],
+      "link": "http://www.resdc.cn/DataList.aspx",
+      "link_assessment": [
+        {
+          "url": "http://www.resdc.cn/DataList.aspx",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.resdc.cn/DataList.aspx",
+          "note": null,
+          "name": "RESDC data list",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolved with HTTP 200, but the page returned no readable content when checked, so its contents could not be inspected. The link therefore does not establish access to the homemade Baoji landslide dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this dataset. The RESDC data-list URL (http://www.resdc.cn/DataList.aspx) resolved, but the checked page returned no readable content and does not establish access to the dataset. The paper’s data-availability statement names GEE and RESDC, but does not identify particular downloadable imagery records. It gives a spatial scope—Baoji City excluding Qianyang County—and says the GEE imagery has 1 m or 2 m resolution, but describes a mosaic of imagery from different dates and viewing angles without specifying acquisition dates or individual image records. It reports 600 manually interpreted landslide images and 500 negative images, 640×640 crops, augmentation to 1,690 images, and an 8:1:1 split with counts. However, the hand-interpreted locations and bounding-box labels are not shared or reconstructable, and the paper does not give enough detail to reproduce the precise sample selection or augmentation. The RESDC link therefore does not supply the artifact, and the paper does not enable the dataset as used to be rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: http://www.resdc.cn/DataList.aspx resolved but was NOT_ACCESSIBLE, returned no readable content, and does not establish access to this dataset; no checked link provides it. Researched route: none is identified for the dataset as used; the paper names GEE and RESDC but gives no specific imagery records, and the supplied assessment finds its interpreted samples and labels not reconstructable."
+    },
+    {
+      "name": "Bijie landslide dataset 8:1:1 split",
+      "description": "Input images from the Bijie landslide dataset after the authors divided it into training, validation, and test portions at an 8:1:1 ratio. The paper reports that the source dataset contains 770 landslide images and 2,003 images without landslides, and that the split data were merged with the Baoji dataset for the main experiment.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the split from the dataset released by Ji et al. (2020).",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ prepared split. The open Wuhan University GPCV dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) provides a route to the source Bijie dataset, including its image samples and related vector and DEM data, but not the split prepared for this study. The paper identifies the source as the Bijie dataset released by Ji et al. (2020), reports 770 landslide images, and states that these were divided 8:1:1; Table 3 gives 616, 77, and 77 images. Those counts and the stated ratio are sufficient to recreate an equivalent split without needing the exact membership of each part. The source is also reported to contain 2,003 images without landslides, but the paper’s split counts account for only 770 Bijie images and do not clearly describe whether or how those negatives were used. This is an ambiguity, but the named open source and stated 770-image split procedure are enough to obtain and re-split the landslide-image portion described.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link is listed or checked for this dataset. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html is an open route to the source Bijie dataset, not to the 8:1:1 split prepared for this study; the supplied assessment finds an equivalent split likely to be recreated from that source."
+    }
+  ],
+  "methods": [
+    {
+      "name": "LD-YOLO",
+      "description": "The authors adapt YOLOv7 for landslide object detection using 640×640 image crops. They add the ECA channel-attention mechanism to the backbone and replace the CIoU loss with Focal-EIoU; the detector predicts landslide bounding boxes. The reported component ablations are not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv7",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the paper’s description alone decides reproducibility. The paper names YOLOv7 as the base, describes adding ECA attention and replacing CIoU with Focal-EIoU, gives loss equations, and specifies 640×640 crops and software versions. However, it does not give the Focal-EIoU gamma value or enough implementation detail to fully specify the ECA module. Its placement is also inconsistent: the method section says ECA is added to the backbone, while the conclusion says it is added to the backbone and head. The paper omits key training settings, including the optimizer, learning rate, epochs or stopping rule, batch size, and augmentation parameters; it only says hyperparameters were adjusted based on validation and test performance. These missing component and training details prevent a reader from rebuilding an equivalent workflow with confidence.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides LD-YOLO code, weights, or configuration, and the method has no listed link. The paper names YOLOv7 as the base, but the supplied assessment finds key implementation and training details missing, and no published implementation of LD-YOLO is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The method and homemade Baoji landslide dataset are not clearly obtainable and are assessed UNLIKELY; the required Bijie landslide dataset 8:1:1 split is assessed LIKELY to be recreated from the source at https://gpcv.whu.edu.cn/data/Bijie_pages.html. No method or required dataset artifact is available through the paper’s checked links, but some required data are likely to be rebuilt."
+}

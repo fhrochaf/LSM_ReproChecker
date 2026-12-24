@@ -1,0 +1,230 @@
+{
+  "datasets": [
+    {
+      "name": "source dataset",
+      "description": "The labeled source domain comprises pre- and post-event images of the 2018 Hokkaido, Japan, earthquake-triggered landslides, acquired by SPOT 6. Panchromatic and multispectral images were fused to produce 1.5 m imagery of 2610 × 2178 pixels, then randomly cropped into 256 × 256 patch pairs with 40% overlap, yielding 630 pairs used as source inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "SPOT 6"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access provides this dataset. Section 5.1 identifies the source as SPOT 6 imagery of the September 6, 2018 Hokkaido earthquake, with pre- and post-event images fused to 1.5 m and sized 2610 × 2178 pixels. It also gives the 256 × 256 crop size, 40% overlap, and 630 resulting pairs. However, the paper does not identify the individual acquisitions or their dates, nor the exact selected crop locations from the random cropping. With no source download or record specified, the imagery and the exact prepared source set cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the source dataset; the ArcGIS Online basemap link is third-party and does not name or provide it. Researched route: none is specified, and the assessment says the SPOT 6 acquisitions and exact random crop locations cannot be pinned down."
+    },
+    {
+      "name": "GVLM dataset ground-truth maps",
+      "description": "Pixel-wise reference maps accompanying the GVLM image pairs. The paper states that image interpretation experts manually labeled the imagery. The maps are used to assess predictions across the target domains.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": "https://github.com/zxk688/",
+      "link_assessment": [
+        {
+          "url": "https://github.com/zxk688/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/zxk688/",
+          "note": null,
+          "name": "GVLM dataset repository",
+          "artifact_kind": [
+            "DATA",
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GVLM dataset",
+            "GVLM dataset ground-truth maps"
+          ],
+          "specifies": [
+            "GVLM dataset",
+            "GVLM dataset ground-truth maps"
+          ],
+          "found_links": [
+            "https://pan.baidu.com/s/1GYlY16k1zIEf07puGl8l_w?pwd=wsss",
+            "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing"
+          ],
+          "evidence": "The URL is Xiaokang Zhang’s GitHub profile; its repository list includes the public GVLM repository, whose README describes the 17-pair dataset, says each sub-dataset includes imagery and a ground-truth map, and links the V1.0 downloads above. The repository also contains image-preparation and landslide-mapping demo scripts, but they do not implement the paper’s PG-DPRL method.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible checked link https://github.com/zxk688/ leads to the public GVLM dataset repository, whose README describes the dataset and says each sub-dataset includes imagery and a ground-truth map, with V1.0 downloads linked. This provides the ground-truth maps as an artifact, so likelihood is null. The separately checked Baidu page does not expose file details without verification, and the Google Drive file is not accessible, but the accessible repository is the checked source identified as providing the data.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible https://github.com/zxk688/ link names the GVLM dataset ground-truth maps and leads to the public repository with dataset downloads. Researched route: no separate route is specified; the checked paper link provides the artifact."
+    },
+    {
+      "name": "GVLM dataset",
+      "description": "The target inputs are 17 heterogeneous-domain pre- and post-event VHR image pairs acquired via Google Earth service at 0.59 m spatial resolution. The georeferenced images were registered to less than 1 pixel accuracy and cropped into 256 × 256 patch pairs with 40% overlap, yielding 10,233 unlabeled target patch pairs used for adaptation and prediction.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth service"
+      ],
+      "link": "https://github.com/zxk688/",
+      "link_assessment": [
+        {
+          "url": "https://github.com/zxk688/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/zxk688/",
+          "note": null,
+          "name": "GVLM dataset repository",
+          "artifact_kind": [
+            "DATA",
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GVLM dataset",
+            "GVLM dataset ground-truth maps"
+          ],
+          "specifies": [
+            "GVLM dataset",
+            "GVLM dataset ground-truth maps"
+          ],
+          "found_links": [
+            "https://pan.baidu.com/s/1GYlY16k1zIEf07puGl8l_w?pwd=wsss",
+            "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing"
+          ],
+          "evidence": "The URL is Xiaokang Zhang’s GitHub profile; its repository list includes the public GVLM repository, whose README describes the 17-pair dataset, says each sub-dataset includes imagery and a ground-truth map, and links the V1.0 downloads above. The repository also contains image-preparation and landslide-mapping demo scripts, but they do not implement the paper’s PG-DPRL method.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible checked link https://github.com/zxk688/ leads to the public GVLM dataset repository, whose README describes the 17-pair dataset and links V1.0 downloads. The paper’s Section 4 and Table 1 identify the 17 sites, image dimensions, acquisition dates for both times, and triggers; Section 5.1 describes 256 × 256 crops with 40% overlap and 10,233 target patch pairs. Because the repository provides the dataset artifact, likelihood is null; the inaccessible Google Drive file and Baidu verification page do not negate the accessible repository route.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible https://github.com/zxk688/ link names the GVLM dataset and leads to the public repository with V1.0 downloads. Researched route: no separate route is specified; the checked paper link provides the artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "PG-DPRL",
+      "description": "PG-DPRL first trains the residual-U-Net-based LM-Net on labeled bitemporal source imagery. It then adapts to the unlabeled target domains progressively, selecting them from nearest to farthest according to representation divergence. In each step, prototype-guided adversarial learning (PGAL) uses Wasserstein adversarial alignment, prototype-based pseudo-labeling, and a cross-domain prototype consistency loss to align representations and guide pixel-wise landslide/non-landslide classification. The paper evaluates this as one framework; its ablation settings are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides PG-DPRL code, weights, or configuration. The GVLM repository is a dataset source, and its image-preparation/demo scripts do not implement this method. The paper gives a substantial workflow: source LM-Net pretraining; target-domain ordering by representation-divergence uncertainty; prototype-guided adversarial adaptation with pseudo-labels and CPC loss; progressive source/target set updates; and inference. It defines the loss equations and describes the residual-U-Net-based Siamese encoder/decoder and discriminator. But the training description leaves important values unspecified: batch size, LM-Net and discriminator learning rates, the gradient-penalty coefficient, and the epoch/stopping schedule (the algorithm only says “while not converge”). Augmentation settings are also not provided. Thus, despite the detailed framework and architecture description, a reader cannot reconstruct the stated training workflow with its key settings from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible https://github.com/zxk688/ link provides GVLM data, but its demo scripts do not implement PG-DPRL; the ArcGIS basemap link is unrelated. The accessible Baidu share shows no file details, and the Google Drive link is NOT_ACCESSIBLE, so neither establishes PG-DPRL code, weights, or configuration."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://www.arcgis.com/home/webmap/viewer.html?layers=30e5fe3149c34df1ba922e6f5bbf808f",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.arcgis.com/apps/mapviewer/index.html?layers=30e5fe3149c34df1ba922e6f5bbf808f",
+      "note": null,
+      "name": "ArcGIS Online basemap",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The linked ArcGIS layer is Esri’s public World Topographic Map basemap, described as a general reference map compiled from Esri and other providers’ data. It is third-party basemap data, not one of the paper’s named datasets or its PG-DPRL method; the viewer itself returned no readable text, but the layer’s item description was inspectable.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/zxk688/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/zxk688/",
+      "note": null,
+      "name": "GVLM dataset repository",
+      "artifact_kind": [
+        "DATA",
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GVLM dataset",
+        "GVLM dataset ground-truth maps"
+      ],
+      "specifies": [
+        "GVLM dataset",
+        "GVLM dataset ground-truth maps"
+      ],
+      "found_links": [
+        "https://pan.baidu.com/s/1GYlY16k1zIEf07puGl8l_w?pwd=wsss",
+        "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing"
+      ],
+      "evidence": "The URL is Xiaokang Zhang’s GitHub profile; its repository list includes the public GVLM repository, whose README describes the 17-pair dataset, says each sub-dataset includes imagery and a ground-truth map, and links the V1.0 downloads above. The repository also contains image-preparation and landslide-mapping demo scripts, but they do not implement the paper’s PG-DPRL method.",
+      "found_on": null
+    },
+    {
+      "url": "https://pan.baidu.com/s/1GYlY16k1zIEf07puGl8l_w?pwd=wsss",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pan.baidu.com/share/init?surl=GYlY16k1zIEf07puGl8l_w&pwd=wsss",
+      "note": null,
+      "name": "Baidu Netdisk share",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The share page loaded and its text was inspectable, but it shows only a masked account and says verification information is required; no file listing or artifact details are visible. The page therefore does not establish what it contains or whether it provides the GVLM datasets or PG-DPRL.",
+      "found_on": "https://github.com/zxk688/"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing",
+      "note": null,
+      "name": "Google Drive file",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL resolved, but the page displayed a Google sign-in page rather than the file contents. The file could not be inspected, so its artifact type and relationship to the publication are undetermined.",
+      "found_on": "https://github.com/zxk688/"
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required source dataset is not clearly obtainable and is assessed UNLIKELY to reconstruct; PG-DPRL is also not clearly obtainable and assessed UNLIKELY. Although the GVLM dataset and ground-truth maps are available, the required data are not fully available, and no missing required artifact is assessed LIKELY."
+}

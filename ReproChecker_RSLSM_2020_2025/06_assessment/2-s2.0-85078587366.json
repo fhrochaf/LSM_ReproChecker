@@ -1,0 +1,97 @@
+{
+  "datasets": [
+    {
+      "name": "three-channel input image",
+      "description": "The network input is a three-channel composite synthesized from predisaster SAR, postdisaster SAR, and DEM images for northern Kyushu. The postdisaster SAR image is identified as an ALOS-2 image acquired on July 7, 2017; the predisaster SAR acquisition and DEM product are not specified. The 6648 × 4360 image was divided into northwest, northeast, southwest, and southeast regions, then randomly clipped into 256 × 256 pixel samples: 5,000 training, 1,000 validation, and 1,000 test images. The paper states that northwest and southwest were used for training, southwest for validation, and southeast for testing, so the stated training and validation regions overlap.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "predisaster SAR image",
+        "ALOS-2 SAR image acquired July 7, 2017",
+        "DEM image"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides this study-created composite. Section 4.1 identifies the postdisaster input as an ALOS-2 SAR image from July 7, 2017, and gives the northern Kyushu image dimensions and approximate resolution, but does not specify the predisaster SAR acquisition or the DEM product. The three inputs were synthesized, but the processing for that synthesis is not detailed. The paper gives patch size and sample counts, but its stated training regions (northwest and southwest) overlap with the validation region (southwest); exact random patch membership is not supplied. The source data and the prepared image therefore cannot be pinned down or rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided for this study-created composite. Researched route: dataset access is null; the supplied assessment says the input acquisitions and synthesis cannot be pinned down or rebuilt as used."
+    },
+    {
+      "name": "landslide areas annotated by the Geospatial Information Authority of Japan",
+      "description": "Reference annotations for landslide areas in the northern Kyushu study area, used for the training, validation, and test segmentation samples. The paper describes the annotations as dots indicating landslide locations and shows ground-truth masks, but does not specify how the annotations were converted into the pixel labels used by the network.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Geospatial Information Authority of Japan (GSI), Ministry of Land, Infrastructure, Transport and Tourism",
+      "derived_from": null,
+      "link": "http://www.gsi.go.jp/english/index.html",
+      "link_assessment": [
+        {
+          "url": "http://www.gsi.go.jp/english/index.html",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "landslide areas annotated by the Geospatial Information Authority of Japan",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a connection error. Its content could not be inspected, so this does not establish whether the cited dataset is available or belongs to the publication.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "These are GSI landslide-location reference annotations, attributed to Japan’s Geospatial Information Authority (GSI).",
+        "access": "OPEN",
+        "access_notes": "GSI reports publicly releasing interpreted landslide locations as point data and presents landslide distribution information through its mapping services. I did not find a definitive public download record for the exact northern Kyushu annotations or for the paper’s conversion of those locations into pixel labels.",
+        "source_url": "https://www.gsi.go.jp/common/000152293.pdf"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked GSI English homepage is not accessible and does not provide an artifact. The dataset-access source, GSI’s PDF at https://www.gsi.go.jp/common/000152293.pdf, describes publicly released interpreted landslide locations as point data, but does not establish a definitive download record for the exact northern Kyushu annotations used here. Section 4.1 identifies the July 5–6, 2017 event and says the dots in Figure 4 mark GSI-annotated landslide locations; however, it does not specify how those locations became the pixel-level ground-truth masks. Thus neither the exact reference records nor the labels used by the network can be retrieved or reconstructed with confidence.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the cited GSI English homepage, http://www.gsi.go.jp/english/index.html, is UNCHECKED and NOT_ACCESSIBLE, so it provides no verified artifact. Researched route: https://www.gsi.go.jp/common/000152293.pdf describes publicly released landslide-location point data, but the supplied assessment says it does not identify a definitive download record for the exact annotations or the pixel labels used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "A Segmentation Network with Multiattention",
+      "description": "The authors’ encoder–decoder network uses ResNet as its backbone, removes the original down-sampling operation, and replaces convolutions in the last two residual blocks with dilated convolutions. It applies ARM channel refinement to Res-1 and Res-4, and the GAM—position attention and channel attention—to the later features. The decoder combines early and later features and upsamples them to produce pixel-level segmentation. It reads synthesized three-channel predisaster SAR, postdisaster SAR, and DEM image patches; the trained neural network makes the landslide/non-landslide decision. The reported combinations of modules are ablations of this full method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet [2], dual attention network [28], and BiSeNet [3] (ARM); implemented with PyTorch 1.0",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the method must be judged from the paper. Sections 3 and 4 give the broad encoder–decoder design, ResNet modifications, PAM and CAM equations, ARM components, input types, optimizer, learning rate, and decay period. However, the exact ResNet variant and sufficient implementation details for the authors’ module connections and decoder are not pinned down. The paper also omits the loss, batch size, number of epochs or stopping rule, augmentation settings, and a reproducible account of the training sample split; the stated training and validation regions overlap. These gaps prevent rebuilding an equivalent workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked link providing the authors’ code, weights, or configuration; the landing page is NOT_ACCESSIBLE with no links, and the link-check list is empty. Researched route: none is identified for this specific method; cited base methods do not provide the authors’ adapted implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither required MAIN dataset nor the method artifact is available, and all three are assessed as UNLIKELY to be reconstructed. In particular, the input composite and exact pixel labels cannot be established from the cited routes, while the method description lacks implementation and training details."
+}

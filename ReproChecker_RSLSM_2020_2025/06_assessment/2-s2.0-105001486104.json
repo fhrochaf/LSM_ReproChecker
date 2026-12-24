@@ -1,0 +1,90 @@
+{
+  "datasets": [
+    {
+      "name": "input layers",
+      "description": "Author-prepared input layers for the main Kodagu-to-Puthumala experiment: NDVI difference, spectral angle, PC-4 from PCA of pre- and post-landslide imagery, and slope. The Kodagu Sentinel-2 acquisitions are 22 May 2018 and 24 October 2018; the Puthumala acquisitions are 08 December 2018 and 18 December 2019. The layers are normalized, and the Puthumala imagery is radiometrically normalized based on the training area. Sample patches are created in GEE. The paper identifies Sentinel-2 as Level-2A and lists Copernicus GLO30 at 30 m for the slope input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 Level-2A",
+        "Copernicus GLO30"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these author-prepared layers. The paper’s “Data Used and Data Processing” section and Tables 1–2 identify Sentinel-2 Level-2A, the Kodagu and Puthumala acquisition dates (22 May 2018 / 24 October 2018 and 08 December 2018 / 18 December 2019), and Copernicus GLO30 at 30 m for slope; the study-area sections give geographical bounds. These details let a reader locate the source imagery and elevation data. The paper also names the derived layers and describes radiometric normalization, NDVI difference, spectral angle, change-detection PCA and min–max normalization. However, it does not pin down the exact sample patches: it gives broad patch counts and sizes but not their individual locations or a reconstructible selection procedure. Some normalization and PCA implementation details are also insufficiently specified for matching the prepared data exactly. The paper describes GEE processing and exports, but the checked-links list is empty and gives no data artifact.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are provided, and the landing page is NOT_ACCESSIBLE with no links, so none provides the author-prepared layers. Researched route: dataset_access is null; the named Sentinel-2 and Copernicus GLO30 sources do not provide a route to these prepared layers, which are assessed UNLIKELY to be reconstructed."
+    },
+    {
+      "name": "Kodagu landslide labels",
+      "description": "Reference labels from the landslide inventory database available with NRSC, selected and prepared as training and validation sample patches for the Kodagu area. The paper reports 32 landslide polygons considered as training sample patches, covering approximately 20% of the area, and four sample patches used for validation; sample patches are 64 × 64 pixels.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; source inventory available with NRSC",
+      "derived_from": [
+        "landslide inventory database"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the labels, and the input gives no dataset-access route. The “Data Used and Data Processing” section says the reference layer comes from the landslide inventory database available with NRSC; it does not identify an accessible record or download page. The paper reports 32 training polygons/patches, four validation patches and 64 × 64-pixel patches, but does not identify the individual polygons or patches or fully specify their selection. Thus the inventory source is named, but neither the exact labels used nor the authors’ prepared training and validation labels can be retrieved or rebuilt from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are provided, and the landing page is NOT_ACCESSIBLE with no links, so none provides the labels. Researched route: dataset_access is null; although the paper names the NRSC inventory, no accessible record or download route is identified, and the exact prepared labels are assessed UNLIKELY to be retrieved or rebuilt."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net Model",
+      "description": "The authors prepare four input layers—NDVI difference, spectral angle, PC-4 from change-detection PCA, and slope—from pre- and post-landslide Sentinel-2 imagery and elevation data using GEE. A U-shaped encoder-decoder with convolutional blocks, max pooling, up-convolutions and skip concatenations produces per-pixel landslide probabilities. The model is implemented and trained in TensorFlow using a Python script in Google Colaboratory.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration. The “U-Net Model” section describes a standard encoder–decoder, two 3 × 3 convolutions with ReLU, 2 × 2 max pooling, up-convolutions and skip concatenations. The training passage gives input patch size, patch/sample counts, SGD, learning rate 0.001, 20 epochs, batch size 16 and 1,000 steps per epoch. But the paper does not specify the loss, the filter counts/configuration needed to pin down the architecture (the text refers to numbers in Fig. 2, which are not supplied in the provided paper text), or augmentation and all preprocessing details. It also does not specify the probability threshold or other decision rule for converting output probabilities into detections. These omissions prevent rebuilding the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are provided, and the landing page is NOT_ACCESSIBLE with no links; therefore no accessible paper link provides code, weights, or configuration for this NEW_CODE method. No published implementation route is identified, and the workflow assessment says reconstruction is UNLIKELY."
+    },
+    {
+      "name": "ResU-Net Model",
+      "description": "This model uses the same GEE-prepared input layers as the U-Net Model, but uses residual convolutional blocks with shortcut connections in its encoder and decoder. It produces per-pixel landslide probabilities and is implemented and trained in TensorFlow using a Python script in Google Colaboratory. The paper reports and compares it as a distinct model.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration. The “ResU-Net Model” section says it follows a U-Net-like architecture, replaces encoder and decoder blocks with residual blocks, and uses a 1 × 1 convolution shortcut; the shared training passage supplies SGD, learning rate, epochs, batch size and patch details. However, the residual block’s full structure and settings are not given in the text (the description refers to Fig. 3), and the loss, exact architecture/filter configuration, augmentation and output decision rule are not specified. The U-Net omissions also apply because this model uses the same inputs and training setup. A citation to a published residual model does not, in the description provided, specify the authors’ implemented workflow sufficiently to rebuild it.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are provided, and the landing page is NOT_ACCESSIBLE with no links; therefore no accessible paper link provides code, weights, or configuration for this NEW_CODE method. No published implementation route for the authors’ implementation is identified, and the workflow assessment says reconstruction is UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required main-experiment datasets, input layers and Kodagu landslide labels, are not clearly obtainable and are assessed UNLIKELY to be reconstructed. Neither the U-Net Model nor the ResU-Net Model has an available or identified obtainable implementation, and both are assessed UNLIKELY to be rebuilt."
+}

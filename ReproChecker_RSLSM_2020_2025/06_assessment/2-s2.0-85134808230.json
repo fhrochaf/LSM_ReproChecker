@@ -1,0 +1,225 @@
+{
+  "datasets": [
+    {
+      "name": "16 data layers",
+      "description": "The main experiment's pixel-based models read a 16-layer stack for the Niumian Gully catchment: three SPOT-5 optical channels, six ALOS PALSAR backscatter layers and seven DEM-based layers (DEM, slope gradient, curvature, profile curvature, planform curvature, topographic wetness index and aspect). The authors resampled the layers to 2.5 m and aligned them to the optical-image grid. Pixel samples were extracted, shuffled and normalized before training/test splitting.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; source products from SPOT-5, ESA Online Dissemination and ASF DAAC",
+      "derived_from": [
+        "SPOT-5 optical image captured on 20 May 2009",
+        "ALOS PALSAR SLC products captured on 07 May 2008, 22 June 2008, 07 February 2009 and 25 June 2009",
+        "ALOS PALSAR RTC products, 12.5 m"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset record is listed. Section 3.2 and Table 1 identify the Niumian Gully inputs: SPOT-5 imagery from 20 May 2009; ALOS PALSAR SLC scenes from 7 May 2008, 22 June 2008, 7 February 2009 and 25 June 2009, with modes, polarizations and resolutions; and 12.5 m ALOS PALSAR RTC elevation data. The catchment is named, and the paper says the layers were resampled to 2.5 m and aligned to the optical-image grid. Section 2.1 and Fig. 3a describe SAR processing generally, but do not give exact processing settings, such as the speckle-filter parameters. The paper names ESA Online Dissemination and ASF DAAC as sources, but the checked-links list and dataset_access provide no dataset record, download link or access conditions; the SPOT-5 product level and record are also not identified. The acquisitions are partly pinned down by sensor, date and area, but the data stack as used is not fully specified or linked. This is the case of a study-prepared dataset whose source products are named but whose records and preparation are not sufficiently pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked; although the assessment names ESA Online Dissemination and ASF DAAC as sources, no link provides this dataset or a product record. Researched route: dataset_access is null, so no provider record or download route was found."
+    },
+    {
+      "name": "Visually interpreted pixel-level co-seismic landslide inventory",
+      "description": "The authors prepared the Niumian Gully pixel-level inventory by visual interpretation. It supplies landslide/non-landslide reference labels for pixel-based model fitting and testing; the samples were shuffled and split at the reported training/test ratios.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access is listed. Section 3.2 and Fig. 6 describe and show interpreted landslide distributions for the Niumian and Hongchun Gully catchments and give area totals, but do not provide pixel-level labels. The labels were prepared through human visual interpretation (Section 2.1), which cannot be recreated by a mechanical conversion from the figures or reported totals. The paper reports shuffling, several training/test ratios and 100 independent hold-outs (Section 2.4), but these procedures do not recover the missing interpreted pixels or exact samples. This is the case of the authors’ own hand-interpreted data not being shared: the paper gives no route to obtain the labels and the interpretation cannot be rebuilt from the information provided.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked, and no link provides the pixel-level labels. Researched route: dataset_access is null, and the assessment reports no route to obtain the interpreted labels."
+    },
+    {
+      "name": "Object features",
+      "description": "For the object-based models, the authors segmented the Niumian Gully optical image in eCognition and calculated 155 features for each object: 99 data-layer features, 16 geometry features and 40 GLCM texture features. These calculated features are the object-level classifier inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "16 data layers",
+        "SPOT-5 optical image captured on 20 May 2009"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or object-feature artifact is listed. Sections 2.3 and 3.4 and Table 4 describe multiresolution segmentation in eCognition and 155 features per object: 99 data-layer, 16 geometry and 40 GLCM texture features. The paper says default segmentation parameters were used and gives feature categories, but does not provide the resulting object boundaries or feature records, and does not fully specify the feature calculations and software settings. These derived features depend on the 16 data layers and SPOT-5 image, whose checked sources provide no dataset download and whose processing is not fully pinned down. This is the case of authors-derived data for which the named source alone does not specify or provide the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked, and no link provides the calculated object features. Researched route: dataset_access is null, so no provider record or download route was found."
+    },
+    {
+      "name": "Object-based landslide inventory",
+      "description": "The authors converted the Niumian Gully pixel-level inventory to object labels: objects with more than 50% landslide pixels were labeled landslide, and the others non-landslide. The resulting object samples supply reference labels for fitting and testing the object-based models, using the reported training/test ratios.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Visually interpreted pixel-level co-seismic landslide inventory"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or object-inventory artifact is listed. Section 2.3 gives the mechanical conversion rule: an object is labelled landslide when more than 50% of its pixels are landslide pixels. However, the conversion depends on the visually interpreted pixel-level inventory, which is not shared and cannot be reconstructed from the figures or area totals. The object segmentation also depends on the input imagery and data layers. This is the case of an authors-derived dataset whose conversion rule is given but whose hand-interpreted source labels are unavailable; the threshold alone cannot rebuild the resulting object labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked, and no link provides the object labels. Researched route: dataset_access is null, and the assessment reports no route to obtain them."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Pixel-based logistic regression (LR)",
+      "description": "The pixel-based treatment extracts values at each pixel from the aligned optical, SAR-backscatter and terrain layers, then pairs those values with the interpreted landslide/non-landslide label. Logistic regression makes the binary classification decision. The paper tests multiple training/test split ratios.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration. Sections 2.2 and 2.4 describe extracting the 16 layer values at each pixel, assigning inventory labels, shuffling and normalizing samples, and fitting logistic regression; Eq. (1) gives the logistic form and maximum-likelihood coefficient estimation. Section 3.3 reports eight split ratios and 100 independent hold-outs. The basic classifier and evaluation design are identifiable, but the normalization procedure and classification decision threshold are not specified, and the paper says the configuration with optimal results was selected without giving the selection procedure. The input layers and hand-interpreted labels are also not available as used. This is the case of a new method whose full workflow and some implementation choices are not described sufficiently to rebuild an equivalent.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE with no links, and the link-check list is empty; no accessible link provides code, weights, or configuration for this method. Researched route: the assessment identifies no published implementation route for this NEW_CODE method."
+    },
+    {
+      "name": "Pixel-based support vector machine (SVM)",
+      "description": "The pixel-based treatment extracts values at each pixel from the aligned optical, SAR-backscatter and terrain layers, then pairs those values with the interpreted landslide/non-landslide label. An SVM with a polynomial kernel makes the binary classification decision. The paper tests multiple training/test split ratios.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration. Sections 2.2 and 2.4 describe pixel-value extraction, labels, shuffling, normalization and SVM classification. Section 2.4.2 gives polynomial-kernel equations, and Table 2 specifies a polynomial kernel of order 2. The other SVM tuning values and the procedure used to select the claimed optimal configuration are not reported. Normalization and the classification threshold are also unspecified. The eight split ratios and 100 independent hold-outs are reported, but the inputs and interpreted labels are not available as used. This is the case of a new method based on a named classifier but missing settings and workflow details needed to rebuild the reported implementation.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE with no links, and the link-check list is empty; no accessible link provides code, weights, or configuration for this method. Researched route: the assessment identifies no published implementation route for this NEW_CODE method."
+    },
+    {
+      "name": "Pixel-based random forest (RF)",
+      "description": "The pixel-based treatment extracts values at each pixel from the aligned optical, SAR-backscatter and terrain layers, then pairs those values with the interpreted landslide/non-landslide label. The random forest makes the binary classification decision through its ensemble of decision trees. The paper tests multiple training/test split ratios.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration. Sections 2.2 and 2.4 describe the pixel samples, labels, shuffling, normalization, training and repeated hold-out evaluation. Section 2.4.3 describes the RF decision process and gives the square-root predictor-subset rule; Table 2 specifies 100 trees for the pixel-based model. However, the paper says it tried a wide range of settings and selected the optimal configuration, without reporting the full settings or selection procedure. Normalization and the final classification threshold are not specified, and the input layers and manual inventory are unavailable as used. This is the case of a new method with a partly specified classifier but insufficient implementation and data-preparation details for rebuilding the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE with no links, and the link-check list is empty; no accessible link provides code, weights, or configuration for this method. Researched route: the assessment identifies no published implementation route for this NEW_CODE method."
+    },
+    {
+      "name": "Pixel-based convolutional neural network (CNN)",
+      "description": "The pixel-based treatment uses samples derived from the aligned data layers and interpreted inventory. The CNN structure shown in Fig. 8a learns from the samples and makes the landslide/non-landslide decision. The paper tests multiple training/test split ratios.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration. Section 3.3 refers to the architecture in Fig. 8a, and Table 2 specifies Adam, a learning rate of 0.001, three maximum epochs and a mini-batch size of 512. The supplied paper text does not give the Fig. 8a layer sequence or architecture details, and does not specify the loss, augmentation or normalization procedure. It describes sample extraction and the eight split ratios with repeated hold-outs, but says optimal settings were selected without giving the selection procedure. The input layers and hand-interpreted labels are not available as used. This is the case of a new CNN whose architecture and other defining training details are not described sufficiently to rebuild an equivalent.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE with no links, and the link-check list is empty; no accessible link provides code, weights, or configuration for this method. Researched route: the assessment identifies no published implementation route for this NEW_CODE method."
+    },
+    {
+      "name": "Object-based logistic regression (LR)",
+      "description": "The optical image is segmented using multiresolution segmentation in eCognition. The authors calculate data-layer, geometry and texture features for each object and label it from the proportion of interpreted landslide pixels (over 50% gives a landslide label). Logistic regression makes the binary classification decision from the object features. The paper tests multiple training/test split ratios.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration. Sections 2.3 and 3.4 describe eCognition multiresolution segmentation, object-feature calculation, the greater-than-50% inventory-label rule and LR fitting; Table 4 lists feature categories and Eq. (1) describes the classifier. Table 2 gives the binomial response distribution. However, segmentation settings are only described as defaults; normalization, the classification threshold and the selection procedure for the configuration said to give optimal results are not specified. The object features and labels also depend on unavailable input layers and hand-interpreted labels. This is the case of a new method with its broad steps described, but with missing settings and inputs that prevent rebuilding the workflow as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE with no links, and the link-check list is empty; no accessible link provides code, weights, or configuration for this method. Researched route: the assessment identifies no published implementation route for this NEW_CODE method."
+    },
+    {
+      "name": "Object-based support vector machine (SVM)",
+      "description": "The optical image is segmented using multiresolution segmentation in eCognition. The authors calculate data-layer, geometry and texture features for each object and label it from the proportion of interpreted landslide pixels (over 50% gives a landslide label). An SVM with a polynomial kernel makes the binary classification decision from the object features. The paper tests multiple training/test split ratios.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration. Sections 2.3 and 3.4 describe eCognition multiresolution segmentation, object features, the greater-than-50% label rule and SVM classification; Table 4 lists feature categories, while Section 2.4.2 gives the polynomial-kernel formulation and Table 2 specifies polynomial order 2. The other selected SVM tuning values and the configuration-selection procedure are missing. Segmentation settings are only called defaults, and normalization and the classification threshold are not specified. The inputs and manual inventory needed to create the object samples are unavailable as used. This is the case of a new method whose classifier family and some steps are stated, but whose settings and data-preparation details are insufficient to rebuild the reported workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE with no links, and the link-check list is empty; no accessible link provides code, weights, or configuration for this method. Researched route: the assessment identifies no published implementation route for this NEW_CODE method."
+    },
+    {
+      "name": "Object-based random forest (RF)",
+      "description": "The optical image is segmented using multiresolution segmentation in eCognition. The authors calculate data-layer, geometry and texture features for each object and label it from the proportion of interpreted landslide pixels (over 50% gives a landslide label). The random forest makes the binary classification decision from the object features. The paper tests multiple training/test split ratios.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration. Sections 2.3 and 3.4 describe segmentation, object-feature extraction, the greater-than-50% labelling rule, and object-level training and evaluation; Table 4 lists the feature groups. Section 2.4.3 explains the RF decision process, and Table 2 specifies 30 trees for the object-based model. However, the paper does not report all settings or the procedure for selecting the configuration described as optimal; segmentation settings are only described as defaults, and normalization and the classification threshold are not stated. The required inputs and manually interpreted inventory are unavailable as used. This is the case of a new method with several components specified, but missing settings and data-preparation details prevent rebuilding the full workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE with no links, and the link-check list is empty; no accessible link provides code, weights, or configuration for this method. Researched route: the assessment identifies no published implementation route for this NEW_CODE method."
+    },
+    {
+      "name": "Object-based convolutional neural network (CNN)",
+      "description": "The optical image is segmented using multiresolution segmentation in eCognition. The authors calculate data-layer, geometry and texture features for each object and label it from the proportion of interpreted landslide pixels (over 50% gives a landslide label). The CNN structure shown in Fig. 8b learns from the object-based samples and makes the binary classification decision. The paper tests multiple training/test split ratios.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration. Section 3.4 refers to the architecture in Fig. 8b, and Table 2 specifies Adam, a learning rate of 0.001, 15 maximum epochs and a mini-batch size of 256. The supplied paper text does not provide the Fig. 8b architecture details or the loss, augmentation or normalization procedure. It describes object features, the label rule, split ratios and repeated hold-outs, but does not report how the claimed optimal configuration was selected. The object samples also depend on unavailable input layers and hand-interpreted labels. This is the case of a new CNN whose defining architecture and other training details are not sufficiently described to rebuild an equivalent.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE with no links, and the link-check list is empty; no accessible link provides code, weights, or configuration for this method. Researched route: the assessment identifies no published implementation route for this NEW_CODE method."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required datasets—16 data layers, Visually interpreted pixel-level co-seismic landslide inventory, Object features, and Object-based landslide inventory—and the pixel-based and object-based LR, SVM, RF, and CNN methods have no available artifacts and are assessed UNLIKELY to be reconstructed. No derived dataset qualifies its source for exclusion because none is available or LIKELY."
+}

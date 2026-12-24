@@ -1,0 +1,187 @@
+{
+  "datasets": [
+    {
+      "name": "aerial photographs acquired in November 2007 and November 2008",
+      "description": "Preevent and postevent aerial photographs used as the CNN training imagery and paired input to CDCNN. The photographs have 0.5-m spatial resolution and were acquired using a Zeiss RMK TOP 15 aerial survey camera system. The authors apply projection transformation, geometric correction using a Hong Kong DTM, and relative radiometric correction by histogram matching. Training imagery from the Lantau training area is cut into 300 × 300 pixel blocks with 15% overlap; detection uses image blocks. These photographs support the Lantau main experiment and the Sharp Peak generalization test.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Geotechnical Engineering Office (GEO), Civil Engineering and Development Department",
+      "derived_from": [
+        "aerial photographs acquired in November 2007",
+        "aerial photographs acquired in November 2008"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the photographs. The paper (p. 4657) identifies the November 2007 and November 2008 acquisitions, 0.5-m resolution, Zeiss RMK TOP 15 camera, and Lantau study area; it also describes geometric correction using a Hong Kong DTM and histogram matching. It gives the training-area block size and overlap. The acknowledgment (p. 4670) says GEO provided aerial orthophotographs, but gives no download or access route, and the paper does not identify the individual image records or exact image coverage. Thus the dates and general location are described, but the photographs cannot be retrieved as used from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or accessible checked artifact is provided. Researched route: none is identified; the GEO acknowledgment names the provider but supplies no access route to the photographs."
+    },
+    {
+      "name": "historical landslide training samples",
+      "description": "The authors generate 3116 training samples from the Lantau Island training area. A sample containing landslide pixels is positive; a negative sample has no landslide pixels but has more than 5000 road or building pixels. Samples without landslide, road, or building pixels are excluded. Landslide reference maps are represented as binary maps for training; OSM road and building layers help select samples but are not used as CNN training inputs.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; historical landslide data provided by GEO",
+      "derived_from": [
+        "Enhanced Natural Terrain Landslide Inventory (ENTLI)",
+        "aerial photographs acquired in November 2007",
+        "aerial photographs acquired in November 2008",
+        "Open Street Map (OSM)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these study-prepared samples. The paper (p. 4660) gives the sample count (3116), 300 × 300-pixel block size, 15% overlap, positive and negative sample rules, and exclusions. However, the samples depend on the aerial photographs, ENTLI-based landslide labels, and OSM layers. No checked link provides the photographs or the authors’ binary maps, and the paper does not link to the ENTLI records used or provide sample membership. It also does not identify the OSM snapshot date. The described selection rules alone are not enough to rebuild these samples from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or accessible checked artifact is provided for the study-prepared samples. Researched route: none is identified; the paper describes the sample rules, but not sample membership or a route to the source materials needed to recreate them."
+    },
+    {
+      "name": "Lantau Island reference map",
+      "description": "Ground-truth landslide map used to evaluate the main Lantau experiment, including the whole Lantau evaluation area and test subareas A and B. The paper states that the reference map was produced by manual mapping according to the ENTLI.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; historic landslide data provided by GEO",
+      "derived_from": [
+        "Enhanced Natural Terrain Landslide Inventory (ENTLI)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the map. The paper (p. 4657) says the reference map was produced by manual mapping according to the ENTLI and identifies the Lantau evaluation area and test subareas A and B. But neither the map labels nor a route to the underlying ENTLI records is provided. Manually mapped labels cannot be rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or accessible checked artifact is provided for the map. Researched route: none is identified; the paper describes manual mapping according to ENTLI but gives no route to the map labels or underlying records."
+    },
+    {
+      "name": "aerial photographs of Sharp Peak test area C",
+      "description": "Preevent and postevent aerial photographs supplied as input to the CDCNN for test area C on Sharp Peak. The text identifies aerial photographs and the same preprocessing workflow but does not separately specify acquisition dates for this area. Sharp Peak is framed as a separate test of the approach’s stability and generalization ability.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "STUDY",
+      "source": "Geotechnical Engineering Office (GEO), Civil Engineering and Development Department",
+      "derived_from": [
+        "aerial photographs"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides these photographs. The paper identifies Sharp Peak as test area C and describes the general preprocessing, while its discussion of the November 2007 and November 2008 photographs (p. 4657) does not clearly identify the separate Sharp Peak image records. The GEO acknowledgment (p. 4670) says GEO provided aerial orthophotographs but gives no access route. The specific acquisition period and image records for this test area therefore cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or accessible checked artifact is provided for these photographs. Researched route: none is identified; the GEO acknowledgment names the provider but gives no access route or specific image records."
+    },
+    {
+      "name": "road layer and building layer from Open Street Map (OSM)",
+      "description": "OSM layers used to assist training-sample selection and to postprocess CDCNN results. For mask operations, the road line layer is converted to a polygon layer using a 10-m buffer, and the layers are transformed to the Hong Kong 1980 Grid coordinate system. The paper says OSM has historical snapshots but does not identify the snapshot date used.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "OpenStreetMap",
+      "derived_from": [
+        "Open Street Map (OSM)"
+      ],
+      "link": "https://www.openstreetmap.org/",
+      "link_assessment": [
+        {
+          "url": "https://www.openstreetmap.org/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.openstreetmap.org/",
+          "note": null,
+          "name": "road layer and building layer from Open Street Map (OSM)",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the OpenStreetMap homepage, which describes the community-created map and links to general information; it is a provider homepage, not a dataset record or download page for the road and building layers. It does not identify the historical snapshot or other selection details used in the paper.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked OpenStreetMap homepage, https://www.openstreetmap.org/, is accessible but is a provider homepage, not a dataset record or download page for the layers used. The paper (p. 4657) says OSM has historical snapshots and describes transforming the layers to Hong Kong 1980 Grid and buffering roads by 10 m, but does not identify the snapshot date. Because the layers are used for sample selection and postprocessing, the missing date leaves the records used unidentifiable from the homepage and paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.openstreetmap.org/ is ACCESSIBLE but is a provider homepage and provides no dataset artifact. Researched route: no dataset-specific route is identified, and the snapshot date used is unspecified."
+    },
+    {
+      "name": "Hong Kong DTM",
+      "description": "The DTM is used for geometric correction, generating a slope map for landslide-candidate masking, and determining trail direction and elevation attributes. The paper does not state a version, resolution, provider, or retrieval link.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Hong Kong’s Lands Department maintains a territory-wide 5-metre-grid Digital Terrain Model available through Hong Kong’s open-data portals.",
+        "access": "OPEN",
+        "access_notes": "The Lands Department identifies its 5-metre-grid DTM and directs users to preview and download it through the CSDI Portal; it is also listed on DATA.GOV.HK.",
+        "source_url": "https://www.landsd.gov.hk/en/spatial-data/open-data.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the DTM artifact itself. The dataset-access source, https://www.landsd.gov.hk/en/spatial-data/open-data.html, identifies an open route to Hong Kong’s territory-wide 5-metre-grid DTM through the CSDI Portal and DATA.GOV.HK. The paper (p. 4657) names a Hong Kong DTM and gives the study context and its uses, but does not state a version, resolution, or provider. The open source identifies a standard territory-wide product that can be retrieved for the study area; the paper’s omissions do not prevent obtaining that product as a study-area subset.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no link or accessible checked artifact is provided. Researched route: https://www.landsd.gov.hk/en/spatial-data/open-data.html identifies an open route to Hong Kong’s 5-metre-grid DTM through the CSDI Portal and DATA.GOV.HK."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CDCNN",
+      "description": "The proposed approach trains the authors’ classification CNN on historical landslide samples, then uses the trained network as the shared-weight branches of an object-oriented Siamese CDCNN on pre- and post-event aerial photographs. The CNN produces pixel probabilities; thresholding and object formation are followed by object-level change detection using an IoU threshold, with a fully connected CRF used to refine boundaries. Mask operations and geometric screening postprocess detections, and the workflow extracts landslide trails and attributes. The paper reports CNN-only results as a component comparison; its integrated mapping contribution is the CDCNN approach.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Caffe framework [52]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the paper’s description decides reproducibility. The paper gives the overall workflow, a shared-weight Siamese setup, the 0.5 pixel threshold, IoU threshold of 0.5, CRF equations and parameters, mask and screening rules and values, weighted cross-entropy loss, and training values including learning rate, momentum, weight decay, batch size, and approximate iteration count (pp. 4659–4663). But the contributed CNN architecture is not specified precisely enough to rebuild: the text describes residual, encoder–decoder, unpooling, and skip-connection components, while not supplying a complete, implementable layer-by-layer topology and dimensions. The paper also does not state a training/validation split procedure or sample membership, and does not specify augmentation. It describes 300 × 300 training blocks but later gives a fixed 256 × 256 CDCNN input size without explaining the corresponding training input handling. These omissions prevent an equivalent reconstruction of the authors’ workflow; naming Caffe as the framework does not supply the missing implementation details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no accessible checked link provides CDCNN code, weights, or configuration, and the supplied link checks are empty. Researched route: no published implementation of CDCNN is identified; citing the Caffe framework does not provide the authors’ implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "CDCNN is assessed UNLIKELY to be reconstructed. The required aerial photographs acquired in November 2007 and November 2008, historical landslide training samples, Lantau Island reference map, and road layer and building layer from Open Street Map (OSM) are also assessed UNLIKELY; Hong Kong DTM is assessed LIKELY via the researched open route."
+}

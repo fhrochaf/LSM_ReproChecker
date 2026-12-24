@@ -1,0 +1,142 @@
+{
+  "datasets": [
+    {
+      "name": "historical dataset of 82 Sentinel-2 L1C data",
+      "description": "Historical input series used to estimate pixel-wise NDVI temporal means and standard deviations for the RST-cover baseline. The authors selected Sentinel-2 L1C images from December–February in 2016–2018, calculated NDVI using bands 4 and 8, and used QA60 to retain clear-sky pixels. They report that about 25 images, on average over the whole scene, were excluded because of cloud cover.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 MSI-Level 1C"
+      ],
+      "link": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2",
+      "link_assessment": [
+        {
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2",
+          "note": null,
+          "name": "COPERNICUS/S2 Sentinel-2 Level-1C dataset catalog",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "historical dataset of 82 Sentinel-2 L1C data",
+            "Sentinel-2 L1C image of 9 February 2019"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible Google Earth Engine catalog record describes the third-party COPERNICUS/S2 Sentinel-2 Level-1C collection, including its bands and QA60; it also shows generic example code, not the paper’s selected scenes. As the collection’s own catalog record, it provides access to the source data, but it does not identify the 82 historical images or the specific 9 February 2019 image.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Google Earth Engine COPERNICUS/S2 catalog link provides the Sentinel-2 L1C source collection, including the relevant bands and QA60. It does not provide the authors’ prepared 82-image series as a separate artifact. However, Section 2.2.2 identifies the study area as Pomarico, the seasonal period as December–February across 2016–2018, the 82-image series, the NDVI bands (4 and 8), and the QA60 clear-sky criterion; it also reports the approximate number of cloud-affected images excluded. These details allow a reader to query the named archive for the study area and period and apply the stated filtering. The paper does not give an exact AOI polygon or list each acquisition, but the product, place, period and selection rule are sufficiently specified to rebuild an equivalent historical series.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Google Earth Engine COPERNICUS/S2 catalog link (https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2) is assessed as THIRD_PARTY and names this dataset in its provides. It gives access to the source collection but does not identify the authors’ exact 82 selected scenes. Researched route: dataset_access is null; no separate route was supplied."
+    },
+    {
+      "name": "Sentinel-2 L1C image of 9 February 2019",
+      "description": "Target input image used for the main landslide detection. The authors selected the 9 February 2019 image, calculated NDVI from bands 4 and 8, and applied the ALICE index using the historical baseline. Clear-sky pixels were identified using QA60.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 MSI-Level 1C"
+      ],
+      "link": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2",
+      "link_assessment": [
+        {
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2",
+          "note": null,
+          "name": "COPERNICUS/S2 Sentinel-2 Level-1C dataset catalog",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "historical dataset of 82 Sentinel-2 L1C data",
+            "Sentinel-2 L1C image of 9 February 2019"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible Google Earth Engine catalog record describes the third-party COPERNICUS/S2 Sentinel-2 Level-1C collection, including its bands and QA60; it also shows generic example code, not the paper’s selected scenes. As the collection’s own catalog record, it provides access to the source data, but it does not identify the 82 historical images or the specific 9 February 2019 image.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Google Earth Engine COPERNICUS/S2 catalog link provides access to the source Sentinel-2 L1C collection, though not a separate download of the authors’ processed image. The paper identifies the acquisition as 9 February 2019, Sentinel-2B, at 09:40 GMT (Results, Figure 2), and names Pomarico as the study location. Section 2.2.1 specifies bands 4 and 8 for NDVI and QA60=0 for clear pixels. This is enough to retrieve the dated source image and apply the described processing. The paper does not give an exact AOI boundary, but the acquisition and location are pinned down sufficiently for obtaining the image as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Google Earth Engine COPERNICUS/S2 catalog link (https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2) is assessed as THIRD_PARTY and names this image in its provides. It gives access to the source collection but does not identify the specific image in the catalog record. Researched route: dataset_access is null; no separate route was supplied."
+    },
+    {
+      "name": "landslide borders vector obtained by in-field surveys",
+      "description": "A vector delineating the Pomarico landslide, produced through in-field surveys and a multidisciplinary approach. The authors overlay it with the main RST-cover output to assess the detection; the survey output was produced later than the post-event satellite image.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Perrone et al., “A multidisciplinary approach for landslide residual risk assessment: The Pomarico landslide (Basilicata Region, Southern Italy) case study” (2021), reference [31]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is a Pomarico landslide boundary vector created from field surveys and multidisciplinary investigations by the Perrone et al. research team.",
+        "access": "UNKNOWN",
+        "access_notes": "The cited study identifies the survey-derived vector, but searches found no definitive public catalogue, provider download, or stated access route for the vector itself.",
+        "source_url": "https://www.mdpi.com/2072-4292/15/3/683"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies the vector as the field-survey and multidisciplinary landslide boundary from Perrone et al. [31], and the dataset-access source points to that publication. The access notes report no definitive public catalogue, provider download, or stated access route for the vector itself. The cited study identifies the survey-derived reference but does not provide an accessible checked link to the vector artifact. Since the boundary was produced through field surveys and multidisciplinary interpretation, it cannot be reconstructed as the same reference geometry from the paper’s description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for this dataset. Researched route: dataset_access points to Perrone et al. (https://www.mdpi.com/2072-4292/15/3/683), but reports UNKNOWN access and no definitive public catalogue or download for the vector; the given assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "methods": [
+    {
+      "name": "RST-cover",
+      "description": "RST-cover applies the Robust Satellite Technique to NDVI derived from Sentinel-2 MSI Level-1C bands 4 and 8. It characterizes each pixel’s expected NDVI and variability from a historical time series, then computes the ALICE standardized anomaly index for a target image. Negative anomalous values indicate a decrease in vegetation; the paper discusses −2, −3 and −5 as confidence levels. The pixel-level anomaly decision is rule-based, not learned from labels.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link provides code, weights, or configuration. Sections 2.2.1–2.2.2 describe the workflow and decision component: calculate NDVI from Sentinel-2 L1C bands 4 and 8, use QA60=0 for clear pixels, estimate each pixel’s historical NDVI mean and standard deviation from the December–February 2016–2018 series, then calculate ALICE as (target NDVI − historical mean)/historical standard deviation. The paper discusses the −2, −3 and −5 confidence levels and uses values ≤−2 for anomaly occurrence maps. It also gives the relevant source collection and study location. Although no exact AOI geometry or scene list is supplied, the stated archive, period, location and filtering instructions are enough to rebuild an equivalent rule-based workflow. The method does not require a training or evaluation split.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link is listed as providing code, weights, or configuration for RST-cover, and no published implementation route is identified. The given workflow assessment says the rule-based method is likely to be rebuilt from the described steps, but those descriptions are not an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required test dataset, landslide borders vector obtained by in-field surveys, is not clearly obtainable and is assessed UNLIKELY to be reconstructed; RST-cover has no available implementation artifact, though its workflow is assessed LIKELY to be rebuilt. The Sentinel-2 catalog link provides the two named input datasets, but neither the method nor all required data are made available."
+}

@@ -1,0 +1,73 @@
+{
+  "datasets": [
+    {
+      "name": "aerial photographs",
+      "description": "Photographs collected by the authors from Japanese locations with landslide histories. Table 1 lists nine location/event and year entries and a total of 1,202 images. The models are described as receiving 256 × 256 inputs with three image channels, but the paper also describes converting annotated photographs to grayscale, so the exact input representation is unclear. For the ensemble, Table 3 lists 299, 299 and 400 training images for the three U-Nets, 60 validation images and 20 test images per U-Net. These table totals do not reconcile with Table 1’s total of 1,202 images.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link, dataset access route, or other checked source provides the photographs. Table 1 lists nine location/event and year entries and image counts, but does not identify the individual images, their provider, acquisition dates, or precise image locations and extents. The paper describes 256 × 256 inputs with three channels, but also says the annotated photographs were converted to grayscale, leaving the input representation unclear. The training, validation and test counts in Tables 2 and 3 do not reconcile consistently with Table 1’s total of 1,202 images. The table’s locations and years are not enough to retrieve the exact photographs used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible landing page contains no links, and no checked link gives the photographs. Researched route: no dataset-access route or other checked source is supplied; the reported locations and years do not identify the exact photographs."
+    },
+    {
+      "name": "annotated photos",
+      "description": "Reference masks were made by marking landslide-prone areas on the photos using the VGG Image Annotator (VIA), assigning class 0 to background and class 1 to landslides, and converting the annotations to grayscale masks with landslide pixels white and background black. These labels support fitting, validation, and testing. The paper reports the same split counts as for the aerial photographs, including the inconsistent totals noted in that entry. It provides no mask download link.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "aerial photographs"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or access route provides the masks. Section 3.3.1 says the authors marked landslide-prone locations using VIA, assigned background and landslide classes, and converted the annotations to grayscale masks. This describes the general process, but the individual hand-drawn boundaries cannot be reconstructed from it. The paper gives no mask download or exact image-to-mask and split membership; the reported split counts are inconsistent with the image totals. The underlying photographs are also not identifiable well enough to reproduce the annotated set.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible landing page contains no links, and no checked link gives the masks. Researched route: no dataset-access route or other checked source is supplied; the paper describes the annotation process but does not provide the individual masks."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Ensemble U-Net model",
+      "description": "The authors use aerial photographs and landslide annotations to train three U-Net models, described as a bagging ensemble. The paper says the ensemble integrates the three U-Nets in a 4:3:3 ratio and describes combining their predictions by weighted averaging, with weights based on validation-set performance. The U-Net outputs pixel-wise landslide predictions. The single U-Net is reported as a comparison, not as a separate proposed method.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The paper describes the standard U-Net encoder-decoder architecture, including two 3 × 3 convolutions in encoder blocks, 2 × 2 max pooling, skip connections and an expanding path; Figure 3 gives its channel structure. It also reports 256 × 256 inputs, three channels, he_normal initialization, ReLU and softmax activations, 0.2 dropout, Adam, sparse categorical cross-entropy, 50 epochs and batch size 16. The main workflow gaps are in the ensemble: it says the three U-Nets are combined in a 4:3:3 ratio, but also says weights are based on validation performance, without specifying how those weights are calculated or reconciling the two descriptions. It describes bootstrap sampling conceptually but does not specify how the training subsets were drawn. The image counts and splits conflict across Tables 1–3, and the grayscale-mask description conflicts with the stated three-channel inputs. These missing and inconsistent details prevent a reader from reliably rebuilding the ensemble workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible landing page contains no links, and no checked link provides the authors’ code, weights, or configuration. Researched route: no published implementation route is identified for this NEW_CODE method; its assessed likelihood of reconstruction is UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required aerial photographs and annotated photos are not clearly obtainable and are assessed as unlikely to be reconstructed; the annotated photos remain required because their source dataset is not available or likely. The Ensemble U-Net model’s implementation is also not clearly obtainable and is assessed as unlikely to be rebuilt."
+}

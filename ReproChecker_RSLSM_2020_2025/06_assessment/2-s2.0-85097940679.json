@@ -1,0 +1,49 @@
+{
+  "datasets": [
+    {
+      "name": "Data set-A",
+      "description": "A pair of three-band false-color preevent and postevent aerial images for the first Lantau Island landslide site. The images are 923 × 593 pixels at 0.5 m/pixel, acquired with a Zeiss RMK TOP-15 aerial survey camera from approximately 2400 m flying height. The paper reports acquisition in April 2007 and July 2014 for the bitemporal imagery, without specifying which date corresponds to which image in this dataset. Radiometric correction, geographic coregistration and cloud removal were applied.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or dataset_access is provided, and the checked-links list is empty; there is no accessible artifact or source for the aerial imagery. Section III-A identifies the site as a landslide on Lantau Island and gives the image size (923 × 593 pixels), resolution (0.5 m/pixel), camera (Zeiss RMK TOP-15), approximate flying height (2400 m), and preprocessing (radiometric correction, geographic coregistration, and cloud removal). Section III gives April 2007 and July 2014 as the acquisition dates for the two data sets collectively, but does not specify which date belongs to which image in Data set-A. The paper does not identify the individual aerial-image records, precise extent, or a provider or retrieval route. Thus the paper’s spatial and temporal description does not let a reader obtain the same image pair.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for Data set-A. Researched route: no dataset_access or other provider/retrieval route is identified, and the supplied assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Automatic adaptive region extension algorithm",
+      "description": "The method takes preevent and postevent false-color images, computes a change-magnitude image from their grayscale versions, and applies k-means to obtain changed and unchanged areas. A fixed-size random-walk window selects training-sample locations where the window contains only one class. For each postevent-image pixel, the algorithm assigns an initial label by comparing its distance to the changed- and unchanged-sample means, then iteratively extends an adaptive region according to the stated sample-statistics and neighboring-pixel rules. It records the labels assigned to each pixel across regions and outputs the label with the higher count. The authors evaluate this same method on Data set-A and Data set-B.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, weights, or configuration; the checked-links list is empty. Sections II-A–II-C describe the main sequence: form a grayscale change-magnitude image, apply k-means, select training-sample locations with a fixed-size random-walk window, assign initial labels by distance to the changed/unchanged sample means, extend regions using the stated mean/standard-deviation and neighboring-pixel rules, then assign each pixel its most frequently recorded label. Equations (1) and (2) give the initial-label and final-label decisions, and the extension conditions are stated. However, the fixed window size and the random-walk procedure are not specified, nor are the k-means initialization and stopping settings. The paper also moves between false-color RGB images, grayscale values for the extension tests, and postevent-image sample statistics without fully specifying the value representation used consistently for those comparisons. These omissions leave important parts of the rule-based workflow open to implementation choices, so an equivalent method cannot be rebuilt with confidence from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper’s checked-links list is empty, so no accessible link provides the authors’ code, weights, or configuration; no cited published implementation or other researched route is identified. The supplied workflow assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN INPUT dataset Data set-A and the authors’ method both lack obtainable artifacts, and each is assessed as UNLIKELY to be reconstructed. Thus neither the required data nor the method is available or likely to be obtained or rebuilt."
+}

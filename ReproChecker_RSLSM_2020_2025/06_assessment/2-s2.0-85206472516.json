@@ -1,0 +1,223 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1A SLC data",
+      "description": "SAR inputs to the phase-gradient processing used for the main network training and test experiment. The phase-gradient dataset was constructed from eight tracks covering southern Gansu and northern Sichuan during January 2021–December 2022. Track 55~102 was reserved for the paper’s separately reported validation; the other seven tracks supplied the samples used in the main training/test split.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ESA/Copernicus",
+      "derived_from": null,
+      "link": "https://scihub.copernicus.eu",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel-1A SLC data",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request timed out. Its content could not be inspected, so whether it provides the cited Sentinel-1A SLC data is undetermined.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Sentinel-1A SLC data are single-look complex radar scenes from ESA’s Sentinel-1 mission, distributed by NASA’s Alaska Satellite Facility DAAC.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ASF DAAC provides Sentinel-1 SLC products through Vertex and related services. Download access uses a free Earthdata Login account; Copernicus Data Space also provides Sentinel-1 SLC products through its account-based service.",
+        "source_url": "https://asf.alaska.edu/notices/compressed-sentinel-1-data-files-again-available-through-asf"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the Sentinel-1A SLC scenes themselves: the paper’s Data Availability Statement points to Copernicus SciHub, but that checked link timed out. The dataset-access information identifies ASF DAAC and Copernicus Data Space as alternative account-based routes. Section 2 and Table 1 give the January 2021–December 2022 period, the southern Gansu/northern Sichuan study area, and all eight path-frame tracks and image counts. The paper does not list each acquisition, but those track and date filters, together with the stated area, are sufficient to identify the archive scenes to retrieve. The alternative archive route and the paper’s scene-selection details make this LIKELY.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu timed out when checked and provides no verified scenes. Researched route: the dataset access identifies ASF DAAC’s Vertex service and Copernicus Data Space as account-based routes; it links to the ASF notice at https://asf.alaska.edu/notices/compressed-sentinel-1-data-files-again-available-through-asf."
+    },
+    {
+      "name": "Copernicus DEM",
+      "description": "The 30 m DEM used with the SAR data in differential interferometry processing for the main experiment’s phase-gradient inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ESA",
+      "derived_from": null,
+      "link": "https://opentopography.org/",
+      "link_assessment": [
+        {
+          "url": "https://opentopography.org/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://opentopography.org/",
+          "note": null,
+          "name": "OpenTopography",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page is OpenTopography’s general data-discovery and tools portal, not a dataset-specific record or download page. Its homepage mentions Copernicus DEM among global products, but does not provide the Copernicus DEM dataset itself; the dataset access reference would determine that.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Copernicus DEM GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the DEM artifact: the paper’s OpenTopography link resolves to a general portal, not a dataset-specific download. The dataset-access information identifies Copernicus DEM GLO-30, with an open AWS download route and a registered Copernicus Data Space route. Section 2 specifies a 30 m Copernicus DEM used for the study’s differential-interferometry processing; the study area and SAR coverage are also described there. The product, resolution, and area are enough to retrieve the needed subset. The portal is not the source of the artifact; the GLO-30 access route and the paper’s product specification decide the assessment.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://opentopography.org/ is accessible but is a general portal, not a dataset-specific page or download. Researched route: the dataset access identifies the Copernicus DEM GLO-30 open AWS route at https://registry.opendata.aws/copernicus-dem."
+    },
+    {
+      "name": "landslide phase gradient dataset",
+      "description": "Author-prepared model inputs from the phase-gradient stacking results. The authors cropped the visualized results to 512 × 512 patches using a sliding window with 128-pixel overlap and removed patches with less than 5% landslide area. Of the 709 samples, 102 from track 55~102 were reserved for the separately reported validation, leaving 607 samples for the main training/test experiment. Rotation, flipping, and mirroring augmented those samples to 2428, which were divided into training and test sets at a 7:3 ratio.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1A SLC data",
+        "Copernicus DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1A SLC data: Sentinel-1A SLC data are single-look complex radar scenes from ESA’s Sentinel-1 mission, distributed by NASA’s Alaska Satellite Facility DAAC. | Copernicus DEM: Copernicus DEM GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1A SLC data: ASF DAAC provides Sentinel-1 SLC products through Vertex and related services. Download access uses a free Earthdata Login account; Copernicus Data Space also provides Sentinel-1 SLC products through its account-based service. | Copernicus DEM: The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://asf.alaska.edu/notices/compressed-sentinel-1-data-files-again-available-through-asf"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this author-prepared dataset. Sections 2 and 3.1–3.2 identify its sources (Sentinel-1A SLC and Copernicus DEM), the eight tracks and January 2021–December 2022 period, and much of the preparation: phase gradients in four directions, temporal-baseline weighting and stacking, filtering and normalization, 512 × 512 patches with 128-pixel overlap, exclusion of patches with under 5% landslide area, 102 samples from track 55~102 reserved for validation, and augmentation followed by a 7:3 training/test split. However, the paper does not pin down the specific interferogram pairs or sufficiently specify filtering and other processing settings to rebuild the phase-gradient images as used. The raw-data access routes therefore do not make the derived inputs reproducible as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link is given for this author-prepared dataset. Researched route: the Sentinel-1A SLC and Copernicus DEM routes (https://asf.alaska.edu/notices/compressed-sentinel-1-data-files-again-available-through-asf and https://registry.opendata.aws/copernicus-dem) provide source data, not the prepared phase-gradient images; the assessment says missing processing details make those images unlikely to be rebuilt as used."
+    },
+    {
+      "name": "landslide and non-landslide labels",
+      "description": "Author-prepared pixel masks paired with the phase-gradient image patches in the main experiment. Landslide polygons were delineated using the phase-gradient results, with historical landslide catalogs and Google Earth imagery used as annotation aids; remaining areas were labelled non-landslide. The 607 main samples and their corresponding masks were augmented and split into training and test sets at a 7:3 ratio.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "landslide phase gradient dataset",
+        "historical landslide catalogs",
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): historical landslide catalogs: The paper describes 10,639 historical landslide points for Gansu Province but does not identify a specific catalog title or a verifiable maintaining provider beyond the generic phrase “global disaster data platform.” | Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "UNKNOWN",
+        "access_notes": "historical landslide catalogs: No definitive provider or catalogue for the specific Gansu point dataset was found. NASA’s Global Landslide Catalog is publicly downloadable, but the search did not establish that it is the catalog behind these 10,639 points. | Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the author-prepared masks. Section 3.2 says the authors delineated landslide polygons in ArcGIS using the phase-gradient visualization, with historical catalogs and Google Earth imagery as annotation aids, and labelled remaining areas as background. It also discusses treatment of void areas and high phase-gradient regions, but the boundary drawing and refinement are manual; the paper provides neither the resulting masks nor a complete procedure that would recreate those judgments. The stated sample totals and split do not recover the hand-drawn labels. The catalog and imagery sources do not supply the missing masks.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link is given for the author-prepared masks. Researched route: the cited catalog and imagery sources do not provide the masks; the imagery documentation at https://developers.google.com/maps/documentation/earth/historical-imagery describes viewing imagery, while the assessment says the manual delineation cannot be recreated from the described procedure."
+    },
+    {
+      "name": "historical landslide catalogs",
+      "description": "Historical landslide records used as auxiliary evidence when the authors delineated the labels. The paper reports 10,639 historical landslide points collected for Gansu Province from the global disaster data platform.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "global disaster data platform",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The paper describes 10,639 historical landslide points for Gansu Province but does not identify a specific catalog title or a verifiable maintaining provider beyond the generic phrase “global disaster data platform.”",
+        "access": "UNKNOWN",
+        "access_notes": "No definitive provider or catalogue for the specific Gansu point dataset was found. NASA’s Global Landslide Catalog is publicly downloadable, but the search did not establish that it is the catalog behind these 10,639 points.",
+        "source_url": null
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the catalog. Section 2 describes 10,639 historical landslide points for Gansu Province from a generic “global disaster data platform,” without identifying a catalog title, record, or verifiable provider. Dataset access also finds no definitive source for these specific records; it notes that NASA’s Global Landslide Catalog was not established as the source used. Thus the records cannot be identified and obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none is given for the catalog. Researched route: no definitive provider or catalogue for the specific 10,639 Gansu records was identified; the possible NASA Global Landslide Catalog was not established as the source used."
+    },
+    {
+      "name": "Google Earth imagery",
+      "description": "Imagery used by the authors as auxiliary visual reference when delineating landslide labels; it is not described as a model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the imagery used by the authors. Section 3.2 identifies Google Earth as an auxiliary visual reference for manually delineating labels, but gives no image dates or list of scenes. The dataset-access information describes free viewing, including historical imagery where available, rather than a verified route to the underlying image files; available dates vary by location. The paper and the historical-imagery documentation therefore do not pin down the specific imagery consulted.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none is given for the imagery used. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery describes viewing imagery, not a verified route to the specific underlying image files, and the paper does not identify the imagery dates or scenes."
+    }
+  ],
+  "methods": [
+    {
+      "name": "AttU-Net (Attention U-Net)",
+      "description": "The authors process Sentinel-1A SLC data with a DEM to form SBAS differential interferograms, calculate phase gradients in four directions, weight and stack them by temporal baseline, and filter and normalize the results. The resulting phase-gradient images are cropped into patches and supplied to the segmentation network. AttU-Net modifies U-Net by integrating CBAM channel and spatial attention into its downsampling area; the network makes the pixel-level landslide/non-landslide decision. U-Net, BiSeNet v2, and DeepLabv3 are reported as comparisons, not separate contributions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net [25] and CBAM [26]; the paper reports PyTorch as its deep-learning framework",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. Sections 3.1–3.4 describe the main sequence: process Sentinel-1A SLC data and DEM into SBAS differential interferograms, calculate four-direction phase gradients, weight and stack them by temporal baseline, filter and normalize, crop patches, and segment pixels with AttU-Net. The paper gives gradient equations, the multi-look window (distance 8, direction 2), patch dimensions, and training values of 30 epochs, batch size 16, and learning rate 0.001. It identifies U-Net as the base and says CBAM channel and spatial attention are integrated into the downsampling area. However, the specific interferogram selection and filtering settings are not fully given; the modified architecture’s placement/configuration is only described broadly; and the loss function and optimizer are not specified. Rotation, flipping, and mirroring are named without detailed settings. It also says augmentation produced 2,428 samples before a 7:3 training/test split, without further split details. In particular, the missing loss and underspecified architectural and preprocessing details prevent rebuilding an equivalent workflow from the paper’s description. UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link provides the authors’ code, weights, or configuration; the landing page has no links and the link checks are empty. U-Net [25] and CBAM [26] are cited base components, not the authors’ adapted AttU-Net implementation, and no route to that implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method artifact or required dataset artifact is directly available: AttU-Net is not clearly obtainable, while the phase-gradient inputs and labels are assessed UNLIKELY. The required Sentinel-1A SLC data and Copernicus DEM are assessed LIKELY to obtain or reconstruct, so some required data can be obtained or rebuilt."
+}

@@ -1,0 +1,76 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie dataset",
+      "description": "The experiment’s input imagery consists of 770 labeled images acquired by the TripleSat satellite from May to August 2018, at 0.8 m spatial resolution with three visual bands. The images have different spatial sizes and were resized to 224 × 224 pixels. The authors split the data into training, validation, and test sets in a 0.7/0.2/0.1 ratio and applied augmentation during training. ShapeFormer also computes Canny edge maps from these input images for its shape branch.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Su et al., reference [38]",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or dataset_access route is provided, and the checked-links list is empty, so no accessible artifact supplies the data. The paper calls it a public dataset and cites Su et al. [38], but the available inputs provide no checked source from which to download it. The paper identifies the study area as Bijie and the TripleSat imagery as acquired May–August 2018 at 0.8 m with three visual bands; it gives 770 labeled images, resizing to 224 × 224, and a 0.7/0.2/0.1 train/validation/test ratio. It does not identify the individual image acquisitions or provide the labels, and the exact split membership is not given. Thus the paper and sources found do not provide a route to obtain or rebuild the dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links for this dataset. Researched route: no dataset access route is provided, and the assessment found no source from which to obtain or rebuild the dataset as used."
+    },
+    {
+      "name": "Nepal dataset",
+      "description": "Input imagery from Landsat 8. The dataset contains 275 images, each 256 × 256 pixels. The paper uses the split attributed to [58]: 230 training images, 35 validation images, and 10 test images. ShapeFormer also computes Canny edge maps from the input images for its shape branch.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Bragagnolo et al., reference [58]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The Nepal landslide semantic-segmentation dataset contains Landsat-derived image patches and masks and is maintained by Bragagnolo and co-authors.",
+        "access": "OPEN",
+        "access_notes": "The authors provide the dataset files through its public Zenodo record, which is downloadable without registration.",
+        "source_url": "https://zenodo.org/records/3675410"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The public Zenodo record at https://zenodo.org/records/3675410, identified in dataset_access, provides the dataset files for download without registration; this is the accessible artifact, so likelihood is null. The paper identifies the Landsat 8-derived data and cites Bragagnolo et al. [58]. It reports 275 images of 256 × 256 pixels and the split attributed to [58] (230 training, 35 validation, 10 test). The Zenodo record supplies the data and masks; ShapeFormer’s Canny edge maps are computed from the input images rather than being a separate dataset.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links for this dataset. Researched route: the dataset access identifies the public Zenodo record at https://zenodo.org/records/3675410, which provides the dataset files for download without registration."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ShapeFormer",
+      "description": "ShapeFormer takes optical remote-sensing images as input. Its scale-feature branch uses a pyramid vision transformer (PVT) to extract hierarchical features; a shape-feature branch enhances boundaries using attention on adjacent PVT-stage features and Canny edges computed from the original image. A deconvolutional decoder combines the branch features and restores spatial resolution, and a softmax layer produces pixel-wise landslide predictions. The paper evaluates this method on both the Bijie and Nepal datasets.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the method must be judged from the paper’s description. The paper gives the overall encoder–decoder workflow, a PVT multiscale feature branch, a shape branch using adjacent-stage features and Canny edges, the boundary-attention equations, deconvolutional decoding, and pixel-wise softmax output. It also reports weighted cross-entropy, AdamW, weight decay, initial learning rate, epochs, batch size, and augmentation for the Bijie experiment, and says the Nepal hyperparameters match. However, important implementation details of the authors’ method are not specified sufficiently: the shape branch’s residual block and convolution settings (including channel dimensions and the 1-D convolution configuration), the projection dimensions, and precise decoder layer configurations are missing. The Canny settings are also not stated. Those omissions prevent an equivalent rebuild of the contributed architecture from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "There are no checked links providing ShapeFormer code, weights, or configuration, and no published implementation route is identified; the paper’s methodological description is not an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "ShapeFormer has no available implementation artifact and is assessed as unlikely to be rebuilt from the incomplete architecture details. The required Bijie dataset is unlikely to be obtained or rebuilt, while the Nepal dataset has a researched Zenodo route; thus some data can be obtained, but neither methods nor required data are fully made available by the publication."
+}

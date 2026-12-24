@@ -1,0 +1,51 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie City landslide dataset",
+      "description": "Remote-sensing images of Bijie City collected from May to August 2018 by TripleSat (Beijing II) at 0.8 m resolution. The paper reports 770 landslide images and 2,003 images of non-landslide phenomena. The authors augmented the data with random rotation, flipping, and contrast enhancement, resized images of varying dimensions to 256 × 256 pixels using fill and cut techniques, and randomly split the resulting dataset 80%/20% for training and testing. These images are model inputs; the BFA also derives edge information from them using the Canny operator.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, using the Bijie City landslide dataset reported by Ji et al. [6]",
+      "derived_from": [
+        "Bijie City landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route is provided for the data itself. The paper’s Section III.A cites Ji et al. [6] as the source and identifies Bijie City, TripleSat (Beijing II), 0.8 m resolution, and acquisitions from May to August 2018; it also gives the counts of landslide and non-landslide images. But this does not identify the individual scenes or samples used, and the paper does not give a complete procedure for selecting them from the cited dataset. The authors’ derived data are not shared: although the paper names rotation, flipping, contrast enhancement, fill/cut resizing to 256 × 256, and a random 80%/20% split, it does not specify the augmentation settings or the resulting sample membership. The Ji et al. citation identifies a source publication, not an accessible checked data artifact that specifies these prepared data. The acquisition span and preparation description therefore do not pin down the dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked artifact is provided; the Ji et al. [6] citation is not a checked link giving the prepared dataset. Researched route: none is identified in the dataset access, and no accessible checked link specifies or loads the dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MultiResUNet-BFDC",
+      "description": "The authors adapt the MultiResUNet encoder-decoder segmentation network. Before encoding, a Canny-derived edge map is concatenated with the remote-sensing image, and a 1 × 1 convolution implements the boundary-focused attention mechanism (BFA). The deepest MultiRes block is replaced by a dilation_MultiRes block using null rates [1], [2], and [4]. The network predicts pixel-level landslide masks and is trained with adaptive focal and Dice loss (AFD loss), whose weights are dynamically adjusted by AdaLoss. BFA, the dilated block, and AFD loss are components of this single proposed method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "MultiResUNet [22] (Ibtehaz and Rahman, 2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the MultiResUNet base and the main changes: a Canny edge map concatenated before encoding, a 1 × 1 convolution for BFA, a deepest-block replacement with dilation rates [1], [2], and [4], and an adaptive focal-plus-Dice loss. However, important details needed to rebuild the authors’ method are missing or insufficiently specified. The Canny smoothing parameter and edge thresholds are not given; the BFA convolution’s configuration is not fully specified; and the dilation_MultiRes block’s exact construction is not sufficiently detailed to reproduce it as an equivalent module. The AFD description gives focal-loss parameters but does not specify initial or complete weight-adjustment settings for AdaLoss. The paper refers to training settings in Table 3, but the supplied text does not include the parameter values. It gives the random 80%/20% split and general preprocessing, but not a full training configuration. These omissions prevent an equivalent workflow from being rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The link checks are empty, so no accessible paper link provides code, weights, or configuration for MultiResUNet-BFDC. The cited MultiResUNet [22] is the base method, not a published implementation of the authors' adaptation, and no other implementation route is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN INPUT dataset, Bijie City landslide dataset, and the MultiResUNet-BFDC implementation are both not clearly obtainable and are assessed as unlikely to be reconstructed. No checked link provides either artifact, so neither required data nor the method is available or likely."
+}

@@ -1,0 +1,79 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset — images",
+      "description": "Three-channel RGB optical image samples from the Bijie landslide dataset, extracted from TripleSat imagery captured between May and August 2018 at 0.8 m spatial resolution. The authors resized all 770 images to 320 × 320 pixels using the LetterBox strategy and randomly split them 8:1:1 for training, validation, and testing. The images are inputs in the main experiment.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie landslide dataset — images"
+          ],
+          "specifies": [
+            "Bijie landslide dataset — images"
+          ],
+          "found_links": [],
+          "evidence": "The page describes the Bijie landslide dataset, including TripleSat imagery captured from May to August 2018, 770 landslide images, and 2,003 non-landslide images, and says it provides imagery and related label/DEM files. It cites Ji et al. (2020), so this is a pre-existing third-party dataset page; it does not show the paper’s later resizing or train/validation/test split.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Wuhan University GPCV page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the original Bijie dataset, including its image samples, but does not provide the authors’ resized and split version; the artifact as used was therefore not given. The paper identifies the source as TripleSat imagery captured from May through August 2018 at 0.8 m resolution and specifies 770 landslide images, resizing all images to 320 × 320 with LetterBox, and a random 8:1:1 train/validation/test split. The dataset name and source page identify the image collection, and the stated processing and split proportions allow an equivalent prepared dataset to be rebuilt. Exact random split membership and seed are not given, but they are not needed to recreate an equivalent split under the stated procedure.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible third-party page https://gpcv.whu.edu.cn/data/Bijie_pages.html provides the named image dataset; it documents the source imagery but not the authors’ resizing and split. Researched route: the same open Wuhan University GPCV page provides the original image collection, from which the described preparation can be made."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MSTA-YOLO",
+      "description": "The authors adapt YOLOv11 for object detection in three-channel optical images. They add receptive field attention (RFA) at three neck locations to enhance channel and multi-scale spatial features, replace the traditional bounding-box regression loss with normalized Wasserstein distance (NWD), and remove the C2PSA block. The YOLO detection head predicts landslide bounding boxes and classes. For the additional Southwest experiment, the model is initialized with weights trained on Bijie and fine-tuned on Southwest data.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv11",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the method must be judged from the paper’s description. The paper identifies YOLOv11 as its base and describes adding RFA at three neck locations, removing C2PSA, and replacing the bounding-box regression loss with NWD. It gives RFA equations and describes ECA and multi-scale RFB branches, and supplies training batch sizes, epoch counts, learning rate, and data split proportions. However, it does not specify the optimizer or augmentation settings, and the description does not fully pin down implementation details for the modified architecture and how NWD is integrated into the detector’s loss. These omissions prevent a reader from reliably rebuilding the described training workflow and model. This is the case of an adapted deep-learning method with missing implementation and training details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none of the checked links provides MSTA-YOLO code, weights, or configuration, and no other checked link names its implementation. The paper identifies YOLOv11 as the base, but the supplied workflow assessment finds the adapted implementation and training details insufficient for reliable reconstruction; no published implementation route for MSTA-YOLO is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required Bijie landslide dataset — images is provided by the accessible paper-linked dataset page. MSTA-YOLO’s authors’ implementation is not provided, and its supplied likelihood is UNLIKELY, so the available required data—but not the method artifact—determines the level."
+}

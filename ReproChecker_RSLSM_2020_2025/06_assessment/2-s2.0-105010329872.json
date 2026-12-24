@@ -1,0 +1,121 @@
+{
+  "datasets": [
+    {
+      "name": "quad-pol ALOS-2 data",
+      "description": "Main-experiment input from the post-event ALOS-2 quad-pol image acquired on 2015-12-30 in Stripmap mode, with HH, HV, VH, and VV channels. The method uses dB intensities of the six listed [T3] entries, H/A/α decomposition parameters (alpha, anisotropy, delta, entropy, and lambda), and X-Bragg soil roughness and soil moisture. The paper reports non-local speckle filtering with an 11 × 11 search window and 5 × 5 patch, and geocoding at 5.13 × 5.13 m output posting. The paper states that data will be made available on request; no retrieval URL is printed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "quad-pol ALOS-2 data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides this data. The paper identifies a post-event ALOS-2 Stripmap quad-pol image acquired on 2015-12-30 over the Shenzhen landslide area, with HH, HV, VH and VV channels (Table 1 and Section 2.2), and describes derived features, non-local filtering and geocoding. Those details substantially identify the acquisition and processing, but do not provide a retrieval record or route to the image. The Data availability statement says only “Data will be made available on request,” which is not access by itself. A reader therefore cannot obtain the image as used from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page was inaccessible and there were no checked links providing this dataset; the paper says it will be made available on request. Researched route: none was found, and the assessment says the acquisition details do not provide a retrieval route."
+    },
+    {
+      "name": "Sentinel-1 data",
+      "description": "Main-experiment input derived from Sentinel-1 SLC data acquired on 2015-12-24 in Interferometric Wide (IW) mode, using VH and VV channels. It is processed as dual-pol input, with dual-pol [C2] features, H/A/α parameters, and model-based Bragg surface scattering; areas where σ⁰VH/σ⁰VV < −11 dB are masked out. The paper states that data will be made available on request; no retrieval URL is printed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1 SLC format data, VH and VV channels, Interferometric Wide (IW) mode"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1 Interferometric Wide (IW) swath SLC: Sentinel-1 IW SLC products are Copernicus radar satellite data distributed by the European Union’s Copernicus programme.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1 Interferometric Wide (IW) swath SLC: The Copernicus Data Space Ecosystem provides Sentinel-1 products, including SLC data, free of charge; portal download requires a user account. This route covers the product type and acquisition period described in the paper.",
+        "source_url": "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides the prepared data itself, but dataset_access identifies the Copernicus Data Space Ecosystem Sentinel-1 collection portal as a free, account-required route to IW SLC products. The paper pins down the acquisition sufficiently for an archive search: Sentinel-1 SLC, IW mode, VH and VV, ascending pass, acquired 2015-12-24 over the Shenzhen study area (Table 1 and Section 2.2). It also describes the dual-pol feature set and the −11 dB masking condition. It does not give a product identifier or exact acquisition time, and the full processing sequence is not exhaustively specified; nevertheless, the named archive product, date and study area make the source acquisition identifiable enough to retrieve. The portal is a route to the source data, not a link to the authors’ prepared data.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page was inaccessible and there were no checked links providing the prepared data. Researched route: the Copernicus Data Space Ecosystem Sentinel-1 collection page (https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1) provides a free, account-required route to the specified type of source product, Sentinel-1 IW SLC data, but not the authors’ prepared data."
+    },
+    {
+      "name": "landslide data points",
+      "description": "The authors used labeled points for four classes—325 landslide, 339 building, 471 vegetation, and 317 water points—to train and validate the Deep Forest classifier. They randomly assigned 80% to training and 20% to validation. The paper states that data will be made available on request; no retrieval URL is printed.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides these author-created samples. Section 4.1 gives the class counts (325 landslide, 339 building, 471 vegetation and 317 water) and says 80% were randomly assigned to training and 20% to validation. This identifies the sample totals and split proportion, but not the points’ locations, how they were selected, or which points fell in each split. The Data availability statement offers the data only on request. Because the labeled sample points cannot be recreated from the counts and split proportion, the data as used cannot be obtained or rebuilt from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page was inaccessible and there were no checked links providing the labeled points; the paper offers them only on request. Researched route: none was found, and the reported class counts and split proportion do not identify or reconstruct the points."
+    },
+    {
+      "name": "manually extracted landslide boundary",
+      "description": "Reference labels for the pixel-by-pixel accuracy assessment of the mapped Shenzhen landslide. The boundary was manually interpreted from corresponding Google Earth optical images and compared with each DLM configuration’s mapping result. The paper states that data will be made available on request; no retrieval URL is printed.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth optical images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the authors’ reference boundary. Sections 4.2 and 4.3 say it was manually interpreted from corresponding Google Earth optical images and used for pixel-by-pixel comparison, but do not specify the imagery dates or provide the drawn boundary. The study area and event date do not reconstruct a hand-interpreted polygon, and the Data availability statement says only that data will be made available on request. The Google Earth images are a source for the interpretation, not the manually drawn labels themselves.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page was inaccessible and there were no checked links providing the reference boundary; the paper offers data only on request. Researched route: none was found; Google Earth imagery is described as the interpretation source, not as a route to the manually drawn labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DLM",
+      "description": "The proposed deep learning method exploiting a morphological model (DLM) derives polarimetric features from a post-event SAR image and uses the Deep Forest classifier to classify landslides, buildings, vegetation, and water. A Majority Voting mechanism combines classifier output with the image masked by the polarimetric decomposition; morphological optimization then constrains landslide shape using aspect ratio and longitudinal shape, followed by an opening operation. The paper evaluates quad-pol ALOS-2, dual-pol ALOS-2, and dual-pol Sentinel-1 configurations, reporting overall accuracies of 95.24%, 89.78%, and 76.32%, respectively.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights or configuration. The paper gives a high-level workflow: derive polarimetric features, classify four classes with Deep Forest, combine classifier and decomposition results by Majority Voting, then constrain landslide shape using morphological criteria and apply opening. It specifies feature lists for quad-pol and dual-pol inputs, the 11 × 11 search window and 5 × 5 patch for non-local filtering, the −11 dB mask, the 80/20 random sample split, and morphological limits of aspect ratio [1.5, 3.5] and Rchg > 0. However, it does not give the Deep Forest control settings (Section 5.3 notes tree numbers, learning depth, maximum features and convergence criterion but supplies no values), or enough detail to rebuild the classifier configuration. The Majority Voting description refers to a landslide pixel-value range without specifying that range. The morphological procedure also lacks operational detail such as the opening settings and a fully specified procedure for deriving the longitudinal shape constraints. Thus, despite the named Deep Forest base and a partly described workflow, important decision parameters and processing details are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page was inaccessible and there were no checked links providing DLM code, code changes, weights, or configuration. No researched published implementation applies because DLM is the authors’ NEW_CODE; the described workflow and named Deep Forest base do not supply the missing implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method artifact or required dataset is directly available. DLM and the quad-pol ALOS-2 data, landslide data points, and manually extracted landslide boundary are assessed as unlikely to be rebuilt or obtained, while the Copernicus route makes Sentinel-1 data likely to be obtained; thus some required data is likely, but neither methods nor data are readily available."
+}

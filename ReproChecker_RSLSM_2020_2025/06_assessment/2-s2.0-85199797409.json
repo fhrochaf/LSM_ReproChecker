@@ -1,0 +1,257 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 Level-2A",
+      "description": "Sentinel-2 time series for 2016–2021 over tiles 35NRA, 35MQT, 35MPS, 35MQS, 35MQQ and 35MRP. The authors processed Level-1C imagery with Sen2Cor version 2.10, used the scene classification map to mask pixels, and calculated six spectral indices for the pixel-based detection and timing analysis.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Copernicus Sentinel-2 MSI Level-1C TOA Reflectance Product, Collection 0"
+      ],
+      "link": "https://doi.org/10.5270/S2_-d8we2fl",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5270/S2_-d8we2fl",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://sentinels.copernicus.eu/web/sentinel/sentinel-data-access/sentinel-products/sentinel-2-data-products/collection-0-level-1c",
+          "note": null,
+          "name": "Copernicus Sentinel-2 Collection 0 Level-1C",
+          "artifact_kind": [
+            "DATA",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "pre- and post-event L1C Sentinel-2 images"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The DOI resolves to ESA/Copernicus’s Collection 0 Level-1C product page, which describes the L1C product and says products are available through the Copernicus Data Space Ecosystem. It is a third-party data product page, not the authors’ specific image selection; the page does not identify the event dates or tiles, and it does not provide the authors’ derived Sentinel-2 Level-2A dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked DOI resolves to the Copernicus Sentinel-2 Collection 0 Level-1C product page, not the authors’ derived Level-2A time series or its selected scenes. The paper identifies the source product, six tiles (35NRA, 35MQT, 35MPS, 35MQS, 35MQQ, 35MRP), and period (2016–2021), and specifies Sen2Cor v2.10, masking via the scene classification map, and six indices with equations in Table 1. The source page gives the route to obtain the L1C imagery, and the extent and time period pin down the image archive subset to process. Although individual time-series acquisitions are not listed, the paper describes using the image time series over the stated tiles and period rather than an unspecified hand-selected scene set. The product page and paper together give enough to rebuild the derived data.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible DOI https://doi.org/10.5270/S2_-d8we2fl gives the Copernicus Level-1C product page, not the authors’ derived Level-2A time series. Researched route: none is identified for the Level-2A artifact itself; the obtainability assessment says the specified source imagery and processing description make it likely to rebuild."
+    },
+    {
+      "name": "IPMCUMUL and IPMTIMING maps",
+      "description": "Author-generated maps derived from the pixel-based analysis of the Sentinel-2 time series. IPMCUMUL indicates likelihood of impact and IPMTIMING estimates the timing of change. The authors use these products to delineate event zones and help create the training samples for ALADIM.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 Level-2A"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies these author-generated maps. Their source is the Sentinel-2 Level-2A time series described in Section 3.1. Sections 4.2.1–4.2.2 specify the cumulative difference-to-mean calculation, use of SciPy find_peaks, creation of 10 prominence values per index based on the 0.5% and 25% peak proportions, aggregation across six indices, and median timing map; they also specify the 2016–2019 and 2016–2021 periods. The exact tile set and underlying imagery are identifiable from Section 3.1. The maps themselves are algorithmically derived, and the paper provides enough to recreate them, with some implementation details such as the timing reference date not fully explicit.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these maps. Researched route: none is identified; the obtainability assessment instead says the maps are likely to be recreated from the described imagery and calculations."
+    },
+    {
+      "name": "Copernicus GLO30m digital elevation model (DEM)",
+      "description": "Elevation data used with the ALADIM input imagery to extract topographic features for segment classification.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Copernicus",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link supplies the DEM artifact, but dataset_access identifies the Copernicus GLO-30 product and an open AWS Open Data download route, with Copernicus Data Space as another route. Section 4.3 identifies the product as the ALADIM topographic input, and the study areas and events are specified in the paper. For a global elevation product, the named product and resolution identify the data; the paper need not enumerate individual tiles for the stated areas. The accessible route described in dataset_access is sufficient to obtain the relevant subset.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the DEM. Researched route: dataset_access identifies the Copernicus GLO-30 product and an open AWS Open Data download route at https://registry.opendata.aws/copernicus-dem."
+    },
+    {
+      "name": "impacted and non-impacted training samples",
+      "description": "Author-generated supervised training samples for ALADIM. The impacted samples are created from IPMCUMUL and IPMTIMING using thresholds adjusted for cloud cover and relative NDVI change, with timing and cluster filters. Non-impacted samples are selected using an IPMCUMUL threshold; the two evaluated scenarios use either a 600 m buffer or no buffer for these samples.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "IPMCUMUL and IPMTIMING maps",
+        "Sentinel-2 Level-2A"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies these author-generated samples. Table 2 and Section 4.3.2 specify the IPMCUMUL thresholds, cloud-cover condition, relative NDVI limits, timing filter, minimum cluster size, and the two non-impacted-sample buffer scenarios. However, these samples depend on the IPMCUMUL/IPMTIMING maps and on the GH event zones manually delineated in Section 4.2.3; the paper does not provide those zone geometries or a deterministic procedure for reproducing the manual delineation. Thus the thresholds alone do not identify the exact areas from which the samples were selected.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these samples. Researched route: none is identified; the obtainability assessment notes that the event-zone geometries needed to reproduce the exact samples are not provided."
+    },
+    {
+      "name": "manually mapped individual GH features",
+      "description": "Manually delineated landslide and flash-flood outlines for 12 selected events, totalling approximately 3,900 features, used as reference data to validate IPMCUMUL and ALADIM results. The authors updated the delineations of four events previously presented in Deijns et al. (2022).",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 imagery",
+        "GH events presented in Deijns et al. (2022)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2 imagery: These are the Sentinel-2 multispectral patches included in Landslide4Sense, a benchmark dataset maintained by IARAI.",
+        "access": "OPEN",
+        "access_notes": "Sentinel-2 imagery: The IARAI GitHub repository provides download links for the Landslide4Sense training and validation data, including the Sentinel-2 bands in the 128 × 128, 14-layer patches; the search results did not identify an account requirement for those links.",
+        "source_url": "https://github.com/iarai/landslide4sense-2022"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the approximately 3,900 manually delineated landslide and flash-flood features. The paper says that 12 selected events were manually mapped and that four previously presented event delineations were updated to better cover flash-flood deposits (Section 5.1), but it does not publish the resulting outlines or give a mechanical procedure that could recreate hand-drawn labels. Sentinel-2 imagery and the prior event descriptions in Deijns et al. (2022) are not substitutes for the updated feature geometries. The dataset_access route concerns Landslide4Sense imagery, not these labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the feature outlines. Researched route: https://github.com/iarai/landslide4sense-2022 concerns Landslide4Sense imagery, not these labels, and no route to the outlines is identified."
+    },
+    {
+      "name": "ESA Climate Change Initiative Land Cover product",
+      "description": "The 20 m land-cover product, classified using Sentinel-2 observations from 2016, is used to analyze land-cover distributions and assess how land cover relates to event detectability. It is used in the study’s land-cover analysis rather than as a classifier input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "European Space Agency, Climate Change Initiative",
+      "derived_from": null,
+      "link": "https://2016africalandcover20m.esrin.esa.int/",
+      "link_assessment": [
+        {
+          "url": "https://2016africalandcover20m.esrin.esa.int/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "ESA Climate Change Initiative Land Cover product",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked; the request failed with a ConnectError. Its content could not be inspected, so this is not evidence that the product is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "The product described is ESA CCI’s 2016 20 m Sentinel-2 land-cover prototype for Africa, developed by the ESA Climate Change Initiative Land Cover project.",
+        "access": "OPEN",
+        "access_notes": "The full GeoTIFF and legend are available for public download through the ESA CCI product site without a registration requirement.",
+        "source_url": "http://2016africalandcover20m.esrin.esa.int"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked product-site link was not accessible when tested, so it does not provide the artifact. However, dataset_access identifies an open route to the full GeoTIFF and legend, and the paper specifies the ESA CCI 2016 Africa 20 m Sentinel-2 land-cover product (Section 3.2 and the reference). This fixed product and its stated resolution and year identify the data; the paper’s study tiles specify the relevant area for the land-cover analysis. The unavailable checked link does not negate the separate open access route described for the product.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://2016africalandcover20m.esrin.esa.int/ was UNCHECKED and NOT_ACCESSIBLE, so it did not provide the product. Researched route: dataset_access identifies an open route to the product’s GeoTIFF and legend at http://2016africalandcover20m.esrin.esa.int."
+    },
+    {
+      "name": "pre- and post-event L1C Sentinel-2 images",
+      "description": "For each of the 12 selected GH events, the authors manually select a pre-event and a post-event Level-1C Sentinel-2 image for ALADIM. Table 4 gives the dates and tile for each pair; the time difference between the images ranges from 20 to 865 days. These pairs are the change-detection imagery input to ALADIM.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; European Space Agency (ESA)",
+      "derived_from": [
+        "Copernicus Sentinel-2 (processed by ESA), 2021, MSI Level-1C TOA Reflectance Product. Collection 0"
+      ],
+      "link": "https://doi.org/10.5270/S2_-d8we2fl",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5270/S2_-d8we2fl",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://sentinels.copernicus.eu/web/sentinel/sentinel-data-access/sentinel-products/sentinel-2-data-products/collection-0-level-1c",
+          "note": null,
+          "name": "Copernicus Sentinel-2 Collection 0 Level-1C",
+          "artifact_kind": [
+            "DATA",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "pre- and post-event L1C Sentinel-2 images"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The DOI resolves to ESA/Copernicus’s Collection 0 Level-1C product page, which describes the L1C product and says products are available through the Copernicus Data Space Ecosystem. It is a third-party data product page, not the authors’ specific image selection; the page does not identify the event dates or tiles, and it does not provide the authors’ derived Sentinel-2 Level-2A dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked DOI resolves to the Collection 0 Level-1C product page and describes the Copernicus Data Space route, but does not itself provide the authors’ selected scenes. The paper pins down each pair by date and tile in Table 4, and identifies the product as Sentinel-2 MSI Level-1C TOA Reflectance, Collection 0. Those dates and tiles let a reader retrieve the specific scenes through the product route. The stated image selection was manual, but the exact selected dates are reported, so the scene records can be identified.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible DOI https://doi.org/10.5270/S2_-d8we2fl has relevance THIRD_PARTY and provides pre- and post-event L1C Sentinel-2 images. Researched route: no separate route is needed; Table 4 gives the selected dates and tiles."
+    }
+  ],
+  "methods": [
+    {
+      "name": "semi-supervised multi-temporal landslide and flash flood event detection methodology",
+      "description": "The authors calculate six spectral indices from Sentinel-2 time series and use cumulative differences to the mean plus peak-prominence criteria to produce impacted-pixel maps and timing maps. They delineate event zones from those maps and use the maps, zones, and inferred timing to create impacted and non-impacted training samples. ALADIM then segments selected pre-/post-event imagery, extracts radiometric, spectral, spatial, and topographic features, and uses a supervised Random Forest to classify geomorphic-hazard segments. Two training-sample scenarios are evaluated: non-impacted samples use either a 600 m buffer around the event zone or no buffer; these are variants of the proposed workflow, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": true,
+      "source": "the authors; the workflow uses ALADIM (Stumpf et al., 2013; Déprez et al., 2022)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link provides the authors’ code, weights, or configuration. The paper gives the principal steps: calculate six indices (Table 1), compute cumulative differences, identify peaks using prominence values derived from the 0.5% and 25% pixel proportions, aggregate IPM/ITM maps, manually delineate event zones and select pre/post images, generate training samples using the values in Table 2, then apply ALADIM with mean-shift segmentation, radiometric/spectral/spatial/topographic features, and a Random Forest. It also gives the two sample-buffer scenarios and the minimum segment size. But the workflow is not specified sufficiently to rebuild ALADIM as used: the paper does not give the detailed mean-shift segmentation parameters, exact feature definitions and settings, or Random Forest configuration. The two manual operations—event-zone delineation and pre/post-image suitability selection—also lack reproducible selection rules. The paper’s description therefore leaves important method-specific settings and steps unspecified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the authors’ code, weights, or configuration; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: no published implementation of this NEW_CODE workflow is identified; the cited ALADIM component is not the authors’ implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The semi-supervised multi-temporal landslide and flash flood event detection methodology is not clearly obtainable and is assessed UNLIKELY to rebuild; the impacted and non-impacted training samples and manually mapped individual GH features are also not clearly obtainable and assessed UNLIKELY. Pre-/post-event imagery is available, and other required data are obtainable or likely to be rebuilt, but the required data are not all available."
+}

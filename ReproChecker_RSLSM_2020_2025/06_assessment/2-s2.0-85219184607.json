@@ -1,0 +1,118 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1 SAR VV polarization data",
+      "description": "The authors' processed 256 × 256-pixel VV patches are inputs in the VV-only comparison and form part of the RVI calculation. Section 5.1 lists acquisitions on 20 and 24 August and 13 and 17 September 2018. Section 5.4 additionally says data from 25 and 29 September were included; Figure 3 refers to 1 September. The paper's acquisition-date descriptions therefore do not fully agree. Processing included Lee-filter speckle removal, calibration, and Range Doppler Terrain Correction; the authors also note that processing changed the original 10 m-per-pixel resolution.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1 SAR VV polarization data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked dataset link or dataset-access route is provided; the checked-links list is empty. The paper names Sentinel-1 SAR and describes the study area as Iburi/Atsuma, Hokkaido, but does not identify a specific product level or the exact acquisition records. Its date descriptions conflict: Section 5.1 lists 20 and 24 August and 13 and 17 September 2018; Section 5.4 adds 25 and 29 September; Figure 3 refers to 1 September. The paper describes Lee filtering, calibration, and Range Doppler Terrain Correction, but does not give enough processing details to reproduce the authors’ processed patches or their changed resolution. The Data Availability Statement says original contributions are included in the article but provides no data record or download. The source records and processed data as used are therefore not sufficiently pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links provide this dataset; the landing page is accessible but has no links. Researched route: no dataset-access route is listed, and the input does not identify a specific product or acquisition record."
+    },
+    {
+      "name": "RVI imagery data",
+      "description": "The primary input in the proposed method. The authors calculate RVI = 4·VH/(VV + VH) from the processed VV and VH backscatter data, then divide it into 256 × 256-pixel patches for training, validation, and testing. The article gives inconsistent acquisition-date descriptions: Section 5.1 lists 20 and 24 August and 13 and 17 September 2018, while Section 5.4 additionally mentions 25 and 29 September; Figure 4 refers to 1 September.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1 SAR VV polarization data",
+        "Sentinel-1 SAR VH polarization data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ RVI patches, and no dataset-access route is listed. The paper gives the formula RVI = 4·VH/(VV + VH), names Sentinel-1 SAR, describes 256 × 256-pixel patches, and identifies the general Iburi/Atsuma area. However, the underlying acquisition dates are inconsistent: Section 5.1 lists four dates, Section 5.4 adds two more, and Figure 4 uses 1 September. The paper does not identify the exact scenes or product level, nor give enough processing details to recreate the processed VV/VH inputs and the derived patches. The Data Availability Statement does not provide a data record or download. The RVI data as used cannot be pinned down or rebuilt from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links provide the RVI patches; the accessible landing page has no links. Researched route: no dataset-access route is listed, and the underlying scenes and processing are not sufficiently specified to identify the data as used."
+    },
+    {
+      "name": "RGB data",
+      "description": "The paper says post-disaster RGB data were classified into disaster, non-disaster, and unclassified areas to provide the basis for labeling the corresponding SAR-derived patches. These data support creation of the reference labels; the paper does not specify their sensor, acquisition details, or a retrieval route.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route gives the RGB imagery. Section 5.1 says post-disaster RGB data were classified into disaster, non-disaster, and unclassified areas and used to label corresponding SAR patches, but does not identify the sensor, acquisition dates, exact extent, individual images, or a retrieval source. The Data Availability Statement says original contributions are included in the article but provides no RGB data record or download. The imagery used to create the labels therefore cannot be identified or reobtained from the paper and sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links provide the RGB imagery; the accessible landing page has no links. Researched route: no dataset-access route is listed, and the imagery’s sensor, acquisition details, and retrieval source are not specified."
+    },
+    {
+      "name": "disaster and non-disaster labels",
+      "description": "Reference labels used to train, validate, and test the classifier. The authors classify post-disaster RGB data as disaster, non-disaster, or indeterminate, then assign corresponding labels to RVI, VV, and VH patches; pre-disaster data are labelled non-disaster. The paper describes training, validation, and test splits and rotation augmentation of training disaster samples, but reports differing sample counts in the data and classification-performance sections.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RGB data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the labels, and no dataset-access route is listed. Section 5.1 describes the labeling approach—classifying post-disaster RGB areas and assigning labels to corresponding SAR patches, with pre-disaster data labeled non-disaster—and gives training, validation, and test counts plus rotation augmentation. However, the RGB source and exact patch membership are unavailable, and the labels are author-created rather than a mechanical conversion of a released inventory. Counts also differ between Sections 5.1 and 5.4. The Data Availability Statement supplies no label download. The hand-classified labels and exact samples cannot be reconstructed from the paper and sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links provide the labels; the accessible landing page has no links. Researched route: no dataset-access route is listed, and the input describes no route to the author-created labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "RVI-based method",
+      "description": "The authors process pre- and post-earthquake Sentinel-1 SAR VV and VH data with Lee-filter speckle removal, calibration, and Range Doppler Terrain Correction, calculate RVI = 4·VH/(VV + VH), and form 256 × 256-pixel patches. EfficientNetV2, initialized from a pretrained model and customized with a final layer for the classification task, classifies patches as disaster/landslide or non-disaster/non-landslide. The paper reports RVI, VV-only, and VH-only input cases; the latter two are comparison cases, not distinct proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "PyTorch 2.0 and efficientnet_pytorch",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ code, weights, or configuration; the checked-links list is empty. The paper gives the broad workflow—preprocess Sentinel-1 VV/VH data, calculate RVI, create 256 × 256-pixel patches, and classify with EfficientNetV2—and specifies cross-entropy loss and SGD. However, it does not identify the EfficientNetV2 variant or pretrained checkpoint, and only says that the final layer was customized. The training description is inconsistent, including 200 versus 50 epochs, conflicting sample counts, and conflicting acquisition dates. Although it reports a learning rate, batch sizes, and rotation augmentation, the complete training configuration and reproducible data preparation are not provided. The RGB-based labeling source is also unspecified. These missing architecture and data details, together with the inconsistent training protocol, prevent rebuilding an equivalent workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the checked-links list is empty and the accessible landing page has no links providing the authors’ code, weights, or configuration. Researched route: no published implementation of this method is identified; PyTorch and efficientnet_pytorch are the stated software base, not the authors’ method artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required main-experiment datasets—Sentinel-1 SAR VV polarization data, RVI imagery data, and disaster and non-disaster labels—are not clearly obtainable and are each assessed UNLIKELY; the support-only RGB data does not determine the level. The RVI-based method has no available implementation and is assessed UNLIKELY to rebuild, so neither method nor required data is available or likely to be reconstructed."
+}

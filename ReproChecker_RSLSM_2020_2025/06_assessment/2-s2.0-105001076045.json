@@ -1,0 +1,83 @@
+{
+  "datasets": [
+    {
+      "name": "landslide target detection dataset",
+      "description": "The authors' prepared Landsat 8 image data for Faster-RCNN training and testing. The paper says the images were normalized and augmented, and reports 3,129 landslide instances and an 8:2 training/test split. The text also describes the training dataset as curated by merging the CAS landslides dataset with remote-sensing imagery sourced from Landsat 8.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landsat 8"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landsat-8: Landsat-8 OLI/TIRS imagery is part of the Landsat archive maintained and distributed by the U.S. Geological Survey (USGS).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Landsat-8: USGS EarthExplorer distributes Landsat scenes at no charge, but downloading through EarthExplorer requires an account; USGS also documents cloud access routes, which require an AWS account. The searched USGS pages did not establish a no-account route for downloading this scene.",
+        "source_url": "https://www.usgs.gov/landsat-missions/landsat-data-access"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ prepared dataset. The paper says it was curated by merging the CAS landslides dataset with Landsat 8 imagery, normalized and augmented, and reports 3,129 landslide instances with an 8:2 training/test split. It does not identify the specific CAS records or explain how the examples were selected, how labels/coordinates were prepared, or the augmentation and normalization sufficiently to reconstruct the dataset. The split ratio is given, but not the membership or sampling procedure. The USGS Landsat data-access page (https://www.usgs.gov/landsat-missions/landsat-data-access), identified in dataset_access, offers a route to raw Landsat scenes, not this prepared dataset; no checked link supplies the prepared data. The authors’ samples and annotations therefore cannot be obtained or rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for this dataset. Researched route: the USGS Landsat data-access page (https://www.usgs.gov/landsat-missions/landsat-data-access) provides a route to raw Landsat scenes, not the authors’ prepared, labeled dataset; its samples and annotations are not clearly obtainable."
+    },
+    {
+      "name": "Landsat 8",
+      "description": "Landsat 8 imagery of Linzhi City acquired for 2018–2020, with summer imagery selected for minimal cloud cover. The authors describe format conversion, radiometric calibration, and atmospheric correction, and say they used bands identified as Band1 (red), Band2 (green), and Band3 (blue) to form true-color images. For inference, the imagery was divided into 1,404 units of 256 × 256 pixels, processed in batches, and stitched together. The paper states that the data were obtained gratis from the Geospatial Data Cloud but prints no retrieval URL for these imagery records.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Geospatial Data Cloud",
+      "derived_from": [
+        "Landsat 8"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landsat-8: Landsat-8 OLI/TIRS imagery is part of the Landsat archive maintained and distributed by the U.S. Geological Survey (USGS).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Landsat-8: USGS EarthExplorer distributes Landsat scenes at no charge, but downloading through EarthExplorer requires an account; USGS also documents cloud access routes, which require an AWS account. The searched USGS pages did not establish a no-account route for downloading this scene.",
+        "source_url": "https://www.usgs.gov/landsat-missions/landsat-data-access"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery records used in the study. The paper identifies Landsat 8 imagery for Linzhi City from 2018–2020 and says summer images with minimal cloud cover were selected; it describes format conversion, radiometric calibration and atmospheric correction, and use of three bands to form true-color images. This gives a general area, period and processing, but not scene identifiers or exact acquisition dates, cloud-selection criteria, or a retrieval URL for the records. The paper says the data were obtained gratis from the Geospatial Data Cloud. The checked USGS Landsat data-access page (https://www.usgs.gov/landsat-missions/landsat-data-access) provides a route to the Landsat archive, with registration required according to dataset_access, but does not identify the scenes used. The 1,404 inference tiles are reported, but their exact extent/membership is not specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for the imagery records. Researched route: the USGS Landsat data-access page (https://www.usgs.gov/landsat-missions/landsat-data-access) provides a route to Landsat scenes with registration; it does not identify the specific scenes used in the study."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Faster-RCNN",
+      "description": "The authors build an enhanced Faster-RCNN detector with a ResNet-50 backbone, a Region Proposal Network, and target classification and bounding-box regression. It is trained and evaluated using the prepared landslide detection dataset, then applied to Landsat 8 imagery of Linzhi City. To process the large-area imagery, the authors tile it into smaller image units, run batch detection, and stitch the results into a city-wide map. The paper does not provide further implementation details for the image segmentation and fusion steps.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Faster-RCNN (Ren et al., 2015)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights or configuration (the checked methods/landing-page links list is empty). The paper gives a broad workflow and base architecture: Faster-RCNN with ResNet-50, an RPN, target classification and bounding-box regression, trained on the prepared dataset and applied to tiled Landsat imagery. It also states that large images are segmented, processed in batches and stitched, but does not specify the segmentation/fusion procedure or its settings. Training details include an 8:2 split and batch sizes of 4 and 2 in freezing/unfreezing phases; however, the sample split procedure, augmentation settings, loss, optimizer, full training schedule/stopping rule and important detector configuration are not adequately specified. The text’s statement about 500 iterations is conditional rather than a clear training setting. These gaps prevent an equivalent workflow from being rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked methods and landing-page link list is empty, so no accessible paper link provides the authors’ code, weights, or configuration. The paper cites Faster-RCNN (Ren et al., 2015), but no route to the authors’ adapted implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "No method or required dataset artifact is directly available, and the supplied assessments mark the Faster-RCNN workflow and both required datasets UNLIKELY to be rebuilt. The USGS route to raw Landsat scenes does not change the imagery’s supplied UNLIKELY assessment or make the prepared detection dataset obtainable."
+}

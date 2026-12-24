@@ -1,0 +1,249 @@
+{
+  "datasets": [
+    {
+      "name": "landslide database",
+      "description": "The authors’ prepared collection of 1,073 optical-image patches, each 512 × 512 pixels, used as labeled training data for MFFENet in the Jiuzhaigou experiment and as the labeled source-domain image data for ADANet in the Hokkaido experiment. The paper reports 1,003 training images and 70 validation images. The collection includes Google Earth imagery of landslides triggered by the 2008 Wenchuan and 2017 Jiuzhaigou earthquakes, UAV imagery of other landslides, and Jiuzhaigou images around Xiongmaohai added to the training set; random horizontal and vertical flips were used for augmentation. The paper says the database will be available in due course.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; Ouyang et al. (2017, 2018) are cited in connection with the database’s image sources.",
+      "derived_from": [
+        "Google Earth imagery",
+        "UAV images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the prepared database; the paper says it “will be available in due course.” Table 4 gives useful composition and counts (1,003 training and 70 validation patches, with source categories and image counts), and the text specifies 512 × 512 patches and flips. But the Google Earth and UAV source images are not pinned to exact acquisitions and locations, and the paper does not give patch selection or coordinates. The Google Earth historical-imagery source in dataset_access is for viewing, not a verified route to the underlying files; it does not provide the UAV imagery or the prepared database. The exact patches used therefore cannot be retrieved or reconstructed.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible LandslideNet repository provides code for MFFENet and ADANet and specifies the landslide database, but does not provide its data; the paper says the database will be available in due course. Researched route: the Google Earth historical-imagery source supports viewing, not retrieval of the prepared database, and provides no route to the UAV imagery."
+    },
+    {
+      "name": "ground truths of all these images",
+      "description": "Reference labels corresponding to the 1,073 patches in the landslide database. The 1,003 training-set labels are used to fit MFFENet and provide labeled source data for ADANet; the 70 validation-set labels are used for validation. The paper does not provide a retrieval link and says the database will be available in due course.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access provides these labels, and the paper says the database will be available in due course. The paper reports that ground truths exist for all 1,073 images and gives the train/validation counts, but does not provide the masks or enough information to recreate them. These are author-prepared labels, not a mechanical conversion of available source data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible LandslideNet repository specifies the image-and-label directory layout but does not provide the labels. Researched route: none is given; the paper’s counts and statement that labels exist do not provide a route to the ground-truth masks."
+    },
+    {
+      "name": "pre-earthquake remote sensing images",
+      "description": "The 1.5-m-resolution Google Earth image dated December 2016 was used as the Jiuzhaigou pre-earthquake input. The trained MFFENet segmented it, and BiCFF compared its prediction with the post-earthquake prediction to filter detections unrelated to the earthquake.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "These are historical Google Earth imagery for the study area, including the paper's December 2016 image, served by Google Earth.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides historical imagery through its web and desktop interfaces; the available dates vary by location. Search results support access for viewing, but do not establish a general raw-image download route.",
+        "source_url": "https://support.google.com/earth/community-guide/259934888/google-earth-imagery-updates-and-historical-imagery?hl=en"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the image. The paper’s “Research region and data” passage identifies a 1.5-m Google Earth image from December 2016 and the Jiuzhaigou study area; this pins down the stated date and location more precisely than a generic Google Earth reference. The Google Earth historical-imagery access source listed for this dataset supports viewing, but does not establish a route to download the underlying image as used. Thus the exact input image cannot be obtained from the sources provided.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the December 2016 image. Researched route: the Google Earth historical-imagery source supports viewing, but does not establish retrieval of the exact underlying image used."
+    },
+    {
+      "name": "ground truth of the research region",
+      "description": "Reference landslide labels used to evaluate the Jiuzhaigou results. They were mainly obtained by artificial visual interpretation, with a few Jiuzhaigou landslide investigations also used as references. Landslide boundaries were eroded by a 3-pixel radius for evaluation, and the eroded areas were ignored.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; Fan et al. (2018) is cited as a reference for some landslide investigations.",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access provides the reference labels. The paper says these were mainly obtained by artificial visual interpretation, with some Jiuzhaigou investigations cited to Fan et al. (2018), and that boundaries were eroded by three pixels for evaluation. That specifies an evaluation treatment, not the hand-interpreted original boundaries or the exact labels. The cited investigations do not provide a checked link to the ground-truth dataset.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these reference labels. Researched route: none is given; the cited investigations and described interpretation and boundary erosion do not provide the hand-interpreted labels."
+    },
+    {
+      "name": "Planet Scope post-earthquake image",
+      "description": "The 3-m-resolution Planet Scope image acquired on 2018-09-11 (ID 20180911_005252_102c) is the unlabeled Hokkaido target-domain input for ADANet and the post-earthquake prediction input. For adaptation, 1,000 512 × 512 patches were randomly sampled and processed with normalization, random horizontal flips, and Gaussian blur. The study also used the image in subregion inference. The paper says it was downloaded from Planet.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; Planet is named as the source platform.",
+      "derived_from": [
+        "Planet Scope image acquired 2018-09-11, ID 20180911_005252_102c"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides the image. Table 7 and the Hokkaido data passage identify the Planet Scope image by date (2018-09-11), resolution (3 m), and ID (20180911_005252_102c), so its record is precisely specified. However, no Planet record or download link is supplied in the checked sources. The paper also describes randomly sampling 1,000 512 × 512 patches and applying normalization, flips, and Gaussian blur, but does not specify patch locations or full sampling and processing settings. With no access route found and the derived inputs not fully pinned down, the image data as used cannot be obtained or rebuilt from the supplied sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the Planet Scope image. Researched route: no Planet record or download route is given, despite the paper identifying the image by date and ID."
+    },
+    {
+      "name": "ground truth of the representative small area",
+      "description": "Reference labels for the Hokkaido quantitative evaluation, obtained by artificial visual interpretation of a representative small area in the research region. Boundaries were eroded by a 3-pixel radius to reduce the effect of uncertain boundary definitions.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "Planet Scope post-earthquake image"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access provides the labels. The paper says they were obtained by artificial visual interpretation and that boundaries were eroded by three pixels, but does not supply the hand-drawn labels or a precise reproducible description of the interpreted area and boundaries. The Planet image is identified as the source, but it does not enable reconstruction of these labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these labels. Researched route: none is given; the description of visual interpretation and boundary erosion does not provide the labels or a route to them."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The paper states that the ResNet-101 backbone is initialized with weights pre-trained on ImageNet.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Russakovsky et al. (2015)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the dataset artifact itself. The paper identifies ImageNet as the ResNet-101 pretraining dataset and cites Russakovsky et al. (2015), which pins down the named dataset. The ImageNet download portal listed in dataset_access offers access after login or an access request and acceptance of its terms. This named dataset and its stated access route are sufficient to obtain the dataset; the paper does not specify a particular subset or release beyond its ImageNet citation.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides ImageNet. Researched route: the ImageNet download portal named in dataset access offers the dataset after login or an access request and acceptance of its terms."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MFFENet",
+      "description": "MFFENet is the paper’s supervised segmentation method. It reads RGB remote-sensing images and uses a ResNet-101 encoder with dilated convolutions and ASPP, followed by a decoder that fuses multi-scale features with the Adaptive Triangle Fork (ATF) Module and dense top-down Feature Pyramid Module (DFPM); it is trained with boundary-aware loss (BAL). In the Jiuzhaigou experiment, the post-earthquake predictions are further refined using Geologic Feature Fusion (GFF) and Bi-temporal Changing Feature Fusion (BiCFF).",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet-101 (He et al. 2016); ImageNet-pretrained weights (Russakovsky et al. 2015)",
+      "link": "https://github.com/xupine/LandslideNet",
+      "workflow_assessment": {
+        "reasoning": "The accessible checked link https://github.com/xupine/LandslideNet provides the authors’ MFFENet code, including training, testing, model, and data-loader code. Its artifact_kind is CODE and it identifies the repository with the paper by DOI. The repository does not list dataset files or trained weights, but the method’s implementation is given, so the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible LandslideNet repository link (https://github.com/xupine/LandslideNet) has relevance OWN_ARTIFACT, provides MFFENet, and contains its training, testing, model, and data-loader code."
+    },
+    {
+      "name": "ADANet",
+      "description": "ADANet is the paper’s unsupervised domain-adaptation method, using MFFENet as its segmentation generator. It trains with labeled source-domain images and unlabeled target-domain images, while two CNN discriminators adversarially align segmentation output spaces at encoder-with-ASPP and decoder levels. In the Hokkaido experiment, predictions are further refined with GFF and BiCFF, using landslide morphology and pre-/post-earthquake prediction differences.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "MFFENet (proposed in this paper)",
+      "link": "https://github.com/xupine/LandslideNet",
+      "workflow_assessment": {
+        "reasoning": "The accessible checked link https://github.com/xupine/LandslideNet provides the authors’ ADANet code, including training, testing, model, and data-loader code. Its artifact_kind is CODE and it identifies the repository with the paper by DOI. The repository does not list dataset files or trained weights, but the method’s implementation is given, so the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible LandslideNet repository link (https://github.com/xupine/LandslideNet) has relevance OWN_ARTIFACT, provides ADANet, and contains its training, testing, model, and data-loader code."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Algorithms, MFFENet and ADANet, and recognition models of earthquake-induced landslides",
+        "artifact_kind": [
+          "CODE",
+          "MODEL_WEIGHTS"
+        ],
+        "link": "https://github.com/xupine/LandslideNet"
+      },
+      {
+        "name": "Landslide database in “28”",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "Algorithms, MFFENet model, and ADANet, as well as recognition models of earthquake-induced landslides (including the MFFENet model trained with landslide database and the ADANet model transferred to the earthquake-induced Hokkaido Landslides), are available to the public on Github under a GNU General Public License (https://github.com/xupine/LandslideNet). The landslide database in “28” will be available in due course. In addition, utilizing our schemes to accomplish recognition tasks for other seismic landslides is highly welcomed."
+  },
+  "links": [
+    {
+      "url": "https://github.com/xupine/LandslideNet",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/xupine/LandslideNet",
+      "note": null,
+      "name": "LandslideNet repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "MFFENet",
+        "ADANet"
+      ],
+      "specifies": [
+        "landslide database",
+        "MFFENet",
+        "ADANet"
+      ],
+      "found_links": [],
+      "evidence": "The README identifies the repository with the paper by DOI, and its files include MFFENet and ADANet training, testing, model, and data-loader code. The loaders specify train/validation image-and-label directory layouts for the landslide data, but the repository listing shows no dataset files or trained-weight files, and no releases are listed.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "MFFENet and ADANet implementation code is available through the LandslideNet link. Required main-experiment data—including the landslide database, its labels, the pre-earthquake and Planet Scope inputs, and both evaluation ground truths—are not available, and their given likelihoods are UNLIKELY."
+}

@@ -1,0 +1,564 @@
+{
+  "datasets": [
+    {
+      "name": "pre-event Sentinel-1 SAR stack",
+      "description": "Input to the main Hiroshima analysis. The authors formed a temporal-median stack from 142 combined ascending and descending VH-polarization Sentinel-1 GRD backscatter images collected from 1 May 2015 to 29 June 2018. The imagery was accessed and processed in Google Earth Engine.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, using data from the ESA Copernicus program",
+      "derived_from": [
+        "Sentinel-1 Level-1 Ground Range Detected (GRD) backscatter intensity images"
+      ],
+      "link": "https://earthengine.google.com/",
+      "link_assessment": [
+        {
+          "url": "https://earthengine.google.com/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://earthengine.google.com/",
+          "note": null,
+          "name": "Google Earth Engine",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page describes Google Earth Engine as a cloud analysis platform with a public data archive and APIs; it does not provide the paper’s specific Sentinel-1 stack or identify its records. This is the provider’s homepage, so the dataset access reference determines whether the dataset itself is provided.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the stack as a data artifact. The accessible Google Earth Engine homepage describes a platform and public archive, not the study’s stack; the authors’ GitHub repository provides scripts, not a packaged stack. The paper identifies the source as Sentinel-1 Level-1 GRD backscatter, VH polarization, and gives the pre-event period (1 May 2015–29 June 2018), the combined ascending and descending acquisitions, and the count (142 images). It describes the stack as a temporal median and gives the Hiroshima study area as approximately 277 km², shown in Fig. 2; the repository’s GEE scripts specify the Sentinel-1 collection and date windows. Together, these identify the archive filters and processing needed to rebuild the stack, though not a list of individual scenes. The deciding sources are the paper’s Sections 2.1–2.3 and Fig. 2, the GEE homepage as the archive route, and the checked GitHub repository for the script details.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://earthengine.google.com/ is an accessible provider homepage, not the study-specific stack; the accessible GitHub repository provides scripts, not a packaged stack. Researched route: the repository’s script specifies the Sentinel-1 collection and date windows, supporting reconstruction from the archive; the assessment finds this likely."
+    },
+    {
+      "name": "NASADEM Merged DEM Global 1 arc second V001",
+      "description": "Elevation data for the Hiroshima area. The authors derived slope and curvature from the DEM to form the topographic mask and used NASADEM water-body data to mask larger water bodies.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "NASA JPL",
+      "derived_from": null,
+      "link": "https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM",
+          "note": null,
+          "name": "NASADEM Merged DEM Global 1 arc second V001",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The DOI link returned a 404 when checked, so it was not accessible and its contents could not be inspected. This does not establish that the dataset is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "NASADEM is a global 1-arc-second elevation product derived from SRTM data and distributed by NASA’s Land Processes Distributed Active Archive Center (LP DAAC).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "LP DAAC’s NASA Earthdata catalogue provides the named NASADEM HGT product; NASA Earthdata Login is required for downloads, but the data are free and available to the public.",
+        "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link directly provides the DEM artifact: the cited DOI is broken, and the other NASADEM DOI check did not expose readable content. The dataset_access entry nevertheless identifies the NASA LP DAAC Earthdata catalog route, the named NASADEM HGT product, and free public downloads requiring Earthdata Login. The paper names NASADEM at 1 arc-second resolution and identifies its use over the Hiroshima study area for slope and curvature derivation and water-body masking. The authors’ accessible GitHub repository specifies the NASADEM asset and terrain thresholds. The named global product and study area identify the needed subset; the paper and script specify the relevant processing. The deciding sources are the Earthdata catalog route in dataset_access, the paper’s Section 2.2, and the checked GitHub repository.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM is broken, and the checked NASADEM DOI redirected to a catalog page that was not accessible for inspection; the GitHub repository specifies NASADEM but does not package it. Researched route: dataset access identifies the NASA LP DAAC catalog entry for the named NASADEM HGT product, available free with Earthdata Login."
+    },
+    {
+      "name": "GSI–AJG landslide inventory",
+      "description": "Reference labels for the Hiroshima evaluation. Before comparing the SAR classifications with the inventory using ROC curves, the authors manually removed inventory landslides smaller than 100 m² to better match the Sentinel-1 pixel size. The prepared, size-filtered labels were used to test the method.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, based on the Geospatial Information Authority of Japan (GSI) and Association of Japanese Geographers (AJG) inventory",
+      "derived_from": [
+        "GSI–AJG 2018 Hiroshima landslide inventory"
+      ],
+      "link": "https://ajg-disaster.blogspot.com/2018/07/3077.html",
+      "link_assessment": [
+        {
+          "url": "https://ajg-disaster.blogspot.com/2018/07/3077.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://ajg-disaster.blogspot.com/2018/07/3077.html",
+          "note": null,
+          "name": "GSI–AJG 2018 Hiroshima landslide inventory",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "GSI–AJG landslide inventory"
+          ],
+          "specifies": [
+            "GSI–AJG landslide inventory"
+          ],
+          "found_links": [
+            "http://www.ajg.or.jp/disaster/files/201807Hiroshima_map1906.zip",
+            "http://www.ajg.or.jp/disaster/files/201807Hiroshima_kml1906.zip",
+            "http://www.ajg.or.jp/disaster/files/201807Hiroshima_geojson1906.zip",
+            "http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip"
+          ],
+          "evidence": "The page, posted by the Japanese Geographical Society’s disaster committee, links to downloadable PDF, KML, GeoJSON and shapefile files for the 2018 Hiroshima landslide distribution map, identified as prepared by a Hiroshima University disaster survey group. This is the source inventory used by the paper; the paper’s test labels were further prepared by removing landslides smaller than 100 m², and those filtered labels are not shown as a separate download here.",
+          "found_on": null
+        },
+        {
+          "url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_map1906.zip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_map1906.zip",
+          "note": null,
+          "name": "GSI–AJG landslide inventory",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "GSI–AJG landslide inventory"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The URL returned HTTP 200 and the response was identified as a ZIP file named `201807Hiroshima_map1906.zip`, but its contents could not be expanded for inspection. The AJG-hosted link is cited for the Hiroshima GSI–AJG inventory, which the publication describes as reference labels; it is third-party data rather than an author-produced artifact.",
+          "found_on": "https://ajg-disaster.blogspot.com/2018/07/3077.html"
+        },
+        {
+          "url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_kml1906.zip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_kml1906.zip",
+          "note": null,
+          "name": "GSI–AJG landslide inventory",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "GSI–AJG landslide inventory"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The URL returned HTTP 200 with an application/zip file; the archive contents were not unpacked for inspection. Its filename identifies a 2018 Hiroshima KML, and the publication identifies the GSI–AJG inventory as its reference dataset, based on the GSI and AJG inventory rather than data produced by the paper's authors.",
+          "found_on": "https://ajg-disaster.blogspot.com/2018/07/3077.html"
+        },
+        {
+          "url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_geojson1906.zip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_geojson1906.zip",
+          "note": null,
+          "name": "GSI–AJG landslide inventory (Hiroshima GeoJSON)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "GSI–AJG landslide inventory"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolved with HTTP 200 as a ZIP file; its filename identifies a Hiroshima GeoJSON, and the linked AJG page is about the July 2018 Western Japan heavy rain. The archive contents could not be inspected, but this is the inventory source cited for the paper’s Hiroshima evaluation, not an artifact produced by the authors.",
+          "found_on": "https://ajg-disaster.blogspot.com/2018/07/3077.html"
+        },
+        {
+          "url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip",
+          "note": null,
+          "name": "GSI–AJG landslide inventory",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "GSI–AJG landslide inventory"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The URL resolves to a ZIP archive; the AJG disaster page identifies it as the shapefile files for the final Hiroshima landslide-distribution map and credits a Hiroshima University disaster investigation group. This is third-party source inventory data, not the publication authors’ size-filtered labels; the archive contents themselves were not unpacked during inspection.",
+          "found_on": "https://ajg-disaster.blogspot.com/2018/07/3077.html"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible AJG disaster page and its checked ZIP download links provide the source GSI–AJG 2018 Hiroshima inventory, but they do not provide the authors’ prepared test labels as a separate artifact. The paper’s Section 2.3 says the authors removed inventory landslides smaller than 100 m² to match the Sentinel-1 pixel size. That area filter is specified and can be applied to the accessible source inventory. The paper identifies the Hiroshima event and approximately 277 km² evaluation area (also shown in Fig. 2), while the AJG page identifies the inventory and offers downloadable formats. The deciding sources are the AJG page and its inventory downloads for the source data, and Section 2.3 for the authors’ preparation.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible AJG page, https://ajg-disaster.blogspot.com/2018/07/3077.html, and its linked ZIP files provide the GSI–AJG source inventory. Researched route: no separate route is listed; the authors’ filtered test labels are not a separate download, but Section 2.3 specifies the size filter applied to the provided inventory."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SAR backscatter change approach",
+      "description": "The authors’ Google Earth Engine JavaScript workflow forms temporal-median pre-event and post-event stacks of Sentinel-1 VH-polarization GRD backscatter imagery and calculates their log-ratio change (Iratio). Thresholding Iratio identifies potential landslide pixels, while slope and curvature masks derived from NASADEM remove selected unlikely areas. For density heatmaps, pixels at or above a selected Iratio percentile are summarized using kernel density estimation. The paper tests variations in time span, acquisition geometry, and masking strategy; these are settings of the same method, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/alhandwerger/GEE_scripts_for_Handwerger_et_al_2022_NHESS",
+      "workflow_assessment": {
+        "reasoning": "The accessible authors’ GitHub repository, https://github.com/alhandwerger/GEE_scripts_for_Handwerger_et_al_2022_NHESS, provides the method implementation: its README links the authors’ GEE scripts, and the checked repository listing contains JavaScript files for the approach. Since the method artifact is provided by this accessible link, no likelihood judgment is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible authors’ GitHub repository, https://github.com/alhandwerger/GEE_scripts_for_Handwerger_et_al_2022_NHESS, provides code and names the SAR backscatter change approach. Its README links the authors’ GEE scripts, and the checked repository listing contains JavaScript implementations."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "NASA and ESA Copernicus data accessed in Google Earth Engine",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://earthengine.google.com/"
+      },
+      {
+        "name": "GSI–AJG 2018 Hiroshima landslide inventory",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://ajg-disaster.blogspot.com/2018/07/3077.html"
+      },
+      {
+        "name": "2018 Hokkaidō landslide inventory",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.2577300"
+      },
+      {
+        "name": "2021 Haiti landslide inventory from the USGS",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5066/P99MYPXK"
+      },
+      {
+        "name": "Other landslide and remote sensing data for the Haiti earthquake; NASA landslide heatmap",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://maps.disasters.nasa.gov/arcgis/apps/MinimalGallery/index.html?appid=3b785d8e1ff943e59a9810f67181b8d3"
+      },
+      {
+        "name": "Additional Haiti earthquake data (USGS event page)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000f65h/executive"
+      },
+      {
+        "name": "Google Earth Engine code for landslide detection",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": "https://github.com/alhandwerger/GEE_scripts_for_Handwerger_et_al_2022_NHESS"
+      },
+      {
+        "name": "Shared Google Earth Engine script links",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": null
+      },
+      {
+        "name": "NASADEM Merged DEM Global 1 arc second V001",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM_HGT.001"
+      }
+    ],
+    "author_statement": "“The data used in this paper were provided by the National Aeronautics and Space Administration (NASA) and the European Space Agency (ESA) Copernicus program and accessed in Google Earth Engine (https://earthengine.google.com/; Google Earth Engine, 2022).” The page states that the GSI–AJG 2018 Hiroshima inventory, the 2018 Hokkaidō inventory, the 2021 Haiti inventory, and other Haiti earthquake data are available at the listed links. It also states: “Google Earth Engine code for landslide detection in Google Earth Engine is available at https://github.com/alhandwerger/GEE_scripts_for_Handwerger_et_al_2022_NHESS.” Earlier in the article, the authors state that the GEE codes are published on GitHub and as shared GEE script links."
+  },
+  "links": [
+    {
+      "url": "https://sentinel.esa.int/web/sentinel/missions/sentinel-1/observation-scenario",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "Sentinel-1 observation scenario",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link was not accessible when checked: the request failed with a connection error. Its content could not be inspected, so this does not establish that the page or artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://appliedsciences.nasa.gov/what-we-do/disasters/disasters-activations/haiti-earthquake-landslides-flooding-2021",
+      "status": "REDIRECTS_GENERIC",
+      "http_status": 200,
+      "final_url": "https://disasters-nasa.hub.arcgis.com/",
+      "note": null,
+      "name": "2021 Haiti earthquake NASA disaster activation",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link redirected to the generic NASA Disasters ArcGIS hub (https://disasters-nasa.hub.arcgis.com/), not to the named 2021 Haiti earthquake activation page. The hub’s content could not be inspected, and the redirect does not provide the cited dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://maps.disasters.nasa.gov/arcgis/apps/MinimalGallery/index.html?appid=3b785d8e1ff943e59a9810f67181b8d3",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://maps.disasters.nasa.gov/arcgis/apps/MinimalGallery/index.html?appid=3b785d8e1ff943e59a9810f67181b8d3",
+      "note": null,
+      "name": "2021 Haiti earthquake data – NASA Disasters Mapping Portal",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was reported as broken (HTTP 404), so its content was not accessible for inspection. This does not establish that the artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000f65h/executive",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000f65h/executive",
+      "note": null,
+      "name": "2021 Haiti earthquake data – USGS event page",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The resolved page displayed the USGS Earthquake Event Page application notice, and the URL identifies a specific USGS event record; it is a third-party USGS resource, not an artifact produced for the publication. The inspected page did not expose event details or links to data, and the paper’s listed datasets contain no Haiti earthquake dataset to name in provides.",
+      "found_on": null
+    },
+    {
+      "url": "https://earthengine.google.com/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://earthengine.google.com/",
+      "note": null,
+      "name": "Google Earth Engine",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page describes Google Earth Engine as a cloud analysis platform with a public data archive and APIs; it does not provide the paper’s specific Sentinel-1 stack or identify its records. This is the provider’s homepage, so the dataset access reference determines whether the dataset itself is provided.",
+      "found_on": null
+    },
+    {
+      "url": "https://ajg-disaster.blogspot.com/2018/07/3077.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://ajg-disaster.blogspot.com/2018/07/3077.html",
+      "note": null,
+      "name": "GSI–AJG 2018 Hiroshima landslide inventory",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "GSI–AJG landslide inventory"
+      ],
+      "specifies": [
+        "GSI–AJG landslide inventory"
+      ],
+      "found_links": [
+        "http://www.ajg.or.jp/disaster/files/201807Hiroshima_map1906.zip",
+        "http://www.ajg.or.jp/disaster/files/201807Hiroshima_kml1906.zip",
+        "http://www.ajg.or.jp/disaster/files/201807Hiroshima_geojson1906.zip",
+        "http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip"
+      ],
+      "evidence": "The page, posted by the Japanese Geographical Society’s disaster committee, links to downloadable PDF, KML, GeoJSON and shapefile files for the 2018 Hiroshima landslide distribution map, identified as prepared by a Hiroshima University disaster survey group. This is the source inventory used by the paper; the paper’s test labels were further prepared by removing landslides smaller than 100 m², and those filtered labels are not shown as a separate download here.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.2577300",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/2577300",
+      "note": null,
+      "name": "2018 Hokkaido landslide inventory",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [
+        "https://zenodo.org/records/2577300/files/Iburi%20landslide%20dataset.zip?download=1"
+      ],
+      "evidence": "The accessible Zenodo record is titled “Characteristics of landslides triggered by the 2018 Hokkaido Eastern Iburi Earthquake, North Japan,” credits other researchers, and describes a released landslide database; it is a third-party dataset. The record provides an inventory, but it does not match any dataset name in the publication’s supplied dataset list, so none is named in provides.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5066/P99MYPXK",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ReadTimeout",
+      "name": "2021 Haiti landslide inventory – USGS",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible for inspection: the check was UNCHECKED after a request timeout. Its contents could not be verified.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM_HGT.001",
+      "status": "RESOLVES",
+      "http_status": 202,
+      "final_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001",
+      "note": null,
+      "name": "NASADEM",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The DOI redirected to the NASA Earthdata catalog page, but the page returned no readable content when checked, so it was not accessible for inspection.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/alhandwerger/GEE_scripts_for_Handwerger_et_al_2022_NHESS",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/alhandwerger/GEE_scripts_for_Handwerger_et_al_2022_NHESS",
+      "note": null,
+      "name": "Google Earth Engine code",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "SAR backscatter change approach"
+      ],
+      "specifies": [
+        "pre-event Sentinel-1 SAR stack",
+        "NASADEM Merged DEM Global 1 arc second V001",
+        "GSI–AJG landslide inventory",
+        "SAR backscatter change approach"
+      ],
+      "found_links": [
+        "https://code.earthengine.google.com/5a33f029c505bbc84c182703e4a8a37e",
+        "https://code.earthengine.google.com/9c495a90854df33d454aa3c2a42b11db",
+        "https://code.earthengine.google.com/9bcea4853c1b3d588aa321fc05a00c8c",
+        "https://code.earthengine.google.com/6fa0ffbf23e07920fa5f4f4bf030ed05",
+        "https://code.earthengine.google.com/2a6616eb4b6adcaea717fa9e4db95eaa",
+        "https://code.earthengine.google.com/5cb2479ac02cf97da81d228f302b7b9b",
+        "https://code.earthengine.google.com/cdf57aec21b81fbac55ae1bd0cb20249",
+        "https://code.earthengine.google.com/a75a9576aba88f3295186ac8fc27ba40",
+        "https://code.earthengine.google.com/c806f5c1eec3bc74ad1f27e2e1ebfa8f",
+        "https://code.earthengine.google.com/eaba5dd178dd0f0233e80a7f3f7b6230",
+        "https://code.earthengine.google.com/30b4fcf62327afaf5d399e81cc671c75",
+        "https://code.earthengine.google.com/fc7c16d92aee9c3817615ff4450f2958",
+        "https://code.earthengine.google.com/59fe2cdbd3aced46ef5349b23666ebfc",
+        "https://code.earthengine.google.com/c7c26cba6fa0f314241ba64420082d1d",
+        "https://code.earthengine.google.com/059e0d1e3ea2f29c8fe2f3bc90d2a59b",
+        "https://code.earthengine.google.com/4d82542bf29bcc5d62b4f3ee4f231e73",
+        "https://code.earthengine.google.com/374a9ebc926ffe6b19e430f16a8bb43d",
+        "https://code.earthengine.google.com/d4aaa87b4bc4bdb62a17589fac2287d6",
+        "https://code.earthengine.google.com/26078cfefc4e53b82607213fdca427cd",
+        "https://code.earthengine.google.com/522f8a7abfeab866560f215ecab1cec6",
+        "https://code.earthengine.google.com/2f35694a5f1137fbd0661e1874a88581",
+        "https://code.earthengine.google.com/a8140ba088b062b8664b10b2b00950ab",
+        "https://code.earthengine.google.com/956c5b64b3fd163f6e07005237ee4203",
+        "https://code.earthengine.google.com/6b2c091fb415d249cbff4c9512dda280",
+        "https://code.earthengine.google.com/8431794865d2c8c41043c145ba6fefe0",
+        "https://code.earthengine.google.com/a09153b99eb5c2290c01ea316c92aa18",
+        "https://code.earthengine.google.com/f9763df2946f1b690ae08094134b1f65",
+        "https://code.earthengine.google.com/245f1e90270ed17da8cdd0324fbeec1f",
+        "https://code.earthengine.google.com/1da44c28745901065545acafc6f87cf2",
+        "https://code.earthengine.google.com/3c0acb9fd8ec891c825f2b27abc07f91"
+      ],
+      "evidence": "The README identifies this as the authors’ Google Earth Engine figure-generation code, cites the paper, and links 30 GEE scripts; the file listing contains corresponding JavaScript files. Figure2a.js specifies the Sentinel-1 GRD VH collection and event date windows, NASADEM asset and terrain thresholds, and references the GSI/AJG Hiroshima inventory, but the repository does not package those datasets. The scripts implement the cited SAR backscatter change approach; no model weights or standalone dataset files are listed.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/2577300/files/Iburi%20landslide%20dataset.zip?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/2577300/files/Iburi%20landslide%20dataset.zip?download=1",
+      "note": null,
+      "name": "Iburi landslide dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Zenodo record identifies the ZIP as a database associated with research on landslides triggered by the 2018 Hokkaido Eastern Iburi Earthquake; it describes an inventory and related materials. The record’s creators and title identify it as third-party work, not the paper’s named GSI–AJG Hiroshima inventory; it does not provide any dataset or method named in the supplied analysis lists.",
+      "found_on": "https://doi.org/10.5281/zenodo.2577300"
+    },
+    {
+      "url": "https://code.earthengine.google.com/5a33f029c505bbc84c182703e4a8a37e",
+      "status": "LOGIN_REQUIRED",
+      "http_status": 200,
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcH4W75i8ijiowGC_NUboZVhPucLu2IxZzW8nyFfLAN9h5RukLVHvUV45g-0dO5SRLVAcxdznHs3Xi-BIK_Qo7zJ0K9H3Q_3Ub0ZDt7N9tRDCzgUCFE9iGzTauq5wLy0Ct9_A7ZMszPLkV_Ldjb3qDyKzRYNT_P-nYBEImJEelcfC8c6u18kTn-2KVx3A7F1NPDqoNESxtQr1MHchpmsIyWM5qkCDKiuzT0LMqNh1apFqn38xiY&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S67525832:1797855317223074",
+      "note": null,
+      "name": "Google Earth Engine script",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "SAR backscatter change approach"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "This is a specific script URL in the Google Earth Engine Code Editor, cited from the authors’ publication-linked GitHub repository as an implementation of their method. It requires a free Google account to access; the script contents could not be inspected while signed out.",
+      "found_on": "https://github.com/alhandwerger/GEE_scripts_for_Handwerger_et_al_2022_NHESS"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The SAR backscatter change approach is provided by the accessible GitHub repository. The required pre-event Sentinel-1 stack and NASADEM are obtainable but not directly provided as data artifacts; the GSI–AJG source inventory is directly provided, though its prepared test labels are not separately supplied."
+}

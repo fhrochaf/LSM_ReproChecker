@@ -1,0 +1,74 @@
+{
+  "datasets": [
+    {
+      "name": "YA-OP",
+      "description": "The optimal-view image samples from the Wuqi, Ansai, and Zhidan counties area, captured in Google Earth 3D Scene at views selected to make landslide features more visible. The final dataset contains 176 correctly labelled samples with spatial resolution of about 1 m; the authors say they removed incorrectly labelled samples after on-site verification. It was split into training, validation, and testing data at an 8:1:1 ratio. The data-availability statement says the data are available on request from the corresponding author.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth 3D Scene imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access record provides YA-OP. The Data Availability Statement says the data are available on request from the corresponding author, which is not an accessible route. Section 3.1.1 specifies Google Earth 3D Scene imagery for Wuqi, Ansai, and Zhidan counties, gives the study-area bounds, approximate 1 m resolution, 176 samples, manual interpretation and on-site verification, and an 8:1:1 train/validation/test ratio. But the individual imagery acquisitions, exact sample locations and selected views, and the hand-interpreted labels are not supplied or pinned down. Those selected views and labels cannot be reconstructed from the general source and area description, so the dataset as used cannot be obtained.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided for YA-OP; the availability statement offers the data only on request. Researched route: no dataset-access record or other route is given."
+    },
+    {
+      "name": "orthophoto-view dataset (OR)",
+      "description": "The orthophoto-view images used for the Section 4.2 comparison. The authors created this dataset based on the optimal-view dataset by setting the images’ heading and tilt parameters to zero and interpreting the resulting views. The HDL model was trained and tested on this dataset. The data-availability statement says the data are available on request from the corresponding author.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth 3D Scene imagery",
+        "YA-OP"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access record provides OR. The Data Availability Statement offers only access on request. Section 4.2 says OR was derived from YA-OP by setting heading and tilt to zero and interpreting the resulting views. That describes the basic transformation, but the source samples and their labels are not accessible, and the resulting OR imagery and hand-interpreted labels are not supplied. The paper does not give exact records or a separate partition for OR, although it says HDL was trained and tested on it. Since the source samples and manual labels cannot be recovered, the derived dataset cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided for OR; the availability statement offers the data only on request. Researched route: no dataset-access record or other route is given."
+    }
+  ],
+  "methods": [
+    {
+      "name": "OMV-HDL",
+      "description": "The optimal-view and multi-view strategic hybrid deep learning method trains an HDL detector on manually interpreted optimal-view images, then uses multi-view automatic cropping (MAC) to capture six views for detection in a new area. The detector runs YOLOv5 and DETR in parallel; weighted boxes fusion (WBF) combines their prediction boxes and, for multi-view detection, fuses results across views after coordinate conversion. HDL-WBF is the paper’s name for the hybrid detector with WBF within the overall OMV-HDL method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv5 and DETR; PyTorch 2.3",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives a substantial workflow: train YOLOv5 and DETR in parallel on optimal-view images, fuse their boxes with WBF, generate six detection views with MAC, convert detections to geographic coordinates, and fuse across views. It specifies the heading/tilt combinations, several MAC parameters, YOLOv5 image size, augmentation types, epoch and batch counts, learning rates and weight decay, and DETR’s ResNet-50 backbone, encoder/decoder layer counts and attention-head count; it also gives WBF’s formula and stated thresholds. However, the description does not specify the loss functions or optimizers, nor the exact YOLOv5 variant and complete model/configuration details needed to implement the detector equivalently. The Google Earth imagery workflow is described at a high level, but the paper does not give a reproducible script or complete procedure for producing and georeferencing the views. The training data itself is also unavailable except on request. These missing implementation and training details mean the workflow cannot be rebuilt as described from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and there are no checked links providing OMV-HDL code, weights, or configuration; the method link is null. No published implementation route for the authors’ adapted implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither OMV-HDL nor either required MAIN input dataset is made available: the paper supplies no artifact links, and both datasets are offered only on request. The supplied assessments judge the method and both datasets unlikely to be rebuilt or obtained, so none provides an available or likely artifact."
+}

@@ -1,0 +1,302 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie Landslide Dataset imagery",
+      "description": "TripleSat-derived image samples used for image recognition and area extraction. The authors split the dataset into training and test sets at 80:20 for recognition and 70:30 for segmentation. The paper gives no further details on resizing or other preparation of this imagery.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji et al. (2020)",
+      "derived_from": [
+        "TripleSat satellite imagery"
+      ],
+      "link": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "link_assessment": [
+        {
+          "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "note": null,
+          "name": "Bijie Landslide Dataset download page",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The reported URL returned HTTP 404 and could not be inspected, so its contents and relationship to the Bijie Landslide Dataset imagery cannot be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The cited download page, http://study.rsgis.whu.edu.cn/pages/download/, is checked as BROKEN (404) and provides no accessible data. The paper identifies the imagery as TripleSat-derived and reports 770 landslide and 2003 non-landslide images, cropped from the satellite imagery, but does not give acquisition dates, image identifiers, or a precise spatial extent from which the same image records can be selected. The cited Ji et al. (2020) source does not provide an accessible checked download route here. Thus, the records used cannot be pinned down from the paper and sources found; this is the case of an unavailable author-used dataset whose source records are not sufficiently identified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Bijie Landslide Dataset download page returned 404 and is not accessible. Researched route: no dataset access route is provided; the cited imagery lacks sufficient acquisition and location details to identify the records, and its likelihood is assessed as UNLIKELY."
+    },
+    {
+      "name": "Landslide4Sense Dataset labels",
+      "description": "Pixel-level annotations used as reference data for recognition and area extraction. The authors describe masking landslide and non-landslide areas and subdividing samples into 3 × 3 smaller samples. The paper reports training/validation/test subsets for the benchmark and also describes preprocessing and model-specific splits; it does not fully reconcile these split descriptions.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landslide4Sense Dataset"
+      ],
+      "link": "https://www.kaggle.com/datasets/tekbahadurkshetri/landslide4sense",
+      "link_assessment": [
+        {
+          "url": "https://www.kaggle.com/datasets/tekbahadurkshetri/landslide4sense",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.kaggle.com/datasets/tekbahadurkshetri/landslide4sense",
+          "note": null,
+          "name": "Landslide4Sense dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Landslide4Sense Dataset labels"
+          ],
+          "specifies": [
+            "Landslide4Sense Dataset labels"
+          ],
+          "found_links": [],
+          "evidence": "The Kaggle dataset page is accessible and describes Landslide4Sense satellite imagery, licensed by IARAI GmbH, with TrainData, ValidData and TestData folders. It provides the benchmark data used by the paper, but the page is uploaded by Tek Bahadur Kshetri and does not identify it as an artifact produced by the paper’s authors; the visible folder names specify the dataset splits.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense dataset: Landslide4Sense is a multisource landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence (IARAI), with Sentinel-2 and ALOS PALSAR-derived inputs.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense dataset: The benchmark data are publicly downloadable from the dataset’s Zenodo record; IARAI also provides the benchmark description and baseline materials on GitHub.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Kaggle page (https://www.kaggle.com/datasets/tekbahadurkshetri/landslide4sense) provides the released Landslide4Sense benchmark data, including labels and visible TrainData, ValidData, and TestData folders. The dataset_access record also identifies an open Zenodo route (https://zenodo.org/records/10463239). These sources provide the benchmark, but not the authors’ prepared version described in the paper: the authors mask and subdivide samples into 3 × 3 smaller samples, and classify samples using the proportion of white areas without specifying the threshold. The paper also gives benchmark and model-specific split descriptions that it does not fully reconcile. Because the preparation and selection of the derived labels cannot be reconstructed exactly from the released benchmark, the author-prepared version is not provided by the checked link; this is the case of a benchmark that was subsampled or relabelled without enough detail.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Kaggle page, https://www.kaggle.com/datasets/tekbahadurkshetri/landslide4sense, is a THIRD_PARTY link that provides the Landslide4Sense Dataset labels. Researched route: the dataset access identifies the open Zenodo record https://zenodo.org/records/10463239; the paper’s prepared subsampling and relabeling are not fully specified."
+    },
+    {
+      "name": "Moxi Platform Unmanned Aerial Vehicle (UAV) 1m dataset",
+      "description": "UAV imagery from Ganzi County, Sichuan Province, used as DCT-Unet++ input in the CAS Landslide Dataset area-extraction experiment. The imagery captures the aftermath of an August 2005 debris flow. The paper does not describe additional image preparation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Moxi Platform",
+      "derived_from": null,
+      "link": "https://github.com/xinxin2021110/DCT-UNETplusplus",
+      "link_assessment": [
+        {
+          "url": "https://github.com/xinxin2021110/DCT-UNETplusplus",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/xinxin2021110/DCT-UNETplusplus",
+          "note": null,
+          "name": "DCT-UNETplusplus GitHub repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Enhanced Dual-Channel Model",
+            "DCT-Unet++",
+            "Moxi Platform Unmanned Aerial Vehicle (UAV) 1m dataset"
+          ],
+          "specifies": [
+            "Enhanced Dual-Channel Model",
+            "DCT-Unet++"
+          ],
+          "found_links": [
+            "https://pan.baidu.com/s/116ibMmPsE7D8Y3kD6qb3bA"
+          ],
+          "evidence": "The repository contains scripts named “Our enhanced dual-channel model.py” and “DCT-Unet++.py,” and its README describes the models’ architectures, matching the paper’s two methods. The README says the project datasets are stored in a Baidu Netdisk folder and links to it; this supports the cited Moxi dataset access, though the README does not name that dataset specifically.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is a 1 m UAV imagery subdataset from the CAS Landslide Dataset, developed by the Chinese Academy of Sciences research team and archived on Zenodo.",
+        "access": "OPEN",
+        "access_notes": "The CAS Landslide Dataset files, including the Moxi UAV 1 m subdataset, are downloadable from Zenodo without an account; the dataset publication specifies authorization terms for individual subdatasets.",
+        "source_url": "https://zenodo.org/records/10294997"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository (https://github.com/xinxin2021110/DCT-UNETplusplus) points to a Baidu Netdisk folder, but the checked Baidu page shows an expired-share notice and provides no data. The dataset_access record identifies an open Zenodo route for the CAS Landslide Dataset (https://zenodo.org/records/10294997) and states that the Moxi UAV 1 m subdataset is downloadable there. The paper identifies the subdataset as Moxi Platform UAV imagery from Ganzi County, Sichuan, showing the aftermath of the August 2005 debris flow, and reports no additional image preparation. The named subdataset, resolution, area, and event identify the data to retrieve from that source; the available Zenodo route makes it obtainable as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, OWN_ARTIFACT GitHub repository, https://github.com/xinxin2021110/DCT-UNETplusplus, provides this dataset; its linked Baidu Netdisk page is accessible but UNRELATED and shows an expired-share notice rather than data. Researched route: the dataset access identifies the open Zenodo record https://zenodo.org/records/10294997 for the Moxi UAV 1 m subdataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Enhanced Dual-Channel Model",
+      "description": "For image-level landslide recognition, the authors extract optical-image features using a pretrained EfficientNetB7 and spatial attention, and DEM features using a separable-convolution CNN with a Transformer block. They fuse the features with a variational autoencoder and classify the resulting representation as landslide or non-landslide.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/xinxin2021110/DCT-UNETplusplus",
+      "workflow_assessment": {
+        "reasoning": "The checked, accessible GitHub repository (https://github.com/xinxin2021110/DCT-UNETplusplus) contains the authors’ script named “Our enhanced dual-channel model.py,” which provides the method implementation. Under the artifact rule, its likelihood is null; the implementation is provided by that link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, OWN_ARTIFACT link https://github.com/xinxin2021110/DCT-UNETplusplus provides the method implementation, including the authors’ “Our enhanced dual-channel model.py” script."
+    },
+    {
+      "name": "DCT-Unet++",
+      "description": "For landslide-area extraction, the authors modify UNet++ with dilated convolutions, CBAM, and a Transformer. The decoder predicts segmentation and edge-detection outputs through multitask learning, and a CRF post-processes the segmentation. The reported CAS Landslide Dataset results are an additional dataset experiment; the paper does not describe a distinct DCT-Unet++ variant for that experiment.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "UNet++ architecture",
+      "link": "https://github.com/xinxin2021110/DCT-UNETplusplus",
+      "workflow_assessment": {
+        "reasoning": "The checked, accessible GitHub repository (https://github.com/xinxin2021110/DCT-UNETplusplus) contains the authors’ script named “DCT-Unet++.py,” which provides the method implementation. Under the artifact rule, its likelihood is null; the implementation is provided by that link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, OWN_ARTIFACT link https://github.com/xinxin2021110/DCT-UNETplusplus provides the method implementation, including the authors’ “DCT-Unet++.py” script."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "DCT-UNETplusplus GitHub repository",
+        "artifact_kind": [
+          "CODE",
+          "DATA"
+        ],
+        "link": "https://github.com/xinxin2021110/DCT-UNETplusplus"
+      },
+      {
+        "name": "Bijie Landslide Dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://study.rsgis.whu.edu.cn/pages/download/"
+      },
+      {
+        "name": "Landslide4Sense dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.kaggle.com/datasets/tekbahadurkshetri/landslide4sense"
+      },
+      {
+        "name": "CAS Landslide Dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "“The code related to the experiment is stored at https://github.com/xinxin2021110/DCT-UNETplusplus, accessed on 12 August 2024.” “The data presented in this study are openly available in https://github.com/xinxin2021110/DCT-UNETplusplus, accessed on 12 August 2024.”"
+  },
+  "links": [
+    {
+      "url": "https://github.com/xinxin2021110/DCT-UNETplusplus",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/xinxin2021110/DCT-UNETplusplus",
+      "note": null,
+      "name": "DCT-UNETplusplus GitHub repository",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Enhanced Dual-Channel Model",
+        "DCT-Unet++",
+        "Moxi Platform Unmanned Aerial Vehicle (UAV) 1m dataset"
+      ],
+      "specifies": [
+        "Enhanced Dual-Channel Model",
+        "DCT-Unet++"
+      ],
+      "found_links": [
+        "https://pan.baidu.com/s/116ibMmPsE7D8Y3kD6qb3bA"
+      ],
+      "evidence": "The repository contains scripts named “Our enhanced dual-channel model.py” and “DCT-Unet++.py,” and its README describes the models’ architectures, matching the paper’s two methods. The README says the project datasets are stored in a Baidu Netdisk folder and links to it; this supports the cited Moxi dataset access, though the README does not name that dataset specifically.",
+      "found_on": null
+    },
+    {
+      "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "note": null,
+      "name": "Bijie Landslide Dataset download page",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The reported URL returned HTTP 404 and could not be inspected, so its contents and relationship to the Bijie Landslide Dataset imagery cannot be verified.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/tekbahadurkshetri/landslide4sense",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.kaggle.com/datasets/tekbahadurkshetri/landslide4sense",
+      "note": null,
+      "name": "Landslide4Sense dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Landslide4Sense Dataset labels"
+      ],
+      "specifies": [
+        "Landslide4Sense Dataset labels"
+      ],
+      "found_links": [],
+      "evidence": "The Kaggle dataset page is accessible and describes Landslide4Sense satellite imagery, licensed by IARAI GmbH, with TrainData, ValidData and TestData folders. It provides the benchmark data used by the paper, but the page is uploaded by Tek Bahadur Kshetri and does not identify it as an artifact produced by the paper’s authors; the visible folder names specify the dataset splits.",
+      "found_on": null
+    },
+    {
+      "url": "https://pan.baidu.com/s/116ibMmPsE7D8Y3kD6qb3bA",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pan.baidu.com/s/116ibMmPsE7D8Y3kD6qb3bA",
+      "note": null,
+      "name": "Baidu Netdisk dataset folder",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link loaded, but the Baidu page showed a login prompt and an expired-share notice rather than files or a dataset record. The linked repository README describes this URL as its dataset folder, but the current page provides no data to inspect or retrieve.",
+      "found_on": "https://github.com/xinxin2021110/DCT-UNETplusplus"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "Both method artifacts are provided by the accessible GitHub repository. The required MAIN dataset, Bijie Landslide Dataset imagery, is not clearly obtainable and is assessed UNLIKELY; the available Landslide4Sense labels and Moxi imagery are ADDITIONAL and do not satisfy required-data coverage."
+}

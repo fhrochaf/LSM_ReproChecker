@@ -1,0 +1,85 @@
+{
+  "datasets": [
+    {
+      "name": "Labels for the small cropped images",
+      "description": "The authors manually interpreted the cropped images to create reference masks, assigning value 255 to landslide pixels and 0 to other pixels. The paper reports that one quarter of the 820 images were used for testing and refers to a validation set during training, but does not specify the validation-set size or the full split procedure. The data are available on request from the corresponding author.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s Section 3.2 says the authors manually interpreted the cropped images, assigning 255 to landslide pixels and 0 to other pixels. The labels are not supplied by an accessible checked link; the Data Availability Statement says they are available on request. Because these are hand-drawn reference masks, they cannot be rebuilt by mechanically processing the source imagery. The paper identifies the study area and says there were 820 images, with one quarter used for testing, but does not specify the full split procedure or validation-set size. Google Earth’s historical-imagery page, https://developers.google.com/maps/documentation/earth/historical-imagery, is a viewing route to the source imagery, not a source for these labels. The labels as used are therefore not obtainable from the paper and sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no dataset link or checked link; the paper offers the manually created labels only on request. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery is a route to view source imagery, not to obtain the reference masks."
+    },
+    {
+      "name": "Google Earth images",
+      "description": "For the main experiment, 4 m imagery of the northern mountainous area of Huizhou District, Huangshan City, was cropped into 256 × 256-pixel patches. The resulting dataset contains 820 landslide images, with one quarter used for testing. Training used augmentations including random rotations, vertical flips, crops, zooming, color transformations and Gaussian noise. The paper states that the data are available on request from the corresponding author; it prints no retrieval URL.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the patches from imagery obtained from Google Earth.",
+      "derived_from": [
+        "Google Earth images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "Section 3.2 identifies Google Earth imagery at 4 m spatial resolution for the study area, and says it was cropped to 256 × 256 pixels to make a dataset of 820 images. The study area is described in Section 3.1 as the northern mountainous area of Huizhou District, Huangshan City. However, the paper gives no acquisition dates or individual image records, and the prepared patches are not shared; the Data Availability Statement offers the data only on request. The checked Google Earth historical-imagery page, https://developers.google.com/maps/documentation/earth/historical-imagery, provides a way to view imagery where available, not a verified route to retrieve the exact underlying image files. The area and resolution alone do not pin down the images or dates used, so the patches cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no dataset link or checked link; the paper offers the prepared images only on request. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery provides viewing where available, but not a verified way to retrieve the exact imagery files or patches used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "L-Unet",
+      "description": "The authors adapt U-Net for landslide segmentation. The encoder adds residual blocks with CoordAttention and an MFF module using dilated convolutions to fuse multi-scale features; the decoder uses residual blocks and DUpsampling instead of bilinear interpolation. The network reads cropped remote-sensing image patches and predicts landslide/background labels at the pixel level. U-Net+MFF and U-Net+MFF+ResNet are reported as incremental comparisons, not as separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net [19]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights or configuration for L-Unet, so the paper’s description decides. It specifies a U-Net base, residual blocks with CoordAttention in the encoder, an MFF module with dilation rates {2, 3, 5, 7}, residual blocks in the decoder, DUpsampling, and binary cross-entropy loss. It also gives batch size 8, SGD, initial learning rate 0.001, a learning-rate reduction after ten iterations without validation improvement, and 100 training iterations. But the full data and training workflow is not pinned down: the Google Earth acquisition dates and exact images are unspecified, the validation-set size and complete split procedure are absent, and several augmentation operations are named without their settings. These omissions prevent rebuilding the workflow as used, despite the fairly detailed description of the model components.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides L-Unet code, weights, or configuration; the landing page has no links, and the link checks are empty. No published implementation of L-Unet is identified; the cited U-Net is its base, not the authors’ adaptations."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "L-Unet and both required MAIN datasets are not clearly obtainable, and their supplied likelihoods are UNLIKELY. The Google Earth historical-imagery page offers viewing rather than the exact input files, while the labels are only available on request; no checked paper link supplies these artifacts."
+}

@@ -1,0 +1,195 @@
+{
+  "datasets": [
+    {
+      "name": "multi-band high-resolution aerial image of the landslide area",
+      "description": "Post-landslide UAV image of the Chongqing landslide, acquired using a DJI UAV. It supplies the spectral and spatial input for detection and is combined with the pre-landslide image for change features.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this image. Section 6.1 identifies it only as a multi-band, high-resolution aerial image of the Chongqing landslide acquired by a DJI UAV, and Fig. 4 shows the area. The paper gives no acquisition date, precise image/flight record, or detailed image product and processing information. The area description is not enough to identify the exact UAV acquisition, so the source and records used cannot be pinned down; this is the case where authors' data is not shared and cannot be rebuilt from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked links provide this image. Researched route: none is identified."
+    },
+    {
+      "name": "WorldView-3",
+      "description": "High-resolution satellite image of the Chongqing landslide area acquired before the landslide. It is used as the background image and as the pre-event input for change-feature extraction; the acquisition date is not stated.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "WorldView-3 is high-resolution satellite imagery collected by Maxar’s WorldView-3 satellite and commercially distributed by Maxar, now Vantor.",
+        "access": "PAID",
+        "access_notes": "WorldView-3 archive imagery can be ordered commercially from Maxar. I found no evidence that the specific pre-landslide image is included in an open download collection.",
+        "source_url": "https://pro-docs.maxar.com/en-us/Imagery/Imagery_ordering_archive.htm"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the image itself. Section 6.1 and Fig. 4 identify a pre-landslide WorldView-3 image used for the Chongqing area, but give no acquisition date or scene/record identifier. The checked Maxar archive-ordering page (https://pro-docs.maxar.com/en-us/Imagery/Imagery_ordering_archive.htm) gives a commercial route to order imagery, not the exact scene used. Because the acquisition cannot be identified from the paper, the paid route does not make the data as used obtainable; this is the case where the records used are not pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked links provide the image. Researched route: the Maxar archive-ordering page (https://pro-docs.maxar.com/en-us/Imagery/Imagery_ordering_archive.htm) offers commercial imagery, but the acquisition date and scene used are unidentified, so it does not establish access to the specific image."
+    },
+    {
+      "name": "training samples",
+      "description": "Authors’ selected Chongqing landslide, background-vegetation, and road/building samples, used to train the BP neural network.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "multi-band high-resolution aerial image of the landslide area"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these samples. Section 6.1 and Fig. 4b indicate selected Chongqing landslide, vegetation, and road/building training samples, but the paper does not give sample coordinates, counts, exact membership, or a selection procedure. These are author-selected samples derived from the UAV image, which itself is not supplied or precisely identifiable. The illustrated distributions do not specify the records sufficiently to recreate them; this is the case of subsampled author-prepared data without enough detail.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked links provide these samples. Researched route: none is identified; the samples are undocumented author-selected data derived from the unavailable, unidentified UAV image."
+    },
+    {
+      "name": "remote sensing image acquired by UAV of the rescue team",
+      "description": "Post-landslide UAV image of the Pusa Village landslide, used for spectral and spatial input and with the pre-disaster image for change-feature extraction. The acquisition date is not stated.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "the rescue team",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is a post-landslide UAV image attributed by the paper to the rescue team; no maintaining organization or public distribution portal for the image was identified.",
+        "access": "UNKNOWN",
+        "access_notes": "Live web searches did not find a public catalogue, download link, or definitive access procedure for this particular rescue-team image.",
+        "source_url": null
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the image, and the dataset-access check found no public catalogue, download link, or definitive access procedure for this particular rescue-team image. Section 6.2 identifies the Pusa Village landslide and attributes the post-event image to the rescue team, but gives no acquisition date or specific flight/image record. The source and exact image cannot be pinned down, and no alternative route was found; this is the case where the source data is unavailable and not reproducible from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked links provide this image. Researched route: none was found; the access check found no public catalogue, download link, or definitive access procedure for this rescue-team image."
+    },
+    {
+      "name": "Plĺȩiades satellite",
+      "description": "High-resolution pre-disaster image of the Pusa Village landslide area, described as a Plĺȩiades satellite image from Google Earth. It is used as the background and pre-event input for change-feature extraction; the acquisition date is not stated.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth; the acknowledgments also thank Google Earth and Sina News for providing images of the Pusa Village landslide before and after its occurrence.",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is Pléiades satellite imagery, collected by Airbus and, as described in the paper, viewed through Google Earth.",
+        "access": "OPEN",
+        "access_notes": "Google Earth is a free route for viewing its imagery, and Airbus Pléiades imagery has been supplied for Google Earth. This supports access to the displayed image for interpretation, not a download of the original Pléiades scene; the exact image date and scene were not identified.",
+        "source_url": "https://earth.google.com/intl/en_us/versions"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the original image. Section 6.2 and Fig. 7d describe a pre-disaster Plĺȩiades image from Google Earth, but do not state its acquisition date or identify a specific scene. The checked Google Earth versions page (https://earth.google.com/intl/en_us/versions) is a viewing route, not a download of the original scene, and the access check notes that the exact date and scene were not identified. Thus the imagery used cannot be pinned down from the paper or source; this is the case where a viewing route exists but the records used are unidentified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked links provide the original image. Researched route: Google Earth’s versions page (https://earth.google.com/intl/en_us/versions) offers a viewing route, but not a download of the original scene, whose date and identity are unspecified."
+    },
+    {
+      "name": "Chongqing test samples",
+      "description": "Selected landslide, background-vegetation, and road/building test samples shown separately from the training samples and used to assess detection performance.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "multi-band high-resolution aerial image of the landslide area"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these samples. Section 6.1 and Fig. 4c show selected landslide, vegetation, and road/building test samples, but do not specify their exact membership, coordinates, counts, or selection procedure. They are author-prepared samples derived from the Chongqing UAV image, which is itself not available or precisely identifiable. The figure does not give enough information to recreate the test records; this is the case of author-selected data that is neither shared nor mechanically recoverable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked links provide these samples. Researched route: none provides the samples; the identified source is the unavailable, unidentified Chongqing UAV image."
+    },
+    {
+      "name": "Pusa Village test samples",
+      "description": "Selected landslide and background test samples shown separately from the training samples and used to assess detection performance.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "remote sensing image acquired by UAV of the rescue team"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): remote sensing image acquired by UAV of the rescue team: This is a post-landslide UAV image attributed by the paper to the rescue team; no maintaining organization or public distribution portal for the image was identified.",
+        "access": "UNKNOWN",
+        "access_notes": "remote sensing image acquired by UAV of the rescue team: Live web searches did not find a public catalogue, download link, or definitive access procedure for this particular rescue-team image.",
+        "source_url": null
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these samples. Section 6.2 and Fig. 7c show selected landslide and background test samples, but do not specify exact sample records, coordinates, counts, or how they were selected. These author-prepared samples derive from the rescue-team UAV image, for which the access check found no public source or access procedure. Neither the source image nor the test samples can be obtained or rebuilt from the paper; this is the case where the source is unavailable and the author-made selection is undocumented.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked links provide these samples. Researched route: the dataset access points only to its rescue-team UAV source, for which no public catalogue, download link, or definitive access procedure was found."
+    }
+  ],
+  "methods": [
+    {
+      "name": "BP neural networks with spectral-spatial-change feature fusion",
+      "description": "The authors train a BP neural network on UAV-image spectral samples to make an initial landslide detection. They segment the result using Otsu, then use SIFT matching to compare candidate objects with dustpan- or leaf-shaped landslide templates, transforming the templates by scale and rotation and using correlation for shape matching. Finally, they combine the resulting spectral and shape information with a probability model of pre-/post-landslide spectral change, derived from the pre-event satellite image and post-event UAV image. The Chongqing and Pusa experiments apply this same proposed method to different imagery and shape templates; the BP-only results are comparisons/ablations, not separate proposed methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors' code, weights, or configuration. The paper describes the broad sequence: train a BP network on spectral samples, segment its output with Otsu, match candidate objects to dustpan/leaf templates using SIFT and scale/rotation transforms, then use the pre/post spectral-change probability model (Sections 2–5 and 6.3.1). It gives the network layer sizes and transfer functions, training limit (500), target accuracy (0.01), learning rate (0.01), gradient descent, SIFT scale factor and adjacent-scale rate, and a change-feature formula. However, it does not specify the training-sample drawing procedure or exact split, the template data beyond illustrative figures, key SIFT/matching and correlation decision criteria, or how shape and change results are combined and thresholded for final decisions. Image preprocessing and registration are only mentioned generally. These missing method-specific decisions and protocol details mean a reader cannot rebuild an equivalent workflow from the description; this is the case where method steps and values are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides the authors’ code, weights, or configuration; the landing page is NOT_ACCESSIBLE and has no links. No researched published implementation is identified, and the method’s workflow description does not provide its implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The method has no available implementation and is assessed UNLIKELY to be rebuilt. All required MAIN datasets—including the images and the training and test samples—are NOT_CLEARLY_OBTAINABLE and assessed UNLIKELY; the Maxar and Google Earth routes do not identify or provide the specific images used."
+}

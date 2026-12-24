@@ -1,0 +1,471 @@
+{
+  "datasets": [
+    {
+      "name": "fused image data",
+      "description": "The input imagery is derived from the 2022 Gaofen-1 panchromatic images (2 m) and multispectral images (8 m). The paper describes image fusion, radiometric calibration, geometric correction, orthorectification, alignment, resampling and normalization before stacking the imagery with other input layers.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Panchromatic images",
+        "Multispectral images"
+      ],
+      "link": "https://www.cresda.com/",
+      "link_assessment": [
+        {
+          "url": "https://www.cresda.com/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "CRESDA (panchromatic and multispectral images)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a ConnectError. Its content could not be inspected.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the fused imagery. Table 1 and Section 2.2 identify Gaofen-1 panchromatic images at 2 m and multispectral images at 8 m, both from 2022; Section 2.1 identifies the Beijiang River Basin as the study area. But the paper does not identify the individual scenes or exact acquisition dates. The CRESDA link (https://www.cresda.com/) was unchecked after a connection failure, and no dataset-access route or scene records are provided. Section 3 lists calibration, correction, orthorectification, alignment, fusion, resampling and normalization, but those steps cannot recover the unspecified source scenes. This is the case of study-prepared data derived from source imagery that is not sufficiently pinned down, so the fused data cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.cresda.com/ was unchecked after a connection failure and does not provide a verified artifact. Researched route: dataset access is null, and the source scenes and acquisition dates are not identified, so no route to the imagery as used was found."
+    },
+    {
+      "name": "Normalized difference Vegetation index",
+      "description": "The 2022, 30 m NDVI layer is used as a geographic-factor input. It is resampled and normalized with the other layers for the stacked model input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Normalized difference Vegetation index"
+      ],
+      "link": "https://www.resdc.cn/DOI",
+      "link_assessment": [
+        {
+          "url": "https://www.resdc.cn/DOI",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.resdc.cn/DOI",
+          "note": null,
+          "name": "RESDC DOI (normalized difference vegetation index)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL returned HTTP 200, but the page yielded no readable content, so its contents could not be inspected. It is therefore not possible to verify whether it provides the “Normalized difference Vegetation index” dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this layer. Table 1 specifies a 2022, 30 m NDVI layer from RESDC, but does not identify a specific product or record. The study area is given in Section 2.1, and Section 3.2 describes resampling and normalization, but these details do not pin down the source layer or its records. The RESDC DOI page (https://www.resdc.cn/DOI) returned no readable content, so it did not verify a dataset download or record. This is a cited source with insufficient product and record identification; the layer as used cannot be reliably retrieved.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.resdc.cn/DOI returned HTTP 200 but was not accessible for inspection, so it did not verify the dataset. Researched route: dataset access is null and no specific product or record is identified."
+    },
+    {
+      "name": "Digital elevation model",
+      "description": "The 12.5 m DEM is used as a geographic-factor input and as the source for slope and physical-feature processing. The input layer is resampled and normalized for the model data.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Digital elevation model"
+      ],
+      "link": "https://www.resdc.cn/",
+      "link_assessment": [
+        {
+          "url": "https://www.resdc.cn/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.resdc.cn/",
+          "note": null,
+          "name": "RESDC (digital elevation model)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL returned HTTP 200, but the page yielded no readable content to inspect. The link was therefore not accessible for assessing whether it is a RESDC portal or provides the Digital elevation model or slope data.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the DEM. Table 1 identifies a 12.5 m DEM from RESDC, and Section 2.1 gives the study area, but the paper supplies no product name, version or record. Section 3.2 describes conversion to 2 m raster data and normalization, not how to identify the source DEM. The RESDC homepage (https://www.resdc.cn/) returned no readable content and did not verify a specific DEM or download route. The product and records are therefore not pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.resdc.cn/ returned HTTP 200 but was not accessible for inspection and did not provide a verified DEM artifact. Researched route: dataset access is null, and no specific product, version, or record is identified."
+    },
+    {
+      "name": "slope data",
+      "description": "Slope is derived from the DEM and used as a geographic-factor input. It is resampled and normalized with the other input layers.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Digital elevation model"
+      ],
+      "link": "https://www.resdc.cn/",
+      "link_assessment": [
+        {
+          "url": "https://www.resdc.cn/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.resdc.cn/",
+          "note": null,
+          "name": "RESDC (digital elevation model)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL returned HTTP 200, but the page yielded no readable content to inspect. The link was therefore not accessible for assessing whether it is a RESDC portal or provides the Digital elevation model or slope data.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides slope data. The paragraph following Table 1 says slope was extracted from the DEM, and Section 3.2 describes resampling and normalization. However, the source DEM is only described as a 12.5 m RESDC DEM, with no product, version or record identified; the checked RESDC homepage (https://www.resdc.cn/) could not be inspected. The paper does not give slope-generation settings either. This is a derived layer whose source data cannot be pinned down, so it cannot be rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.resdc.cn/ was not accessible for inspection and provides no verified slope artifact. Researched route: dataset access is null; the paper describes deriving slope from a DEM but does not identify the source DEM sufficiently to rebuild the layer as used."
+    },
+    {
+      "name": "Rainfall",
+      "description": "The 2022 rainfall layer at 1 km is used as a geographic-factor input and is resampled and normalized for the stacked model data.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Rainfall"
+      ],
+      "link": "https://pmm.nasa.gov/precipitation-measurement-missions",
+      "link_assessment": [
+        {
+          "url": "https://pmm.nasa.gov/precipitation-measurement-missions",
+          "status": "REDIRECTS_GENERIC",
+          "http_status": 200,
+          "final_url": "https://gpm.nasa.gov/",
+          "note": null,
+          "name": "NASA Precipitation Measurement Missions (rainfall)",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL redirected to the NASA Global Precipitation Measurement homepage, not to the named precipitation-missions page or a specific rainfall dataset. The homepage describes GPM and links to general data resources, so this redirected link does not provide the paper’s “Rainfall” dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the rainfall layer. Table 1 specifies 2022 rainfall at 1 km and cites NASA’s Precipitation Measurement Missions page, but does not name a product, collection or record. The checked link redirected to the general GPM homepage (https://gpm.nasa.gov/), which was assessed as unrelated to a specific rainfall dataset and provides no data record for this layer. The study area is specified in Section 2.1 and Section 3.2 describes resampling and normalization, but the source data and records cannot be identified. This is an unpinned archive/product use, so the rainfall layer as used cannot be retrieved.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://pmm.nasa.gov/precipitation-measurement-missions redirected to the accessible general GPM homepage, assessed as unrelated and providing no rainfall dataset. Researched route: dataset access is null, and no product, collection, or record is identified."
+    },
+    {
+      "name": "Stratigraphic lithology",
+      "description": "The 1:500,000 stratigraphic lithology layer is used as a geographic-factor input and is resampled and normalized for the model data.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Stratigraphic lithology"
+      ],
+      "link": "http://geodata.ngac.cn",
+      "link_assessment": [
+        {
+          "url": "http://geodata.ngac.cn",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Geodata NGAC (stratigraphic lithology)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was UNCHECKED because the request failed with a connection error, so it was not accessible and its content could not be inspected.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this layer. Table 1 identifies stratigraphic lithology at 1:500,000 from Geodata NGAC, and Section 2.1 gives the study area; Section 3.2 says the factor is resampled and normalized. The paper does not identify a particular map record or version. The Geodata NGAC link (http://geodata.ngac.cn) was unchecked after a connection failure, so it did not verify access to a map. The source name and scale do not pin down the lithology data used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: http://geodata.ngac.cn was unchecked after a connection failure and does not provide a verified artifact. Researched route: dataset access is null, and no particular map record or version is identified."
+    },
+    {
+      "name": "texture feature sample data",
+      "description": "Study-prepared texture layers derived from grayscale co-occurrence matrix imagery and included in the stacked input. The paper uses mean and contrast, calculated with a 5 × 5 window, shift step 2, shift direction 2 and 64 gray-level quantization; the resulting layers are resampled and normalized.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "fused image data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link provides the study-prepared texture layers. Section 3.1.2 specifies ENVI 5.6, grayscale co-occurrence matrix imagery, mean and contrast, a 5 × 5 window, shift step 2, shift direction 2 and 64 gray levels; Section 3.2 describes resampling and normalization. Those details specify much of the mechanical derivation. However, the source fused imagery is not obtainable as used: Table 1 gives only 2022 Gaofen-1 imagery at 2 m and 8 m, without individual scenes or exact dates, and the CRESDA link (https://www.cresda.com/) was inaccessible when checked. The derivation is described, but its source records are not pinned down, so the resulting layers cannot be reconstructed as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is given. Researched route: dataset access is null; although the texture-generation settings are described, the fused source imagery is not obtainable as used."
+    },
+    {
+      "name": "landslide sample database",
+      "description": "The authors label 378 landslides at pixel level using LabelMe, based on known landslide information verified through drone imagery, Google HD imagery and field surveys. These annotations are positive samples; negative samples are randomly selected from areas without recorded landslides. The paper reports training and test results but does not specify the split procedure or proportions. The verification imagery and surveys inform the labels; the model receives the prepared labels, not those sources as input imagery.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "known landslide point data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link provides the labels or sample database. Section 3.2 says 378 landslides were labelled at pixel level in LabelMe based on known landslide information verified with drone imagery, Google HD imagery and field surveys; negative samples were randomly selected from areas without recorded landslides. The positive labels are hand-drawn and not shared, and the paper gives neither the individual landslide records nor a reproducible rule for selecting negatives. It also reports training and test results without specifying the split procedure or proportions. The derived_from source, known landslide point data, is not linked or otherwise pinned down. This is the case of author-created hand labels and unspecified sampling/splits, so the database cannot be rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is given. Researched route: dataset access is null, and no annotations, landslide records, reproducible negative-sample selection, or split procedure are supplied."
+    },
+    {
+      "name": "Field validation in Lechang, Yangshan, Lianzhou, Luyuan and Yizhang",
+      "description": "Field validation covering 378 landslide cases in the named locations, used as a separate check on the model’s detection results; the authors report assessing 341 cases successfully.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link provides the validation cases or their records. Section 6.1 names the five locations, reports 378 cases and says 341 cases were successfully assessed with detection accuracy above 90%, but it does not identify the individual cases, their source records, or the observations and labels used in the comparison. No dataset access or underlying validation artifact is supplied. The named locations and aggregate counts do not allow a reader to obtain the field-validation dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is given. Researched route: dataset access is null, and the locations and aggregate counts do not identify the validation cases or their records."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Mask R-CNN model",
+      "description": "The authors stack preprocessed Gaofen-1 imagery with geographic-factor and landslide-feature layers, including landslide-inducing, texture and geometric features. They train a ResNet-50/FPN Mask R-CNN on pixel-labelled landslide samples and randomly selected negative samples; the network classifies candidate regions, regresses bounding boxes and predicts instance masks. The reported full workflow uses physical-feature processing to filter confusing detections, and the paper tests rotation angles and feature combinations as ablations rather than separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "He et al. [27]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration; the method link is null, and none of the checked links is an implementation artifact. The citation to He et al. [27] is the published Mask R-CNN basis, not an artifact specifying this study’s implementation. Sections 3.2–3.3 describe the broad workflow, ResNet-50/FPN, RPN, RoI Align, classification/box-regression/mask branches and combined classification, box and mask losses. Section 4.2 gives 20 epochs, 100 steps per epoch, batch size 4 and a learning-rate value. The paper also reports the rotation experiments and identifies 90° as the selected angle, so that setting is not absent. However, it does not specify the training/test split procedure, and the physical-feature post-filter is not operationally complete: the paper describes an elevation-difference-per-area measure and an approximate landslide aspect ratio, but gives no filtering cutoff or complete decision settings. Negative-sample selection is described only as random selection from areas without recorded landslides. These missing protocol and decision details prevent a reader from rebuilding an equivalent full workflow. The named public base does not supply the study-specific filtering or data protocol.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the method link is null, and no checked link provides the authors’ code, weights, or configuration; the cited He et al. [27] is the published Mask R-CNN basis, not this study’s implementation. Researched route: no published implementation of the study-specific workflow was found, and the supplied assessment rates reconstruction as unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "CRESDA (panchromatic and multispectral images)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.cresda.com/"
+      },
+      {
+        "name": "RESDC DOI (normalized difference vegetation index)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.resdc.cn/DOI"
+      },
+      {
+        "name": "RESDC (digital elevation model)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.resdc.cn/"
+      },
+      {
+        "name": "NASA Precipitation Measurement Missions (rainfall)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://pmm.nasa.gov/precipitation-measurement-missions"
+      },
+      {
+        "name": "HydroSHEDS (basin boundaries)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.hydrosheds.org"
+      },
+      {
+        "name": "Geodata NGAC (stratigraphic lithology)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://geodata.ngac.cn"
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://www.cresda.com/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "CRESDA (panchromatic and multispectral images)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked: the request failed with a ConnectError. Its content could not be inspected.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.resdc.cn/DOI",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.resdc.cn/DOI",
+      "note": null,
+      "name": "RESDC DOI (normalized difference vegetation index)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL returned HTTP 200, but the page yielded no readable content, so its contents could not be inspected. It is therefore not possible to verify whether it provides the “Normalized difference Vegetation index” dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.resdc.cn/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.resdc.cn/",
+      "note": null,
+      "name": "RESDC (digital elevation model)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL returned HTTP 200, but the page yielded no readable content to inspect. The link was therefore not accessible for assessing whether it is a RESDC portal or provides the Digital elevation model or slope data.",
+      "found_on": null
+    },
+    {
+      "url": "https://pmm.nasa.gov/precipitation-measurement-missions",
+      "status": "REDIRECTS_GENERIC",
+      "http_status": 200,
+      "final_url": "https://gpm.nasa.gov/",
+      "note": null,
+      "name": "NASA Precipitation Measurement Missions (rainfall)",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL redirected to the NASA Global Precipitation Measurement homepage, not to the named precipitation-missions page or a specific rainfall dataset. The homepage describes GPM and links to general data resources, so this redirected link does not provide the paper’s “Rainfall” dataset.",
+      "found_on": null
+    },
+    {
+      "url": "http://geodata.ngac.cn",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "Geodata NGAC (stratigraphic lithology)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link was UNCHECKED because the request failed with a connection error, so it was not accessible and its content could not be inspected.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.hydrosheds.org",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.hydrosheds.org",
+      "note": null,
+      "name": "HydroSHEDS (basin boundaries)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page describes HydroSHEDS as a provider of global hydrographic data, including catchment boundaries, and says the data are freely available. This is the provider’s general home page, not a page for a specific basin-boundary dataset, so it does not itself provide the dataset.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The MAIN required datasets—including fused image data, the input layers, texture feature sample data, and landslide sample database—are not clearly obtainable and are assessed as unlikely to be reconstructed; the ADDITIONAL field validation data is excluded. The Mask R-CNN model implementation is also not clearly obtainable and is assessed as unlikely to be rebuilt."
+}

@@ -1,0 +1,81 @@
+{
+  "datasets": [
+    {
+      "name": "CN dataset",
+      "description": "The study’s input image set comprises 1200 landslide-containing and 1200 negative optical remote-sensing images selected from 38 areas in China using Google Earth software. Images are mostly 1 m or 0.5 m resolution and date from 2007 to 2021. The authors randomly split the images 6:2:2 into training, validation and test sets (1440, 480 and 480 images). Training and validation images were resampled to 640 × 640 pixels; test images were not processed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth optical remote sensing images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access route provides the CN dataset. The paper’s Study Area and Dataset section says the authors selected 1,200 landslide and 1,200 negative images from 38 China study areas using Google Earth; it gives a broad image-date range (2007–2021), mostly 1 m or 0.5 m resolution, and sample counts. Section 4.1 describes a random 6:2:2 split and resampling training and validation images to 640 × 640, and says experts visually interpreted samples and labelled landslide bounding boxes. These details do not identify the exact study areas, individual Google Earth image records/acquisition dates or the selection procedure needed to retrieve the same samples. The expert-made labels and exact split membership are not shared or mechanically recoverable. The Data Availability Statement says the data are available from the corresponding author on reasonable request, which is not an accessible download. Thus the images and annotations as used cannot be pinned down or rebuilt from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link is provided; the landing page has no links, and the link checks are empty. Researched route: dataset access is null; the data availability statement described in the assessment offers the data only on reasonable request, not a clear obtainable route."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOX-Pro (nano)",
+      "description": "The Nano-size YOLOX-Pro uses the YOLOX backbone, neck and detection head, replacing the original classification loss with VariFocal loss and adding Coordinate Attention after the CSP component at the dark2 location. Its classifier and regressor predict landslide boxes from optical images; confidence ranking and non-maximum suppression produce the detections. Nano is the smallest of the five reported YOLOX-Pro network sizes.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ge, Z.; Liu, S.; Wang, F.; Li, Z.; Sun, J. Yolox: Exceeding yolo series in 2021. arXiv 2021, arXiv:2107.08430.",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights or configuration. The paper describes the YOLOX base and the changes: VariFocal replaces the classification loss, and CA is inserted after the CSP component at dark2; the CA mechanism and the detection workflow are explained. It also gives training details including the 640 × 640 training/validation input size, SGD, freeze and thaw epochs, learning rates, batch sizes, weight decay and momentum. However, it does not state the VariFocal α and γ values or CA compression ratio r, and it gives no augmentation settings or confidence/NMS thresholds. The exact CN images and expert annotations are also unavailable, limiting reconstruction of the workflow on the data used. These omissions leave defining settings for the adapted method unspecified, so the workflow cannot be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links providing the authors’ adapted code, weights, or configuration. The cited YOLOX source is the base method, not the YOLOX-Pro adaptation; no published implementation route for that adaptation is identified."
+    },
+    {
+      "name": "YOLOX-Pro (tiny)",
+      "description": "The Tiny-size YOLOX-Pro uses the YOLOX backbone, neck and detection head, replacing the original classification loss with VariFocal loss and adding Coordinate Attention after the CSP component at the dark2 location. Its classifier and regressor predict landslide boxes from optical images; confidence ranking and non-maximum suppression produce the detections. Tiny is larger than Nano and smaller than S, M and L.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ge, Z.; Liu, S.; Wang, F.; Li, Z.; Sun, J. Yolox: Exceeding yolo series in 2021. arXiv 2021, arXiv:2107.08430.",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights or configuration. The paper describes the YOLOX base and the changes: VariFocal replaces the classification loss, and CA is inserted after the CSP component at dark2; the CA mechanism and the detection workflow are explained. It also gives training details including the 640 × 640 training/validation input size, SGD, freeze and thaw epochs, learning rates, batch sizes, weight decay and momentum. However, it does not state the VariFocal α and γ values or CA compression ratio r, and it gives no augmentation settings or confidence/NMS thresholds. The exact CN images and expert annotations are also unavailable, limiting reconstruction of the workflow on the data used. These omissions leave defining settings for the adapted method unspecified, so the workflow cannot be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links providing the authors’ adapted code, weights, or configuration. The cited YOLOX source is the base method, not the YOLOX-Pro adaptation; no published implementation route for that adaptation is identified."
+    },
+    {
+      "name": "YOLOX-Pro (s)",
+      "description": "The S-size YOLOX-Pro uses the YOLOX backbone, neck and detection head, replacing the original classification loss with VariFocal loss and adding Coordinate Attention after the CSP component at the dark2 location. Its classifier and regressor predict landslide boxes from optical images; confidence ranking and non-maximum suppression produce the detections. S is larger than Nano and Tiny and smaller than M and L.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ge, Z.; Liu, S.; Wang, F.; Li, Z.; Sun, J. Yolox: Exceeding yolo series in 2021. arXiv 2021, arXiv:2107.08430.",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights or configuration. The paper describes the YOLOX base and the changes: VariFocal replaces the classification loss, and CA is inserted after the CSP component at dark2; the CA mechanism and the detection workflow are explained. It also gives training details including the 640 × 640 training/validation input size, SGD, freeze and thaw epochs, learning rates, batch sizes, weight decay and momentum. However, it does not state the VariFocal α and γ values or CA compression ratio r, and it gives no augmentation settings or confidence/NMS thresholds. The exact CN images and expert annotations are also unavailable, limiting reconstruction of the workflow on the data used. These omissions leave defining settings for the adapted method unspecified, so the workflow cannot be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links providing the authors’ adapted code, weights, or configuration. The cited YOLOX source is the base method, not the YOLOX-Pro adaptation; no published implementation route for that adaptation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required CN dataset and all three YOLOX-Pro implementations are not available through the checked links, and their supplied likelihood assessments are UNLIKELY. The dataset’s request-only access statement does not provide a clear route, and no checked link or researched route supplies the adapted methods."
+}

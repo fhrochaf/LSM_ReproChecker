@@ -1,0 +1,248 @@
+{
+  "datasets": [
+    {
+      "name": "multichannel data inputs",
+      "description": "For the main experiment in site a, the authors prepared a stack of RGB bands from Google Earth optical imagery with elevation, slope, and PCA-component layers. The optical image is reported as acquired on 2012/05/27 at 1 m spatial resolution. The layers were resampled to 1 m × 1 m, Min-Max normalized to 0–1, and sparsely sampled within a 7 × 7 neighbourhood using steps of 1 and 3; each centre-pixel input was flattened to 144 × 1. The paper says the factor layers were derived directly or indirectly from optical images and DEM data.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth optical image data",
+        "global Digital Elevation Model (DEM)"
+      ],
+      "link": "https://zenodo.org/records/12577262",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/records/12577262",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/12577262",
+          "note": null,
+          "name": "Zenodo record 12577262 — Trans-VGG Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "multichannel data inputs",
+            "landslide samples, Site a"
+          ],
+          "specifies": [
+            "multichannel data inputs",
+            "landslide samples, Site a"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/12577262/files/CZ_project.zip?download=1"
+          ],
+          "evidence": "The open Zenodo record is titled “Trans-VGG Dataset” and describes a multichannel landslide-detection dataset. Its ZIP preview lists spectral, PCA, elevation, slope, and mask files in two project folders, consistent with the cited inputs and sample data; the record links the ZIP download shown above.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/12577262/files/CZ_project.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/12577262/files/CZ_project.zip?download=1",
+          "note": null,
+          "name": "CZ_project.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "multichannel data inputs",
+            "landslide samples, Site a"
+          ],
+          "specifies": [
+            "multichannel data inputs",
+            "landslide samples, Site a"
+          ],
+          "found_links": [],
+          "evidence": "The Zenodo record identifies this open archive as “Trans-VGG Dataset” and describes it as combining multi-channel data for landslide detection. Its archive preview lists two project folders, each containing a mask and slope, elevation, PCA, and spectral files, consistent with the paper’s input data and landslide-sample datasets; the preview does not show a train/test split or identify the folders by site.",
+          "found_on": "https://zenodo.org/records/12577262"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record 12577262 and its linked CZ_project.zip provide the multichannel data inputs. The checked archive preview lists spectral, PCA, elevation, and slope files, matching the dataset named in the analysis; the artifact is therefore given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://zenodo.org/records/12577262 and its accessible CZ_project.zip provide the multichannel inputs. Researched route: the dataset access names the Copernicus GLO-30 source via https://registry.opendata.aws/copernicus-dem, but the prepared inputs are already provided by the paper link."
+    },
+    {
+      "name": "landslide samples, Site a",
+      "description": "Reference labels for Site a: manually interpreted landslide pixels are positive samples and pixels from non-landslide areas are negative samples. The interpretation was based on remote-sensing images and checked by field investigation. The samples were split randomly, 70% for training and 30% held out. The paper calls the held-out portion validation in the workflow description and testing in the results and parameter-setting text.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth optical image data"
+      ],
+      "link": "https://zenodo.org/records/12577262",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/records/12577262",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/12577262",
+          "note": null,
+          "name": "Zenodo record 12577262 — Trans-VGG Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "multichannel data inputs",
+            "landslide samples, Site a"
+          ],
+          "specifies": [
+            "multichannel data inputs",
+            "landslide samples, Site a"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/12577262/files/CZ_project.zip?download=1"
+          ],
+          "evidence": "The open Zenodo record is titled “Trans-VGG Dataset” and describes a multichannel landslide-detection dataset. Its ZIP preview lists spectral, PCA, elevation, slope, and mask files in two project folders, consistent with the cited inputs and sample data; the record links the ZIP download shown above.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/12577262/files/CZ_project.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/12577262/files/CZ_project.zip?download=1",
+          "note": null,
+          "name": "CZ_project.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "multichannel data inputs",
+            "landslide samples, Site a"
+          ],
+          "specifies": [
+            "multichannel data inputs",
+            "landslide samples, Site a"
+          ],
+          "found_links": [],
+          "evidence": "The Zenodo record identifies this open archive as “Trans-VGG Dataset” and describes it as combining multi-channel data for landslide detection. Its archive preview lists two project folders, each containing a mask and slope, elevation, PCA, and spectral files, consistent with the paper’s input data and landslide-sample datasets; the preview does not show a train/test split or identify the folders by site.",
+          "found_on": "https://zenodo.org/records/12577262"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record 12577262 and its linked CZ_project.zip provide the landslide-sample data. The checked archive preview lists mask files alongside the input layers, matching the sample dataset named in the analysis; the artifact is therefore given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://zenodo.org/records/12577262 and its accessible CZ_project.zip provide the landslide-sample data, including mask files. Researched route: none is recorded in the dataset access."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Trans-VGG",
+      "description": "The authors stack RGB image values with elevation, slope, and PCA-component layers, then sparsely sample neighbourhood values around each centre pixel within a 7 × 7 range and flatten them into a 144 × 1 input. The network applies a linear layer, followed by stages that combine convolutional blocks (two convolutions and max pooling) with multi-head attention, and an MLP that classifies the centre pixel as landslide or non-landslide. The proposed method combines local feature extraction with global attention-based feature modelling. The Trans-VGG-L, Trans-VGG-H, and Trans-VGG-F attention-placement configurations are evaluated as variants in the discussion; the paper’s main proposed method is Trans-VGG.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/JJJay11/Trans-VGG-for-Landslide-Detection",
+      "workflow_assessment": {
+        "reasoning": "The accessible GitHub repository, Trans-VGG-for-Landslide-Detection, provides the authors’ Python implementation scripts for Trans-VGG and its variants. The method implementation artifact is therefore given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible OWN_ARTIFACT link https://github.com/JJJay11/Trans-VGG-for-Landslide-Detection provides Python implementation scripts for Trans-VGG and its variants, so the authors' implementation is directly available."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "http://earthexplorer.usgs.gov",
+      "status": "BROKEN",
+      "http_status": 503,
+      "final_url": "http://earthexplorer.usgs.gov",
+      "note": null,
+      "name": "USGS EarthExplorer (DEM data source)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked; it returned HTTP 503. Its content could not be inspected, which is not evidence that the resource or DEM data is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/JJJay11/Trans-VGG-for-Landslide-Detection",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/JJJay11/Trans-VGG-for-Landslide-Detection",
+      "note": null,
+      "name": "Trans-VGG-for-Landslide-Detection GitHub repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Trans-VGG"
+      ],
+      "specifies": [
+        "Trans-VGG"
+      ],
+      "found_links": null,
+      "evidence": "The README describes this as the Trans-VGG algorithm, and the repository contains Python implementation scripts (TVG_F.py, TVG_H.py and TVG_L.py) with model architecture and input-processing details. It does not provide usable study datasets or trained weights: the README says the dataset is available from the corresponding author on request, and the listed data files are empty; the code also uses a 70% test split, unlike the paper's reported 70% training split.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/12577262",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/12577262",
+      "note": null,
+      "name": "Zenodo record 12577262 — Trans-VGG Dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "multichannel data inputs",
+        "landslide samples, Site a"
+      ],
+      "specifies": [
+        "multichannel data inputs",
+        "landslide samples, Site a"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/12577262/files/CZ_project.zip?download=1"
+      ],
+      "evidence": "The open Zenodo record is titled “Trans-VGG Dataset” and describes a multichannel landslide-detection dataset. Its ZIP preview lists spectral, PCA, elevation, slope, and mask files in two project folders, consistent with the cited inputs and sample data; the record links the ZIP download shown above.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The required MAIN-experiment datasets, multichannel data inputs and landslide samples, Site a, are provided through the Zenodo record and ZIP; the authors' Trans-VGG implementation is provided by the GitHub link. Thus the publication's checked links cover both the required data and method artifacts."
+}

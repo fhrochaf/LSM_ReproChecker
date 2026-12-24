@@ -1,0 +1,326 @@
+{
+  "datasets": [
+    {
+      "name": "Planet Labs",
+      "description": "The model input comprises 25 multi-temporal images across Rasuwa, Wenchuan, Porgera, and Kaikōura, with acquisition dates listed in Table 5. The images are RapidEye and PlanetScope, product level “Analytic SR,” with 5 m and 3 m spatial resolution, respectively. The authors selected images with limited cloud and shadow, extracted bands, sharpened and mosaicked them to cover the study regions, and calculated NDVI to add a fifth input channel. The paper says the satellite images are shared in the GitHub repository.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Planet Labs",
+      "derived_from": [
+        "RapidEye",
+        "PlanetScope"
+      ],
+      "link": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping",
+      "link_assessment": [
+        {
+          "url": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping",
+          "note": null,
+          "name": "GitHub repository (code and data)",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "deep transfer learning strategy using the Attention Deep Supervision Multi-Scale U-Net model"
+          ],
+          "specifies": [
+            "deep transfer learning strategy using the Attention Deep Supervision Multi-Scale U-Net model"
+          ],
+          "found_links": [],
+          "evidence": "The repository README identifies the work and asks users to cite the paper; its files include the model and post-processing notebooks, utility code, and trained weight files. It also contains predicted multi-temporal inventory outputs for Nepal, China, Papua New Guinea, and New Zealand, but the inspected file list and descriptions do not show the Planet Labs imagery or Gorkha reference masks as available datasets.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository does not provide the Planet imagery. Table 5 identifies acquisition dates for the 25 images, and the Materials section gives the regions, RapidEye and PlanetScope products, Analytic SR level, 5 m and 3 m resolutions, and processing steps. These details largely pin down the acquisitions and preparation, though the paper does not give scene IDs or exact cloud/shadow selection criteria. The checked Planet Education and Research page is a route with limited, non-commercial access for eligible university-affiliated applicants, but the dataset_access information describes this route for PlanetScope only and does not establish access to the RapidEye images. Because the imagery itself is absent from GitHub and the checked access route does not establish retrieval of the full set as used, the sources found are insufficient.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository lists code, weights, and outputs but its inspected contents do not include the Planet Labs imagery. Researched route: Planet’s Education and Research page offers limited access for eligible applicants to PlanetScope, but does not establish access to the complete set of PlanetScope and RapidEye scenes used."
+    },
+    {
+      "name": "Gorkha landslide masks",
+      "description": "Reference landslide polygons were rasterized to masks and sampled with image patches for the Gorkha, Nepal, study area. Co-seismic samples were used to train the initial model. The paper says the Gorkha training data were directly obtained from an earlier study (reference 56). Spatially independent reference subsets were used for validation and testing across temporal windows; the paper also reports manual mapping for reference data preparation. Training data were augmented, and zero-valued patches were removed.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; the Gorkha training data source is cited as reference 56.",
+      "derived_from": [
+        "Gorkha landslide inventory",
+        "PlanetScope",
+        "RapidEye"
+      ],
+      "link": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping",
+      "link_assessment": [
+        {
+          "url": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping",
+          "note": null,
+          "name": "GitHub repository (code and data)",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "deep transfer learning strategy using the Attention Deep Supervision Multi-Scale U-Net model"
+          ],
+          "specifies": [
+            "deep transfer learning strategy using the Attention Deep Supervision Multi-Scale U-Net model"
+          ],
+          "found_links": [],
+          "evidence": "The repository README identifies the work and asks users to cite the paper; its files include the model and post-processing notebooks, utility code, and trained weight files. It also contains predicted multi-temporal inventory outputs for Nepal, China, Papua New Guinea, and New Zealand, but the inspected file list and descriptions do not show the Planet Labs imagery or Gorkha reference masks as available datasets.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository’s inspected contents do not include the Gorkha reference masks. The paper says the Gorkha training data were obtained from the earlier study cited as reference 56, but no checked link here provides those masks or a dataset download. The paper describes rasterizing polygons, manual reference-data preparation, patch sampling, augmentation, and removal of zero-valued patches, but does not specify the exact hand-drawn or refined labels or the precise sample and partition membership. The checked links therefore do not provide the data, and the description is not enough to reconstruct the prepared masks as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository does not contain the Gorkha reference masks; the cited earlier study is not provided as a checked dataset link. Researched route: the Planet Education and Research page at https://www.planet.com/industries/education-and-research concerns PlanetScope access, not the masks; no route to the prepared masks was found."
+    }
+  ],
+  "methods": [
+    {
+      "name": "deep transfer learning strategy using the Attention Deep Supervision Multi-Scale U-Net model",
+      "description": "The authors use a TensorFlow implementation of the Attention Deep Supervision Multi-Scale U-Net (ADSMS U-Net) for pixel-wise landslide segmentation. The inputs are four-band Planet imagery with an added NDVI channel, and training labels are rasterized landslide polygons. The strategy trains on co-seismic samples in the first region, then sequentially transfers the learned weights and retrains on co-seismic samples from subsequent regions. Spatially independent and multi-temporal samples are used for testing. The network makes the landslide/non-landslide decision; its binary outputs are converted to polygons and temporally subtracted to produce multi-temporal inventories.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "The authors' TensorFlow implementation, based on Abraham and Khan (2019), ref. 93",
+      "link": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping",
+      "workflow_assessment": {
+        "reasoning": "The accessible GitHub repository provides the authors’ implementation, model and post-processing notebooks, utility code, and trained weights. Because this checked link provides the method artifact, the method’s likelihood is null; the supplementary PDF provides architecture documentation but is not needed to decide artifact availability.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible GitHub repository at https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping is OWN_ARTIFACT and provides this method’s implementation, model, notebooks, utility code, and trained weights. The accessible Supplementary Information PDF documents the method but provides no usable code or model files."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "GitHub repository",
+        "artifact_kind": [
+          "CODE",
+          "DATA"
+        ],
+        "link": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping"
+      },
+      {
+        "name": "Supplementary Information",
+        "artifact_kind": [
+          "CODE",
+          "DOCUMENTATION"
+        ],
+        "link": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-27352-y/MediaObjects/41598_2022_27352_MOESM1_ESM.pdf"
+      }
+    ],
+    "author_statement": "“In order to make our study as transparent and reproducible as possible, we share the necessary data and codes to replicate our findings. We share the satellite images and also the predicted multi-temporal inventories in a polygon shapefile for further experimentation purposes. We encourage interested users/researchers to try out the models for their use cases.” The page links to a GitHub repository. It also states that the TensorFlow implementation of the model is shared with the paper in the Supplementary Material."
+  },
+  "links": [
+    {
+      "url": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/kushanavbhuyan/Large-scale-multi-spatiotemporal-landslide-mapping",
+      "note": null,
+      "name": "GitHub repository (code and data)",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "deep transfer learning strategy using the Attention Deep Supervision Multi-Scale U-Net model"
+      ],
+      "specifies": [
+        "deep transfer learning strategy using the Attention Deep Supervision Multi-Scale U-Net model"
+      ],
+      "found_links": [],
+      "evidence": "The repository README identifies the work and asks users to cite the paper; its files include the model and post-processing notebooks, utility code, and trained weight files. It also contains predicted multi-temporal inventory outputs for Nepal, China, Papua New Guinea, and New Zealand, but the inspected file list and descriptions do not show the Planet Labs imagery or Gorkha reference masks as available datasets.",
+      "found_on": null
+    },
+    {
+      "url": "https://imgaug.readthedocs.io/en/latest/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://imgaug.readthedocs.io/en/latest/",
+      "note": null,
+      "name": "imgaug documentation",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page describes imgaug as a general-purpose image-augmentation library and links to its API module index. It is third-party documentation, not code or data for the publication, and it does not show publication-specific settings or implementation details.",
+      "found_on": null
+    },
+    {
+      "url": "https://pypi.org/project/Shapely",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pypi.org/project/Shapely",
+      "note": null,
+      "name": "Shapely",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The resolved URL is a PyPI project page for Shapely, a third-party software package, not the authors’ implementation or any dataset named in the paper. The page text could be inspected only as far as an error message saying a required part of the site could not load, so no further package details or publication-specific links were visible.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5194/essd-11-35-2019",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://essd.copernicus.org/articles/11/35/2019/",
+      "note": null,
+      "name": "Wenchuan multi-temporal landslide datasets (Fan et al. 2019)",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The resolved page is Fan et al.’s ESSD article describing two Wenchuan datasets; it says the datasets can be accessed from a separate Zenodo DOI (https://doi.org/10.5281/zenodo.1405489). This link is the article page, not the dataset’s own record or download page, and it is a third-party resource rather than an artifact of the Bhuyan et al. publication.",
+      "found_on": null
+    },
+    {
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us20002926/executive",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us20002926/executive",
+      "note": null,
+      "name": "USGS Gorkha earthquake event record",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to a specific USGS earthquake event page, an external event record. The inspected page text only shows a browser-support notice for the Earthquake Event Page application, so it does not expose event details or specify any of the paper’s listed datasets or methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp000g650/executive",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp000g650/executive",
+      "note": null,
+      "name": "USGS Wenchuan earthquake event record",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to a specific USGS earthquake event page, but the inspected page text shows only the event-page application notice and no event details or links to the paper’s listed datasets or method. It is a third-party event record, not an artifact produced by the publication.",
+      "found_on": null
+    },
+    {
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us2000dcx1/executive",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us2000dcx1/executive",
+      "note": null,
+      "name": "USGS Papua New Guinea earthquake event record",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The USGS event-page URL identifies a specific earthquake record, but the inspected page text shows only the Earthquake Event Page application notice and a link to USGS feeds; no event details are visible. It is a third-party USGS data page, and the inspected content does not provide any of the datasets or methods named in the paper.",
+      "found_on": null
+    },
+    {
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us1000778i/executive",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us1000778i/executive",
+      "note": null,
+      "name": "USGS Kaikōura earthquake event record",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The USGS page loaded, but the inspected text shows only a generic Earthquake Event Page application notice, not event details or downloadable data. The URL identifies a specific USGS event record, a third-party source; the page content inspected does not show records or settings for the paper’s listed datasets or method.",
+      "found_on": null
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-27352-y/MediaObjects/41598_2022_27352_MOESM1_ESM.pdf",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-27352-y/MediaObjects/41598_2022_27352_MOESM1_ESM.pdf",
+      "note": null,
+      "name": "Supplementary Information",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [
+        "deep transfer learning strategy using the Attention Deep Supervision Multi-Scale U-Net model"
+      ],
+      "found_links": [],
+      "evidence": "The accessible supplementary PDF is titled for this publication and names its authors. It documents the ADSMS U-Net architecture in detail and includes supplementary tables and figures, but does not provide usable code, model files, configuration files, or reference datasets.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The method artifact is available through the GitHub repository, while the required MAIN datasets Planet Labs and Gorkha landslide masks are not clearly obtainable and both have UNLIKELY reconstruction assessments. The available method artifact therefore determines the level."
+}

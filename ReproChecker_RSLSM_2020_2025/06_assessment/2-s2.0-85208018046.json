@@ -1,0 +1,184 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie dataset RGB data",
+      "description": "RGB patches at 0.8 m spatial resolution, cropped from TripleSat satellite images. The authors applied center clipping so each landslide lies in at least one patch, standardized inputs to 1024 × 1024 pixels, normalized pixel values to 0–1, and used random flips and rotations for augmentation. The experiment used an 8:2 training/testing split. RGB was tested alone and with DEM or CRIM.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "TripleSat satellite images"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie dataset RGB data",
+            "Bijie dataset landslide labels"
+          ],
+          "specifies": [
+            "Bijie dataset RGB data",
+            "Bijie dataset landslide labels"
+          ],
+          "found_links": [],
+          "evidence": "The accessible page describes the Bijie dataset, including TripleSat-cropped optical images and landslide boundary/mask files for 770 landslide and 2003 non-landslide samples. It cites Ji et al. (2020) as the dataset’s detailed source, so this is a third-party dataset page; the inspected page text showed no direct data links.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Bijie landslide dataset page at http://gpcv.whu.edu.cn/data/Bijie_pages.html is accessible and describes TripleSat-cropped optical images, but its link assessment says the inspected page has no direct data links. It therefore does not provide the RGB artifact. The paper’s Dataset section identifies 0.8 m RGB data from TripleSat in Bijie and says center clipping ensured each landslide lies in at least one patch; it also describes standardizing inputs to 1024 × 1024 pixels and normalizing values. It does not identify acquisition dates, source scenes, or exact patch selection. The 8:2 training/testing split is stated, but exact membership is not. Without an accessible download or sufficiently identified source imagery and selection, the RGB data as used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible third-party page at http://gpcv.whu.edu.cn/data/Bijie_pages.html names this dataset in its provides field; although it shows no direct data links, it provides the named dataset page/record. Researched route: no separate dataset-access route was supplied."
+    },
+    {
+      "name": "Bijie dataset landslide labels",
+      "description": "Ground-truth landslide shapes, manually delineated by geologists using GIS software. The dataset contains 770 landslide samples and 2003 non-landslide samples. Labels were used for training and held-out testing with an 8:2 split. The paper does not specify the source imagery used for delineation.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie dataset RGB data",
+            "Bijie dataset landslide labels"
+          ],
+          "specifies": [
+            "Bijie dataset RGB data",
+            "Bijie dataset landslide labels"
+          ],
+          "found_links": [],
+          "evidence": "The accessible page describes the Bijie dataset, including TripleSat-cropped optical images and landslide boundary/mask files for 770 landslide and 2003 non-landslide samples. It cites Ji et al. (2020) as the dataset’s detailed source, so this is a third-party dataset page; the inspected page text showed no direct data links.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible page at http://gpcv.whu.edu.cn/data/Bijie_pages.html describes Bijie boundary/mask files and reports 770 landslide and 2003 non-landslide samples, but the checked-link evidence says it has no direct data links, so it does not supply the label artifact. The paper’s Dataset section says geologists manually delineated landslide shapes using GIS software and gives the sample counts and an 8:2 training/testing split. It does not identify the imagery used to draw the labels or provide a way to reconstruct the hand-drawn boundaries. The split proportion is given, but not exact membership. Since the labels cannot be mechanically rebuilt and no checked link supplies the files, the labels as used are not obtainable from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible third-party page at http://gpcv.whu.edu.cn/data/Bijie_pages.html names these labels in its provides field; although it shows no direct data links, it provides the named dataset page/record. Researched route: no separate dataset-access route was supplied."
+    },
+    {
+      "name": "Zhejiang dataset DEM data",
+      "description": "DEM patches at 2 m resolution, used in the RGB + DEM variant and as the source for CRIM. Patches were standardized to 1024 × 1024 pixels, normalized to 0–1, and augmented with random flips and rotations; the experiment used an 8:2 training/testing split. The paper does not specify the DEM product or acquisition source.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": "https://pan.baidu.com/s/1cxGS0MCAJ8yKWv-QIgNY7Q?pwd=ynfk",
+      "link_assessment": [
+        {
+          "url": "https://pan.baidu.com/s/1cxGS0MCAJ8yKWv-QIgNY7Q?pwd=ynfk",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://pan.baidu.com/share/init?surl=cxGS0MCAJ8yKWv-QIgNY7Q&pwd=ynfk",
+          "note": null,
+          "name": "Zhejiang dataset DEM data",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The Baidu share page loads, but it does not expose a file listing or dataset details; it says verification information is required to proceed. The dataset content could not be inspected, so its artifact type and relationship to the publication remain undetermined.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Baidu share link, https://pan.baidu.com/s/1cxGS0MCAJ8yKWv-QIgNY7Q?pwd=ynfk, resolves but requires verification and exposes no file listing; it does not provide the DEM artifact. The paper’s Dataset section identifies 2 m DEM data for the Zhejiang study area and describes standardizing inputs to 1024 × 1024 pixels, normalization, augmentation, and an 8:2 split. It does not name the DEM product or acquisition source, identify source records, or specify the exact patch selection. The Data availability statement points to the same Baidu link and says the datasets are available on request if readers cannot access them freely; that is not an accessible route. The unspecified DEM source and inaccessible share prevent obtaining the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Baidu share link, https://pan.baidu.com/s/1cxGS0MCAJ8yKWv-QIgNY7Q?pwd=ynfk, resolves but is NOT_ACCESSIBLE and exposes no file listing. Researched route: none was supplied; the assessment says the DEM source is unspecified and the data cannot be pinned down."
+    },
+    {
+      "name": "computer vision benchmark datasets",
+      "description": "The paper says SAM was trained on over one billion masks from computer vision benchmark datasets and that SAMLS initializes from the pre-trained SAM vit_b weights. The paper does not identify the individual benchmark datasets.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Kirillov et al. (2023)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The paper cites unspecified computer-vision benchmark datasets in connection with SAM training but does not identify a particular dataset or its maintainer.",
+        "access": "UNKNOWN",
+        "access_notes": "The cited SAM paper identifies the SA-1B dataset, but the description supplied here does not establish that this is the product meant by “computer vision benchmark datasets,” nor does it name the individual datasets. No definitive provider or catalogue for the unnamed product could be identified.",
+        "source_url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No dataset link is listed for this entry. The paper says SAM was trained on over one billion masks from computer vision benchmark datasets and cites Kirillov et al. (2023). The cited SAM paper at https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf identifies SA-1B, but the supplied dataset-access assessment says this does not establish that SA-1B is what the paper’s generic phrase “computer vision benchmark datasets” refers to. The individual datasets are not named, so the records used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link was listed. Researched route: the cited SAM paper at https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf identifies SA-1B, but the assessment says it does not establish that SA-1B is the product meant by the paper’s generic description."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SAMLS",
+      "description": "SAMLS adapts SAM with an RGB encoder and a DEM encoder; the DEM branch receives either DEM or DEM-derived CRIM in the evaluated input variants. Adapters fine-tune the encoders while specified SAM encoder parameters remain frozen. Cross-branch attention fuses terrain features with RGB features, and a feature enhancer and anchor-based prompter generate features and prompts for the mask decoder. The learned network produces the final landslide segmentation. The paper evaluates RGB-only and RGB-plus-DEM/CRIM variants; these are input variants of SAMLS, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segment Anything Model (SAM; Kirillov et al. 2023)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides SAMLS code, weights, or configuration, so this is judged from the paper’s description. The Method section gives substantial workflow and architecture detail: SAM vit_b initialization; RGB and DEM/CRIM branches; frozen and trainable parameter groups; downscale and feature adapters; cross-branch attention; feature enhancement; an anchor-based prompter; mask decoding; and a combined RPN, classification, localization, and segmentation loss. The Experiment settings specify AdamW, weight decay 0.05, initial learning rate 0.0002, cosine annealing with linear warm-up, 100 epochs, batch size 2, and an 8:2 split; the Dataset section gives 1024 × 1024 inputs and random flips and rotations. However, some details of the introduced components are not fixed, including adapter projection dimensions, RPN anchor/proposal settings, exact prompter and head configurations, and loss weighting. There is also an inconsistency between the text’s 100 training epochs and the pseudocode’s loop to 10,000. These gaps leave too much discretion to rebuild an equivalent workflow that behaves as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides SAMLS code, weights, or configuration, and the link checks list no links. Researched route: none was identified for a published SAMLS implementation; the cited SAM implementation is the base model, not the authors’ adaptation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The Bijie dataset page provides the required RGB data and labels, but the required Zhejiang DEM is not clearly obtainable and is assessed UNLIKELY to be reconstructed; SAMLS is also not clearly obtainable and assessed UNLIKELY to be reconstructed. The PRETRAINING-only benchmark datasets are excluded from the required-data determination."
+}

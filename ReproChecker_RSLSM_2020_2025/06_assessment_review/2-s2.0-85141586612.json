@@ -1,0 +1,4 @@
+{
+  "reviewer_reproducibility_status": "LEVEL_3B",
+  "reviewer_reproducibility_assessment": "The publication offers an explicit route to acquire the datasets used for the developed models (Landslide4Sense, https://github.com/iarai/Landslide4Sense-2022). However, the implementation of none of the developped models are explicitly shared."
+}

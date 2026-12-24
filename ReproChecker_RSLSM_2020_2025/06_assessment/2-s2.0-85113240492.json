@@ -1,0 +1,134 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 Level-2A",
+      "description": "Pre- and post-event imagery for the study area, from 9 May 2017 and 8 June 2018. The paper says the Level-2A product was obtained by preprocessing Sentinel-2 Level-1C imagery with Sen2cor, and that the red and NIR bands were used. It also describes the collected images as Level-1C, so the precise level of the downloaded scenes is not entirely consistent in the text; the stated method input is Level-2A.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; source imagery downloaded from the European Space Agency Sentinel-2 Preoperations Hub",
+      "derived_from": [
+        "Sentinel-2 Level-1C"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel-2 Level-2A",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible: the check reported a connection timeout, so the page could not be inspected. This does not establish that the artifact is gone; the paper identifies the URL as the source for Sentinel-2 Level-2A imagery.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the scenes: the cited ESA Sentinel-2 Preoperations Hub URL (https://scihub.copernicus.eu/) timed out, and no dataset access record or alternate download is listed. The paper does identify Sentinel-2 imagery for the study area, with pre-event and post-event dates of 9 May 2017 and 8 June 2018, and says the red and NIR bands were used. It describes the input as Level-2A produced from Level-1C with Sen2cor, but also calls the collected images Level-1C, leaving the precise downloaded level inconsistent. The dates and Nyingchi study area (shown in Fig. 1) offer a route to identify the imagery, while the stated free ESA archive route and named product support retrieval; the level inconsistency is a caveat, but does not prevent obtaining the dated scenes and applying the stated processing. This is the case of a named archive product and dates with a small documentation miss.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu/ timed out and was NOT_ACCESSIBLE, so it provides no checked imagery artifact. Researched route: no dataset-access record or separate provider/catalogue route is recorded; the paper identifies the hub as the source, but describes the downloaded imagery inconsistently as Level-1C and Level-2A."
+    },
+    {
+      "name": "training samples for landslides and nonlandslides",
+      "description": "Automatically generated sample templates derived from each CDI with the multithreshold method. The paper sets T = 0.6 and ΔT = 0.8; pixels between the class thresholds are treated as uncertain and subsequently classified by MRF.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "CDIs"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link provides the sample artifact. The paper says samples are automatically generated from each CDI using the multithreshold rule in Eq. (4), gives T = 0.6 and ΔT = 0.8, and defines the uncertain pixels that are subsequently classified by MRF. This makes the threshold conversion reproducible in principle, and the underlying Sentinel-2 dates and bands are identified. However, these samples depend on the derived CDIs, including the ICA CDI, whose transformation is not specified with an algorithm or settings; therefore the exact author-generated sample templates cannot be rebuilt as used. This is an author-derived dataset whose upstream processing is insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed that provide the sample artifact. Researched route: no dataset-access record or other route is given; the samples are described as generated from CDIs, but the assessment says the exact templates cannot be rebuilt because upstream processing is under-specified."
+    },
+    {
+      "name": "ground truth for the Nyingchi event",
+      "description": "Binary landslide reference map manually digitized by visual interpretation of landslide change information in the pre- and post-event images. It is compared with the mapping outputs for the accuracy assessment.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 Level-2A"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible link provides this reference map. The Results section says the binary ground truth was manually digitized by visual interpretation of landslide change information in the pre- and post-event images. The Sentinel-2 dates and study area identify the imagery to inspect, but the paper does not provide the drawn labels or a reproducible rule for making the manual interpretations. Hand-drawn labels cannot be reconstructed from the imagery and description alone. This is the case of author-created hand-labelled data that is not shared.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed that provide the reference map. Researched route: no dataset-access record or other route is given; the assessment says the manually digitized labels cannot be reconstructed from the imagery and description alone."
+    },
+    {
+      "name": "change detection images (CDIs)",
+      "description": "Derived change-detection images generated from the pre- and post-event Sentinel-2 red and NIR bands using CVA, PCA, or ICA. The PCA and ICA workflows select the second component as the CDI. These products are used to derive the training samples and in the subsequent MRF mapping.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 Level-2A"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible link provides the CDI artifacts. The paper identifies the dated Sentinel-2 inputs and red/NIR bands and describes CVA, PCA, and ICA; it says to use the second component for PCA and ICA, with the PCA transformation described in Eq. (2). CVA is described by a change-magnitude equation. But the ICA transformation is only described generically, with no algorithm or settings, and the input product level is inconsistent between Level-1C and Level-2A. The figures show example CDIs but do not provide the data. The dated imagery can be retrieved from the ESA source named in the paper, but those descriptions do not pin down the ICA output as used. This is an author-derived dataset with under-specified processing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed that provide the CDI artifacts. Researched route: no dataset-access record or other route is given; although the paper identifies Sentinel-2 inputs and describes the processing, the assessment says the ICA output is not pinned down."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CVA-based MRF",
+      "description": "Applies the change detection-based MRF approach to the Nyingchi event, generating a change detection image (CDI) from pre- and post-event Sentinel-2 red and NIR bands using change vector analysis (CVA). The multithreshold method (T = 0.6; ΔT = 0.8) generates landslide and nonlandslide sample templates, and MRF assigns the final pixel labels using regional and boundary energy (λ = 50). This variant differs from the PCA- and ICA-based MRF variants in how it generates the CDI.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "P. Lu et al., [24], “Landslide mapping from multi-sensor data through improved change detection-based Markov random field,” Remote Sens. Environ., vol. 231, Sep. 2019a, Art. no. 111235.",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors' implementation, weights, or configuration; the checked method-link list is empty. The paper gives an overall sequence: derive a CVA change image from the pre/post red and NIR bands, generate training templates using the multithreshold rule (T = 0.6, ΔT = 0.8), and label pixels with an MRF using λ = 50. It also provides the energy-function form in Eqs. (6)–(7). However, it does not define the regional and boundary energy terms sufficiently to implement them, nor does it state the optimization procedure. The method is attributed to Lu et al. [24], but that citation is not an accessible checked implementation or a full specification in this paper. Thus the decision component and key MRF workflow details are missing; this is the case of a method with a stated base and some parameter values but under-described components.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the checked method-link list is empty, so no accessible link provides code, weights, or configuration for CVA-based MRF. Researched route: the paper cites Lu et al. [24], but no accessible cited implementation is identified; the assessment also notes that key MRF energy terms and the optimization procedure are under-described."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "CVA-based MRF, training samples for landslides and nonlandslides, ground truth for the Nyingchi event, and change detection images (CDIs) are not available and are assessed as unlikely to reconstruct. Sentinel-2 Level-2A is also not available, but is assessed as likely to obtain or reconstruct; thus some required data is likely, while no method artifact is available."
+}

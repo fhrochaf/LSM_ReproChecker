@@ -1,0 +1,81 @@
+{
+  "datasets": [
+    {
+      "name": "RS-LL dataset",
+      "description": "The detection images comprise 1,915 JPEG images, each cropped to 1000 × 1000 pixels at 2 m spatial resolution from Google Earth imagery. The images are split into training, validation, and testing sets; no landslide instance is shared between sets.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No dataset link supplies the prepared data. The paper’s Section III-A identifies Google Earth as the imagery source and gives the study area (Lanzhou City and Linxia Hui Autonomous Prefecture), image size and resolution (1000 × 1000 pixels, 2 m), and the final counts (1,915 images and 13,621 landslide samples). However, the Google Earth historical-imagery page in dataset_access is a viewing route, not a download of the prepared images. The paper does not identify the imagery acquisition dates or individual scenes, so the exact imagery cannot be pinned down. The labels were manually outlined by geological experts and the dataset was cropped and checked; those labels and the resulting images are not shared. It also says the sets contain no shared landslide instances, but does not specify how samples were assigned or give the split memberships. The unshared, hand-labelled data and imprecise imagery records cannot be reconstructed from the described source.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared RS-LL images, labels, or splits. Researched route: Google Earth’s historical-imagery page (https://developers.google.com/maps/documentation/earth/historical-imagery) is a viewing route to source imagery, not the prepared dataset; the assessment finds the exact data unlikely to be reconstructed."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The evaluated object detectors’ backbones are initialized with pretrained models learned on ImageNet.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Deng et al. [32]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the dataset artifact. The ImageNet project download page named in dataset_access offers a route after login or an access request and acceptance of its terms. The paper identifies ImageNet by name and cites Deng et al. [32], but only says that the detector backbones use models pretrained on ImageNet. It does not specify the ImageNet release or subset, or identify the particular pretrained checkpoints; consequently, the records used for pretraining cannot be pinned down from the paper and the project download page.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides ImageNet. Researched route: the ImageNet project download page (https://image-net.org/download.php) offers the dataset after login or an access request and acceptance of its terms; the paper does not specify the release or subset used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "improved Mask R-CNN",
+      "description": "The authors remove Mask R-CNN’s segmentation branch and add channel-wise attention to its ResNet-101 backbone. The detector uses RS-LL imagery and bounding-box labels, and the neural network makes the landslide detection decision. This is the guided improvement reported in addition to the paper’s evaluations of existing detectors and attention modules.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Mask R-CNN [37]; CBAM [9]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the main changes: remove Mask R-CNN’s segmentation branch and add channel-wise attention to the ResNet-101 backbone. Section IV-A and Fig. 15 describe embedding the attention module in each ResBlock; CBAM [9] is the cited public basis for the attention component. But the paper does not provide a complete training protocol for this improved detector, including the optimizer and its settings, learning rate, epochs or stopping rule, batch and input sizes, and augmentation settings. Nor does it give the exact training/validation/test split procedure or memberships for RS-LL. These omissions prevent a reader from rebuilding the workflow as run, even though the high-level architectural changes are described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links, and the landing page is NOT_ACCESSIBLE with no links; thus none provides the authors’ adapted code, weights, or configuration. Mask R-CNN [37] and CBAM [9] are cited bases, not the authors’ implementation, and no published implementation of this adaptation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither the required RS-LL dataset nor the improved Mask R-CNN implementation is clearly obtainable, and both are assessed as unlikely to be reconstructed. ImageNet is PRETRAINING-only and is excluded from the required-data assessment; therefore the conditions for the lowest tier apply."
+}

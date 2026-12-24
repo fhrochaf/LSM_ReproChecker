@@ -1,0 +1,365 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 Level 1C labeled imagery",
+      "description": "The authors downloaded 83 matching Sentinel-2 Level 1C images, sourced from Google Earth Engine, using the RTS inventory image footprints. The labeled training regions exclude Herschel Island and Lena, which were held out for testing. Imagery was cut into 192 × 192-pixel patches; the labeled training set contains 6464 patches.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors (imagery sourced from Google Earth Engine)",
+      "derived_from": [
+        "Sentinel-2 Level 1C"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides the 83 Sentinel-2 images used. Section IV identifies the product as Sentinel-2 Level 1C and says the authors downloaded 83 images from Google Earth Engine using the RTS inventory image footprints. This gives a product and a way to identify approximate spatial coverage, but not the individual image acquisitions or dates; the paper only gives 2018–2021 for the inventory’s RTS footprints, not the imagery acquisition period. Thus the matching imagery cannot be pinned down as used from the paper or the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the 83 Sentinel-2 images. Researched route: none is given; the stated Google Earth Engine source and product do not identify the specific image acquisitions, so the used imagery is not clearly obtainable."
+    },
+    {
+      "name": "labeled training dataset",
+      "description": "Sentinel-2 Level 1C images matched to the annotated RTS regions, with the Herschel Island and Lena regions held out for testing. The authors cut the imagery into 192 × 192-pixel patches, yielding 6464 labeled training patches. The images are model inputs paired with rasterized RTS masks.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Google Earth Engine; selected and prepared by the authors",
+      "derived_from": [
+        "Sentinel-2 Level 1C images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the authors’ 6464 prepared training patches. Section IV says the labeled regions are the RTS inventory regions other than Herschel Island and Lena, gives the 192 × 192-pixel patch size and the total patch count, and identifies the associated Sentinel-2 Level 1C imagery and rasterized RTS masks. However, the exact image acquisitions are not identified, and the paper does not specify patch placement or selection well enough to rebuild the same patch set. The checked label sources do not provide the image patches or this prepared dataset.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the 6464 prepared training patches. Researched route: none is given; the paper describes the source imagery and patch count, but does not specify enough to reconstruct the same patch set."
+    },
+    {
+      "name": "RTS annotation masks",
+      "description": "The authors rasterized the RTS inventory polygons to the Sentinel-2 image pixel grids, producing binary background/RTS masks. Masks for the non-held-out regions are used with the labeled training imagery; masks for Herschel Island and Lena are test reference labels.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; based on the fourth iteration of the RTS inventory published in [12] and available online at [58]",
+      "derived_from": [
+        "fourth iteration of the openly available RTS inventory from Nitze et al. [12] and Nitze [58]"
+      ],
+      "link": "https://github.com/initze/ML_training_labels/",
+      "link_assessment": [
+        {
+          "url": "https://github.com/initze/ML_training_labels/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/initze/ML_training_labels/",
+          "note": null,
+          "name": "RTS ground-truth labels repository",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "RTS annotation masks"
+          ],
+          "specifies": [
+            "RTS annotation masks"
+          ],
+          "found_links": [
+            "https://zenodo.org/doi/10.5281/zenodo.12706220",
+            "https://doi.org/10.5281/zenodo.12706221"
+          ],
+          "evidence": "The README describes the repository as geospatial-vector (polygon) training labels and links to Zenodo records; the file list includes RTS TrainingLabel and ImageFootprints GeoPackages, including iteration 004. This is the authors’ RTS label data underlying the paper’s annotation masks, though the repository lists vector labels rather than the paper’s rasterized Sentinel-2 masks. The README’s Zenodo links provide downloadable releases of the labels.",
+          "found_on": null
+        },
+        {
+          "url": "http://dx.doi.org/10.5281/zenodo.12706221",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/12706221",
+          "note": null,
+          "name": "RTS ground-truth labels Zenodo record",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "RTS annotation masks"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://zenodo.org/records/12706221/files/initze/ML_training_labels-v1.0.zip?download=1",
+            "https://github.com/initze/ML_training_labels/tree/v1.0"
+          ],
+          "evidence": "The open Zenodo record is titled “initze/ML_training_labels: v1.0,” credits Nitze, and provides a ZIP of the labels; its related identifier points to the ML_training_labels repository. This is the public source of RTS ground-truth labels used for the paper’s annotations, rather than the authors’ rasterized, image-aligned masks themselves, so it provides the underlying label data but not those derived masks as such.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/doi/10.5281/zenodo.12706220",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13935133",
+          "note": null,
+          "name": "ML training labels",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "RTS annotation masks"
+          ],
+          "specifies": [],
+          "found_links": [
+            "/records/13935133/files/initze/ML_training_labels-v1.0.1.zip?download=1"
+          ],
+          "evidence": "The Zenodo record resolves to a page titled “ML training labels” and lists a downloadable v1.0.1 ZIP archive. Its name and its link from the paper’s training-labels repository connect it to the paper’s RTS annotation data; the record itself does not show the archive’s internal files or further selection details.",
+          "found_on": "https://github.com/initze/ML_training_labels/"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.12706221",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/12706221",
+          "note": null,
+          "name": "initze/ML_training_labels: v1.0",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "RTS annotation masks"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://zenodo.org/records/12706221/files/initze/ML_training_labels-v1.0.zip?download=1",
+            "https://github.com/initze/ML_training_labels/tree/v1.0"
+          ],
+          "evidence": "The open Zenodo record identifies the archive as the first official release of initze/ML_training_labels and names coauthor Ingmar Nitze as its creator; it is related to the authors’ training-label repository. That repository lists iteration 004 RTS training-label GeoPackages, matching the inventory labels used to create the paper’s masks; the release provides those source vector labels, not the paper’s rasterized masks directly.",
+          "found_on": "https://github.com/initze/ML_training_labels/"
+        },
+        {
+          "url": "https://zenodo.org/records/12706221/files/initze/ML_training_labels-v1.0.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/12706221/files/initze/ML_training_labels-v1.0.zip?download=1",
+          "note": null,
+          "name": "RTS annotation masks (initze/ML_training_labels v1.0)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "RTS annotation masks"
+          ],
+          "specifies": [
+            "RTS annotation masks"
+          ],
+          "found_links": [
+            "https://github.com/initze/ML_training_labels/tree/v1.0"
+          ],
+          "evidence": "The Zenodo record identifies this 10.4 MB ZIP as Nitze’s open v1.0 release and relates it to the ML_training_labels repository. The repository describes created/collected RTS training labels as geospatial polygons and lists label files for iterations 001–006, including iteration 004; this is third-party source annotation data, not PixelDINO code or the paper’s rasterized masks themselves.",
+          "found_on": "http://dx.doi.org/10.5281/zenodo.12706221"
+        },
+        {
+          "url": "https://github.com/initze/ML_training_labels/tree/v1.0",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/initze/ML_training_labels/tree/v1.0",
+          "note": null,
+          "name": "ML_training_labels v1.0",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "RTS annotation masks"
+          ],
+          "specifies": [
+            "RTS annotation masks"
+          ],
+          "found_links": [],
+          "evidence": "The repository README describes created/collected geospatial training labels, and its file list includes RTS training-label and image-footprint GeoPackages for iterations 001–006, including iteration 004. It provides the vector RTS inventory data used as the basis for the paper’s masks, rather than the paper’s rasterized masks themselves; this is reused inventory data, not a new artifact of this publication.",
+          "found_on": "http://dx.doi.org/10.5281/zenodo.12706221"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible RTS ground-truth labels repository (https://github.com/initze/ML_training_labels/) and its linked Zenodo releases (including https://zenodo.org/records/12706221) provide vector RTS training labels, including iteration 004, not the paper’s rasterized masks aligned to Sentinel-2 image grids. Section IV says the authors rasterized the polygons to those grids and identifies Herschel Island and Lena as test regions, with the other annotated regions used for training. Rasterization is a mechanical conversion, but the exact image grids depend on Sentinel-2 acquisitions that the paper does not identify. The source polygons are obtainable, but the derived masks as used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible authors’ repository https://github.com/initze/ML_training_labels/ and its accessible Zenodo records https://zenodo.org/doi/10.5281/zenodo.12706220 and https://doi.org/10.5281/zenodo.12706221 are checked as providing RTS annotation masks. Researched route: none separately identified; the checked records provide the source vector labels, while the paper describes rasterizing them to Sentinel-2 grids."
+    }
+  ],
+  "methods": [
+    {
+      "name": "PixelDINO",
+      "description": "PixelDINO trains a U-Net-based student and an exponential-moving-average teacher on labeled and unlabeled Sentinel-2 patches. On unlabeled patches, the teacher generates pixelwise pseudoclasses from weakly augmented imagery; the student is trained to match them on strongly augmented imagery. On labeled patches, the student also receives a supervised cross-entropy loss against the rasterized RTS masks, with weak and strong augmentations applied to the labeled samples. The combined loss uses labeled data to align the pseudoclasses with the RTS class while exploiting unlabeled data. The paper evaluates PixelDINO as its proposed method; the different β values are sensitivity tests, not distinct methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/khdlr/PixelDINO",
+      "workflow_assessment": {
+        "reasoning": "The accessible PixelDINO code repository (https://github.com/khdlr/PixelDINO) contains the authors’ training and model source files and YAML configuration files, so the method’s implementation artifact was given. Under the requested rule, this link determines the assessment; no description-based likelihood is assigned.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible authors’ code repository https://github.com/khdlr/PixelDINO is OWN_ARTIFACT and provides PixelDINO code and configuration; the accessible project page https://khdlr.github.io/PixelDINO/ also provides PixelDINO. The JAX and Haiku links are third-party dependencies and do not determine availability."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/khdlr/PixelDINO",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/khdlr/PixelDINO",
+      "note": null,
+      "name": "PixelDINO code repository",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "PixelDINO"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible GitHub repository is described as “Semi-supervised RTS segmentation” and contains training and model source files plus YAML configuration files, matching the paper’s PixelDINO method. The listing shows no dataset files, trained weights, README, or releases, and does not expose exact dataset selections or method settings.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/initze/ML_training_labels/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/initze/ML_training_labels/",
+      "note": null,
+      "name": "RTS ground-truth labels repository",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "RTS annotation masks"
+      ],
+      "specifies": [
+        "RTS annotation masks"
+      ],
+      "found_links": [
+        "https://zenodo.org/doi/10.5281/zenodo.12706220",
+        "https://doi.org/10.5281/zenodo.12706221"
+      ],
+      "evidence": "The README describes the repository as geospatial-vector (polygon) training labels and links to Zenodo records; the file list includes RTS TrainingLabel and ImageFootprints GeoPackages, including iteration 004. This is the authors’ RTS label data underlying the paper’s annotation masks, though the repository lists vector labels rather than the paper’s rasterized Sentinel-2 masks. The README’s Zenodo links provide downloadable releases of the labels.",
+      "found_on": null
+    },
+    {
+      "url": "http://dx.doi.org/10.5281/zenodo.12706221",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/12706221",
+      "note": null,
+      "name": "RTS ground-truth labels Zenodo record",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "RTS annotation masks"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://zenodo.org/records/12706221/files/initze/ML_training_labels-v1.0.zip?download=1",
+        "https://github.com/initze/ML_training_labels/tree/v1.0"
+      ],
+      "evidence": "The open Zenodo record is titled “initze/ML_training_labels: v1.0,” credits Nitze, and provides a ZIP of the labels; its related identifier points to the ML_training_labels repository. This is the public source of RTS ground-truth labels used for the paper’s annotations, rather than the authors’ rasterized, image-aligned masks themselves, so it provides the underlying label data but not those derived masks as such.",
+      "found_on": null
+    },
+    {
+      "url": "https://khdlr.github.io/PixelDINO/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://khdlr.github.io/PixelDINO/",
+      "note": null,
+      "name": "PixelDINO project page",
+      "artifact_kind": [
+        "CODE",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "PixelDINO"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://github.com/khdlr/PixelDINO"
+      ],
+      "evidence": "The page describes the authors’ PixelDINO semi-supervised approach and links to the implementation as code for working with the method or reproducing results. The linked GitHub repository is titled “Semi-supervised RTS segmentation” and contains training, evaluation, data-building, model, and configuration files; the page itself provides documentation and access to PixelDINO code, but does not show exact dataset selections or method settings.",
+      "found_on": null
+    },
+    {
+      "url": "http://github.com/google/jax",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/jax-ml/jax",
+      "note": null,
+      "name": "JAX repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL resolves to the `jax-ml/jax` GitHub repository, whose README describes JAX as a general-purpose Python numerical computing library and whose file listing contains its source code. It is third-party software, not the PixelDINO implementation, datasets, or configuration; the page does not specify PixelDINO’s data selection or method settings.",
+      "found_on": null
+    },
+    {
+      "url": "http://github.com/deepmind/dm-haiku",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/google-deepmind/dm-haiku",
+      "note": null,
+      "name": "Haiku repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The repository is accessible and identifies Haiku as a JAX-based neural network library, with source files under `haiku/`; it is owned by Google DeepMind and provides general-purpose library code. It is a third-party dependency, not the authors’ PixelDINO implementation, and the page does not show PixelDINO-specific data, code, weights, or configuration.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "PixelDINO’s implementation is directly available through https://github.com/khdlr/PixelDINO, but the required Sentinel-2 Level 1C labeled imagery and labeled training dataset are not clearly obtainable and are assessed UNLIKELY. Although the RTS annotation masks are marked available from the checked label links, the required data as a whole is not available."
+}

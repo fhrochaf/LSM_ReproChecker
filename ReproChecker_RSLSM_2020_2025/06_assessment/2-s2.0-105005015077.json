@@ -1,0 +1,394 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1 features",
+      "description": "Prepared SAR input features include gamma-nought backscatter (gVV and gVH), interferometric coherence (COHVV), and polarimetric decomposition features (H/A/α), in varying combinations. The authors selected three pre-event and three post-event Sentinel-1 Interferometric Wide Swath Single-Look-Complex (SLC) scenes per event, and varied the number used across experiments (1+1, 3+1, 1+3, or 3+3). The features were harmonized to 10 m, reprojected, normalized, clipped to each event area, and tiled into patches. The prepared data are included in the paper’s Zenodo release.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1 Interferometric Wide Swath Single-Look-Complex (SLC) scenes"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.15284357",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.15284357",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17007637",
+          "note": null,
+          "name": "Landslide reference dataset on Zenodo",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 features",
+            "slope angle layers",
+            "binary raster masks"
+          ],
+          "specifies": [
+            "binary raster masks"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1"
+          ],
+          "evidence": "The DOI resolves to an open Zenodo dataset record titled “Landslide Reference Data (Sentinel-1 & Sentinel-2),” which cites the paper. Its README describes original Sentinel-1 and Copernicus DEM features, labeled HDF5 patches split into train/validation/test, and a vector landslide inventory; this supports the paper’s reported dataset contents, including the named Sentinel-1 features, slope angle layers, and binary raster masks. The README’s train/val/test structure specifies the masks’ data split; the record links the dataset ZIP at the URL listed above.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1",
+          "note": null,
+          "name": "s1s2_landslide_reference_data.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 features",
+            "slope angle layers",
+            "binary raster masks"
+          ],
+          "specifies": [
+            "Sentinel-1 features",
+            "slope angle layers",
+            "binary raster masks"
+          ],
+          "found_links": null,
+          "evidence": "The archive resolves as a 5.99 GB download. Its Zenodo record, titled “Landslide Reference Data (Sentinel-1 & Sentinel-2),” identifies the paper as the related publication; the README describes original Sentinel-1/Sentinel-2 and DEM inputs, labeled .h5 patches split into train/val/test, and vector landslide inventories. These contents provide the study’s prepared Sentinel-1 features, slope layers, and reference masks, but not U-Net code or weights.",
+          "found_on": "https://doi.org/10.5281/zenodo.15284357"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1 Level-1 Single Look Complex (SLC) data: These are ESA Sentinel-1 Level-1 SLC radar scenes, distributed for the paper’s acquisitions through NASA’s Alaska Satellite Facility (ASF) DAAC.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1 Level-1 Single Look Complex (SLC) data: ASF provides Sentinel-1 SLC data through Vertex and requires a free Earthdata Login to download. NASA also reports Sentinel-1 SLC availability through ASF; the cited orbit and acquisition counts do not alter the access route.",
+        "source_url": "https://www.earthdata.nasa.gov/learn/webinars/access-sentinel-1-sar-data-nasa-asf-daacs-vertex"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.15284357 resolves to the paper’s “Landslide Reference Data (Sentinel-1 & Sentinel-2)” release. Its linked archive, https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1, is accessible and provides the prepared Sentinel-1 features in the released data. The artifact was given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record at https://doi.org/10.5281/zenodo.15284357 and its accessible archive, https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1, name and provide Sentinel-1 features. Researched route: ASF Vertex offers the underlying Sentinel-1 SLC source scenes with free Earthdata registration; the prepared features are provided by the paper’s Zenodo release."
+    },
+    {
+      "name": "slope angle layers",
+      "description": "The authors calculated slope angle from the event-specific DEM layers using the gdaldem tool. These layers were harmonized, reprojected, normalized, clipped, and tiled with the other inputs, and are included in the Zenodo release.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Copernicus DEM"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.15284357",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.15284357",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17007637",
+          "note": null,
+          "name": "Landslide reference dataset on Zenodo",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 features",
+            "slope angle layers",
+            "binary raster masks"
+          ],
+          "specifies": [
+            "binary raster masks"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1"
+          ],
+          "evidence": "The DOI resolves to an open Zenodo dataset record titled “Landslide Reference Data (Sentinel-1 & Sentinel-2),” which cites the paper. Its README describes original Sentinel-1 and Copernicus DEM features, labeled HDF5 patches split into train/validation/test, and a vector landslide inventory; this supports the paper’s reported dataset contents, including the named Sentinel-1 features, slope angle layers, and binary raster masks. The README’s train/val/test structure specifies the masks’ data split; the record links the dataset ZIP at the URL listed above.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1",
+          "note": null,
+          "name": "s1s2_landslide_reference_data.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 features",
+            "slope angle layers",
+            "binary raster masks"
+          ],
+          "specifies": [
+            "Sentinel-1 features",
+            "slope angle layers",
+            "binary raster masks"
+          ],
+          "found_links": null,
+          "evidence": "The archive resolves as a 5.99 GB download. Its Zenodo record, titled “Landslide Reference Data (Sentinel-1 & Sentinel-2),” identifies the paper as the related publication; the README describes original Sentinel-1/Sentinel-2 and DEM inputs, labeled .h5 patches split into train/val/test, and vector landslide inventories. These contents provide the study’s prepared Sentinel-1 features, slope layers, and reference masks, but not U-Net code or weights.",
+          "found_on": "https://doi.org/10.5281/zenodo.15284357"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus DEM: Copernicus DEM GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus DEM: The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.15284357 resolves to the paper’s data release, and its accessible archive at https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1 provides the prepared slope layers. The separate Copernicus DEM Zenodo record is a third-party source, not the authors’ slope layers; the authors’ prepared layers are included in the paper’s own release. The artifact was given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record at https://doi.org/10.5281/zenodo.15284357 and its accessible archive, https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1, name and provide the slope angle layers. Researched route: the Copernicus DEM source is available through the public AWS route, but it is not the authors’ prepared slope layers; those are provided in the paper’s Zenodo release."
+    },
+    {
+      "name": "binary raster masks",
+      "description": "The authors created binary landslide/non-landslide masks from their 28-event landslide inventory. Most landslides were visually interpreted using pre- and post-event Sentinel-1 and Sentinel-2 scenes; the southern Kyrgyzstan subset was based on Behling and Roessner (2017) and manually corrected. Masks were tiled with the input features into 563 patches. The patches were split at event level, with 80% used for training and validation and 20% for testing; geometric augmentation increased the training patches to 2,130. Testing used independent patches from four events and dependent patches from four other events, with spatial blocks to prevent overlap between training and test patches.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1 Interferometric Wide Swath Single-Look-Complex (SLC) scenes",
+        "Sentinel-2 scenes"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.15284357",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.15284357",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17007637",
+          "note": null,
+          "name": "Landslide reference dataset on Zenodo",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 features",
+            "slope angle layers",
+            "binary raster masks"
+          ],
+          "specifies": [
+            "binary raster masks"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1"
+          ],
+          "evidence": "The DOI resolves to an open Zenodo dataset record titled “Landslide Reference Data (Sentinel-1 & Sentinel-2),” which cites the paper. Its README describes original Sentinel-1 and Copernicus DEM features, labeled HDF5 patches split into train/validation/test, and a vector landslide inventory; this supports the paper’s reported dataset contents, including the named Sentinel-1 features, slope angle layers, and binary raster masks. The README’s train/val/test structure specifies the masks’ data split; the record links the dataset ZIP at the URL listed above.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1",
+          "note": null,
+          "name": "s1s2_landslide_reference_data.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 features",
+            "slope angle layers",
+            "binary raster masks"
+          ],
+          "specifies": [
+            "Sentinel-1 features",
+            "slope angle layers",
+            "binary raster masks"
+          ],
+          "found_links": null,
+          "evidence": "The archive resolves as a 5.99 GB download. Its Zenodo record, titled “Landslide Reference Data (Sentinel-1 & Sentinel-2),” identifies the paper as the related publication; the README describes original Sentinel-1/Sentinel-2 and DEM inputs, labeled .h5 patches split into train/val/test, and vector landslide inventories. These contents provide the study’s prepared Sentinel-1 features, slope layers, and reference masks, but not U-Net code or weights.",
+          "found_on": "https://doi.org/10.5281/zenodo.15284357"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1 Level-1 Single Look Complex (SLC) data: These are ESA Sentinel-1 Level-1 SLC radar scenes, distributed for the paper’s acquisitions through NASA’s Alaska Satellite Facility (ASF) DAAC.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1 Level-1 Single Look Complex (SLC) data: ASF provides Sentinel-1 SLC data through Vertex and requires a free Earthdata Login to download. NASA also reports Sentinel-1 SLC availability through ASF; the cited orbit and acquisition counts do not alter the access route.",
+        "source_url": "https://www.earthdata.nasa.gov/learn/webinars/access-sentinel-1-sar-data-nasa-asf-daacs-vertex"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.15284357 and its linked archive at https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1 provide the labeled patches and binary masks. The record’s README describes train/validation/test organization, and the paper identifies the release as containing the study’s georeferenced landslide information. The artifact was given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record at https://doi.org/10.5281/zenodo.15284357 and its accessible archive, https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1, name and provide the binary raster masks. Researched route: the dataset access identifies ASF Vertex for source Sentinel-1 scenes, but the prepared masks themselves are provided in the paper’s Zenodo release."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The authors use a U-Net encoder-decoder with skip connections for pixel-wise landslide segmentation. It receives 128 × 128 patches at 10 m resolution, with channel-wise normalization and scaling from 0 to 1. The experiments vary the Sentinel-2 feature combinations, Sentinel-1 features, and pre-/post-event SAR scene counts; all combinations include elevation and slope. A final 1 × 1 convolution with sigmoid activation produces pixel probabilities, which are thresholded at 0.5 to classify landslide pixels.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ U-Net implementation, weights, or configuration: the accessible Zenodo archive is data-only, while the supplementary-material links were blocked and could not be inspected. The paper gives substantial workflow details: 128 × 128 patches, channel scaling, geometric augmentation, a five-block encoder-decoder with skip connections, convolution and normalization operations, a soft Dice loss, batch size 16, 200 epochs, learning rate 0.0001, and a 0.5 output threshold. However, the description does not specify the initial feature-channel count, optimizer, or how the 80% training-and-validation data are divided into training versus validation. The U-Net workflow is therefore underdetermined for a rebuild that behaves as described; this is the case where missing method details make reproduction unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.15284357 and archive at https://zenodo.org/records/17007637/files/s1s1_landslide_reference_data.zip?download=1 provide data, not U-Net code, weights, or configuration; no published implementation route is identified. The supplementary-material links, https://www.tandfonline.com/doi/suppl/10.1080/15481603.2025.2502214 and https://www.tandfonline.com/action/downloadSupplement?doi=10.1080%2F15481603.2025.2502214&file=tgrs_a_2502214_sm8073.docx, were blocked and could not be inspected."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Landslide reference dataset on Zenodo",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.15284357"
+      },
+      {
+        "name": "Supplemental data TGRS-S-2024-0517.docx",
+        "artifact_kind": [
+          "DATA",
+          "DOCUMENTATION"
+        ],
+        "link": "https://www.tandfonline.com/action/downloadSupplement?doi=10.1080%2F15481603.2025.2502214&file=tgrs_a_2502214_sm8073.docx"
+      },
+      {
+        "name": "Copernicus Digital Elevation Model (DEM)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.6211553"
+      }
+    ],
+    "author_statement": "Data availability statement: “The remote sensing dataset used in this study has been made publicly available on Zenodo. It can be accessed via https://doi.org/10.5281/zenodo.15284357. This dataset includes georeferenced information on all 28 landslides used in this study and contain Sentinel-1, Sentinel-2 features along with slope angle and elevation layers. The dataset is provided under a Creative Commons Attribution 4.0 International (CC-BY-NC-4.0) license. Researchers are encouraged to use this dataset for further research, with appropriate citation of both the dataset and this paper.” No code availability statement or code link appears on the page."
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.5281/zenodo.15284357",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/17007637",
+      "note": null,
+      "name": "Landslide reference dataset on Zenodo",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Sentinel-1 features",
+        "slope angle layers",
+        "binary raster masks"
+      ],
+      "specifies": [
+        "binary raster masks"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/17007637/files/s1s2_landslide_reference_data.zip?download=1"
+      ],
+      "evidence": "The DOI resolves to an open Zenodo dataset record titled “Landslide Reference Data (Sentinel-1 & Sentinel-2),” which cites the paper. Its README describes original Sentinel-1 and Copernicus DEM features, labeled HDF5 patches split into train/validation/test, and a vector landslide inventory; this supports the paper’s reported dataset contents, including the named Sentinel-1 features, slope angle layers, and binary raster masks. The README’s train/val/test structure specifies the masks’ data split; the record links the dataset ZIP at the URL listed above.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.tandfonline.com/doi/suppl/10.1080/15481603.2025.2502214",
+      "status": "BLOCKED",
+      "http_status": 403,
+      "final_url": "https://www.tandfonline.com/doi/suppl/10.1080/15481603.2025.2502214",
+      "note": null,
+      "name": "Supplementary material",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link was blocked by the automated check (HTTP 403), so its content could not be inspected. This does not establish that the supplementary material is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://dataspace.copernicus.eu/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://dataspace.copernicus.eu/",
+      "note": null,
+      "name": "Copernicus Data Space Ecosystem",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible page describes the Copernicus Data Space Ecosystem and links to tools for exploring and accessing satellite imagery and data services. It is a provider portal, not a dataset’s own record or download page, so it does not provide the study’s named datasets; the publication identifies its study-generated dataset at the separate Zenodo record.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.6211553",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/6211553",
+      "note": null,
+      "name": "Copernicus Digital Elevation Model (DEM) dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Copernicus DEM"
+      ],
+      "specifies": [
+        "Copernicus DEM"
+      ],
+      "found_links": null,
+      "evidence": "The accessible Zenodo record is a third-party dataset by Neteler, Haas, and Metz: a Europe-wide Copernicus DEM at 30 arc seconds (about 1 km), derived from the Copernicus Global 30 m DEM, with elevation and hillshade GeoTIFFs. It matches the paper’s cited Copernicus DEM source, but it is not the authors’ prepared slope angle layers, which the paper says are included in a separate release.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.tandfonline.com/action/downloadSupplement?doi=10.1080%2F15481603.2025.2502214&file=tgrs_a_2502214_sm8073.docx",
+      "status": "BLOCKED",
+      "http_status": 403,
+      "final_url": "https://www.tandfonline.com/action/downloadSupplement?doi=10.1080%2F15481603.2025.2502214&file=tgrs_a_2502214_sm8073.docx",
+      "note": null,
+      "name": "Supplemental data TGRS-S-2024-0517.docx",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was blocked by the automated check with an HTTP 403 response, so its contents could not be inspected. This is not evidence that the supplement is gone.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "This is LEVEL_3B: the required MAIN datasets—Sentinel-1 features, slope angle layers, and binary raster masks—are provided by the accessible Zenodo record and archive. The U-Net implementation is not provided and its supplied likelihood is UNLIKELY, so the available data do not also cover the method."
+}

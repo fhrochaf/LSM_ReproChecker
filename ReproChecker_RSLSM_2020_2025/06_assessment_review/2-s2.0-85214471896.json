@@ -1,0 +1,4 @@
+{
+  "reviewer_reproducibility_status": "LEVEL_2",
+  "reviewer_reproducibility_assessment": "Data availability statement presents links for datasets, but not the publication's version of the prepared datasets. The implementation code is also not made available. Data can be retrieved through the shared links. A pseudo-code for the training of the model is given, as well as definitions of the experimental settings, architecture of the model and procedures of data augmentation."
+}

@@ -1,0 +1,134 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4Sense dataset",
+      "description": "The benchmark provides images with 14 bands at 10 m resolution: 12 Sentinel-2 bands, one slope band, and one elevation band. The authors use 3,039 images for training and 760 for testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ghorbanzadeh et al. (2022b)",
+      "derived_from": null,
+      "link": "https://www.iarai.ac.at/landslide4sense/",
+      "link_assessment": [
+        {
+          "url": "https://www.iarai.ac.at/landslide4sense/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Landslide4Sense dataset",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the check failed with a connection error, so the page could not be inspected. This is not evidence that the dataset or page is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Landslide4Sense is a multisource landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence (IARAI), with Sentinel-2 and ALOS PALSAR-derived inputs.",
+        "access": "OPEN",
+        "access_notes": "The benchmark data are publicly downloadable from the dataset’s Zenodo record; IARAI also provides the benchmark description and baseline materials on GitHub.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the dataset: the paper’s stated IARAI page (https://www.iarai.ac.at/landslide4sense/) failed with a connection error. The dataset_access information identifies an open Zenodo download route (https://zenodo.org/records/10463239), but it is not listed as an accessible checked dataset link. The paper identifies the named benchmark, its 14 bands at 10 m, and its 3,799 images; it reports using 3,039 for training and 760 for testing. As a named benchmark used with its stated train/test counts, its released contents and split can be identified from the Zenodo route; the paper does not describe re-patching or relabelling it.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the stated IARAI page (https://www.iarai.ac.at/landslide4sense/) was UNCHECKED after a connection error, so it did not provide a verified artifact. Researched route: dataset_access identifies the open Zenodo record at https://zenodo.org/records/10463239 as the dataset download route; this makes the dataset obtainable, not directly available from a checked paper link."
+    },
+    {
+      "name": "Luding composite images",
+      "description": "The authors’ 14-band input composite combines Sentinel-2 bands B1–B12 with elevation and slope calculated from NASADEM. The Sentinel-2 image is dated October 1, 2022. Data were reprojected to WGS 84/Pseudo-Mercator (EPSG: 3857), bilinearly resampled to 10 m, normalized by dividing each band by its mean, and clipped into non-overlapping 128 × 128 patches. Training and test areas cover 235.93 km² and 98.30 km², respectively. Data-acquisition code: https://drive.google.com/file/d/1u7TF08iXF5RqPAjxZMGfn55IVGwGJ6Wr/view?usp=drive_link. Preprocessing code: https://drive.google.com/file/d/1SBAN6n1dQvY8Wf8AHenQ1PuZNCGWfj5Z/view?usp=sharing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "COPERNICUS/S2_HARMONIZED",
+        "NASA/NASADEM_HGT/001"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies these authors’ prepared images. The paper’s data-availability statement lists acquisition and preprocessing code on Google Drive, but those links are not among the checked links provided for this assessment. The paper pins down the Sentinel-2 collection (COPERNICUS/S2_HARMONIZED), the October 1, 2022 Luding acquisition, NASADEM (NASA/NASADEM_HGT/001), reprojection, 10 m bilinear resampling, band stacking, per-band mean normalization, and 128 × 128 non-overlapping patches. However, it gives only the training and test areas’ sizes, not their exact boundaries or patch membership. The imagery sources and processing are substantially specified, but the study’s exact spatial selection and partition cannot be reconstructed from the paper’s site descriptions and figure alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared images; the acquisition-code and preprocessing-code Google Drive URLs named in the description (https://drive.google.com/file/d/1u7TF08iXF5RqPAjxZMGfn55IVGwGJ6Wr/view?usp=drive_link and https://drive.google.com/file/d/1SBAN6n1dQvY8Wf8AHenQ1PuZNCGWfj5Z/view?usp=sharing) are not in the supplied checked-links list and are code links, not the images. Researched route: none is identified; the exact spatial selection and patch membership are assessed as unlikely to be reconstructed."
+    },
+    {
+      "name": "landslide labels in the study sites",
+      "description": "The authors interpret the Luding landslide inventory from high-resolution GF-2 imagery using a multi-resolution segmentation method. The corresponding labels are used for model fitting and testing; the paper reports training and test areas but does not give a label-patch count.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; GF-2 images obtained from the China Centre for Resources Satellite Data and Application",
+      "derived_from": [
+        "GF-2 images"
+      ],
+      "link": "https://data.cresda.cn/",
+      "link_assessment": [
+        {
+          "url": "https://data.cresda.cn/",
+          "status": "BLOCKED",
+          "http_status": 403,
+          "final_url": "https://data.cresda.cn/",
+          "note": null,
+          "name": "landslide labels in the study sites",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The supplied resolution reports that the automated check was refused with HTTP 403 (BLOCKED). The link was not assessed as an artifact; this does not establish that it is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the labels. The cited China Centre for Resources Satellite Data and Application site (https://data.cresda.cn/) returned HTTP 403 and was not assessed as providing the labels. The paper says GF-2 images were acquired before and after the earthquakes and that inventories were interpreted using a multi-resolution segmentation method, but it does not identify the individual GF-2 acquisitions or give the exact interpreted label files or boundaries. The study-area training and test sizes are stated, but not the exact spatial partition or label-patch counts. Because these are authors’ interpreted labels, they cannot be rebuilt from the imagery source and the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://data.cresda.cn/ was BLOCKED (HTTP 403), so it did not provide a verified label artifact. Researched route: none is identified; the individual GF-2 acquisitions and interpreted label files or boundaries are not specified, and the supplied assessment says the labels are unlikely to be rebuilt."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MS2LandsNet",
+      "description": "The authors’ lightweight semantic-segmentation CNN takes 14-channel patches: 12 Sentinel-2 bands plus elevation and slope. Its three-stage encoder and asymmetric decoder use multi-scale feature fusion (MFF), refined by multi-scale channel attention (MSCA); the trained network makes the landslide/non-landslide pixel decision. It is trained with a joint weighted cross-entropy and Dice loss. The four-stage model and the version without MFF-MSCA are ablation variants, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the methods link is null and the checked-links list is empty. The paper describes a three-stage encoder, asymmetric decoder, MFF and MSCA equations, and a weighted-cross-entropy/Dice joint loss. It also gives the main training settings: augmentation types, loss weights, batch size 16, 100 epochs, Adam, learning rate 1e-3, and weight decay 5e-4. However, the description does not fully specify the network’s layer-by-layer architecture and channel configuration or give an exact spatial specification of the study-site train/test partitions. The general component descriptions and training settings are not enough to rebuild an equivalent implementation with the described behavior.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The methods link is null and the checked-links list is empty, so no accessible paper link provides the authors’ code, weights, or configuration; the landing page also has no links. No published implementation route is identified, and the supplied assessment says the described architecture and settings are insufficient to rebuild an equivalent implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The method artifact is not available and MS2LandsNet is assessed as unlikely to be reconstructed; the required Luding composite images and study-site labels are also assessed as unlikely. However, the required Landslide4Sense dataset has a likely, open Zenodo route, so some required data can be obtained or rebuilt even though no required dataset artifact is directly available through a checked paper link."
+}

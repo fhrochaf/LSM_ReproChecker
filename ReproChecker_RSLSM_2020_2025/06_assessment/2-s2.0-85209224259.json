@@ -1,0 +1,73 @@
+{
+  "datasets": [
+    {
+      "name": "inventory of Retrogressive and Rotational landslide polygons",
+      "description": "The polygons provide reference labels for rotational and retrogressive landslides. The paper describes two selected sites for training, one for validation, and one for testing; labeled pixels were prepared in 256 × 256 patches for segmentation. The paper does not identify a separate source for the inventory.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides the polygons. The paper’s Figure 2 identifies four selected sites in southern Quebec and says two were used for training, one for validation, and one for testing; Figure 4 shows labeled pixels, but neither pins down the polygon records or exact site boundaries. The paper does not identify an external inventory source, and the labels are author-prepared polygons, so they cannot be reconstructed from the figures or the described 256 × 256 patching. The paper does not give a route to the authors’ labels. This is the case of authors’ hand-prepared data that is not shared and cannot be rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided (the landing page is NOT_ACCESSIBLE and has no links). Researched route: dataset access is null, and no route to the authors’ polygons is identified."
+    },
+    {
+      "name": "HRDEM-derived topographic features",
+      "description": "Study-prepared model inputs derived from the 2 m HRDEM product based on airborne LiDAR, divided into 256 × 256 patches. The paper is inconsistent about the feature count and list: the abstract names seven derivatives including aspect, while the feature figure and experiment descriptions show TRI, MDFM, hillshade, slope, SAR, total curvature, and Geomorphon. The experiments compare all features, individual features, and hillshade plus slope. The paper identifies two training sites, one validation site, and one test site.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "High-Resolution Digital Elevation Model (HRDEM) product"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the derived feature data. The paper names the High-Resolution Digital Elevation Model (HRDEM) product based on LiDAR data and, in the Topographic and LiDAR dataset section, specifies a 2 m product for the study area; the acknowledgments identify the Quebec Ministry of Natural Resources and Forests as the source. However, the paper gives no exact site extents or acquisition records for retrieving the particular inputs. More importantly, the derived feature description is inconsistent: the abstract lists seven derivatives including aspect, while the feature figure and experiments list TRI, MDFM, hillshade, slope, SAR, total curvature, and Geomorphon. Although the paper explains these features generally and says the data were made into 256 × 256 patches, it does not provide the settings needed to reproduce the derivatives. The named HRDEM source does not provide the study-prepared features, and the paper does not specify them sufficiently to rebuild them as used. This is a derived dataset whose source is named but whose preparation and exact inputs are not pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided (the landing page is NOT_ACCESSIBLE and has no links). Researched route: dataset access is null; the named HRDEM source does not provide the study-prepared features, and no route to those features is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Attention ResU-Net",
+      "description": "The authors implement an Attention ResU-Net in PyTorch for semantic segmentation of rotational and retrogressive landslides. It uses ResNet-50 as a feature extractor and adds attention gates to the encoder–decoder skip connections; class weighting addresses the imbalance between the landslide classes. The paper evaluates alternative input-feature scenarios—individual features, all features together, and slope plus hillshade—as experiments with this method, not as separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes a PyTorch model with a ResNet-50 feature extractor, attention gates on encoder–decoder skip connections, class weighting, and gives Adam with learning rate 0.001, batch size 64, 1000 epochs, rotation and flip augmentation, and 256 × 256 patches. It also describes selecting by validation F1-score and reports training, validation, and test areas. But the attention-gate structure and other architecture details are not specified well enough to implement the authors’ change; the loss function and class-weight values are absent. The input features are also inconsistent across the abstract, figures, and experiment descriptions, and the feature derivation settings and exact study data are not pinned down. These missing components prevent rebuilding an equivalent workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication links are provided (link checks are empty; the landing page is NOT_ACCESSIBLE), so no accessible OWN_ARTIFACT link provides the authors’ code, weights, or configuration. No researched route to a published implementation of this authors’ method is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The Attention ResU-Net implementation and both required MAIN-experiment datasets—the inventory of Retrogressive and Rotational landslide polygons and HRDEM-derived topographic features—are not clearly obtainable, and each is assessed as unlikely to be reconstructed. No publication link or researched route provides an artifact."
+}

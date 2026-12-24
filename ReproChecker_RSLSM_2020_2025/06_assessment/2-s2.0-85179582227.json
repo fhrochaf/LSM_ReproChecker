@@ -1,0 +1,79 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset",
+      "description": "Input optical images for the main Bijie experiment. The authors describe the source dataset as containing more than 700 satellite optical images cropped from TripleSat images acquired between May and August 2018. They apply super-resolution processing, filtering, and saliency-feature extraction before supplying the resulting maps to the U-Net.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie landslide dataset"
+          ],
+          "specifies": [
+            "Bijie landslide dataset"
+          ],
+          "found_links": [],
+          "evidence": "The page describes an open dataset of 770 landslide and 2003 non-landslide images cropped from TripleSat imagery acquired May–August 2018, with landslide boundaries/masks and DEM data. It cites the earlier Ji et al. 2020 study, so this is a third-party dataset reused by the publication; although a download heading is shown, no data or code links were visible in the inspected page.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked dataset page, http://gpcv.whu.edu.cn/data/Bijie_pages.html (also listed as https://gpcv.whu.edu.cn/data/Bijie_pages.html in dataset_access), is marked ACCESSIBLE and DATA and identifies the Bijie landslide dataset. Dataset_access describes an open route and a dataset access/download section for the images, boundary data, and DEMs. The link assessment notes that no direct data links were visible in the inspection, but the checked dataset page and access information identify the dataset’s own source/download route; therefore the dataset artifact is treated as given. The paper pins down the released collection by name, identifies TripleSat imagery and the May–August 2018 acquisition period, and specifies the Bijie study area. It does not specify which precise samples from the source collection were used beyond saying more than 700 images, nor share the derived super-resolution or saliency maps; those are preparation steps rather than a separate accessible dataset artifact here.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: http://gpcv.whu.edu.cn/data/Bijie_pages.html is ACCESSIBLE, THIRD_PARTY, and provides the Bijie landslide dataset. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html is described as an open dataset access/download route for the image samples and related data."
+    }
+  ],
+  "methods": [
+    {
+      "name": "visual saliency-based approach",
+      "description": "The authors convert the Bijie satellite optical images to super-resolution images, apply bilateral filtering and difference-of-bilateral filters to generate saliency feature maps, and use those maps as input to a U-Net architecture they developed from scratch. The U-Net performs landslide segmentation. The ordinary-image U-Net results are reported as a comparison/ablation, not as a separate method.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives the broad sequence—super-resolution, bilateral filtering, difference-of-bilateral saliency extraction, then U-Net segmentation—and equations for the filters and a general U-Net description. However, it does not specify the super-resolution implementation: it refers to a degradation function and noise, and later mentions a symmetric group encoder and complementary decoder without their structure or settings. The saliency description omits necessary values, including the Gaussian standard deviations and filter count, and does not fully specify the neighborhood-average calculation. The U-Net is said to be developed from scratch, but its complete architecture and training configuration are absent. The paper gives a partial energy/loss equation, but not enough detail to reproduce it precisely; it also does not pin down the data split, optimizer, learning rate, batch/input size, or a complete augmentation protocol for the main Bijie experiment. These missing details prevent an equivalent workflow from being rebuilt from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ code, weights, or configuration; the landing page is NOT_ACCESSIBLE and lists no links. No published implementation route is identified for this NEW_CODE method."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required Bijie landslide dataset artifact is available through the checked GPCV link, but the authors’ visual saliency-based approach implementation is not clearly obtainable and is assessed UNLIKELY to be reconstructed. Thus the data, but not the method, is made available."
+}

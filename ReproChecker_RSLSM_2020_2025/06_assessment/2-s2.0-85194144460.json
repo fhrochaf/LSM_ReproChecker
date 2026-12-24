@@ -1,0 +1,106 @@
+{
+  "datasets": [
+    {
+      "name": "old landslides dataset",
+      "description": "The authors collected 558 three-channel optical images of old landslides in the southwest river basin of the Sichuan–Tibet area from Google Earth. The images have 2 m spatial resolution and cover 2012–2022. They were segmented into 640 × 640 patches, split 8:2 into training and validation data, and augmented by cropping and rotation; the paper reports 2500 augmented training images and 600 validation images. The authors state that datasets generated and/or analyzed are available from the corresponding author on reasonable request; no retrieval URL is provided.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared dataset. The Data Availability Statement says the generated and/or analyzed data are available from the corresponding author on reasonable request, but gives no retrieval link. The listed Google Earth historical-imagery page is a viewing route, not a verified download of the image files used. The paper identifies a broad area (the southwest river basin of the Sichuan–Tibet area, including the Dadu, Jinsha, Nujiang, and Minjiang river basins) and a 2012–2022 date span, but not the exact image locations, acquisition dates, or individual images among the 558 collected. It says experts identified 329 landslides and that images were captured by adjusting Google Earth’s 3D view and acquisition timing, but does not specify the selected records or make the hand-marked labels available. It gives 640 × 640 patches, an 8:2 training/validation split, cropping and rotation, and augmented counts, but not the exact selection, augmentation settings, or partition membership. The paper and Google Earth viewing route therefore do not pin down or rebuild the study’s image-and-label dataset.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides this dataset; the paper says the data are available from the corresponding author on reasonable request, without a retrieval link. Researched route: the Google Earth historical-imagery page (https://developers.google.com/maps/documentation/earth/historical-imagery) allows viewing imagery but is not a verified route to download the study’s prepared images and labels; the dataset assessment says its exact image records and labels cannot be identified or rebuilt."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOv8-CW1",
+      "description": "The authors adapt YOLOv8 for old-landslide bounding-box detection, add CBAM attention to the backbone, and replace the CIoU bounding-box loss with WIoUv1. The YOLOv8 detection network makes the landslide decision from three-channel optical image patches.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics",
+      "link": "https://github.com/ultralytics/ultralytics",
+      "workflow_assessment": {
+        "reasoning": "The checked Ultralytics repository (https://github.com/ultralytics/ultralytics) provides third-party YOLO code and documentation, not the authors’ CBAM/WIoU modifications, configuration, or weights, so the method artifact was not given. The paper describes YOLOv8, shows the CBAM insertion in Figure 4, gives CBAM channel/spatial attention equations, and specifies the WIoUv1 loss equations. It also reports training settings including SGD, initial learning rate 0.001, batch size 32, 200 epochs, weight decay 0.005, momentum 0.937, cosine learning-rate decay, and input normalization. However, the dataset’s exact Google Earth image records and labels cannot be recovered from the description, and crop/rotation augmentation settings and the precise split membership are not specified. Thus the described workflow cannot be rebuilt on the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked Ultralytics YOLO repository (https://github.com/ultralytics/ultralytics) is ACCESSIBLE but THIRD_PARTY, and provides no code, configuration, or weights for YOLOv8-CW1; it supplies only the YOLO base. No published implementation route for the authors’ CBAM/WIoU changes is given."
+    },
+    {
+      "name": "YOLOv8-CW2",
+      "description": "The authors adapt YOLOv8 for old-landslide bounding-box detection, add CBAM attention to the backbone, and replace the CIoU bounding-box loss with WIoUv2. The YOLOv8 detection network makes the landslide decision from three-channel optical image patches. This is the best-performing WIoU variant reported.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics",
+      "link": "https://github.com/ultralytics/ultralytics",
+      "workflow_assessment": {
+        "reasoning": "The checked Ultralytics repository (https://github.com/ultralytics/ultralytics) supplies only the third-party YOLO base; it does not provide the authors’ CBAM/WIoUv2 implementation, configuration, or weights. The paper describes the YOLOv8 base, CBAM insertion and attention equations, and the WIoUv2 loss form, and reports the main optimizer and training settings. But it gives no value for the WIoUv2 focusing parameter γ, which the equation specifies only as greater than zero. The exact Google Earth images and labels used also cannot be identified or retrieved from the paper, and augmentation details and exact split membership are absent. The missing loss setting and unrecoverable study data prevent rebuilding the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked Ultralytics YOLO repository (https://github.com/ultralytics/ultralytics) is ACCESSIBLE but THIRD_PARTY, and provides no code, configuration, or weights for YOLOv8-CW2; it supplies only the YOLO base. No published implementation route for the authors’ CBAM/WIoU changes is given."
+    },
+    {
+      "name": "YOLOv8-CW3",
+      "description": "The authors adapt YOLOv8 for old-landslide bounding-box detection, add CBAM attention to the backbone, and replace the CIoU bounding-box loss with WIoUv3. The YOLOv8 detection network makes the landslide decision from three-channel optical image patches.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics",
+      "link": "https://github.com/ultralytics/ultralytics",
+      "workflow_assessment": {
+        "reasoning": "The checked Ultralytics repository (https://github.com/ultralytics/ultralytics) provides general third-party YOLO code, not the authors’ CBAM/WIoUv3 changes, configuration, or weights. The paper describes the YOLOv8 base, CBAM insertion and attention equations, and the WIoUv3 loss form, but explicitly says its α and δ hyperparameters need to be selected experimentally without reporting their values. The exact Google Earth images and hand-marked labels are also not available or individually identifiable from the paper; crop/rotation settings and exact split membership are not provided. These omissions prevent an equivalent reconstruction of this variant’s workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked Ultralytics YOLO repository (https://github.com/ultralytics/ultralytics) is ACCESSIBLE but THIRD_PARTY, and provides no code, configuration, or weights for YOLOv8-CW3; it supplies only the YOLO base. No published implementation route for the authors’ CBAM/WIoU changes is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/ultralytics/ultralytics",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ultralytics/ultralytics",
+      "note": null,
+      "name": "Ultralytics YOLO repository",
+      "artifact_kind": [
+        "CODE",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible repository is maintained by Ultralytics and contains general YOLO source code and documentation, so it supplies the third-party base framework cited by the paper. It does not show the paper’s CBAM/WIoU modifications or provide code or configuration for YOLOv8-CW1, YOLOv8-CW2, or YOLOv8-CW3; it also does not provide the old landslides dataset.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required main-experiment dataset, old landslides dataset, is not clearly obtainable and is assessed UNLIKELY to be reconstructed; all three methods’ artifacts are also not clearly obtainable and each is assessed UNLIKELY to be rebuilt. The checked Ultralytics link provides only the third-party base, not the authors’ implementations."
+}

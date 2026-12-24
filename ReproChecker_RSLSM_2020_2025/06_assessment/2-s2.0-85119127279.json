@@ -1,0 +1,265 @@
+{
+  "datasets": [
+    {
+      "name": "continuous change maps (LR-PC1, LR-NDVI, and Diff-PC1)",
+      "description": "Three continuous-change layers used as classifier inputs in combinations C1–C8. They were derived from ASTER (level AST-L1T) images dated 10 December 2012 and 13 December 2013, using the green, red, and near-infrared bands at 15 m resolution. The imagery was topographically corrected using SCS+C; PC1 and NDVI products were derived, then linear regression produced LR-PC1 and LR-NDVI, and image differencing of PC1 produced Diff-PC1.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "ASTER (level AST-L1T), 10 December 2012 and 13 December 2013"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared maps. The AST_L1T User Guide at https://lpdaac.usgs.gov/documents/647/AST__L1T_User_Guide_V3.pdf gives a route to the source product. Sections 3.1 and 3.3 pin down the two ASTER AST-L1T acquisition dates (10 December 2012 and 13 December 2013), study area, bands and 15 m resolution, and describe the SCS+C correction, cloud/shadow masking, PCA, NDVI, linear regression and pixel differencing. The paper also identifies Dinamica EGO 5 and ArcMap 10.3 for the processing. Some correction and masking settings are not specified, but the scenes and main transformations are identified well enough to rebuild equivalent layers.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared maps. Researched route: none gives the maps themselves; the AST_L1T User Guide at https://lpdaac.usgs.gov/documents/647/AST__L1T_User_Guide_V3.pdf identifies a route to source imagery, not these derived layers."
+    },
+    {
+      "name": "slope angle (S)",
+      "description": "A 15 m slope-angle map derived from the study-area DEM and used as a classifier input in combinations C2, C5, C6, and C8.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "digital elevation model (DEM) of 15 m spatial resolution"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared slope map. Section 3.1 says it was derived at 15 m from a DEM obtained from INEGI topographic maps, but does not identify the specific maps, sheets or DEM product. The dataset_access route at https://registry.opendata.aws/copernicus-dem provides Copernicus GLO-30, not the INEGI source the paper says it used. Slope is a mechanical derivation, but the source elevation data as used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared slope map. Researched route: https://registry.opendata.aws/copernicus-dem provides Copernicus GLO-30, not the INEGI DEM source identified by the paper."
+    },
+    {
+      "name": "aspect (A)",
+      "description": "A 15 m aspect map derived from the study-area DEM and used as a classifier input in combinations C3, C5, C7, and C8.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "digital elevation model (DEM) of 15 m spatial resolution"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared aspect map. Section 3.1 identifies only a 15 m DEM obtained from INEGI topographic maps, without naming the product, map sheets or version. The dataset_access route at https://registry.opendata.aws/copernicus-dem gives access to Copernicus GLO-30 rather than the stated INEGI source. Aspect is mechanically derived, but the source DEM as used is not identifiable well enough to obtain the same data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared aspect map. Researched route: https://registry.opendata.aws/copernicus-dem provides Copernicus GLO-30, not the INEGI DEM source identified by the paper."
+    },
+    {
+      "name": "lithology (L)",
+      "description": "A lithology map obtained from geological-mining charts and used as a classifier input in combinations C4, C6, C7, and C8.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "geological-mining charts"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the lithology map. Section 3.1 says it came from Mexican Geological Service geological-mining charts, but does not identify chart names, sheet identifiers, scale or specific source records, nor explain how the charts were selected and converted into the study-area map. The chart records and resulting map therefore cannot be retrieved or rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the lithology map. Researched route: none identifies the geological-mining charts or resulting study-area map; the paper does not specify chart names, sheets, scale, or source records."
+    },
+    {
+      "name": "ground truth (GT) samples",
+      "description": "The authors digitized 671 landslide and non-landslide polygons using the Google Earth image from 12 August 2014, checked that the identified polygons existed in the 2013 ASTER image, and converted the polygons to raster. The resulting GT represents 32,462 pixels: 592 landslide polygons (15,266 pixels) and 79 non-landslide polygons (17,196 pixels). The pixels were randomly split, with two-thirds (21,640) used to train the classifiers and one-third (10,822) reserved for testing. Some polygons were field-checked.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth image from 12 August 2014"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth image from 12 August 2014: This is Google Earth’s historical imagery layer, which Google makes available through Google Earth.",
+        "access": "OPEN",
+        "access_notes": "Google Earth image from 12 August 2014: Historical imagery can be viewed in Google Earth, and Google Earth Pro supports saving an image export. This is access to a rendered Google Earth view, not a download of the underlying original satellite scene.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the samples. Section 3.2 reports 671 hand-digitized polygons, the landslide/non-landslide and pixel counts, the priority given to areas over 450 m², partial field verification, and a random two-thirds/one-third pixel split. Those details help describe the sampling workflow, but the exact polygons and labels were drawn by the authors and are not shared; they cannot be reconstructed from the paper. The Google Earth historical-imagery route at https://developers.google.com/maps/documentation/earth/historical-imagery provides imagery access, not the authors’ GT labels or split.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the authors’ GT polygons, labels, or split. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery provides access to the Google Earth imagery used in digitizing, not the GT samples."
+    },
+    {
+      "name": "Google Earth image from 12 August 2014",
+      "description": "The image, described as the closest available to the September 2013 meteorological events, was used by the authors to identify and digitize the GT polygons. It supported label creation; the classifiers did not read it as an input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is Google Earth’s historical imagery layer, which Google makes available through Google Earth.",
+        "access": "OPEN",
+        "access_notes": "Historical imagery can be viewed in Google Earth, and Google Earth Pro supports saving an image export. This is access to a rendered Google Earth view, not a download of the underlying original satellite scene.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies an image file. Section 3.1 identifies Google Earth and the date, and Section 3.2 explains its use for digitizing labels. The historical-imagery documentation at https://developers.google.com/maps/documentation/earth/historical-imagery provides a route to view and export a rendered Google Earth view. With the study area and date specified, the supporting view is identifiable and accessible, although this is not a download of the underlying original satellite scene.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides an image file. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery provides a route to view and export a rendered historical-imagery view for the identified date."
+    },
+    {
+      "name": "ASTER (level AST-L1T) images",
+      "description": "Two images covering the study area, acquired on 10 December 2012 and 13 December 2013. The green, red, and near-infrared bands at 15 m resolution were topographically corrected using SCS+C, with cloud and shadow masking, and used to derive the change-detection layers. The paper identifies the United States Geological Survey as the provider but gives no retrieval link.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "United States Geological Survey",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "AST_L1T is the ASTER Level 1 precision terrain-corrected imagery product distributed through NASA’s LP DAAC and USGS data services.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The AST_L1T product can be downloaded through NASA Earthdata Search or LP DAAC Data Pool using a free Earthdata Login; USGS EarthExplorer is another provider route. The product guide says users need Earthdata credentials to download.",
+        "source_url": "https://lpdaac.usgs.gov/documents/647/AST__L1T_User_Guide_V3.pdf"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link directly supplies the scene files, but the AST_L1T User Guide at https://lpdaac.usgs.gov/documents/647/AST__L1T_User_Guide_V3.pdf identifies the NASA/USGS access route, with free Earthdata registration. Section 3.1 specifies AST-L1T, the exact acquisition dates (10 December 2012 and 13 December 2013), study area, bands and 15 m resolution. These details identify the scenes to retrieve.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link directly provides the scene files. Researched route: the AST_L1T User Guide at https://lpdaac.usgs.gov/documents/647/AST__L1T_User_Guide_V3.pdf identifies the AST-L1T access route; the paper’s acquisition dates and study details identify the scenes, available with free Earthdata registration."
+    }
+  ],
+  "methods": [
+    {
+      "name": "k-nearest neighbor (KNN)",
+      "description": "KNN classifies using the three continuous-change layers (LR-PC1, LR-NDVI, and Diff-PC1), with conditioning-factor maps added according to combinations C1–C8. It assigns the most frequent class among the five nearest known samples, using the stated Minkowski metric with p = 2. The input combinations are evaluated variants, not separate methods.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "scikit-learn (the paper reports versions 0.21.3 and 0.22.1 in different sections)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation. The paper specifies the KNN classifier, five neighbors, uniform weights, Minkowski distance with p=2, the input-layer combinations, the two-thirds/one-third training and testing split, and the accuracy-assessment metrics. Sections 3.1–3.3 describe the input preparation and change-detection steps. The hand-drawn GT samples cannot be reproduced exactly, and the INEGI DEM and geological chart records are not fully identified, but the method’s workflow and principal decision settings are described well enough to rebuild an equivalent KNN workflow.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are checked, and no accessible link provides the authors’ code or KNN tool settings. Scikit-learn is named as the tool, but the described workflow settings are not an implementation artifact."
+    },
+    {
+      "name": "stochastic gradient descent (SGD)",
+      "description": "SGD classifies using the three continuous-change layers (LR-PC1, LR-NDVI, and Diff-PC1), with conditioning-factor maps added according to combinations C1–C8. It fits a linear classifier using hinge loss; the paper reports its settings in the parameter table. The input combinations are evaluated variants, not separate methods.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "scikit-learn (the paper reports versions 0.21.3 and 0.22.1 in different sections)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation. Table 2 reports the SGD loss and settings, including hinge loss, penalty, alpha, iteration limit, tolerance, learning-rate schedule and random state. Sections 3.1–3.6 describe the inputs, preprocessing, layer combinations, training/test split and evaluation. The hand-drawn GT samples and some source-map details cannot be recovered exactly, but the classifier workflow and its principal settings are sufficiently described to rebuild an equivalent.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are checked, and no accessible link provides the authors’ code or SGD tool settings. Scikit-learn is named as the tool, but the described parameter table is not an implementation artifact."
+    },
+    {
+      "name": "SVM RBF kernel",
+      "description": "This SVM variant classifies using the three continuous-change layers (LR-PC1, LR-NDVI, and Diff-PC1), with conditioning-factor maps added according to combinations C1–C8. It uses a radial basis function kernel to separate landslide and non-landslide samples. The input combinations are evaluated variants, not separate methods.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "scikit-learn (the paper reports versions 0.21.3 and 0.22.1 in different sections)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation. The paper identifies the RBF SVM and Table 2 gives most settings, including C=10, but reports gamma as “auto_deprecate,” which does not unambiguously specify the parameter value to use. It also reports scikit-learn versions 0.21.3 and 0.22.1 in different sections. The input preparation, combinations, split and evaluation are described, but the ambiguous gamma setting leaves a decision-defining part of this method unclear.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are checked, and no accessible link provides the authors’ code or SVM tool settings. Scikit-learn is named as the tool, but no implementation artifact is linked; the reported gamma value is only described in the paper."
+    },
+    {
+      "name": "SVM linear kernel",
+      "description": "This SVM variant classifies using the three continuous-change layers (LR-PC1, LR-NDVI, and Diff-PC1), with conditioning-factor maps added according to combinations C1–C8. It uses a linear kernel to separate landslide and non-landslide samples. The input combinations are evaluated variants, not separate methods.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "scikit-learn (the paper reports versions 0.21.3 and 0.22.1 in different sections)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation. Table 2 lists the linear SVM settings, including penalty, loss, C, tolerance, multiclass setting and iteration limit. Sections 3.1–3.6 describe the input layers and preprocessing, combinations, two-thirds/one-third training and test split, and evaluation metrics. Although the exact GT polygons and some source-map records cannot be recovered, the classifier workflow and its defining settings are specified well enough to rebuild an equivalent.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are checked, and no accessible link provides the authors’ code or linear-SVM tool settings. Scikit-learn is named as the tool, but the described parameter table is not an implementation artifact."
+    },
+    {
+      "name": "AdaBoost",
+      "description": "AdaBoost classifies using the three continuous-change layers (LR-PC1, LR-NDVI, and Diff-PC1), with conditioning-factor maps added according to combinations C1–C8. It combines boosted weak classifiers, using a decision tree as the weak classifier, to assign landslide or non-landslide classes. The input combinations are evaluated variants, not separate methods.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "scikit-learn (the paper reports versions 0.21.3 and 0.22.1 in different sections)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation. The paper identifies a decision tree as the weak classifier, and Table 2 gives the estimator count, learning rate, algorithm and random state. The input combinations, preprocessing, training/test split and evaluation procedures are described in Sections 3.1–3.6. The exact hand-drawn GT samples and some source-map records are not recoverable, but the AdaBoost workflow and principal settings are sufficiently specified to rebuild an equivalent.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are checked, and no accessible link provides the authors’ code or AdaBoost tool settings. Scikit-learn is named as the tool, but the described parameters are not an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method or required-data artifact is directly available. KNN, SGD, SVM linear kernel, AdaBoost, and the continuous change maps are assessed as likely to be rebuilt; slope angle (S), aspect (A), lithology (L), ground truth (GT) samples, and SVM RBF kernel are unlikely. ASTER is not required because the derived continuous change maps are likely to be rebuilt."
+}

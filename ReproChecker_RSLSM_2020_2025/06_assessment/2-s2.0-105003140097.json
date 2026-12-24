@@ -1,0 +1,340 @@
+{
+  "datasets": [
+    {
+      "name": "Hokkaido Iburi-Tobu",
+      "description": "Main-experiment model inputs: 1,484 satellite images from 2018.09–2018.10, with 3 m ground resolution. The authors cropped the images to 512×512-pixel TIFFs and converted them to PNG; the Iburi-Tobu samples were split into training, validation, and test sets in a 6:2:2 ratio. The paper identifies the Geospatial Information Authority of Japan as the imagery source and describes the study data as sourced from the CAS Landslide Dataset.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; imagery source named as the Geospatial Information Authority of Japan",
+      "derived_from": [
+        "CAS Landslide Dataset"
+      ],
+      "link": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+          "note": null,
+          "name": "CAS Landslide Dataset production-code repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Hokkaido Iburi-Tobu",
+            "Jiuzhai valley"
+          ],
+          "specifies": [
+            "Hokkaido Iburi-Tobu",
+            "Jiuzhai valley"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10294997",
+            "https://pan.baidu.com/s/1ofM0u0vYcB_gLEjVvrYoCw?pwd=i069"
+          ],
+          "evidence": "The repository contains cropping, dataset-splitting, and label/mask-conversion scripts, and its README links to a CAS Landslide Dataset Zenodo record listing Hokkaido Iburi-Tobu and Jiuzhai valley data. The repository and dataset are third-party resources, not the ResM-FusionNet implementation; the generic scripts and linked record do not show the study-specific Iburi-Tobu masks or its exact splits. The README also links Baidu, whose page asks for verification.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/10294997",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10294997",
+          "note": null,
+          "name": "CAS Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Hokkaido Iburi-Tobu",
+            "Jiuzhai valley"
+          ],
+          "specifies": [
+            "Hokkaido Iburi-Tobu",
+            "Jiuzhai valley"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1",
+            "https://zenodo.org/records/10294997/files/Jiuzhai%20valley%20%28UAV-0.2m%29.zip?download=1"
+          ],
+          "evidence": "The accessible Zenodo record is a dataset by different creators, cited as the CAS Landslide Dataset, and its file list includes Hokkaido Iburi-Tobu and Jiuzhai valley (UAV-0.2m) archives. Its README gives source dataset details, including Hokkaido’s 1,484 images and Jiuzhai’s 0.2 m UAV imagery; it does not show the paper’s processed subsets or split, its author-created Iburi-Tobu label masks, or ResM-FusionNet code.",
+          "found_on": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo CAS Landslide Dataset record (https://zenodo.org/records/10294997) provides the Hokkaido source archive and identifies the 1,484-image dataset, but the checked evidence says it does not provide the study’s processed subset or exact split; the production-code GitHub repository also does not supply those study-specific artifacts. The paper pins down the source region and provider, acquisition period (2018.09–2018.10), 3 m resolution, 512×512 TIFF cropping, PNG conversion, and a 6:2:2 training/validation/test ratio (Study area and data; Table 1; Dataset Creation). Those details and the accessible source archive make the images as used obtainable through standard preparation, although exact split membership is not specified. The cited GSI page was unchecked after a connection error, but the CAS Zenodo route supplies the source data.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "paper links: the accessible CAS Landslide Dataset production-code repository (https://github.com/Aizu0/CAS-Landslide-Dataset-production-code) is THIRD_PARTY and names Hokkaido Iburi-Tobu; its checked Zenodo record (https://zenodo.org/records/10294997) provides the Hokkaido source archive. These do not provide the study-specific processing or exact split. researched route: dataset_access is null, so no separate researched route is given; the GSI source link was UNCHECKED."
+    },
+    {
+      "name": "Iburi-Tobu landslide-annotated label masks",
+      "description": "The authors created corresponding landslide-annotated masks using QGIS 3.32.3 and LabelMe. The masks correspond to the cropped Iburi-Tobu images and were divided with the same 6:2:2 training, validation, and test split.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Hokkaido Iburi-Tobu"
+      ],
+      "link": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+          "note": null,
+          "name": "CAS Landslide Dataset production-code repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Hokkaido Iburi-Tobu",
+            "Jiuzhai valley"
+          ],
+          "specifies": [
+            "Hokkaido Iburi-Tobu",
+            "Jiuzhai valley"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10294997",
+            "https://pan.baidu.com/s/1ofM0u0vYcB_gLEjVvrYoCw?pwd=i069"
+          ],
+          "evidence": "The repository contains cropping, dataset-splitting, and label/mask-conversion scripts, and its README links to a CAS Landslide Dataset Zenodo record listing Hokkaido Iburi-Tobu and Jiuzhai valley data. The repository and dataset are third-party resources, not the ResM-FusionNet implementation; the generic scripts and linked record do not show the study-specific Iburi-Tobu masks or its exact splits. The README also links Baidu, whose page asks for verification.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these masks. The CAS Zenodo record (https://zenodo.org/records/10294997) supplies source imagery, not the study-specific labels; the linked GitHub repository contains generic mask-conversion scripts, not the authors’ annotations or exact split. The paper says the authors created the corresponding landslide masks using QGIS 3.32.3 and LabelMe and split them with the images at 6:2:2 (Study area and data; Dataset Creation), but it does not provide the hand-drawn labels or a reproducible rule for recreating them. The source imagery alone cannot rebuild those annotations.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "paper links: the accessible CAS production-code repository and Zenodo record (https://zenodo.org/records/10294997) provide source imagery and generic scripts, not the authors’ masks or exact split; the accessible Baidu share (https://pan.baidu.com/s/1ofM0u0vYcB_gLEjVvrYoCw?pwd=i069) showed no file list or dataset contents. researched route: dataset_access is null, and no route to the study-specific annotations is given."
+    },
+    {
+      "name": "Jiuzhai valley",
+      "description": "Additional generalization-test model inputs: 525 images from 2017.08–2017.09, acquired by UAV at 0.2 m ground resolution. The authors cropped the images to 512×512-pixel TIFFs and converted them to PNG. All Jiuzhaigou samples were reserved for testing. The paper names the Sichuan Surveying and Mapping Center as the imagery provider and describes the study data as sourced from the CAS Landslide Dataset.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "STUDY",
+      "source": "the authors; imagery provider named as the Sichuan Surveying and Mapping Center",
+      "derived_from": [
+        "CAS Landslide Dataset"
+      ],
+      "link": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+          "note": null,
+          "name": "CAS Landslide Dataset production-code repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Hokkaido Iburi-Tobu",
+            "Jiuzhai valley"
+          ],
+          "specifies": [
+            "Hokkaido Iburi-Tobu",
+            "Jiuzhai valley"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10294997",
+            "https://pan.baidu.com/s/1ofM0u0vYcB_gLEjVvrYoCw?pwd=i069"
+          ],
+          "evidence": "The repository contains cropping, dataset-splitting, and label/mask-conversion scripts, and its README links to a CAS Landslide Dataset Zenodo record listing Hokkaido Iburi-Tobu and Jiuzhai valley data. The repository and dataset are third-party resources, not the ResM-FusionNet implementation; the generic scripts and linked record do not show the study-specific Iburi-Tobu masks or its exact splits. The README also links Baidu, whose page asks for verification.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/10294997",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10294997",
+          "note": null,
+          "name": "CAS Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Hokkaido Iburi-Tobu",
+            "Jiuzhai valley"
+          ],
+          "specifies": [
+            "Hokkaido Iburi-Tobu",
+            "Jiuzhai valley"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1",
+            "https://zenodo.org/records/10294997/files/Jiuzhai%20valley%20%28UAV-0.2m%29.zip?download=1"
+          ],
+          "evidence": "The accessible Zenodo record is a dataset by different creators, cited as the CAS Landslide Dataset, and its file list includes Hokkaido Iburi-Tobu and Jiuzhai valley (UAV-0.2m) archives. Its README gives source dataset details, including Hokkaido’s 1,484 images and Jiuzhai’s 0.2 m UAV imagery; it does not show the paper’s processed subsets or split, its author-created Iburi-Tobu label masks, or ResM-FusionNet code.",
+          "found_on": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible CAS Landslide Dataset Zenodo record (https://zenodo.org/records/10294997) lists a Jiuzhai valley UAV archive; the checked evidence identifies its 0.2 m imagery, while the Baidu alternative share only presents a verification prompt and is not needed as a route. The paper specifies the study region, 525 images, acquisition period (2017.08–2017.09), 0.2 m resolution, 512×512 TIFF cropping, PNG conversion, and that all Jiuzhaigou samples were reserved for testing (Study area and data; Table 1; Dataset Creation). This pins down the source records and the mechanical preparation sufficiently to obtain the test inputs as used. The cited Sichuan imagery page returned 404, but the accessible CAS record provides the source archive.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "paper links: the accessible CAS Landslide Dataset production-code repository (https://github.com/Aizu0/CAS-Landslide-Dataset-production-code) is THIRD_PARTY and names Jiuzhai valley; its checked Zenodo record (https://zenodo.org/records/10294997) lists the Jiuzhai UAV imagery archive. The Baidu share (https://pan.baidu.com/s/1ofM0u0vYcB_gLEjVvrYoCw?pwd=i069) showed no file list or dataset contents. researched route: dataset_access is null; the Sichuan source link returned 404."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ResM-FusionNet",
+      "description": "The proposed model takes 512×512×3 RGB images, extracts multiscale features with a ResNet-50 backbone, projects and upsamples the feature maps, concatenates and fuses them with MLP layers, and produces pixel-level landslide predictions. It is trained with the authors’ RLoss, which combines a mask loss, semantic weighting, and Top-K pixel loss averaging. The decoder-depth and loss-function comparisons are sensitivity/ablation experiments, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ implementation, weights, or configuration. The CAS production-code GitHub repository is a third-party dataset/code resource and the checked evidence explicitly says it is not the ResM-FusionNet implementation. The paper gives the broad workflow and an input size (512×512×3), ResNet-50 backbone, multiscale feature outputs, MLP projection/upsampling/concatenation and fusion, and a pixel-level output (Fig. 6 and ResM-FusionNet model). It also reports batch size 2, 500 epochs, SGD, weight decay 4.0×10−5, learning rate 0.01, and mentions random rotations, flips, and scaling. But essential method-defining details are absent: the MLP layers and dimensions are not specified, and RLoss leaves α, β, K, and semantic weights undefined; its semantic weighting is described conceptually rather than operationally. The paper also inconsistently refers to 500 iterations and 500 epochs, and the augmentation settings and evaluation/split details are incomplete. A reader therefore cannot rebuild an equivalent workflow with the described loss and architecture.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible CAS production-code repository (https://github.com/Aizu0/CAS-Landslide-Dataset-production-code) is THIRD_PARTY and its checked evidence says it is not the ResM-FusionNet implementation; no checked link provides the authors’ code, weights, or configuration. No published implementation route is identified, and the workflow assessment says key architecture and RLoss details prevent an equivalent rebuild."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "CAS Landslide Dataset production-code repository",
+        "artifact_kind": [
+          "DATA",
+          "CODE"
+        ],
+        "link": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code"
+      },
+      {
+        "name": "Geospatial Information Authority of Japan (Iburi-Tobu imagery source)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html"
+      },
+      {
+        "name": "Sichuan Geomatics Center (Jiuzhaigou imagery source)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.webmap.cn/tempStore.do?method=siteTabView%20&storeId=25%20&tabId=839%20&sss=3"
+      }
+    ],
+    "author_statement": "Data availability: “The datasets generated and/or analysed during the current study are available in this repository https://github.com/Aizu0/CAS-Landslide-Dataset-production-code.” The authors also state that Iburi-Tobu imagery was sourced from the Geospatial Information Authority of Japan and Jiuzhaigou imagery was provided by the Sichuan Surveying and Mapping Center. The article says the remote sensing maps are publicly available on the official websites and require source attribution when used. No separate code availability statement is shown."
+  },
+  "links": [
+    {
+      "url": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code",
+      "note": null,
+      "name": "CAS Landslide Dataset production-code repository",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Hokkaido Iburi-Tobu",
+        "Jiuzhai valley"
+      ],
+      "specifies": [
+        "Hokkaido Iburi-Tobu",
+        "Jiuzhai valley"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/10294997",
+        "https://pan.baidu.com/s/1ofM0u0vYcB_gLEjVvrYoCw?pwd=i069"
+      ],
+      "evidence": "The repository contains cropping, dataset-splitting, and label/mask-conversion scripts, and its README links to a CAS Landslide Dataset Zenodo record listing Hokkaido Iburi-Tobu and Jiuzhai valley data. The repository and dataset are third-party resources, not the ResM-FusionNet implementation; the generic scripts and linked record do not show the study-specific Iburi-Tobu masks or its exact splits. The README also links Baidu, whose page asks for verification.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "Geospatial Information Authority of Japan — Hokkaido Iburi-Tobu earthquake imagery",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was unchecked because the request failed with a connection error, so its content could not be inspected. It was not accessible during the check; this does not establish that the page or imagery is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.webmap.cn/tempStore.do?method=siteTabView%20&storeId=25%20&tabId=839%20&sss=3",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://www.webmap.cn/tempStore.do?method=siteTabView%20&storeId=25%20&tabId=839%20&sss=3",
+      "note": null,
+      "name": "Sichuan Geomatics Center — Jiuzhaigou imagery",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected.",
+      "found_on": null
+    },
+    {
+      "url": "https://pan.baidu.com/s/1ofM0u0vYcB_gLEjVvrYoCw?pwd=i069",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pan.baidu.com/share/init?surl=ofM0u0vYcB_gLEjVvrYoCw&pwd=i069",
+      "note": null,
+      "name": "CAS Landslide Dataset (Baidu share)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Baidu share page loaded, but it shows a prompt to provide verification information before files can be extracted; no file list or dataset contents were visible. The linked GitHub README calls this an alternative site for its dataset, so this appears to be a third-party dataset share, but the page does not let me verify which listed study datasets it contains.",
+      "found_on": "https://github.com/Aizu0/CAS-Landslide-Dataset-production-code"
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The complete required data are not available: Hokkaido Iburi-Tobu source images are linked, but the required Iburi-Tobu landslide-annotated label masks are not clearly obtainable and are assessed UNLIKELY. ResM-FusionNet is also not clearly obtainable and assessed UNLIKELY; Jiuzhai valley is an additional experiment, and no missing required artifact is assessed LIKELY."
+}

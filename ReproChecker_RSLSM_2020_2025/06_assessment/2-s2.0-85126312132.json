@@ -1,0 +1,480 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1 Level-1 Single Look Complex (SLC) data",
+      "description": "2018 Sentinel-1 imagery in ascending relative orbit 68 and descending relative orbit 46, downloaded as Level-1 SLC data and used to produce coherence and intensity time series. Snow-period acquisitions were excluded with the help of snow-depth data and Sentinel Playground imagery; the remaining acquisitions were separated into pre-event, co-event, and post-event stacks. The paper gives inconsistent counts: the abstract says 17 ascending and 19 descending images were analysed, while Section 2.2 describes 30 initially acquired images and gives period counts that sum to 22 ascending and 25 descending after snow-related exclusions.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "NASA’s Alaska Satellite Facility",
+      "derived_from": null,
+      "link": "https://search.asf.alaska.edu/#/",
+      "link_assessment": [
+        {
+          "url": "https://search.asf.alaska.edu/#/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://search.asf.alaska.edu/#/",
+          "note": null,
+          "name": "Alaska Satellite Facility (ASF) Sentinel-1 data server",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolves to the Alaska Satellite Facility search portal, but the retrieved page contains no readable text or specific scene, record, or download. It is a third-party data-provider portal rather than the dataset’s own access page, so it does not provide “Sentinel-1 Level-1 Single Look Complex (SLC) data.”",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "These are ESA Sentinel-1 Level-1 SLC radar scenes, distributed for the paper’s acquisitions through NASA’s Alaska Satellite Facility (ASF) DAAC.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ASF provides Sentinel-1 SLC data through Vertex and requires a free Earthdata Login to download. NASA also reports Sentinel-1 SLC availability through ASF; the cited orbit and acquisition counts do not alter the access route.",
+        "source_url": "https://www.earthdata.nasa.gov/learn/webinars/access-sentinel-1-sar-data-nasa-asf-daacs-vertex"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the scenes: the ASF link resolves to a search portal but gives no records or downloads. The paper identifies 2018 Sentinel-1 Level-1 SLC, ascending relative orbit 68 and descending relative orbit 46, the study area, and the snow-related date cutoffs and pre/co/post-event groupings (Section 2.2 and Figure 4). However, the paper’s counts conflict: the abstract gives 17 ascending and 19 descending images, while Section 2.2 gives 30 initially acquired images and remaining stack counts that sum to 22 ascending and 25 descending. It does not list scene identifiers, and the snow-screening inputs do not resolve which exact acquisitions were retained. ASF offers an open registration route, but these inconsistencies prevent pinning down the same scene set.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the ASF portal (https://search.asf.alaska.edu/#/) is accessible but provides no scene, record, or download. Researched route: Sentinel-1 SLC is distributed through ASF Vertex with free Earthdata registration, but the conflicting acquisition counts and lack of scene identifiers make the exact scene set used unlikely to be reconstructed."
+    },
+    {
+      "name": "5 m resolution DEM",
+      "description": "The DEM provided by GSI was used for interferometric processing and classification, including image cropping and terrain masking.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Geospatial Information Authority of Japan (GSI)",
+      "derived_from": null,
+      "link": "https://www.aw3d.jp/en/products/standard/",
+      "link_assessment": [
+        {
+          "url": "https://www.aw3d.jp/en/products/standard/",
+          "status": "BROKEN",
+          "http_status": 503,
+          "final_url": "https://www.aw3d.jp/en/products/standard/",
+          "note": null,
+          "name": "AW3D Standard DEM",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked (HTTP 503), so its content could not be inspected and its relationship to the paper’s “5 m resolution DEM” cannot be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is a 5 m digital elevation model in Japan’s Fundamental Geospatial Data, maintained and distributed by GSI.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "GSI’s Fundamental Geospatial Data Download Service provides the DEM; the search results indicate free download after user registration.",
+        "source_url": "https://fgd.gsi.go.jp/download/menu.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the DEM: the cited AW3D Standard DEM link is inaccessible, and its relationship to the paper’s GSI-provided DEM is unverified. The paper identifies a 5 m DEM provided by GSI and uses it over the stated study area for interferometric processing, cropping and classification (Section 2.2). The supplied dataset-access information identifies GSI’s Fundamental Geospatial Data download service as a free, registration-based route. The product, resolution, provider and study extent are sufficiently pinned down to retrieve the DEM as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the cited AW3D Standard DEM page (https://www.aw3d.jp/en/products/standard/) returned HTTP 503 and does not establish access to the GSI-provided DEM. Researched route: GSI’s Fundamental Geospatial Data Download Service (https://fgd.gsi.go.jp/download/menu.php) offers the identified 5 m DEM for the study area after free registration."
+    },
+    {
+      "name": "HRLULC ver. 16.09",
+      "description": "Japan land-use/land-cover map at 10 m resolution, integrated into classification to mask land-cover classes other than the forest categories.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ALOS Research and Application Project",
+      "derived_from": null,
+      "link": "https://www.eorc.jaxa.jp/ALOS/en/dataset/lulc_e.htm",
+      "link_assessment": [
+        {
+          "url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/lulc_e.htm",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/lulc_e.htm",
+          "note": null,
+          "name": "ALOS High-Resolution Land Use and Land Cover Map Products",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The JAXA Earth Observation Research Center page was reachable, but its only substantive message says that EORC web and FTP services are temporarily unavailable; it shows no dataset files, download links, or dataset details. This is the third-party provider page cited for HRLULC ver. 16.09, but the page as inspected does not provide or specify that dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is JAXA’s 10 m ALOS/AVNIR-2 High-Resolution Land-Use and Land-Cover Map of Japan, maintained by JAXA’s Earth Observation Research Center (EORC).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "JAXA EORC identifies the product as the September 2016 v16.09 map and says user registration is required to download it.",
+        "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/lulc/lulc_jpn_e.htm"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the map files. The checked JAXA page and project homepage are reachable but report service unavailability and expose no dataset files. The paper specifies the 10 m Japan land-use/land-cover map and exact version, HRLULC ver. 16.09 (Section 2.2; Figure 1 and citations [82,88]), and explains that non-forest classes were masked during classification (Section 2.3.3). The dataset-access information identifies the September 2016 JAXA product and a registration-based download route. The named version and study area make the map as used identifiable despite the checked provider pages not serving it.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible JAXA page (https://www.eorc.jaxa.jp/ALOS/en/dataset/lulc_e.htm) reports service unavailability and provides no map files. Researched route: the dataset access identifies JAXA’s September 2016 v16.09 product and its registration-based download route (https://www.eorc.jaxa.jp/ALOS/en/dataset/lulc/lulc_jpn_e.htm); the named version and study area make it identifiable."
+    },
+    {
+      "name": "landslide inventory published by Zhang et al.",
+      "description": "The 2018 Hokkaido landslide inventory used as ground truth to fine-tune the MTF thresholds and assess the classified results. The paper states that comparison was performed at 15 m resolution to match Sentinel-1 with the higher-resolution control data, but does not specify a particular conversion procedure.",
+      "roles": [
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Zhang et al., “Characteristics of landslides triggered by the 2018 Hokkaido Eastern Iburi earthquake, Northern Japan”",
+      "derived_from": null,
+      "link": "https://zenodo.org/record/2577300#.YiInDOjMJhE",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/record/2577300#.YiInDOjMJhE",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/2577300#.YiInDOjMJhE",
+          "note": null,
+          "name": "Hokkaido landslide inventory (Zenodo record)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "landslide inventory published by Zhang et al."
+          ],
+          "specifies": [
+            "landslide inventory published by Zhang et al."
+          ],
+          "found_links": [
+            "https://zenodo.org/records/2577300/files/Iburi%20landslide%20dataset.zip?download=1"
+          ],
+          "evidence": "The Zenodo record is an open dataset by Zhang, Li, Wang, and Iio, describing a database associated with their landslide research. Its archive listing includes a `landslide_inventory` shapefile, matching the inventory used by the paper; the archive also contains old-landslide data and other files. The record provides the dataset as a third-party resource, not a method of this publication.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/2577300/files/Iburi%20landslide%20dataset.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/2577300/files/Iburi%20landslide%20dataset.zip?download=1",
+          "note": null,
+          "name": "Iburi landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "landslide inventory published by Zhang et al."
+          ],
+          "specifies": [
+            "landslide inventory published by Zhang et al."
+          ],
+          "found_links": null,
+          "evidence": "The accessible Zenodo record identifies the archive as a dataset associated with Zhang et al.’s 2019 work, and its preview lists a `landslide_inventory` shapefile. The archive also contains old-landslide data, ellipses and AMeDAS stations; the paper’s cited use is the landslide inventory, so this is a third-party dataset rather than an artifact produced for the Sentinel-1 study.",
+          "found_on": "https://zenodo.org/record/2577300#.YiInDOjMJhE"
+        }
+      ],
+      "dataset_access": {
+        "summary": "A detailed inventory of landslides triggered by the 2018 Hokkaido Eastern Iburi earthquake, published by Zhang et al. and deposited on Zenodo.",
+        "access": "OPEN",
+        "access_notes": "Download the associated inventory files directly from the Zenodo record; the record describes the database as released with the research.",
+        "source_url": "https://zenodo.org/records/2577300"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record and its downloadable Iburi landslide dataset archive provide the inventory: the checked archive listing includes a `landslide_inventory` shapefile matching the paper’s stated ground truth. The paper identifies Zhang et al.’s 2018 Hokkaido inventory (Section 2.2) and says the comparison was conducted at 15 m resolution (Section 2.3.3). Because the dataset artifact itself is provided by the accessible Zenodo link, no further judgment of the paper’s description or conversion is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record (https://zenodo.org/record/2577300#.YiInDOjMJhE) and its archive (https://zenodo.org/records/2577300/files/Iburi%20landslide%20dataset.zip?download=1) provide the inventory, including a matching landslide_inventory shapefile. Researched route: the same Zenodo record is the identified open dataset route."
+    },
+    {
+      "name": "ECMWF ERA-Interim “Snow depth” data",
+      "description": "Used to help identify and exclude Sentinel-1 acquisitions affected by snow cover; it is used in image selection, not as an input to the classifier.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "European Centre for Medium-Range Weather Forecasts (ECMWF)",
+      "derived_from": null,
+      "link": "https://apps.ecmwf.int/datasets/data/interim-full-daily/levtype=sfc/",
+      "link_assessment": [
+        {
+          "url": "https://apps.ecmwf.int/datasets/data/interim-full-daily/levtype=sfc/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "https://apps.ecmwf.int/datasets/data/interim-full-daily/levtype=sfc/",
+          "note": null,
+          "name": "ECMWF ERA-Interim Snow Depth data",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The reported URL returned HTTP 404 and could not be inspected. Its contents and relationship to the publication therefore could not be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Snow-depth fields from ECMWF’s ERA-Interim atmospheric reanalysis, maintained by ECMWF and accessible through the Copernicus Climate Data Store.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ERA-Interim can currently be retrieved through the Climate Data Store API, with a CDS account and acceptance of its conditions of use; the former ECMWF Web API route was stopped in 2023.",
+        "source_url": "https://confluence.ecmwf.int/display/CKB/How+to+download+ERA-Interim+data+from+the+ECMWF+data+archive"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The cited ECMWF link is broken and does not provide the fields. The dataset-access information gives an open-registration route through the Copernicus Climate Data Store, so the broken link is not the only route. The paper names ERA-Interim ‘Snow depth’ and says it was used to screen 2018 acquisitions for snow; it gives the date cutoffs for rejecting ascending and descending scenes (Section 2.2). The cited daily surface-data URL and the year, study area and screening purpose identify the data needed for this support step, although the paper does not provide individual field requests or values.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the cited ECMWF URL (https://apps.ecmwf.int/datasets/data/interim-full-daily/levtype=sfc/) returned HTTP 404. Researched route: the dataset access identifies retrieval through the Copernicus Climate Data Store with a free account (https://confluence.ecmwf.int/display/CKB/How+to+download+ERA-Interim+data+from+the+ECMWF+data+archive), and the paper identifies the reanalysis field and 2018 snow-screening use."
+    },
+    {
+      "name": "Sentinel Playground imagery",
+      "description": "Consulted with the snow-depth data to help identify snow-affected acquisitions; it is used in image selection, not as an input to the classifier.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Sentinel Hub",
+      "derived_from": null,
+      "link": "https://www.sentinel-hub.com/explore/sentinelplayground/",
+      "link_assessment": [
+        {
+          "url": "https://www.sentinel-hub.com/explore/sentinelplayground/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.sentinel-hub.com/explore/sentinelplayground/",
+          "note": null,
+          "name": "Sentinel Playground",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page loads as Copernicus Browser, with Visualise/Search controls and a Sentinel-2 Mosaic layer; it is an imagery-browsing portal, not a page for a specific dataset record or download. It is a third-party portal relevant to the paper’s use of Sentinel Playground imagery for screening snow-affected acquisitions, but does not itself provide the named imagery dataset or specify scenes used.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Imagery browsed through Sentinel Playground, a Sentinel Hub visualization service; the original Playground has been deprecated in favor of newer browser services.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "A Sentinel Hub/EO Browser information page reports free imagery downloads requiring an account. Sentinel Hub has deprecated Sentinel Playground; Copernicus Browser is the current public-data alternative, so access to the former interface itself may no longer be available.",
+        "source_url": "https://un-spider.org/links-and-resources/data-sources/sentinel-hub-playground-esa-sinergise"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Sentinel Hub link is an imagery-browsing portal, not a dataset record or download, and the original Playground interface is reported as deprecated. The page currently exposes Copernicus Browser controls and a Sentinel-2 Mosaic layer, but does not specify or provide the imagery used. The paper says only that Sentinel Playground Sentinel-2 imagery was consulted with snow-depth data to screen acquisitions (Section 2.2); it gives no imagery dates, scene records or selection details for that browsing step. The access information’s current alternative does not pin down the particular imagery consulted, so the same imagery as used cannot be identified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Sentinel Hub page (https://www.sentinel-hub.com/explore/sentinelplayground/) leads to an imagery-browsing portal but provides no specific imagery record or download. Researched route: the original Playground is reported deprecated and the current alternative does not identify the imagery consulted; the paper gives no dates or scene records for that screening step."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MTF differences",
+      "description": "This variant computes multitemporal coherence descriptors for pre-event, co-event, and post-event stacks, calculates differences between pre-event descriptors and co-event or post-event descriptors, then applies thresholds and combines the descriptors in a decision tree to classify landslides. It uses the same masking, aggregation, and geometry-processing workflow as the MTF variant.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "ENVI 5.6 and SARscape 5.5.4",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides author code, weights or configuration; ENVI 5.6 and SARscape 5.5.4 are named as the software context, not as an author implementation. The paper describes coherence processing of pre-, co- and post-event stacks, calculation of descriptor differences, thresholding, geometry-specific masking, decision-tree classification and 3 × 3 post-classification aggregation. Table 1 gives threshold values for the MTF descriptors and their differences. However, it does not specify the exact decision-tree logic that combines the threshold tests or fully define the descriptor calculations and pair/stack construction. Those omissions leave the rule-based decision workflow insufficiently specified for rebuilding an equivalent classifier.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page has no links, and no checked link provides author code, configuration, or another implementation artifact for MTF differences; the ASF and Zenodo links provide data, not this method. ENVI 5.6 and SARscape 5.5.4 are named as software context, but the decision-tree logic and descriptor details are insufficiently specified, and no published implementation route is identified."
+    },
+    {
+      "name": "Post-Pre event coherence difference",
+      "description": "This variant calculates direct pre-event versus post-event coherence differences from Sentinel-1 image pairs and classifies them using thresholds, with the same masking and post-classification workflow as the other variants. Pre-event versus co-event coherence differences were also calculated but rejected from further analysis because of their low coherence values.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "ENVI 5.6 and SARscape 5.5.4",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides an author implementation; the paper names ENVI 5.6 and SARscape 5.5.4 but supplies no method code or configuration. The paper describes generating pre- and post-event coherence, taking their difference, applying the same masking and post-classification workflow as the other variants, and rejecting pre/co-event differences due to low coherence. Table 1 supplies a post-pre threshold of >0.2 for each geometry, and the processing section gives the 5 × 5 coherence window, 15 m geocoding, masks and aggregation. However, the paper does not identify the specific pre/post image pairs used for this direct difference, preventing reconstruction of the precise inputs and resulting workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page has no links, and no checked link provides author code or configuration for Post-Pre event coherence difference; the ASF and Zenodo links provide data, not this method. ENVI 5.6 and SARscape 5.5.4 are named, but the precise image pairs are not identified and no published implementation route is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://search.asf.alaska.edu/#/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://search.asf.alaska.edu/#/",
+      "note": null,
+      "name": "Alaska Satellite Facility (ASF) Sentinel-1 data server",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL resolves to the Alaska Satellite Facility search portal, but the retrieved page contains no readable text or specific scene, record, or download. It is a third-party data-provider portal rather than the dataset’s own access page, so it does not provide “Sentinel-1 Level-1 Single Look Complex (SLC) data.”",
+      "found_on": null
+    },
+    {
+      "url": "https://apps.ecmwf.int/datasets/data/interim-full-daily/levtype=sfc/",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://apps.ecmwf.int/datasets/data/interim-full-daily/levtype=sfc/",
+      "note": null,
+      "name": "ECMWF ERA-Interim Snow Depth data",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The reported URL returned HTTP 404 and could not be inspected. Its contents and relationship to the publication therefore could not be verified.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.sentinel-hub.com/explore/sentinelplayground/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.sentinel-hub.com/explore/sentinelplayground/",
+      "note": null,
+      "name": "Sentinel Playground",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page loads as Copernicus Browser, with Visualise/Search controls and a Sentinel-2 Mosaic layer; it is an imagery-browsing portal, not a page for a specific dataset record or download. It is a third-party portal relevant to the paper’s use of Sentinel Playground imagery for screening snow-affected acquisitions, but does not itself provide the named imagery dataset or specify scenes used.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.aw3d.jp/en/products/standard/",
+      "status": "BROKEN",
+      "http_status": 503,
+      "final_url": "https://www.aw3d.jp/en/products/standard/",
+      "note": null,
+      "name": "AW3D Standard DEM",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked (HTTP 503), so its content could not be inspected and its relationship to the paper’s “5 m resolution DEM” cannot be verified.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/lulc_e.htm",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/lulc_e.htm",
+      "note": null,
+      "name": "ALOS High-Resolution Land Use and Land Cover Map Products",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The JAXA Earth Observation Research Center page was reachable, but its only substantive message says that EORC web and FTP services are temporarily unavailable; it shows no dataset files, download links, or dataset details. This is the third-party provider page cited for HRLULC ver. 16.09, but the page as inspected does not provide or specify that dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/record/2577300#.YiInDOjMJhE",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/2577300#.YiInDOjMJhE",
+      "note": null,
+      "name": "Hokkaido landslide inventory (Zenodo record)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "landslide inventory published by Zhang et al."
+      ],
+      "specifies": [
+        "landslide inventory published by Zhang et al."
+      ],
+      "found_links": [
+        "https://zenodo.org/records/2577300/files/Iburi%20landslide%20dataset.zip?download=1"
+      ],
+      "evidence": "The Zenodo record is an open dataset by Zhang, Li, Wang, and Iio, describing a database associated with their landslide research. Its archive listing includes a `landslide_inventory` shapefile, matching the inventory used by the paper; the archive also contains old-landslide data and other files. The record provides the dataset as a third-party resource, not a method of this publication.",
+      "found_on": null
+    },
+    {
+      "url": "https://esa-worldcover.org/en",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://esa-worldcover.org/en",
+      "note": null,
+      "name": "ESA WorldCover",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible page is the ESA WorldCover provider’s overview, describing global 2020 and 2021 land-cover products at 10 m resolution and their development by a consortium. The inspected content does not provide a dataset download or record, so this provider homepage does not itself provide the dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.eorc.jaxa.jp/ALOS/en/index_e.htm",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.eorc.jaxa.jp/ALOS/en/index_e.htm",
+      "note": null,
+      "name": "ALOS Research and Application Project",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page displays a JAXA Earth Observation Research Center notice stating that the website is currently unavailable; it does not expose project data or files. The URL is the ALOS project site, a third-party provider page, but this page itself does not provide HRLULC ver. 16.09.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required landslide inventory is available from the Zenodo link, but the required Sentinel-1 scenes are unlikely to be reproduced exactly despite the ASF route; the DEM and HRLULC ver. 16.09 are likely obtainable via their researched routes. Neither MTF differences nor Post-Pre event coherence difference has an available implementation, and both are assessed as unlikely to rebuild; some required data are nevertheless likely obtainable."
+}

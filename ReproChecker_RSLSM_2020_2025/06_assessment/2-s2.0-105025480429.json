@@ -1,0 +1,56 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4Sense dataset images (23-band input)",
+      "description": "Input images for the main Landslide4Sense evaluation. The authors use the benchmark’s 14-band images and derive bands 15–23: normalized RGB bands, NDVI, NDMI, NBR, grayscale, and Gaussian- and median-filtered bands. They split the 3,799 images 80:20 into training and test portions using random seed 42. The paper does not provide a retrieval URL.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, prepared from the Landslide4Sense dataset cited as [19]",
+      "derived_from": [
+        "Landslide4Sense dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense dataset: Landslide4Sense is a multisource landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence (IARAI), with Sentinel-2 and ALOS PALSAR-derived inputs.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense dataset: The benchmark data are publicly downloadable from the dataset’s Zenodo record; IARAI also provides the benchmark description and baseline materials on GitHub.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ prepared 23-band dataset itself. The dataset_access route points to the public Landslide4Sense Zenodo record (https://zenodo.org/records/10463239), which provides the source benchmark, not the derived 23-band files. The paper identifies 3,799 source images and their 14 bands, describes the additional bands used (RGB normalization, NDVI, NDMI, NBR, grayscale, Gaussian and median filtering), and gives an 80:20 random train/test split with seed 42 (Table 1 and Sections 2.3 and 4.2). It also gives the index formulas and a 10×10 filter kernel. Some details, such as the scope used for RGB min/max normalization, are not fully specified, but the source benchmark is identifiable and most of the feature construction and split procedure is stated. The paper’s data availability statement says no datasets were generated or analysed, but this does not provide the prepared artifact.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links, and the landing page is not accessible; no paper link provides the prepared 23-band images. Researched route: the dataset access identifies the open Zenodo record at https://zenodo.org/records/10463239, but it provides the Landslide4Sense source benchmark, not the authors’ prepared 23-band files."
+    }
+  ],
+  "methods": [
+    {
+      "name": "RMAU-NET",
+      "description": "The authors’ U-Net-based network uses the 14 original Landslide4Sense bands plus bands 15–23, which they derive through RGB normalization, spectral indices, grayscale conversion, and Gaussian and median filtering. Its encoder–decoder uses residual-convolution and multihead-attention layers, and three output heads at different resolutions whose predictions are averaged. The segmentation head uses the combined Focal and IoU loss; for image-level detection, global pooling and a dense layer produce the binary decision. The paper reports the final network, not its intermediate ablation configurations, as the proposed method.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the data availability section only says to contact the authors for code and further information. The paper gives several workflow elements: the input bands and feature formulas, rotation and CutMix augmentation, Adam training settings (30 epochs, batch size 32, initial learning rate 0.001, weight decay 1e-4, early stopping after five unimproved epochs), the combined Focal and IoU loss with α=0.5, and the multiple-resolution output-head idea. However, important parts of the authors’ own architecture are not specified sufficiently to rebuild: the residual-convolution module is described generally and referenced to Fig. 2, while the multihead-attention module is described at a high level without the layer dimensions and settings needed to implement it equivalently. The paper also does not give a complete architecture/configuration for the final network or a clear, complete training/evaluation split protocol across the Bijie and Nepal experiments. Thus the described workflow is not enough to rebuild the proposed method equivalently.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The link checks are empty and the landing page is not accessible, so no publication link provides RMAU-NET code, weights, or configuration. The paper’s data-availability statement offers code upon request, which does not make the artifact obtainable; the supplied assessment also says the described workflow is insufficient for an equivalent rebuild."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required 23-band input artifact is not provided, but its supplied likelihood is LIKELY because the source benchmark and most feature-construction and split details are identifiable. RMAU-NET is not provided and is assessed UNLIKELY to be rebuilt equivalently, so the data likelihood supports this level."
+}

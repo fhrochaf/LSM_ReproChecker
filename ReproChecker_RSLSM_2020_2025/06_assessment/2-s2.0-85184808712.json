@@ -1,0 +1,177 @@
+{
+  "datasets": [
+    {
+      "name": "MSLD",
+      "description": "The remote-sensing image inputs assembled by the authors for the main experiment. MSLD combines images from the Bijie landslide dataset and the Southwest landslide dataset. The authors applied offline augmentation to the 1,270 positive images, randomly selecting five stated transformations for each, resulting in 7,620 positive images; the dataset also includes 2,003 negative images. Mosaic, Mixup and Copy_Paste online augmentation were applied during training. The 9,623 images were split into train (6,062), validation (674) and test (2,887) sets.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset",
+        "Southwest landslide dataset"
+      ],
+      "link": "https://github.com/wenjieo/LS-YOLO",
+      "link_assessment": [
+        {
+          "url": "https://github.com/wenjieo/LS-YOLO",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/wenjieo/LS-YOLO",
+          "note": null,
+          "name": "LS-YOLO code and MSLD",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "LS-YOLO",
+            "MSLD"
+          ],
+          "specifies": [
+            "LS-YOLO"
+          ],
+          "found_links": [
+            "https://pan.baidu.com/s/11NEGTPqmA5oX5Zc6M1w1hw"
+          ],
+          "evidence": "The repository README describes the proposed LS-YOLO model, identifies the authors’ MSLD dataset as 9,623 images with label files, and links to its download. The repository includes training and detection scripts and landslide model configuration files, including MSFE and improved-decoupled-head variants; its README cites the publication. No trained weights are listed.",
+          "found_on": null
+        },
+        {
+          "url": "https://pan.baidu.com/s/11NEGTPqmA5oX5Zc6M1w1hw",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://pan.baidu.com/share/init?surl=1NEGTPqmA5oX5Zc6M1w1hw",
+          "note": null,
+          "name": "MSLD dataset share",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "MSLD"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Baidu share page loaded, but it shows no file listing: it asks for verification information before access, so the dataset contents could not be inspected. The linked LS-YOLO repository README identifies this URL as the download link for the authors’ MSLD dataset (9,623 images and label files), supporting its classification as their data artifact.",
+          "found_on": "https://github.com/wenjieo/LS-YOLO"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible LS-YOLO GitHub repository identifies MSLD as the authors’ 9,623-image dataset with label files and links to its download at the Baidu share page. The checked Baidu page is classified as an accessible own-artifact DATA link, although its file listing could not be inspected because it requests verification. Under the checked-link assessment, the repository’s Baidu download link provides the dataset artifact; likelihood is therefore null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible LS-YOLO repository (https://github.com/wenjieo/LS-YOLO) provides MSLD and links to its download; the checked Baidu share link (https://pan.baidu.com/s/11NEGTPqmA5oX5Zc6M1w1hw) is classified as an accessible own-artifact DATA link, though its file listing requires verification. Researched route: the dataset-access entry points to the open Bijie source dataset, not the prepared MSLD artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "LS-YOLO",
+      "description": "The authors adapt YOLOv5s for landslide bounding-box detection in remote-sensing images. LS-YOLO adds an MSFE module in the neck, using ECA, average pooling and spatial separable convolution to extract multiscale features, and replaces YOLOv5s's coupled head with an improved decoupled head. The regression branch uses a context enhancement module with dilated convolutions; the reported full model uses weighted fusion. The paper's component and fusion ablations are variants of this method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv5s",
+      "link": "https://github.com/wenjieo/LS-YOLO",
+      "workflow_assessment": {
+        "reasoning": "The accessible authors’ LS-YOLO GitHub repository provides code, configuration, and training/detection scripts, including configurations for the MSFE and improved decoupled-head variants. It is the method’s implementation artifact, so likelihood is null; no trained weights are listed, but the repository provides the implementation.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible authors’ repository (https://github.com/wenjieo/LS-YOLO) provides LS-YOLO code and configurations, including training and detection scripts, so its implementation is available. No trained weights are listed, but they are not required for the implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "MSLD (multiscale landslide dataset)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "Bijie landslide dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "Southwest landslide dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://github.com/YhQIAO/LandSlide_Detection_Faster-RCNN"
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/wenjieo/LS-YOLO",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/wenjieo/LS-YOLO",
+      "note": null,
+      "name": "LS-YOLO code and MSLD",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "LS-YOLO",
+        "MSLD"
+      ],
+      "specifies": [
+        "LS-YOLO"
+      ],
+      "found_links": [
+        "https://pan.baidu.com/s/11NEGTPqmA5oX5Zc6M1w1hw"
+      ],
+      "evidence": "The repository README describes the proposed LS-YOLO model, identifies the authors’ MSLD dataset as 9,623 images with label files, and links to its download. The repository includes training and detection scripts and landslide model configuration files, including MSFE and improved-decoupled-head variants; its README cites the publication. No trained weights are listed.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/YhQIAO/LandSlide_Detection_Faster-RCNN",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/YhQIAO/LandSlide_Detection_Faster-RCNN",
+      "note": null,
+      "name": "Southwest landslide dataset",
+      "artifact_kind": [
+        "CODE",
+        "DATA",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Southwest landslide dataset"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible repository contains Faster R-CNN training and prediction scripts, annotations and image-set split files, and its README links to a downloadable landslide dataset and trained weights. It is a separate, older Faster-R-CNN project, not the authors’ LS-YOLO work; the page does not name its dataset as the Southwest landslide dataset, so that identification rests on the cited link label rather than an explicit repository description.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The accessible LS-YOLO repository provides both the LS-YOLO implementation and MSLD, covering the method and required input data. The MSLD artifact is available directly, so its source datasets do not determine this verdict."
+}

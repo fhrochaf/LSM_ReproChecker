@@ -1,0 +1,56 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset",
+      "description": "Input images for the main comparison experiment. The dataset contains 770 labeled samples extracted from TripleSat satellite images; the authors randomly divide them into 616 training, 77 validation, and 77 test samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the study-prepared dataset or its split. The dataset_access route, the Wuhan University GPCV Bijie dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html), is described as open and provides the source collection of TripleSat image samples, landslide boundaries and DEMs, rather than the study-prepared artifact. The paper’s §2.5 identifies the Bijie collection and says it contains 770 labeled samples extracted from TripleSat images; it states that all samples were randomly divided into 616 training, 77 validation and 77 test samples. Thus the source and named collection identify the records, and the stated counts and random-split procedure allow an equivalent split to be made. Exact random split membership is not specified, but is not required to rebuild an equivalent split at the stated proportions.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked links are supplied, and the landing page is NOT_ACCESSIBLE with no links. Researched route: the open Wuhan University GPCV Bijie page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the source collection, but the assessment says it does not provide the study-prepared 770-sample dataset or its split; that prepared artifact is therefore not clearly obtainable."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ETGC2-Net",
+      "description": "The proposed encoder–decoder takes remote-sensing images as input. Its EFormer combines inverted Transformer attention with convolutional attention for feature extraction; SIEM supplements spatial information during downsampling; and SGCN uses SLIC superpixels to guide graph construction and aggregate neighboring-node features. The decoder upsamples the fused features and uses 1 × 1 convolutions to produce the landslide mask. The paper evaluates the full network; component removals and EFormer replacement experiments are ablations or module comparisons, not separate proposed mapping methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration, so the judgment rests on the method description. Sections 2.1–2.4 describe the encoder–decoder, EFormer, SIEM, SGCN and CE-plus-Dice loss, and §3.1 names PyTorch 1.2.0, Adam and a cosine learning-rate schedule. But key build and training details are missing or under-specified: the paper does not give a complete executable architecture/configuration, exact SLIC settings and graph similarity threshold T, loss weights, input/patch size, batch size, training duration or learning-rate values, or augmentation and split-seed details. Describing the modules by name and giving partial equations does not resolve these choices; a practitioner could not rebuild an equivalent workflow with confidence.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible paper link provides ETGC2-Net code, weights, or configuration: the method link is null, the landing page is NOT_ACCESSIBLE with no links, and the link checks are empty. No researched route to the authors’ implementation is supplied; the described architecture and settings are not themselves an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required Bijie landslide dataset is not clearly available as the study-prepared artifact, but its supplied assessment rates reconstruction as LIKELY. ETGC2-Net has no available implementation artifact and its workflow assessment rates reconstruction as UNLIKELY, so the data’s likelihood determines this level."
+}

@@ -1,0 +1,61 @@
+{
+  "datasets": [
+    {
+      "name": "landslides boundary shapefiles",
+      "description": "The open-source Bijie dataset includes 770 manually delineated landslide samples represented by boundary shapefiles. These provide the reference labels for the image samples. The authors use the corresponding labels with their 80/20 split; the paper describes the holdout as testing in the split description but reports training/validation results. It does not specify the exact label-conversion procedure for pixel-wise training.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, prepared from the dataset of Ji et al. (2020)",
+      "derived_from": [
+        "landslide boundary shapefiles in the open-source Bijie dataset of Ji et al. (2020)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The artifact is not given: there is no checked dataset link or dataset-access route. Section 3.1 identifies the source as the open-source Bijie dataset of Ji et al. (2020), with 770 manually delineated samples, TripleSat imagery from May–August 2018, and a 40 m × 40 m image context. Section 3.2 gives an 80/20 training/testing proportion, but the paper also reports training/validation results and does not clarify the partitioning. Since the checked sources provide no route to the source dataset, the labels cannot be rebuilt from the paper: they are manually delineated, and the paper does not provide the shapefiles or describe a way to recreate those boundaries. The image-to-label conversion is also unspecified. The cited Ji et al. (2020) source and the paper’s description identify the data’s provenance, but do not provide an accessible checked artifact for obtaining it as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked links are supplied, and the dataset link is null; the landing-page mention of the open-source Bijie dataset has no link. Researched route: dataset_access is null, and no accessible route to the cited source dataset as used is provided."
+    }
+  ],
+  "methods": [
+    {
+      "name": "RIPF-Unet",
+      "description": "The authors extend a UNet with a VGG-16 encoder for pixel-wise landslide segmentation. Their reversed image pyramid feature module average-pools features from the original image to the required scales and concatenates them with encoder and decoder features at each expansive-path stage; a final 1 × 1 convolution and sigmoid produce the pixel-wise predictions. RIPF-Unet-R, RIPF-Unet-L, and RIPF-Unet-LR are embedding-position experiments/ablations, not separate contributed methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the implementation is not given. Sections 2.2–2.3 describe the VGG-16-encoder UNet and the authors’ added reversed-image-pyramid module: average-pool the original image to the required scales and concatenate those features with encoder and decoder features at each expansive-path stage; a 1 × 1 convolution and sigmoid produce pixel predictions. Cross-entropy loss is specified. Section 3.2 gives 256 × 256 inputs normalized to 0–1, random rotation and cropping, Adam, batch size 4, 20 epochs, and a 10⁻⁴ initial learning rate that decreases exponentially to 10% after five epochs. However, augmentation settings are not specified, and the paper’s 80/20 split is described as training/testing while results are reported for training/validation; the evaluation partition is therefore unclear. Those gaps keep a reader from rebuilding the training and evaluation workflow as described, despite the useful architectural and parameter details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are supplied, and RIPF-Unet has no method link providing the authors’ code, weights, or configuration. No researched published implementation is identified; the method is NEW_CODE, so no artifact for the authors’ implementation is clearly obtainable."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "open-source landslides dataset of the Bijie area, Guizhou Province, China",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "The abstract states that the model was trained and validated using the “open-source landslides dataset of the Bijie area, Guizhou Province, China.” No data or code availability statement appears in the supplied landing-page text."
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required landslides boundary shapefiles and RIPF-Unet are both not clearly obtainable, with UNLIKELY assessments for reconstructing each. No checked link provides either artifact, and no alternate route is identified."
+}

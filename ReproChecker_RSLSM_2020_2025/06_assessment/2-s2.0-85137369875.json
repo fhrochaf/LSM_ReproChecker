@@ -1,0 +1,156 @@
+{
+  "datasets": [
+    {
+      "name": "VOC data set",
+      "description": "The paper states that pretrained weights obtained on the VOC data set were used to initialize the models. It does not identify a VOC version or provide a retrieval link.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The PASCAL Visual Object Classes (VOC) dataset is an object-recognition benchmark maintained by the PASCAL VOC challenge organizers and distributed through research and dataset portals.",
+        "access": "OPEN",
+        "access_notes": "The version is unspecified; PASCAL VOC data are publicly listed for download, including through dataset portals and commonly used dataset download tooling.",
+        "source_url": "https://hyper.ai/en/datasets/7660"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset artifact. The dataset_access source, the hyper.ai VOC listing, indicates that VOC data can be downloaded, but the paper only says that pretrained weights obtained on the “VOC data set” initialized the models. It gives no VOC version, so the records used cannot be pinned down where versions may differ. The available route alone does not resolve that ambiguity; this is the case where a public route exists but the data used is not identified precisely enough.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed or checked. Researched route: the hyper.ai VOC listing (https://hyper.ai/en/datasets/7660) provides a public route to VOC, but the paper does not identify a version, so the particular records used cannot be pinned down."
+    },
+    {
+      "name": "landslide images",
+      "description": "Author-prepared input samples derived from the Bijie landslide dataset (Ji et al. (2020) [24]). The source dataset includes TripleSat RGB imagery at 0.8 m resolution. The authors selected landslide samples, processed the data to a final set of 510 samples, and fixed model input size at 473 × 473. They used 90% of the samples for training and validation and 10% (51 images) for testing; augmentation of the training samples increased the training set to 2,500 samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ prepared images. The dataset_access source, the Wuhan University GPCV Bijie dataset page, provides a route to the underlying Bijie imagery and labels, not the 510 samples used here. Section 3.1 identifies Bijie, TripleSat RGB imagery at 0.8 m, and the study area; Section 4.1 says the authors selected 770 landslide samples, processed them to 510, and relabeled according to the original labels, but does not explain the selection or processing that reduced 770 to 510. The paper gives a 90%/10% training-and-validation versus test allocation and a 51-image test set, but not the exact membership or how the 90% was divided between training and validation. Augmentation operations and probabilities are given in Table 2, but they do not reconstruct the unspecified 510-sample selection. This is an author-derived dataset whose selection and labels are not fully rebuildable from the source.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed or checked. Researched route: the Wuhan University GPCV Bijie dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the underlying source data, not the authors’ selected and processed 510 images; the selection and split are not fully specified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net (VGG)",
+      "description": "Uses U-Net with VGG as its backbone to segment landslide and background pixels in the image samples. This is the VGG-backed variant, evaluated alongside U-Net (ResNet50).",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net: Ronneberger et al. (2015), reference 33",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, weights, or configuration. The paper describes the general U-Net encoder-decoder and reports training settings in Table 4, including input size, training stages, batch sizes, learning rates, loss flags, and epoch counts. However, it does not specify the VGG version or how that backbone is integrated into this U-Net variant. It also does not define the losses beyond naming focal and dice loss, give the training/validation split within the 90% allocation, or specify the early-stopping criterion. The VGG-backed variant therefore cannot be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides this method’s code, weights, or configuration; the landing page has no links. The cited U-Net reference does not provide the authors’ VGG-backed adaptation, and the supplied assessment finds the variant insufficiently specified for an equivalent rebuild."
+    },
+    {
+      "name": "U-Net (ResNet50)",
+      "description": "Uses U-Net with ResNet50 as its backbone to segment landslide and background pixels in the image samples. This is the ResNet50-backed variant, evaluated alongside U-Net (VGG).",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net: Ronneberger et al. (2015), reference 33",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, weights, or configuration. The paper describes the general U-Net structure and gives training parameters in Table 4, but it does not specify how ResNet50 is integrated into the U-Net variant or identify the exact pretrained backbone weights. The losses are named but not defined, the split between training and validation is not stated, and the early-stopping criterion is missing. Those details prevent an equivalent rebuild of this ResNet50-backed variant from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides this method’s code, weights, or configuration; the landing page has no links. The cited U-Net reference does not provide the authors’ ResNet50-backed adaptation, and the supplied assessment finds the variant insufficiently specified for an equivalent rebuild."
+    },
+    {
+      "name": "DeepLab v3+ (MobileNet)",
+      "description": "Uses DeepLab v3+ with MobileNet as its backbone. Its encoder-decoder, atrous-convolution and multiscale-feature operations produce the pixel-level landslide/background prediction. This is the MobileNet-backed variant, evaluated alongside DeepLab v3+ (Xception).",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DeepLabv3+: Chen et al. (2018), reference 34",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, weights, or configuration. Section 3.3 describes DeepLab v3+ components and atrous-convolution rates, and Table 4 gives several training settings. However, the paper does not identify the MobileNet version or exact backbone integration and pretrained weights. It also names focal and dice loss without defining their formulation or combination, omits the training/validation split within the 90% allocation, and does not state the early-stopping criterion. The method is not specified sufficiently for an equivalent rebuild.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides this method’s code, weights, or configuration; the landing page has no links. The cited DeepLab v3+ reference does not provide the authors’ MobileNet-backed adaptation, and the supplied assessment finds it insufficiently specified for an equivalent rebuild."
+    },
+    {
+      "name": "DeepLab v3+ (Xception)",
+      "description": "Uses DeepLab v3+ with Xception as its backbone. Its encoder-decoder, atrous-convolution and multiscale-feature operations produce the pixel-level landslide/background prediction. This is the Xception-backed variant, evaluated alongside DeepLab v3+ (MobileNet).",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DeepLabv3+: Chen et al. (2018), reference 34",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, weights, or configuration. Section 3.3 describes the general DeepLab v3+ structure and atrous-convolution rates, while Table 4 gives several training settings. The paper does not identify the Xception version, its precise integration or pretrained checkpoint. It also does not define the named focal and dice losses, give the training/validation split within the 90% allocation, or specify the early-stopping criterion. These missing variant and training details prevent an equivalent rebuild from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides this method’s code, weights, or configuration; the landing page has no links. The cited DeepLab v3+ reference does not provide the authors’ Xception-backed adaptation, and the supplied assessment finds it insufficiently specified for an equivalent rebuild."
+    },
+    {
+      "name": "PSPNet (MobileNet)",
+      "description": "Uses PSPNet with MobileNet as its backbone. The network extracts image features, aggregates features from multiple subregions with its pyramid pooling module, and produces pixel-level landslide/background predictions. This is the MobileNet-backed variant, evaluated alongside PSPNet (ResNet50).",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "PSPNet: Zhao et al. (2017), reference 35",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, weights, or configuration. Section 3.4 describes PSPNet’s pyramid-pooling workflow, and Table 4 supplies several training parameters. But the paper does not identify the MobileNet version, exact backbone integration, or pretrained weights. It names focal and dice loss without giving their definitions or combination, does not say how the 90% training-and-validation portion was divided, and omits the early-stopping criterion. The particular MobileNet-backed workflow cannot be rebuilt equivalently from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides this method’s code, weights, or configuration; the landing page has no links. The cited PSPNet reference does not provide the authors’ MobileNet-backed adaptation, and the supplied assessment finds it insufficiently specified for an equivalent rebuild."
+    },
+    {
+      "name": "PSPNet (ResNet50)",
+      "description": "Uses PSPNet with ResNet50 as its backbone. The network extracts image features, aggregates features from multiple subregions with its pyramid pooling module, and produces pixel-level landslide/background predictions. This is the ResNet50-backed variant, evaluated alongside PSPNet (MobileNet); the paper reports it as the best-performing model.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "PSPNet: Zhao et al. (2017), reference 35",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, weights, or configuration. Section 3.4 describes the general PSPNet pyramid-pooling workflow, and Table 4 reports several training settings, but the paper does not specify the exact ResNet50 integration or pretrained checkpoint. It names focal and dice loss without defining their formulation or combination, does not identify the training/validation split within the 90% allocation, and omits the early-stopping criterion. Despite reporting this as the best-performing variant, the description does not support an equivalent rebuild.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides this method’s code, weights, or configuration; the landing page has no links. The cited PSPNet reference does not provide the authors’ ResNet50-backed adaptation, and the supplied assessment finds it insufficiently specified for an equivalent rebuild."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required main-experiment input, landslide images, is not clearly obtainable and is assessed UNLIKELY to be reconstructed from the Bijie source; the PRETRAINING-only VOC data set is excluded. None of the six method artifacts is provided by a checked link, and each is assessed UNLIKELY to be rebuilt equivalently."
+}

@@ -1,0 +1,71 @@
+{
+  "datasets": [
+    {
+      "name": "remote sensing image data of aerial photography in the mountains of northern China",
+      "description": "The authors collected UAV landslide imagery using a DJI Phantom 4 RTK. They selected 3,826 typical landslide-image samples and 2,000 non-landslide samples and cut the aerial images to 1024 × 1024. The paper reports assigning the data to training and test sets at a 2:1 ratio, and also says the training and test sets were divided in a 7:3 ratio; it does not reconcile these statements. The data availability statement says to contact the first author to request the data; no retrieval URL is printed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access record provides the data. The data availability statement says to contact the first author, which is not a retrieval route. The paper identifies the DJI Phantom 4 RTK and gives the counts of landslide and non-landslide samples and the 1024 × 1024 crop size, but it does not pin down acquisition dates or the exact study area, nor explain how the “typical” landslide samples were selected. It also gives conflicting train/test allocation statements (2:1 and 7:3). As the authors’ UAV imagery and selected samples are not shared or reproducible from these details, the data cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked artifact is listed, and the data statement only says to contact the first author. Researched route: no dataset access record or provider route is given."
+    },
+    {
+      "name": "aerial landslide images",
+      "description": "UAV aerial imagery from the mountains of northern China, acquired using a DJI Phantom 4 RTK. The authors selected 3,826 landslide samples and 2,000 non-landslide samples and cut the images to 1024 × 1024 for the experiment. These images are model inputs. The paper states the training/test split as both 2:1 and 7:3, so the exact allocation is unclear. Data are available by contacting the first author, Dr. Kun Wang.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV aerial imagery from the mountains of northern China, acquired using a DJI Phantom 4 RTK"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access record provides these images; the paper’s data availability statement only invites readers to contact the first author. The paper names the UAV platform (DJI Phantom 4 RTK), gives the sample counts and 1024 × 1024 crop size, but does not specify acquisition dates or an exact geographical extent, or how the images and “typical” landslide samples were selected. The stated 2:1 and 7:3 train/test splits conflict, so the allocation is also unclear. The source imagery and selected samples are not otherwise available to reconstruct the dataset. Thus the paper and sources found do not let a reader obtain these images as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked artifact is listed, and the data statement only invites readers to contact the first author. Researched route: no dataset access record or provider route is given."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOv5 (ISODATA) model",
+      "description": "The authors adapt YOLOv5 for landslide detection in UAV imagery. The method uses adaptive Gabor filtering to enhance edge features, adds an edge-control factor to the detection losses, uses ISODATA to generate anchor boxes suited to the landslide samples, and adds a large-scale down-sampling detection scale. The YOLOv5 network makes the landslide detection decision. The paper also reports loading a pretrained darknet53 model to accelerate convergence.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv5",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration (the checked-links list is empty), so the description alone decides. The paper gives a YOLOv5 base, describes adaptive Gabor filtering and an ISODATA anchor-box approach, presents loss equations, and reports adding a large-scale down-sampling detection scale. However, it does not specify the edge-control factor’s exact incorporation and settings, or enough structural detail to implement the modified network and added detection scale unambiguously. The ISODATA procedure and its settings are also insufficiently specified for an equivalent implementation. Training details are incomplete: although some parameters, learning rates, and a maximum iteration count are listed, the full training configuration and protocol are not given. These gaps leave key method-specific components underdetermined.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-links list is empty, so no paper link provides the authors’ adapted code, weights, or configuration. No published implementation of this author-specific adaptation is identified as a researched route."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Both MAIN input datasets and the YOLOv5 (ISODATA) model are not clearly obtainable; the supplied assessments rate reconstruction of each as UNLIKELY. No accessible paper links or alternative dataset routes provide the artifacts."
+}

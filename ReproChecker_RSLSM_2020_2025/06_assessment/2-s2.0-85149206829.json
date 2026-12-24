@@ -1,0 +1,76 @@
+{
+  "datasets": [
+    {
+      "name": "integrated benchmark dataset",
+      "description": "Optical remote-sensing image samples used as model inputs. The authors integrate their developed dataset with the Bijie Landslide Dataset. The integrated dataset contains landslide/mudslide and non-landslide/non-mudslide samples; the authors also augment samples using rotation, flipping, scaling, contrast and brightness changes, and added fog noise. For each of ten experimental groups, 300 samples from each class are used to train the proposed model, and the remaining data are used for testing. The paper does not specify the imagery’s sensor, dates, or resolution.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; Zhang et al. [26] for the Bijie Landslide Dataset",
+      "derived_from": [
+        "Bijie Landslide Dataset",
+        "the authors’ developed dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the integrated dataset itself. The Wuhan University GPCV Bijie dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) gives an open route to the Bijie source data, but not the authors’ integrated set. The paper says it combines the Bijie Landslide Dataset with an authors’ developed dataset, but does not identify the developed dataset’s source, the imagery sensor, acquisition dates, resolution, or the individual images and labels used. The paper reports 770 landslide/mudslide and 2300 non-landslide/non-mudslide samples and describes selection of negative examples in general terms, but does not give a reproducible way to identify or reconstruct those selected samples. Table 1 lists augmentation types and counts, but does not supply all random-operation settings. The paper says each of ten groups randomly selects 300 samples per class for training and uses the rest for testing, but does not identify the selections; moreover, the class totals and the training/test counts reported in Table 2 do not clearly reconcile with the stated totals. The Data Availability Statement says “Not applicable.” The open Bijie source route therefore does not provide enough to obtain or rebuild the integrated dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is provided. Researched route: the open Wuhan University GPCV page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the Bijie source data, not the authors’ integrated benchmark dataset; the authors’ developed dataset and the selections used in the integration are not identified sufficiently to obtain or reconstruct this dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "attention-enhanced region proposal network",
+      "description": "The proposed method extracts features from optical remote-sensing images using a VGGNet-based backbone. It combines Faster R-CNN region proposals and local CNN features with multi-head attention features for foreground determination, regresses proposal locations, and uses ROI pooling and Softmax classification to detect landslides/mudslides. The ten experimental groups use different random selections from the dataset; they are not separate method variants. The paper links to torchvision’s Faster R-CNN/RPN resource, but does not provide a link to code for the authors’ attention-enhanced implementation.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "torchvision Faster R-CNN",
+      "link": "https://pytorch.org/vision/main/models/faster_rcnn.html",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, weights, or configuration. The checked torchvision Faster R-CNN documentation (https://pytorch.org/vision/main/models/faster_rcnn.html; resolves to the PyTorch documentation page) documents a third-party framework component, not this method. The paper gives a high-level workflow and some details: a VGGNet-based feature layer, RPN, multi-head attention, proposal regression, ROI pooling, Softmax classification, 16×16×3 tokens, and attention and smooth-L1 equations. However, the architecture remains ambiguous: the stated VGGNet backbone is accompanied by convolution-block/channel descriptions that do not clearly specify the claimed backbone, and important attention and encoding settings (including head count, number of encoding blocks, and drop-path/dropout settings) and the precise integration of attention with the RPN are not fully specified. Table 1 does list augmentation types and counts, but random brightness and fog operations lack their generation settings. The paper describes random selection of 300 samples per class for training and remaining data for testing, but omits key training values such as optimizer, learning rate, epochs, batch size, and a clear input-size specification. Thus the paper provides a partial outline, but not enough to rebuild an equivalent implementation; the public-base documentation does not supply the missing method-specific details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper links to the accessible torchvision Faster R-CNN documentation (https://pytorch.org/vision/main/models/faster_rcnn.html), which is a third-party framework resource and provides no authors’ implementation, weights, or configuration for this method. No published implementation of the attention-enhanced region proposal network is identified as an alternative route."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://pytorch.org/vision/main/models/faster_rcnn.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://docs.pytorch.org/vision/main/models/faster_rcnn.html",
+      "note": null,
+      "name": "torchvision Faster R-CNN documentation",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page is accessible PyTorch/torchvision documentation describing Faster R-CNN model builders and linking to torchvision source code; it does not provide the authors’ attention-enhanced implementation, datasets, or trained weights. It documents a third-party framework component cited by the paper, but does not show settings or architecture details specific to the attention-enhanced region proposal network.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required integrated benchmark dataset is not clearly obtainable and is assessed UNLIKELY to be reconstructed; the attention-enhanced region proposal network has no available implementation and is assessed UNLIKELY to be rebuilt. The Bijie source-data route and torchvision documentation do not supply the integrated dataset or the authors’ method-specific implementation."
+}

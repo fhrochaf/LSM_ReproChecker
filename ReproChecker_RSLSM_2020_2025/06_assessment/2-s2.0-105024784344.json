@@ -1,0 +1,78 @@
+{
+  "datasets": [
+    {
+      "name": "SRSLM",
+      "description": "The authors’ satellite remote sensing landslide mapping dataset comprises 14,143 image patches from 25 study areas. The authors screened and organized collected imagery, quality-checked the samples, and cropped them into patches; the experiments resize images to 256 × 256. The main experiment uses 8,000 patches for training, 3,315 for validation, and 2,828 for testing, with each study area divided in those proportions. The paper lists imagery sources including Google Earth images, Planet, GF-1, Landsat 5, Sentinel-2, SuperView-1, SAT, and WorldView2/3. No retrieval URL for SRSLM is printed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth images",
+        "Planet",
+        "GF-1",
+        "Landsat 5",
+        "Sentinel-2",
+        "SuperView-1",
+        "SAT",
+        "WorldView2/3"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google. | Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN",
+        "access_notes": "Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location. | Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared SRSLM dataset: the dataset has no link, and the checked-links list is empty. The dataset-access information describes routes to possible source imagery, not a download of SRSLM. The Google Earth historical-imagery page is a viewing route, and the paper does not identify exact Google Earth image records; its table names dates for many areas but gives generic imagery sources and does not pin down exact image extents. For other sources, Table 2 gives some acquisition dates or ranges, locations, sensors, and resolutions, but not all individual source records or exact patch extents. Section 3.2 says the authors screened imagery, manually labeled it with QGIS and LabelMe, quality-checked the labels, and cropped the images into patches. Section 5.1.1 gives the overall train/validation/test counts and says each area was split in the same proportions, but does not give patch membership. The imagery routes do not provide the authors’ labels or their exact selection and patching; manual labels and screening cannot be recreated from the described steps. This is the case of authors’ own manually prepared data that are not shared and cannot be rebuilt from the stated sources and procedure.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: SRSLM has no dataset link, the checked-links list is empty, and the landing page is NOT_ACCESSIBLE with no links. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery and the described Sentinel-2 access lead to possible source imagery, not the authors’ prepared SRSLM patches and labels; no route to SRSLM itself was found."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CICRL-FLM-A",
+      "description": "This proposed pixel-segmentation network uses a U-shaped encoder-decoder with CRT-SwinT blocks and SCMC-AB skip connections, together with AM-CCR counterfactual training and SMC saliency guidance. The learned network predicts landslide and non-landslide pixels from satellite image patches. This variant places the channel-randomization transfer operation at CRT-A; the paper reports its results separately from CICRL-FLM-B.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the methods have no link and the checked-links list is empty. The paper gives a broad workflow and many training details: Section 4 describes the U-shaped encoder-decoder, CRT-SwinT, SCMC-AB, AM-CCR, and SMC; Equations 23–29 and Algorithm 1 outline training and losses; Section 5.1.4 gives SGD, momentum, weight decay, learning-rate schedule, batch size, epochs, loss weights, resize dimensions, and implementation framework. But the introduced operations are not specified enough to implement an equivalent workflow. In Section 4.1.1, CRT is described as randomly sorting feature maps/changing their distribution, but the exact randomization operation and its settings are not given. In Section 4.2.2, AMCSG masks and replaces attention-selected patches using a threshold λ, but the threshold and the precise selection/replacement procedure are not fully specified; the loss-weight values in Section 5.1.4 do not by themselves define that masking threshold. Section 4.3 describes saliency guidance, but does not fully specify its implementation. The paper also does not state augmentation settings, and its data description does not pin down all input-channel/preprocessing details. This is the case of a new deep-learning method with underspecified defining components and training/preprocessing details, so it is UNLIKELY that a reader could rebuild the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link is provided for CICRL-FLM-A, the checked-links list is empty, and the landing page is NOT_ACCESSIBLE with no links, so no accessible link provides its code, weights, or configuration. No published implementation route is identified; the method is NEW_CODE and its workflow assessment says reconstruction is UNLIKELY."
+    },
+    {
+      "name": "CICRL-FLM-B",
+      "description": "This proposed pixel-segmentation network uses the same U-shaped encoder-decoder, CRT-SwinT blocks, SCMC-AB skip connections, AM-CCR counterfactual training, and SMC saliency guidance as CICRL-FLM-A. The learned network predicts landslide and non-landslide pixels from satellite image patches. This variant places the channel-randomization transfer operation at CRT-B; the paper reports its results separately and uses it in the ablation and robustness/generalizability analyses.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the methods have no link and the checked-links list is empty. The paper gives a broad workflow and many training details: Section 4 describes the U-shaped encoder-decoder, CRT-SwinT, SCMC-AB, AM-CCR, and SMC; Equations 23–29 and Algorithm 1 outline training and losses; Section 5.1.4 gives SGD, momentum, weight decay, learning-rate schedule, batch size, epochs, loss weights, resize dimensions, and implementation framework. Section 5.2 distinguishes B by placing the CRT operation at CRT-B. However, the defining operations remain underspecified. Section 4.1.1 does not operationally specify the exact CRT randomization or its settings. Section 4.2.2 describes attention-based masking and replacement using a threshold λ without fully specifying the threshold or the precise procedure; the stated loss weights do not by themselves resolve this. Section 4.3 does not fully specify the saliency-guidance implementation. Augmentation settings and some input-channel/preprocessing details are also absent. This is the case of a new deep-learning method with underspecified defining components and training/preprocessing details, so it is UNLIKELY that a reader could rebuild the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link is provided for CICRL-FLM-B, the checked-links list is empty, and the landing page is NOT_ACCESSIBLE with no links, so no accessible link provides its code, weights, or configuration. No published implementation route is identified; the method is NEW_CODE and its workflow assessment says reconstruction is UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required main-experiment dataset SRSLM is not clearly obtainable and is assessed UNLIKELY to be rebuilt from the source imagery and described preparation steps. Neither CICRL-FLM-A nor CICRL-FLM-B has an available implementation, and both are assessed UNLIKELY to be reconstructed."
+}

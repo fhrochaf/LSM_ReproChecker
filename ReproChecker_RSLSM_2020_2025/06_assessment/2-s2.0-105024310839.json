@@ -1,0 +1,56 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4sense dataset",
+      "description": "Preprocessed input patches for the main evaluation. The benchmark covers Taiwan, Japan, India and Nepal and has 128 × 128 patches. The paper describes 14 source layers, including Sentinel-2 bands, DEM and slope, and says the data was preprocessed to retain RGB, slope, NDVI and DEM features; the model input is reported as 128 × 128 × 6. The authors state that the data was split into train, validation and test subsets in a 3:1:1 ratio. The data-availability statement says the Landslide4Sense dataset is open-source on Kaggle, but gives no URL.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; prepared from the Landslide4sense benchmark released by Ghorbanzadeh et al. (2022)",
+      "derived_from": [
+        "Landslide4sense dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense dataset: Landslide4Sense is a multisource landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence (IARAI), with Sentinel-2 and ALOS PALSAR-derived inputs.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense dataset: The benchmark data are publicly downloadable from the dataset’s Zenodo record; IARAI also provides the benchmark description and baseline materials on GitHub.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The prepared six-channel data used by the authors is not supplied by an accessible checked link: the dataset entry has no direct link, and the checked-link list is empty. The dataset-access source, the Zenodo record at https://zenodo.org/records/10463239, provides a public route to the underlying Landslide4Sense benchmark, not the authors’ prepared version. The paper identifies the benchmark regions and patch size (128 × 128), describes its 14 source layers, says layers were resampled to about 10 m per pixel, and identifies the retained RGB, slope, NDVI and DEM channels. It also gives a 3:1:1 train/validation/test split. These details, together with the named benchmark release, make the source records and an equivalent channel preparation and re-split identifiable. The paper’s reported benchmark subset counts (3799 training, 800 test and 245 validation patches) do not align clearly with its stated 3:1:1 split, and it does not specify the exact split membership or NDVI calculation; these are ambiguities, but the benchmark is pinned by name and the re-splitting proportions are stated. This is the stated-proportions re-split case, so an equivalent dataset is likely obtainable.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed, and the landing page is NOT_ACCESSIBLE with no links. Researched route: https://zenodo.org/records/10463239 provides the underlying Landslide4Sense benchmark, not the authors’ prepared six-channel patches, so it does not provide this dataset’s artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MRF-LaD",
+      "description": "The authors’ encoder-decoder segmentation network uses multi-residual convolutional blocks with skip connections, ECA-Net channel attention in the encoder, a P-CSP block at encoder layer 4, and an SSTB transformer block in the bottleneck. It takes six-channel 128 × 128 Landslide4sense patches and outputs a binary landslide mask; the trained network makes the pixel-level landslide/non-landslide decision. The reported ablations vary attention placement and P-CSP/SSTB placement; these are variants of MRF-LaD, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ implementation, weights or configuration. The paper describes the overall encoder-decoder and its main components: multi-residual blocks, encoder ECA-Net, a P-CSP block at encoder layer 4, an SSTB bottleneck, skip connections, binary output and BCE loss. It gives several block-level steps and training values, including 128 × 128 × 6 input, batch size 32, 100 epochs, Adam with learning rate 0.001, and dropout 0.3. However, key details of the authors’ components are not specified enough to rebuild an equivalent: P-CSP’s recursive processing and branch configuration are not fully parameterized, and SSTB’s embedding/MLP dimensions and other settings are not pinned down. The paper also does not state augmentation settings, and its data-split description is ambiguous relative to the benchmark counts. Because this is a newly proposed deep-learning architecture and its specific modules are not fully specified, it fits the case of an own method with insufficiently described components; a reader could not reliably rebuild the workflow from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link or accessible landing-page link provides MRF-LaD code, weights, or configuration; the checked-link list is empty. No published implementation route is identified for this NEW_CODE method, and the workflow assessment says the architecture is not specified sufficiently for reliable reconstruction."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required main-input Landslide4sense dataset is not directly available, but its supplied likelihood is LIKELY; the Zenodo link provides only the underlying benchmark. MRF-LaD is not available and is assessed UNLIKELY to be rebuilt, so some required data is likely obtainable or reproducible, but neither method nor data artifacts are made available by the publication."
+}

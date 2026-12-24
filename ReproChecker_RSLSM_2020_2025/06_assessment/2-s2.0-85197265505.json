@@ -1,0 +1,421 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2A optical remote sensing sample set",
+      "description": "The study uses 12 Sentinel-2A optical bands obtained from the USGS. The authors resampled the optical features to 10 m and synchronously cut them with the influencing-factor layers and historical landslide distribution map into 13 × 13 pixel samples. Equal numbers of labeled landslide, labeled non-landslide, and unlabeled samples were selected; the samples were divided into training and test portions at a 7:3 ratio. This optical feature set was one component of the joint input used for the main recognition results. The paper gives no acquisition date or Sentinel-2A-specific retrieval URL. The prepared study data are stated to be available on request from the corresponding author, not publicly available due to privacy.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Sentinel-2A data obtained from the United States Geological Survey",
+      "derived_from": [
+        "Sentinel-2A"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the Sentinel-2A data or the prepared samples; the paper names USGS as the source and describes 12 bands, resampling to 10 m, 13 × 13 pixel cuts, and equal numbers of landslide, non-landslide, and unlabeled samples split 7:3. But it gives no acquisition date, so the specific imagery cannot be identified from the USGS source, and the prepared samples are only available on request and are not publicly available due to privacy (Data Availability Statement). The source scenes and the derived sample set therefore cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none is given for the Sentinel-2A imagery or prepared samples. Researched route: none is identified; the paper names USGS but gives no acquisition date or Sentinel-2A retrieval URL, and the prepared samples are only available on request."
+    },
+    {
+      "name": "Land Use",
+      "description": "Land-use data were prepared as an influencing-factor feature, resampled to 10 m, and synchronously cut into 13 × 13 pixel samples with the other data for the joint input used in the main recognition results. Prepared study data are stated to be available on request from the corresponding author, not publicly available due to privacy.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Tsinghua University",
+      "derived_from": [
+        "Land Use"
+      ],
+      "link": "http://data.ess.tsinghua.edu.cn/",
+      "link_assessment": [
+        {
+          "url": "http://data.ess.tsinghua.edu.cn/",
+          "status": "BROKEN",
+          "http_status": 502,
+          "final_url": "https://data.ess.tsinghua.edu.cn/",
+          "note": null,
+          "name": "Land Use data source (Tsinghua University)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked; it returned HTTP 502. The page could not be inspected, so its contents and relevance to the Land Use dataset could not be determined. This does not establish that the artifact is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Tsinghua University link, http://data.ess.tsinghua.edu.cn/, was inaccessible (HTTP 502) and provides no verified record or download. The paper identifies the source and lists 30 m resolution, and explains resampling and cutting into 13 × 13 samples, but does not identify a specific land-use record or version. The prepared study data are only available on request and are not publicly available due to privacy (Data Availability Statement). The portal failure is not itself evidence the data are gone, but no accessible route or sufficient record identification is found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: http://data.ess.tsinghua.edu.cn/ was BROKEN (HTTP 502, NOT_ACCESSIBLE), so it did not provide a verified record or download. Researched route: none is identified; the source is named as Tsinghua University, but no specific record or version is supplied."
+    },
+    {
+      "name": "Rainfall",
+      "description": "Average annual rainfall data were prepared as an influencing-factor feature, resampled to 10 m, and synchronously cut into 13 × 13 pixel samples with the other data for the joint input used in the main recognition results. Prepared study data are stated to be available on request from the corresponding author, not publicly available due to privacy.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Geospatial Remote Sensing Ecology Network",
+      "derived_from": [
+        "Rainfall"
+      ],
+      "link": "http://www.gisrs.cn/",
+      "link_assessment": [
+        {
+          "url": "http://www.gisrs.cn/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.gisrs.cn/",
+          "note": null,
+          "name": "Rainfall data source (Geospatial Remote Sensing Ecology Network)",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page is accessible and displays the Geospatial Remote Sensing Ecology Network’s general data catalog, including links to various datasets. It does not show a record or download for the paper’s average annual Rainfall data, so this is a third-party portal, not access to that dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Geospatial Remote Sensing Ecology Network link, http://www.gisrs.cn/, is an accessible general catalog, not a record or download for this study’s average annual rainfall data. The paper gives the feature type, 50 m source resolution, and the later resampling and 13 × 13 sample cutting, but does not identify the rainfall record or the period underlying the annual average. The prepared data are only available on request and are not publicly available due to privacy (Data Availability Statement), so the input as used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: http://www.gisrs.cn/ is ACCESSIBLE but is a general catalog with no record or download for the paper’s average annual Rainfall data. Researched route: none is identified; the paper does not specify the underlying rainfall record or averaging period."
+    },
+    {
+      "name": "Normalized Difference Vegetation Index",
+      "description": "NDVI was used as an influencing-factor feature. The authors prepared the feature samples, resampling them to 10 m and synchronously cutting them into 13 × 13 pixel samples with the other data for the joint input used in the main recognition results. Prepared study data are stated to be available on request from the corresponding author, not publicly available due to privacy.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; National Ecological Data Center Resource Sharing Platform",
+      "derived_from": [
+        "Normalized Difference Vegetation Index"
+      ],
+      "link": "http://www.nesdc.org.cn",
+      "link_assessment": [
+        {
+          "url": "http://www.nesdc.org.cn",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.nesdc.org.cn/",
+          "note": null,
+          "name": "Normalized Difference Vegetation Index data source (National Ecological Data Center Resource Sharing Platform)",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to the National Ecological Data Center Resource Sharing Platform homepage, which has data-resource navigation and catalog listings, including a 2000–2022 China 30 m annual maximum NDVI dataset. It is a provider portal, not the record or download page for the paper’s specific Normalized Difference Vegetation Index input, so it does not provide that dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked National Ecological Data Center link, http://www.nesdc.org.cn, is an accessible portal but does not provide the specific NDVI input used in the paper. Its checked page lists a 2000–2022 China 30 m annual maximum NDVI dataset, but the paper does not identify that record or its year and states NDVI at 10 m resolution. The paper describes resampling and 13 × 13 sample cutting, but the specific source data and period remain unidentified; the prepared data are only available on request and are not publicly available due to privacy (Data Availability Statement).",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: http://www.nesdc.org.cn is ACCESSIBLE but leads to a provider portal, not the specific NDVI input; the listed 2000–2022 China 30 m annual maximum NDVI data are not identified as the paper’s data. Researched route: none is identified."
+    },
+    {
+      "name": "Lithology and Faults",
+      "description": "Lithology and distance-to-fault features were prepared as influencing-factor inputs, resampled to 10 m, and synchronously cut into 13 × 13 pixel samples with the other data for the joint input used in the main recognition results. Prepared study data are stated to be available on request from the corresponding author, not publicly available due to privacy.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; United States Geological Survey",
+      "derived_from": [
+        "Lithology and Faults"
+      ],
+      "link": "https://www.cgs.gov.cn/",
+      "link_assessment": [
+        {
+          "url": "https://www.cgs.gov.cn/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.cgs.gov.cn/",
+          "note": null,
+          "name": "Lithology and Faults data source (United States Geological Survey)",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the Chinese Geological Survey (中国地质调查局) general homepage, with news and links to its affiliated units; it does not show the United States Geological Survey or provide lithology-and-fault data. The page therefore does not provide or specify the paper’s “Lithology and Faults” dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked URL, https://www.cgs.gov.cn/, resolves to the Chinese Geological Survey homepage, not the United States Geological Survey named in Table 2, and provides no lithology or fault data. The paper lists lithology at 1:4,000,000 and distance to faults at 30 m, and describes resampling and sample cutting, but does not identify the specific source records or explain their preparation beyond those steps. The prepared data are only available on request and are not publicly available due to privacy (Data Availability Statement); the checked link does not supply an alternative route.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.cgs.gov.cn/ is ACCESSIBLE but UNRELATED; it is the Chinese Geological Survey homepage, not a USGS lithology-and-fault data record. Researched route: none is identified for the specific source records."
+    },
+    {
+      "name": "Rivers and Roads",
+      "description": "Distance-to-rivers and distance-to-roads features were prepared as influencing-factor inputs, resampled to 10 m, and synchronously cut into 13 × 13 pixel samples with the other data for the joint input used in the main recognition results. Prepared study data are stated to be available on request from the corresponding author, not publicly available due to privacy.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Lanzhou Natural Resources Bureau",
+      "derived_from": [
+        "Rivers and Roads"
+      ],
+      "link": "http://zrzyj.lanzhou.gov.cn/",
+      "link_assessment": [
+        {
+          "url": "http://zrzyj.lanzhou.gov.cn/",
+          "status": "BROKEN",
+          "http_status": 412,
+          "final_url": "http://zrzyj.lanzhou.gov.cn/",
+          "note": null,
+          "name": "Rivers and Roads data source (Lanzhou Natural Resources Bureau)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible when checked (HTTP 412), so its content could not be inspected. This automated-check refusal is not evidence that the artifact is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Lanzhou Natural Resources Bureau link, http://zrzyj.lanzhou.gov.cn/, was not accessible (HTTP 412), so it provides no verified data record or download. Table 2 names the source and gives 30 m resolution for distance to rivers and roads; the paper says distance features use Euclidean distance and describes the subsequent resampling and sample cutting. It does not identify the source river and road records or their dates, and the prepared data are only available on request and not publicly available due to privacy (Data Availability Statement).",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: http://zrzyj.lanzhou.gov.cn/ was BROKEN (HTTP 412, NOT_ACCESSIBLE), so no record or download could be verified. Researched route: none is identified; the specific river and road records and their dates are not given."
+    },
+    {
+      "name": "Labeled landslide and non-landslide sample set",
+      "description": "The authors prepare reference samples from the historical landslide distribution map, based on sites detected through aerial-image recognition and ground/field surveys. They convert the map to the common 10 m resolution and synchronously cut it with the feature layers into 13 × 13 pixel samples; the center pixel determines the label (landslide = 1, non-landslide = 0). They randomly select 89,160 landslide samples, an equal number of non-landslide samples, and an equal number of unlabeled samples, then split the resulting dataset 7:3 into training and test sets. The data are available on request from the corresponding author and are not publicly available due to privacy.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "historical landslide distribution map"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the labeled samples or the historical landslide distribution map from which they were prepared. The paper describes sites detected by aerial-image interpretation and ground/field surveys, a 10 m common resolution, 13 × 13 cuts labeled by the center pixel, random selection of 89,160 samples per class (landslide, non-landslide, and unlabeled), and a 7:3 train/test split. These procedures do not provide the underlying inventory or reproduce its manually interpreted and surveyed labels. The Data Availability Statement says the data are only available on request and are not publicly available due to privacy, so the samples as used cannot be rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none is given for the labeled samples or historical landslide distribution map. Researched route: none is identified; the samples are described as available only on request, and the underlying inventory and surveyed labels are not supplied."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SSGAN",
+      "description": "The authors construct a semi-supervised generative adversarial network for landslide recognition. Its discriminator is a CNN with three output classes—non-landslide, landslide, and fake—and receives labeled samples, unlabeled samples, and generator-produced samples. The generator transforms random normal noise through transposed convolutions to produce samples. The discriminator’s learned class probabilities decide landslide versus non-landslide. The main recognition results use the joint sample set combining influencing-factor features and Sentinel-2A features. The GAN without semi-supervised adversarial training is a comparison model, not a separate contribution.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked links are data-source portals, not method artifacts. The paper gives the broad workflow: a three-class discriminator for non-landslide, landslide, and fake samples; a generator using normal noise and transposed convolutions; CNN layers including convolution, pooling, LeakyReLU, batch normalization, and a fully connected output; and BCE/MCE loss roles. It also gives the joint input, sample construction and 7:3 split, and the TensorFlow implementation context. But the architecture is not specified sufficiently to rebuild: layer counts and dimensions, kernel sizes, strides and padding, channels, and generator/discriminator configurations are not provided. The loss descriptions do not fully specify the exact combined objectives and weighting. Training values and procedures—including optimizer, learning rate, batch size, total iterations or stopping rule, and augmentation—are missing; hyperparameters are said to be held constant without giving their values. Those missing components prevent rebuilding an equivalent workflow from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked publication links, including the data-source links and http://earthexplorer.usgs.gov (BROKEN, HTTP 503, NOT_ACCESSIBLE), provide no SSGAN code, weights, or configuration. No published implementation route for SSGAN is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "SRTM DEM data source (USGS EarthExplorer)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://earthexplorer.usgs.gov"
+      },
+      {
+        "name": "Land Use data source (Tsinghua University)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://data.ess.tsinghua.edu.cn/"
+      },
+      {
+        "name": "Rainfall data source (Geospatial Remote Sensing Ecology Network)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://www.gisrs.cn/"
+      },
+      {
+        "name": "Normalized Difference Vegetation Index data source (National Ecological Data Center Resource Sharing Platform)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://www.nesdc.org.cn"
+      },
+      {
+        "name": "Lithology and Faults data source (United States Geological Survey)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.cgs.gov.cn/"
+      },
+      {
+        "name": "Rivers and Roads data source (Lanzhou Natural Resources Bureau)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://zrzyj.lanzhou.gov.cn/"
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "http://data.ess.tsinghua.edu.cn/",
+      "status": "BROKEN",
+      "http_status": 502,
+      "final_url": "https://data.ess.tsinghua.edu.cn/",
+      "note": null,
+      "name": "Land Use data source (Tsinghua University)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked; it returned HTTP 502. The page could not be inspected, so its contents and relevance to the Land Use dataset could not be determined. This does not establish that the artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "http://www.gisrs.cn/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "http://www.gisrs.cn/",
+      "note": null,
+      "name": "Rainfall data source (Geospatial Remote Sensing Ecology Network)",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page is accessible and displays the Geospatial Remote Sensing Ecology Network’s general data catalog, including links to various datasets. It does not show a record or download for the paper’s average annual Rainfall data, so this is a third-party portal, not access to that dataset.",
+      "found_on": null
+    },
+    {
+      "url": "http://www.nesdc.org.cn",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.nesdc.org.cn/",
+      "note": null,
+      "name": "Normalized Difference Vegetation Index data source (National Ecological Data Center Resource Sharing Platform)",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to the National Ecological Data Center Resource Sharing Platform homepage, which has data-resource navigation and catalog listings, including a 2000–2022 China 30 m annual maximum NDVI dataset. It is a provider portal, not the record or download page for the paper’s specific Normalized Difference Vegetation Index input, so it does not provide that dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.cgs.gov.cn/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.cgs.gov.cn/",
+      "note": null,
+      "name": "Lithology and Faults data source (United States Geological Survey)",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page is the Chinese Geological Survey (中国地质调查局) general homepage, with news and links to its affiliated units; it does not show the United States Geological Survey or provide lithology-and-fault data. The page therefore does not provide or specify the paper’s “Lithology and Faults” dataset.",
+      "found_on": null
+    },
+    {
+      "url": "http://zrzyj.lanzhou.gov.cn/",
+      "status": "BROKEN",
+      "http_status": 412,
+      "final_url": "http://zrzyj.lanzhou.gov.cn/",
+      "note": null,
+      "name": "Rivers and Roads data source (Lanzhou Natural Resources Bureau)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link was not accessible when checked (HTTP 412), so its content could not be inspected. This automated-check refusal is not evidence that the artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "http://earthexplorer.usgs.gov",
+      "status": "BROKEN",
+      "http_status": 503,
+      "final_url": "http://earthexplorer.usgs.gov",
+      "note": null,
+      "name": "SRTM DEM data source (USGS EarthExplorer)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was reported as BROKEN with an HTTP 503 response, so it was not accessible and its content could not be inspected. This does not establish whether EarthExplorer provides the cited SRTM DEM data.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "SSGAN has no available implementation artifact and is assessed UNLIKELY to be rebuilt from the incomplete workflow description. The required MAIN inputs and labeled landslide and non-landslide sample set—Sentinel-2A optical remote sensing sample set, Land Use, Rainfall, Normalized Difference Vegetation Index, Lithology and Faults, and Rivers and Roads—are all not clearly obtainable and assessed UNLIKELY."
+}

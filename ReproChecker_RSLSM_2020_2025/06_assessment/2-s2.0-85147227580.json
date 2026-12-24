@@ -1,0 +1,73 @@
+{
+  "datasets": [
+    {
+      "name": "Loess Plateau dataset",
+      "description": "HRSIs used as model inputs for the old-landslide evaluation. The paper says the old-landslide samples were measured in 2018 by the Gaofen-1 satellite and gives an image resolution of 2 m/pixel. The authors prepare samples at 512 × 512 by scaling/cropping and zero-padding; histogram equalization and training-set augmentation are also reported. The HRSIs are the RGB input to FFS-Net.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the dataset was made by the Institute of Remote Sensing and Digital Earth (RADI) under the Chinese Academy of Sciences (CAS)",
+      "derived_from": [
+        "Loess Plateau dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides this dataset. The paper says the authors' dataset was made by RADI/CAS and identifies Gaofen-1 imagery measured in 2018 at 2 m/pixel, 30 m/pixel DEM, 195 old landslides, and a 6:2:2 split. But it does not identify the exact image acquisitions or precise study extent (the distribution figures label the counties only as A and B), nor the DEM product. The samples and labels are not shared, and the paper does not give enough information to recreate the authors' sample selection or labels. Thus, the paper's description and the stated source do not make the study dataset obtainable as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no dataset link or link assessment, and the landing page is not accessible. Researched route: dataset_access is null, and the assessment says no route provides the dataset; the paper’s description and stated RADI/CAS source do not identify enough information to obtain or recreate the study dataset."
+    },
+    {
+      "name": "Bijie dataset",
+      "description": "HRSIs used as model inputs for the Bijie evaluation. The paper says the imagery was captured by the Triplesat satellite from May to August 2018 at 0.8 m/pixel. The authors prepare samples at 256 × 256 by scaling/cropping and zero-padding; histogram equalization and training-set augmentation are also reported. The HRSIs are the RGB input to FFS-Net.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; prepared from the dataset made open by Ji’s team [26]",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the dataset artifact. The paper identifies Ji et al. [26] as the source and says that team's dataset was made open; it specifies Bijie County, Triplesat imagery from May–August 2018 at 0.8 m/pixel, 2 m/pixel DEM, and 770 landslide images. It also describes the authors' processing (resizing to 256 × 256 by scaling/cropping and zero-padding, histogram equalization) and a 6:2:2 split, with sample counts in Table I. The named, openly released source and the stated use of its samples make the records and an equivalent preparation identifiable; exact split membership is not needed to rebuild the partition at the stated proportions. The paper does not detail the augmentation settings, but that does not prevent obtaining the underlying dataset and preparing the stated split.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no dataset link or link assessment, and the landing page is not accessible. Researched route: dataset_access is null, so no provider page or catalogue entry for Ji’s team’s open dataset is identified; the supplied assessment nevertheless rates reconstruction as LIKELY based on the paper’s description of the source and preparation."
+    }
+  ],
+  "methods": [
+    {
+      "name": "FFS-Net",
+      "description": "FFS-Net first uses two separate, non-weight-sharing CNN branches to extract features from RGB HRSIs and DEM data, then fuses the features by pixelwise addition. The DEM is converted to three channels before entering its branch. A semantic feature extraction module based on a pretrained ResNet101 uses multiscale channel attention and ASPP; the decoder combines low- and high-level features to produce the landslide segmentation. The decoder uses transposed convolutions, dropout, and batch normalization. The paper evaluates FFS-Net with feature fusion; image-only and channel-fusion schemes are comparison settings, not separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DeepLabv3+ [39]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. The paper gives the main workflow: two non-weight-sharing CNN branches for RGB HRSIs and three-channel DEM, pixelwise feature addition, a pretrained ResNet101-based SFE module, block-2/block-4 feature fusion with SE channel attention, ASPP, and a decoder using transposed convolutions, dropout, batch normalization, and ReLU. It also gives cross-entropy loss and comparison-model SGD settings (learning rate 0.007, momentum 0.9, weight decay 0.0005). However, key details of the authors' implementation are missing: the feature-extraction branches' precise architecture, several module and decoder layer dimensions/settings, dropout settings, and the training schedule, batch and input sizes, and augmentation procedure. Naming DeepLabv3+ and ResNet101 does not specify these changes. The added components therefore cannot be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-link list is empty and the landing page is not accessible, so no link provides FFS-Net code, weights, or configuration. DeepLabv3+ [39] is named as a base, but no published implementation route for FFS-Net is identified; the assessment rates reconstruction of the authors’ changes as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither FFS-Net nor either required input dataset is made available by the publication’s links, and no qualifying researched artifact route is identified. The supplied assessment rates Bijie dataset reconstruction as LIKELY, while FFS-Net and Loess Plateau dataset are UNLIKELY, so some required data is likely to be rebuilt."
+}

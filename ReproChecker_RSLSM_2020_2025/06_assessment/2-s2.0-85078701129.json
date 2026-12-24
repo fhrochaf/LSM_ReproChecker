@@ -1,0 +1,93 @@
+{
+  "datasets": [
+    {
+      "name": "GF-1 pan-sharpened images",
+      "description": "Input imagery for both cases: five images for Case 1 (December 25, 2013; August 3, 2014; August 7, 2015; November 5, 2015; and December 29, 2015) and three for Case 2 (March 17, 2016; April 19, 2016; and August 24, 2016). Images were geometrically registered and relatively scene-normalized band by band, using postdisaster images as the standard. NDVI and PanTex feature sequences were derived from the imagery and used by the STC detection method.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GF-1 images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access route provides these images. The paper identifies five Case 1 GF-1 acquisitions by date (December 25, 2013; August 3, 2014; August 7, 2015; November 5, 2015; and December 29, 2015) and three Case 2 GF-1 acquisitions by date (March 17, 2016; April 19, 2016; and August 24, 2016), and names the study locations. It says the images were pan-sharpened, geometrically registered, and relatively scene-normalized band by band, using postdisaster images as the standard. However, no source or retrieval route for the specific scenes is provided, and the paper does not identify scene records or specify enough processing detail to recreate the pan-sharpened, normalized imagery. The dates and locations therefore do not establish access to the images as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for these images. Researched route: no dataset-access route is given; the assessment reports no source or retrieval route for the specified scenes, and the dates and locations do not establish access to the images as used."
+    },
+    {
+      "name": "Ground truth",
+      "description": "Reference landslide labels for the two cases, obtained from the China National Commission for Disaster Reduction using visual interpretation in postevent images. Used to assess the detection results.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "China National Commission for Disaster Reduction",
+      "derived_from": null,
+      "link": "http://www.jianzai.gov.cn/DRpublish",
+      "link_assessment": [
+        {
+          "url": "http://www.jianzai.gov.cn/DRpublish",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Ground truth",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible: the check reported UNCHECKED because the connection failed. The page could not be inspected, so its contents and relationship to the Ground truth dataset could not be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Post-event visual-interpretation landslide reference labels for two cases, attributed by the paper to the China National Commission for Disaster Reduction.",
+        "access": "UNKNOWN",
+        "access_notes": "Live searches found no public catalogue or provider page for these specific labels, nor a definitive route to obtain them; the paper’s attribution alone does not establish access.",
+        "source_url": null
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper says the reference labels came from the China National Commission for Disaster Reduction and were obtained through visual interpretation of postevent images. The cited http://www.jianzai.gov.cn/DRpublish link was unchecked because the connection failed, so it does not provide an accessible artifact; dataset_access reports no definitive public catalogue or route and access is UNKNOWN. The paper identifies the two study cases but gives no label files, record identifiers, or reproducible way to recreate the visually interpreted labels. The attribution alone is insufficient to obtain the ground truth as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: http://www.jianzai.gov.cn/DRpublish was UNCHECKED and NOT_ACCESSIBLE, so it does not provide a verified artifact. Researched route: no definitive public catalogue or provider route was found; access is UNKNOWN."
+    }
+  ],
+  "methods": [
+    {
+      "name": "spatiotemporal context (STC) model",
+      "description": "The proposed workflow derives multitemporal NDVI and PanTex feature series from GaoFen imagery, then processes each series with an updated STC model. A position is identified as a landslide point when its confidence value is below zero and declining; the NDVI- and PanTex-based detections are then merged and small areas removed. The reported method is this combined workflow, not separate NDVI and PanTex methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, weights, or configuration. The paper gives a workflow and equations for the STC model, including the confidence test (below zero and declining), model update, and merging NDVI- and PanTex-based detections. But it does not give values for STC parameters such as ρ, α, β, and σ, or enough neighborhood and other settings to calculate the spatial context; the decline criterion is also not quantified. PanTex calculation and image preprocessing are not specified sufficiently to reproduce the inputs, and “small area removal” has no stated size threshold. These missing rule values and processing settings prevent rebuilding an equivalent workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link or accessible checked link provides the authors’ code, weights, or configuration for the spatiotemporal context (STC) model; the link checks list no links. No published implementation route is identified, and the supplied assessment says the unreported parameters and processing settings prevent rebuilding an equivalent workflow."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets, GF-1 pan-sharpened images and Ground truth, are not clearly obtainable and are assessed UNLIKELY; the spatiotemporal context (STC) model is also not clearly obtainable and is assessed UNLIKELY. The unchecked Ground truth link, absence of links for the imagery and method, and lack of researched routes leave no required artifact available or likely to be reconstructed."
+}

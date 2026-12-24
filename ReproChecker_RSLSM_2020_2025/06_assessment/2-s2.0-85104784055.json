@@ -1,0 +1,273 @@
+{
+  "datasets": [
+    {
+      "name": "ALOS World 3D-30m (AW3D30)",
+      "description": "This DEM provides elevation data used to derive segment-level terrain features, including slope and elevation statistics. The paper identifies the product as AW3D30 (2011), with approximately 30 m horizontal GSD, and calculates slope from four-connected pixel neighbours.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Tadono et al. (2014)",
+      "derived_from": null,
+      "link": "https://github.com/giosans/multiregional-landslide-detection-article",
+      "link_assessment": [
+        {
+          "url": "https://github.com/giosans/multiregional-landslide-detection-article",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/giosans/multiregional-landslide-detection-article",
+          "note": null,
+          "name": "Code and data repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA",
+            "MODEL_WEIGHTS",
+            "CONFIGURATION",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "ALOS World 3D-30m (AW3D30)",
+            "landslide and non-landslide segments",
+            "landslide database",
+            "RF1",
+            "RF2"
+          ],
+          "specifies": [
+            "ALOS World 3D-30m (AW3D30)",
+            "landslide and non-landslide segments",
+            "landslide database",
+            "RF1",
+            "RF2"
+          ],
+          "found_links": [],
+          "evidence": "The accessible GitHub repository README identifies it as the code repository for the cited article and names the authors. Its files include preprocessing and training scripts, configuration, RF model files, labeled-segment files, the landslide database, and imagery/segmentation data; the GEE preprocessing script identifies Sentinel-2 and ALOS DSM and the notebooks/configuration show the RF workflows and settings. The README’s link is to a master’s thesis, not a data or code artifact for this paper, so it is excluded from found_links.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "AW3D30 is JAXA’s global 30-metre digital surface model derived from ALOS imagery.",
+        "access": "OPEN",
+        "access_notes": "OpenTopography provides AW3D30 files through a public S3 endpoint with no-sign-request download instructions, so registration-based access through JAXA is not the most open route.",
+        "source_url": "https://portal.opentopography.org/raster?opentopoID=OTALOS.112016.4326.2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository, https://github.com/giosans/multiregional-landslide-detection-article, is checked as providing ALOS World 3D-30m (AW3D30) data, so the dataset artifact was given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, OWN_ARTIFACT GitHub repository, https://github.com/giosans/multiregional-landslide-detection-article, names ALOS World 3D-30m (AW3D30) in its provides and specifies fields. Researched route: the dataset access names OpenTopography’s AW3D30 page (OPEN), but the paper link already provides the artifact."
+    },
+    {
+      "name": "landslide and non-landslide segments",
+      "description": "The authors manually labelled segments they considered reliable, selecting varied non-landslide segments as well as landslide segments. They report 185 landslide and 280 non-landslide segments across 29 images. These labels are used to fit the RF models, for five-fold cross-validation during training, and for test evaluation. RF1 excludes L2 and randomly splits the remaining data; RF2 holds out labelled segments from L0, L1, L2, and L15 for testing.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "landslide image collection (landslide database)"
+      ],
+      "link": "https://github.com/giosans/multiregional-landslide-detection-article",
+      "link_assessment": [
+        {
+          "url": "https://github.com/giosans/multiregional-landslide-detection-article",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/giosans/multiregional-landslide-detection-article",
+          "note": null,
+          "name": "Code and data repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA",
+            "MODEL_WEIGHTS",
+            "CONFIGURATION",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "ALOS World 3D-30m (AW3D30)",
+            "landslide and non-landslide segments",
+            "landslide database",
+            "RF1",
+            "RF2"
+          ],
+          "specifies": [
+            "ALOS World 3D-30m (AW3D30)",
+            "landslide and non-landslide segments",
+            "landslide database",
+            "RF1",
+            "RF2"
+          ],
+          "found_links": [],
+          "evidence": "The accessible GitHub repository README identifies it as the code repository for the cited article and names the authors. Its files include preprocessing and training scripts, configuration, RF model files, labeled-segment files, the landslide database, and imagery/segmentation data; the GEE preprocessing script identifies Sentinel-2 and ALOS DSM and the notebooks/configuration show the RF workflows and settings. The README’s link is to a master’s thesis, not a data or code artifact for this paper, so it is excluded from found_links.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository, https://github.com/giosans/multiregional-landslide-detection-article, is checked as providing the labeled landslide and non-landslide segment files, so the dataset artifact was given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, OWN_ARTIFACT GitHub repository, https://github.com/giosans/multiregional-landslide-detection-article, names landslide and non-landslide segments in its provides and specifies fields. Researched route: none is listed in dataset access."
+    },
+    {
+      "name": "landslide database",
+      "description": "The authors assembled 29 worldwide landslide scene entries using event information from online resources, social media and the Global Landslide Catalog. For each event, they selected cloud-free pre- and post-event Sentinel-2 images using the stated four-month search window, extending to eight months or using a composition window of up to one year if needed. Images were acquired through Google Earth Engine and downloaded for fixed 5 km × 5 km bounding boxes; they were then processed to generate the spectral and change features used in the workflow. The paper states that the data are available in the repository.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 Multispectral Instrument Level-1C, TOA"
+      ],
+      "link": "https://github.com/giosans/multiregional-landslide-detection-article",
+      "link_assessment": [
+        {
+          "url": "https://github.com/giosans/multiregional-landslide-detection-article",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/giosans/multiregional-landslide-detection-article",
+          "note": null,
+          "name": "Code and data repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA",
+            "MODEL_WEIGHTS",
+            "CONFIGURATION",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "ALOS World 3D-30m (AW3D30)",
+            "landslide and non-landslide segments",
+            "landslide database",
+            "RF1",
+            "RF2"
+          ],
+          "specifies": [
+            "ALOS World 3D-30m (AW3D30)",
+            "landslide and non-landslide segments",
+            "landslide database",
+            "RF1",
+            "RF2"
+          ],
+          "found_links": [],
+          "evidence": "The accessible GitHub repository README identifies it as the code repository for the cited article and names the authors. Its files include preprocessing and training scripts, configuration, RF model files, labeled-segment files, the landslide database, and imagery/segmentation data; the GEE preprocessing script identifies Sentinel-2 and ALOS DSM and the notebooks/configuration show the RF workflows and settings. The README’s link is to a master’s thesis, not a data or code artifact for this paper, so it is excluded from found_links.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository, https://github.com/giosans/multiregional-landslide-detection-article, is checked as providing the landslide database and imagery/segmentation data, so the dataset artifact was given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, OWN_ARTIFACT GitHub repository, https://github.com/giosans/multiregional-landslide-detection-article, names the landslide database in its provides and specifies fields. Researched route: none is listed in dataset access."
+    }
+  ],
+  "methods": [
+    {
+      "name": "RF1",
+      "description": "The workflow uses pre- and post-landslide Sentinel-2 imagery, derives spectral and image-difference features, segments the RGD image using K-means, and calculates segment-level spectral, contextual, and terrain features. A Random Forest assigns landslide or non-landslide classes to segments. RF1 excludes event L2 and randomly splits the remaining labelled segments into training and test sets; five-fold cross-validation and hyperparameter tuning are performed on the training data.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Herrera Herrera (2019)",
+      "link": "https://github.com/giosans/multiregional-landslide-detection-article",
+      "workflow_assessment": {
+        "reasoning": "The accessible GitHub repository, https://github.com/giosans/multiregional-landslide-detection-article, is checked as providing RF1-related preprocessing and training scripts, configuration, and RF model files; its implementation artifact was given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible OWN_ARTIFACT link https://github.com/giosans/multiregional-landslide-detection-article provides RF1 and includes its related scripts, configuration, and model files; this supplies the cited implementation."
+    },
+    {
+      "name": "RF2",
+      "description": "RF2 uses the same K-means segmentation, segment-feature extraction, and Random Forest classification workflow as RF1. Its distinguishing design holds out labelled segments from events L0, L1, L2, and L15 for testing and uses the remaining labelled segments for training, five-fold cross-validation, and hyperparameter tuning.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "Herrera Herrera (2019)",
+      "link": "https://github.com/giosans/multiregional-landslide-detection-article",
+      "workflow_assessment": {
+        "reasoning": "The accessible GitHub repository, https://github.com/giosans/multiregional-landslide-detection-article, is checked as providing RF2-related preprocessing and training scripts, configuration, and RF model files; its implementation artifact was given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible OWN_ARTIFACT link https://github.com/giosans/multiregional-landslide-detection-article provides RF2 and includes its related scripts, configuration, and model files; this supplies the cited implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/giosans/multiregional-landslide-detection-article",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/giosans/multiregional-landslide-detection-article",
+      "note": null,
+      "name": "Code and data repository",
+      "artifact_kind": [
+        "CODE",
+        "DATA",
+        "MODEL_WEIGHTS",
+        "CONFIGURATION",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "ALOS World 3D-30m (AW3D30)",
+        "landslide and non-landslide segments",
+        "landslide database",
+        "RF1",
+        "RF2"
+      ],
+      "specifies": [
+        "ALOS World 3D-30m (AW3D30)",
+        "landslide and non-landslide segments",
+        "landslide database",
+        "RF1",
+        "RF2"
+      ],
+      "found_links": [],
+      "evidence": "The accessible GitHub repository README identifies it as the code repository for the cited article and names the authors. Its files include preprocessing and training scripts, configuration, RF model files, labeled-segment files, the landslide database, and imagery/segmentation data; the GEE preprocessing script identifies Sentinel-2 and ALOS DSM and the notebooks/configuration show the RF workflows and settings. The README’s link is to a master’s thesis, not a data or code artifact for this paper, so it is excluded from found_links.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.openstreetmap.org/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.openstreetmap.org/",
+      "note": null,
+      "name": "OpenStreetMap",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page describes OpenStreetMap as a free, openly licensed map of the world. It is the third-party service’s homepage, not a dataset record or download page, so it does not provide any of the datasets or methods named in the analysis.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The accessible GitHub repository provides the artifacts for both methods, RF1 and RF2, and the datasets, including the required ALOS World 3D-30m (AW3D30) and landslide and non-landslide segments. Thus the publication’s links cover both methods and data."
+}

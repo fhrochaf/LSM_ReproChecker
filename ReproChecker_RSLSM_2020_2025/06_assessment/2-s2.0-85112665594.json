@@ -1,0 +1,173 @@
+{
+  "datasets": [
+    {
+      "name": "orthophoto",
+      "description": "RGB orthophoto produced from 180 UAV photographs collected at the Amyntaio site with a Phantom 4 Pro V2.0 and processed using a Structure from Motion workflow in Pix4D. It had a 0.05 m spatial resolution. Its RGB bands formed the spectral-only input structure and were also used in the RGB+DSM structure. UAV data were also used as a basis for manually creating the reference map.",
+      "roles": [
+        "INPUT",
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "180 UAV photographs"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the orthophoto. Section 3.1 says it was produced in Pix4D from 180 photographs collected with a Phantom 4 Pro V2.0, and gives the approximate scene area (38 ha) and output resolution (0.05 m). But it does not provide the photographs or identify their acquisition date and precise flight records. Those details are needed to retrieve or recreate this study-specific orthophoto as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the orthophoto, and the link checks contain no artifact link. Researched route: no dataset-access route is given; the description of processing 180 UAV photographs does not provide those photographs or the study-specific orthophoto."
+    },
+    {
+      "name": "DSM",
+      "description": "A 0.05 m digital surface model produced from the UAV photogrammetry. In the RGB+DSM input structure, the DSM and its hillshade, slope, and aspect derivatives were used for segmentation; curvature was used for classification but not segmentation. The paper also describes combining hillshades generated with eight sun angles.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "180 UAV photographs"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the DSM. Section 3.1 identifies its source as the same 180 UAV photographs and gives a 0.05 m resolution, but the photographs and their acquisition records are not available or precisely identified. The paper also says eight sun-angle hillshades were combined without specifying the angles. The named source and general processing description are not enough to recreate this study-specific DSM and its derivatives as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the DSM, and the link checks contain no artifact link. Researched route: no dataset-access route is given; the described UAV source and processing do not provide the study-specific DSM or its derivatives."
+    },
+    {
+      "name": "reference map",
+      "description": "The authors manually mapped scarp, depletion, and non-affected areas for the Amyntaio site, using UAV data, Google Earth imagery, previous research in the area, and field investigations. Reference polygons were overlaid with segmentation results; if a segment included more than one class, the spatial-majority class was assigned. For ML classification, labeled reference segments were split by stratified random sampling into 60% training and 40% validation data. Reference data were also used to assess classification agreement.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV data",
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the manually created reference map. Section 3.1 says the authors mapped it using UAV data, Google Earth imagery, previous research, and field investigations. It does describe assigning a segment the spatial-majority label when it overlaps multiple classes, and the 60%/40% stratified random split, but it does not share the hand-drawn reference polygons or give a procedure that could recreate the authors’ interpretations. The Google Earth historical-imagery page listed under dataset access provides a viewing route, not the reference map or its labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the reference map, and the link checks contain no artifact link. Researched route: the dataset access names Google Earth historical imagery (https://developers.google.com/maps/documentation/earth/historical-imagery), which provides access to imagery, not to the authors’ manually created reference map or its labels."
+    },
+    {
+      "name": "Google Earth imagery",
+      "description": "Imagery used as supporting visual evidence, alongside UAV data, previous research, and field investigations, when the authors manually created the Amyntaio reference map. The imagery dates are not stated.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The dataset-access source is Google’s historical-imagery page (https://developers.google.com/maps/documentation/earth/historical-imagery), which provides a way to view imagery, not a checked download of the images used. Section 3.1 says Google Earth imagery supported manual reference-map creation, but gives no imagery dates or acquisition identifiers. The records used therefore cannot be pinned down from the paper and this source.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for Google Earth imagery, and the link checks contain no artifact link. Researched route: Google’s historical-imagery page (https://developers.google.com/maps/documentation/earth/historical-imagery) provides OPEN access to view Google Earth imagery; the particular images used are not identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "knowledge-based fuzzy ruleset",
+      "description": "The authors use an expert-developed fuzzy ruleset in an OBIA workflow to classify image objects as scarp, depletion, or non-affected. Objects are formed with multi-resolution segmentation (MRS), with segmentation settings selected through trial-and-error tests and the ESP 2 tool. The rules use spectral, spatial, morphological, textural, and contextual features from the orthophoto and DSM-derived layers; expert-selected fuzzy membership rules make the classification decision.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ ruleset or configuration. The paper describes MRS segmentation, the use of spectral, spatial, morphological, textural, and contextual features, and expert-developed fuzzy membership rules. It does not give the actual membership functions, thresholds, or complete rule set and its order. It says parameters were chosen through expert knowledge and feature analysis, but the values needed to recreate the classification decision are missing. The method is therefore not rebuildable equivalently from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link is listed for the ruleset, the link checks are empty, and the accessible landing page has no links. No researched route to the authors’ fuzzy ruleset or its configuration is given; the paper’s description omits the full rules and membership settings."
+    },
+    {
+      "name": "K-Nearest Neighbor (KNN)",
+      "description": "The authors segment the orthophoto under the tested MRS configurations, then classify objects using KNN and labeled reference segments. The classifier uses the selected object features, including spectral, spatial, morphological, textural, and contextual attributes, and assigns objects based on their nearest training examples. KNN is evaluated with the RGB and RGB+DSM input structures; it is a separate classifier from DT and RF.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "eCognition Developer 10 (Trimble eCognition, 2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ implementation or configuration. The paper describes the OBIA workflow and the RGB and RGB+DSM inputs; specifies MRS scales, shape/color weights, and compactness settings; lists the classification features in Section 3.1.2 and says the same features were used for ML and rule-based classification; and gives the 60%/40% stratified training/validation split. Section 3.2.1 specifies K=20. Although some implementation details, such as a random seed, are not stated, the feature description, training protocol, algorithm, and key KNN setting are sufficient to rebuild an equivalent workflow. LIKELY applies to a method whose description gives enough to rebuild it; the method’s implementation itself was not shared.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link is listed for the authors’ KNN configuration, the link checks are empty, and the accessible landing page has no links. The cited eCognition Developer 10 is the tool, not a linked author-specific configuration or project file, and no researched implementation route is given."
+    },
+    {
+      "name": "Decision Tree (DT)",
+      "description": "The authors segment the orthophoto under the tested MRS configurations, then classify objects using DT and labeled reference segments. The classifier uses the selected object features, including spectral, spatial, morphological, textural, and contextual attributes, and makes class predictions through recursive feature-based splits. DT is evaluated with the RGB and RGB+DSM input structures; it is a separate classifier from KNN and RF.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "eCognition Developer 10 (Trimble eCognition, 2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ implementation or configuration. The paper describes the OBIA workflow and inputs, lists the classification features in Section 3.1.2 and says the same features were used for ML and rule-based classification, and gives the 60%/40% stratified training/validation split. Section 3.2.2 specifies maximum tree depth 20 and minimum samples per node 30. These details are sufficient to rebuild an equivalent DT workflow; the paper’s citation of eCognition Developer 10 is not itself a checked implementation artifact. LIKELY applies to a method whose description gives enough to rebuild it.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link is listed for the authors’ DT configuration, the link checks are empty, and the accessible landing page has no links. The cited eCognition Developer 10 is the tool, not a linked author-specific configuration or project file, and no researched implementation route is given."
+    },
+    {
+      "name": "Random Forest (RF)",
+      "description": "The authors segment the orthophoto under the tested MRS configurations, then classify objects using RF and labeled reference segments. The classifier uses the selected object features, including spectral, spatial, morphological, textural, and contextual attributes, and makes class predictions using an ensemble of decision trees. RF is evaluated with the RGB and RGB+DSM input structures; its best Amyntaio result uses RGB+DSM, scale parameter 100, and shape/color weight 0.6.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "eCognition Developer 10 (Trimble eCognition, 2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ implementation or configuration. The paper describes the OBIA workflow and inputs, lists the classification features in Section 3.1.2 and says the same features were used for ML and rule-based classification, and gives the 60%/40% stratified training/validation split. Section 3.2.3 specifies 40 trees and depth 20, but also says RF requires setting the number of variables assigned at each node without reporting that value. This missing classifier setting prevents a reader from reconstructing the RF configuration as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link is listed for the authors’ RF configuration, the link checks are empty, and the accessible landing page has no links. The cited eCognition Developer 10 is the tool, not a linked author-specific configuration or project file, and no researched implementation route is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method or required dataset artifact is made available by the publication’s links; the orthophoto, DSM, and reference map are required and each has UNLIKELY obtainability. K-Nearest Neighbor (KNN) and Decision Tree (DT) are assessed as LIKELY to be rebuilt, so some work is likely to be reproduced, while the knowledge-based fuzzy ruleset and Random Forest (RF) are not."
+}

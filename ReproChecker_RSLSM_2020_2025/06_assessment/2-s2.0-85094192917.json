@@ -1,0 +1,113 @@
+{
+  "datasets": [
+    {
+      "name": "bitemporal RGB aerial images",
+      "description": "Pre- and post-landslide aerial images acquired in December 2005 and November 2008, respectively, covering the Lantau Island study area. The images were orthorectified and co-registered with the other inputs. The authors rasterized the input data using ArcGIS at 0.5 m resolution for model use. These images are inputs to both LanDCNN configurations.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The images were provided by the GEO of Hong Kong and taken by the Hong Kong Lands Department.",
+      "derived_from": [
+        "pre-landslide aerial image taken in December 2005",
+        "post-landslide aerial image taken in November 2008"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or dataset-access route is supplied, and the checked-links list is empty. The paper identifies the source as images taken by the Hong Kong Lands Department and provided by GEO, with the pre-event acquisition in December 2005 and the post-event acquisition in November 2008. It gives the study area as southwest Lantau Island and says the images were orthorectified, co-registered, and rasterized at 0.5 m with the other inputs. This is useful temporal and processing detail, but the paper gives no portal, record, or access conditions for retrieving the particular images; the exact image records and spatial extent are not pinned down sufficiently for retrieval from a source. The GEO/Lands Department attribution in the Study area and dataset section is the deciding source, but it is not itself a download route.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked, so no link provides the images. Researched route: no dataset-access route is supplied; the GEO/Lands Department attribution identifies a source but not a retrievable record or download."
+    },
+    {
+      "name": "annotated label of landslides",
+      "description": "Expert polygon mapping of landslides by the GEO of Hong Kong served as the ground truth. The authors rasterized the labels along with the input data at 0.5 m resolution and assigned 1 to landslide pixels and 0 to non-landslide pixels. The resulting labels were divided into training, validation, and testing subsets, covering about 60%, 20%, and 20% of the whole landslide area, respectively.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared raster labels from expert annotations by the GEO of Hong Kong.",
+      "derived_from": [
+        "polygon mapping of landslides by experts in the GEO of Hong Kong"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or access route is supplied, and no checked link provides the labels. The paper says the ground truth was polygon mapping by GEO experts, followed by ArcGIS rasterization at 0.5 m and assignment of 1 to landslide pixels and 0 to non-landslide pixels. It reports training, validation, and testing subsets covering about 60%, 20%, and 20% of the landslide area; Table 3 gives each subset’s dimensions and landslide-area percentage. However, the expert-drawn polygons are not provided, and the paper does not specify the exact subset boundaries or membership. Rasterization is a mechanical conversion, but the hand-created reference labels cannot be reconstructed from the description. The Study area and dataset section and Table 3 decide this assessment; neither provides the labels or a route to them.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked, so no link provides the labels. Researched route: no dataset-access route is supplied; the paper describes GEO expert polygons and rasterization but does not provide the polygons or a retrieval route."
+    },
+    {
+      "name": "training rasterized DTM",
+      "description": "The training-area subset of the rasterized digital terrain model, derived from airborne LiDAR data collected in 2011, about three years after the landslide events. It was supplied by GEO, co-registered with the aerial imagery, and prepared at 0.5 m resolution. It is the additional input channel for LanDCNN-BAI+DTM.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Geotechnical Engineering Office (GEO) of Hong Kong",
+      "derived_from": [
+        "airborne LiDAR data (2011)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or access route is supplied, and no checked link provides the DTM. The paper identifies its source as airborne LiDAR collected in 2011, supplied by GEO, and says it was co-registered and rasterized at 0.5 m. It identifies the training subset as the DTM input but gives no portal, record, or access conditions for obtaining the LiDAR data or DTM, nor a precise spatial definition of that subset. The stated collection year and processing are helpful but do not allow the particular supplied DTM records and subset to be retrieved. The Study area and dataset section, which attributes the DTM to GEO, is the deciding source; no checked link provides an alternate route.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked, so no link provides the DTM. Researched route: no dataset-access route is supplied; the GEO attribution and 2011 LiDAR description do not identify a retrievable record or subset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "LanDCNN-BAI",
+      "description": "The authors’ LanDCNN encoder-decoder DCNN generates pixel-wise landslide segmentation from co-registered pre- and post-landslide RGB aerial images, without the DTM input. Its encoder uses ResNet-50; the authors designed the decoder with encoder-to-decoder feature connections, convolutional blocks, and upsampling. The model is trained using annotated raster labels and Dice loss, and its sigmoid output is thresholded at 0.5 for binary mapping.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies code, weights, or configuration (the checked-links list is empty). The paper describes the workflow in detail: a ResNet-50 encoder and custom encoder-connected convolutional and upsampling decoder (Fig. 4); six bitemporal RGB input channels; sigmoid output thresholded at 0.5; Dice loss; Adam with an initial learning rate of 0.0002 and a stated decay rule; batch size 16; 512 × 512 tiles; and detailed geometric and color augmentation. It also describes normalization, validation every five epochs, and stopping after four successive validations without improvement. The paper does not provide exact subset boundaries or pixel membership, but it describes the spatial training, validation, and testing split, gives approximate proportions and subset dimensions in Table 3, and depicts the split in Fig. 1. Those details allow an equivalent training and evaluation workflow to be rebuilt; exact split membership is not required. The LanDCNN architecture and working-pipeline sections, Fig. 1, and Table 3 decide this assessment.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper links are listed or checked, so no accessible link provides the authors’ code, weights, or configuration. No published implementation route is identified; the workflow description supports reconstruction but is not itself an implementation artifact."
+    },
+    {
+      "name": "LanDCNN-BAI+DTM",
+      "description": "This LanDCNN configuration generates pixel-wise landslide segmentation from co-registered pre- and post-landslide RGB aerial images stacked with the rasterized DTM. It uses the same ResNet-50 encoder-decoder architecture as LanDCNN-BAI, with the DTM as an additional input channel. The model is trained using annotated raster labels and Dice loss, and its sigmoid output is thresholded at 0.5 for binary mapping.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies code, weights, or configuration (the checked-links list is empty). The paper specifies the same custom LanDCNN architecture as for LanDCNN-BAI, and says the DTM is stacked with the six bitemporal RGB channels. It gives the Dice loss, Adam optimizer and learning-rate schedule, batch size, tile size, augmentation, normalization, validation cadence, and early-stopping rule. Although exact subset boundaries and pixel membership are not provided, the paper describes the spatial training, validation, and testing split, gives approximate proportions and subset dimensions in Table 3, and depicts the split in Fig. 1. This is sufficient to rebuild an equivalent workflow without reproducing the precise membership of each subset. The LanDCNN architecture and working-pipeline sections, Fig. 1, and Table 3 decide this assessment.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper links are listed or checked, so no accessible link provides the authors’ code, weights, or configuration. No published implementation route is identified; the workflow description supports reconstruction but is not itself an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required MAIN-experiment datasets—bitemporal RGB aerial images, annotated label of landslides, and training rasterized DTM—are not clearly obtainable and are assessed UNLIKELY. Neither LanDCNN implementation is provided, but both are assessed LIKELY to be rebuilt from the described workflow, determining this level."
+}

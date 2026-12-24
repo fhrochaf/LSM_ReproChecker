@@ -1,0 +1,191 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide dataset labels",
+      "description": "The authors prepare the two-class reference labels for their Landsat image dataset. Positive “with landslide” samples are defined using the Global Landslide Catalog (GLC); negative “without landslide” samples are selected at random GPS locations not listed in the GLC. The paper reports training and test accuracy but does not describe the split or provide the prepared labels for download.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Global Landslide Catalog (GLC)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Global Landslide Catalog (GLC): The Global Landslide Catalog is a NASA Goddard catalog of reported rainfall-triggered landslide events.",
+        "access": "OPEN",
+        "access_notes": "Global Landslide Catalog (GLC): A public CSV export is available through the NASA Open Data Portal and Data.gov; the catalog listing notes that this export is a one-time snapshot current as of March 7, 2016.",
+        "source_url": "https://catalog.data.gov/dataset/global-landslide-catalog-export"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the authors’ prepared labels. The NASA Open Data Portal/Data.gov record for the Global Landslide Catalog (https://catalog.data.gov/dataset/global-landslide-catalog-export) provides the public catalog, described as a one-time snapshot current as of March 7, 2016, but not the study’s labels. The paper says positive samples are defined using GLC and negatives are random GPS locations absent from GLC; it also mentions Landsat 8 images and choosing medium-to-catastrophic landslides. It does not give the Landsat acquisition dates or exact study extent, the specific GLC records and matching procedure, how negative locations were sampled, how images or samples were prepared, or the train/test split. The source catalog alone therefore does not identify or rebuild the dataset as used. This is the case of derived, author-prepared data whose sampling and partition are not described sufficiently.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is provided or checked. Researched route: the [Global Landslide Catalog export](https://catalog.data.gov/dataset/global-landslide-catalog-export) provides the source catalog, not the authors’ prepared labels; the assessment says the sampling, image preparation, and train/test split are not specified sufficiently to reconstruct them."
+    },
+    {
+      "name": "Jure landslide satellite images",
+      "description": "The paper uses the Jure landslide images from September 15, 2013 (t1) and September 18, 2014 (t2) for classification and H-BEMD localization, and to demonstrate landslide size and direction change. It identifies them as satellite images captured by Landsat 8 and gives a resolution of 10.34 m/pixel.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "NASA Earth Observatory [30]",
+      "derived_from": null,
+      "link": "https://earthobservatory.nasa.gov/images/84406/before-and-after-the-sunkosi-landslide",
+      "link_assessment": [
+        {
+          "url": "https://earthobservatory.nasa.gov/images/84406/before-and-after-the-sunkosi-landslide",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://science.nasa.gov/earth/earth-observatory/before-and-after-the-sunkosi-landslide-84406/",
+          "note": null,
+          "name": "Jure landslide satellite images",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Jure landslide satellite images"
+          ],
+          "specifies": [
+            "Jure landslide satellite images"
+          ],
+          "found_links": [
+            "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/84000/84406/sunkoshi_oli_2013258_lrg.jpg?w=150&h=150&fit=clip",
+            "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/84000/84406/sunkoshi_oli_2013258_geo.tif?w=150&h=150&fit=clip",
+            "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/84000/84406/sunkoshi_oli_2014261_lrg.jpg?w=150&h=150&fit=clip",
+            "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/84000/84406/sunkoshi_oli_2014261_geo.tif?w=150&h=150&fit=clip"
+          ],
+          "evidence": "The resolved NASA Earth Observatory page describes Landsat 8 Operational Land Imager images of the Jure/Sunkosi landslide and offers downloads, including images dated September 15, 2013, and September 18, 2014, matching the paper’s cited input dates. This is NASA’s third-party dataset page, not an author-produced artifact; it also lists a September 2, 2014 image, which the paper does not identify as one of its two dates.",
+          "found_on": null
+        },
+        {
+          "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/84000/84406/sunkoshi_oli_2013258_geo.tif?w=150&h=150&fit=clip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/84000/84406/sunkoshi_oli_2013258_geo.tif?w=150&h=150&fit=clip",
+          "note": null,
+          "name": "Sunkoshi Landsat 8 OLI image (2013)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Jure landslide satellite images"
+          ],
+          "specifies": [
+            "Jure landslide satellite images"
+          ],
+          "found_links": null,
+          "evidence": "The resolved NASA asset returned an image preview named `sunkoshi_oli_2013258_geo.tif`; its filename identifies the Sunkoshi scene as Landsat OLI imagery from day 258 of 2013, matching the paper’s September 15, 2013 Jure image. It provides this image as part of the third-party NASA imagery used for the Jure landslide satellite images, but does not provide the other date or either method.",
+          "found_on": null
+        },
+        {
+          "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/84000/84406/sunkoshi_oli_2014261_lrg.jpg?w=150&h=150&fit=clip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/84000/84406/sunkoshi_oli_2014261_lrg.jpg?w=150&h=150&fit=clip",
+          "note": null,
+          "name": "Sunkoshi OLI 2014 image",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Jure landslide satellite images"
+          ],
+          "specifies": [
+            "Jure landslide satellite images"
+          ],
+          "found_links": null,
+          "evidence": "The URL resolves to a NASA Earth Observatory JPEG image named for the Sunkoshi OLI image from 2014; the query requests a 150×150 version. It provides only this image, not both dates used in the paper or the authors’ labels or methods.",
+          "found_on": null
+        },
+        {
+          "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/84000/84406/sunkoshi_oli_2014261_geo.tif?w=150&h=150&fit=clip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/84000/84406/sunkoshi_oli_2014261_geo.tif?w=150&h=150&fit=clip",
+          "note": null,
+          "name": "Jure landslide satellite images",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Jure landslide satellite images"
+          ],
+          "specifies": [
+            "Jure landslide satellite images"
+          ],
+          "found_links": null,
+          "evidence": "The NASA asset resolves and displays an image; its filename, `sunkoshi_oli_2014261_geo.tif`, identifies a Sunkoshi OLI image from 2014. It provides an image associated with the paper’s NASA Earth Observatory imagery, but the resolved URL returns a small JPEG rendition rather than the full TIFF. The imagery is NASA’s third-party data, not an artifact produced by the paper’s authors.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Landsat 8 images of the Jure landslide dated 15 September 2013 and 18 September 2014, shown and described by NASA Earth Observatory.",
+        "access": "OPEN",
+        "access_notes": "The NASA Earth Observatory article publishes the images for public viewing and download. The corresponding Landsat scene products are also available from USGS Landsat data portals under its no-cost data policy; scene downloads may require a free account.",
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/automating-the-detection-of-landslides-88319"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked NASA Earth Observatory page (https://earthobservatory.nasa.gov/images/84406/before-and-after-the-sunkosi-landslide), which redirects to the current NASA Earth Observatory page, provides accessible downloads for the Landsat 8 images dated September 15, 2013 and September 18, 2014. Those dates match the paper’s stated t1 and t2 Jure images; the page also offers image assets for the corresponding dates. Thus an accessible checked third-party link gives the dataset artifact, so its likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible NASA Earth Observatory link [before-and-after-the-Sunkosi-landslide](https://earthobservatory.nasa.gov/images/84406/before-and-after-the-sunkosi-landslide), which redirects to NASA’s current page, provides the relevant 2013 and 2014 imagery and accessible image assets. Researched route: the dataset access also identifies NASA Earth Observatory and USGS Landsat portals as public routes; the checked paper link itself is sufficient for availability."
+    }
+  ],
+  "methods": [
+    {
+      "name": "H-BEMD",
+      "description": "The authors transform the hue channel into sine and cosine images, apply their modified bidimensional empirical mode decomposition sifting process with revised extrema detection and envelope normalization, and reconstruct a residual hue image. They threshold the residual to segment landslide regions. The paper evaluates this proposed localization algorithm on its own as well as using it in the combined workflow.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The paper describes converting hue to sine and cosine images, detecting extrema with a modified morphological reconstruction (including α = cos(89°) = sin(1°)), using RBF envelopes, normalizing the envelopes, subtracting their local means, and reconstructing a residual. It specifies n = 2 for the combined localization workflow and gives a hue-based segmentation threshold in Equation 9. However, it does not fully specify implementation-defining details such as the morphological neighborhood/structuring settings and the RBF interpolation configuration, and the standalone algorithm’s stopping/iteration choices are not fully pinned down. The rule-based method’s processing parameters are therefore not all reproducible from the description. This is the case of a rule-based method with missing parameters.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides H-BEMD code, weights, or configuration: its link is null, the landing page is NOT_ACCESSIBLE with no links, and the link checks are empty. The NASA Earth Observatory links provide imagery, not the authors’ implementation; no published implementation route is identified."
+    },
+    {
+      "name": "combination CNN and H-BEMD",
+      "description": "The authors train a MobileNetV2 CNN to classify Landsat 8 images as containing or not containing landslides, then apply H-BEMD and thresholding to images classified as landslide images to locate landslide regions. They also compare resulting regions across dates to estimate landslide size change and direction. This is the authors’ combined workflow; MobileNetV2 is the CNN architecture it uses.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation. The paper identifies MobileNetV2, describes training with Adam at learning rate 0.0001, batch size 150, 250 epochs and early stopping when accuracy does not improve for 20 epochs, then applying H-BEMD with n = 2 and thresholding to locate landslides and compare dates. It does not specify the training/test split, the full image/sample preparation and preprocessing, or the loss function; the constructed labels and sampled Landsat inputs are also not sufficiently specified to recreate the training data. The combined workflow also inherits the H-BEMD parameter omissions described above. A named CNN base and some training values do not fill these gaps. This is the case of a deep-learning workflow with missing data protocol and method details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides the combined workflow’s code, weights, or configuration: its link is null, the landing page is NOT_ACCESSIBLE with no links, and the link checks are empty. The NASA Earth Observatory links provide imagery, not the authors’ implementation; no published implementation route is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The NASA Earth Observatory link makes the Jure imagery available, but the required Landslide dataset labels are not clearly obtainable and are assessed UNLIKELY to reconstruct, so the required data as a whole is not available. H-BEMD and combination CNN and H-BEMD are also not clearly obtainable, with both assessed UNLIKELY; no missing required artifact is assessed LIKELY."
+}

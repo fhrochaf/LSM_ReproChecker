@@ -1,0 +1,73 @@
+{
+  "datasets": [
+    {
+      "name": "landslide image dataset",
+      "description": "The authors say the dataset combines UAV images collected in the Wanli area with screened and organized landslide images from other areas with similar geological conditions. The Wanli images were captured with a DJI M3D UAV equipped with a 20 MP RGB camera, at a stated flight altitude of 100 m and 2.74 cm/pixel GSD, and stored as JPEGs with GPS metadata. Images were preprocessed, augmented, and standardized to 256 × 256 pixels for the model. The evaluation section reports 5283 images, divided into 4754 training images and 529 validation images. The paper later calls a 529-image set a test set, without clarifying whether this is the same set as the validation images. The Data Availability Statement says the data are available on request from the corresponding author and are not publicly available due to confidentiality and site security considerations; no retrieval URL is provided.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the dataset. Section 2.2 identifies DJI M3D UAV imagery from the Wanli area, with flight altitude, GSD, and image format, but gives no flight dates, precise image coverage or records. It also says images from other areas with similar geological conditions were screened and organized, without naming those areas or stating the screening criteria. Section 2.4 gives 5,283 images and a random division into 4,754 training and 529 validation images, while Section 3.2 refers to a 529-image test set without clarifying whether it is the validation set. The Data Availability Statement says the data are not public and are available only on request. These details do not let a reader identify and retrieve the imagery as used or rebuild the selected dataset; the request-only route does not provide access.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is provided for the dataset. Researched route: no provider page or catalogue entry is identified; the paper says the data are not public and are available only on request, which does not provide access."
+    },
+    {
+      "name": "manually labeled image data",
+      "description": "The authors manually labeled landslide boundaries, referring to a geohazard investigation report and field investigation data. The labeled images were augmented and divided into training and validation sets at a stated 90%/10% ratio. The paper gives 4754 training and 529 validation images, and later describes a 529-image test set without establishing whether that is a separate split. The Data Availability Statement says the data are available on request from the corresponding author and are not publicly available due to confidentiality and site security considerations; no retrieval URL is provided.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "landslide image dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the labels. Section 2.2 says boundaries were manually labeled with reference to a geohazard investigation report and field investigation data, but does not provide the report, field records, labeled masks, or enough information to reproduce the hand-drawn boundaries. The stated 90%/10% split and counts (Sections 2.2 and 2.4) do not resolve exact sample membership, and Section 3.2’s separate reference to a 529-image test set leaves the relationship to validation unclear. The Data Availability Statement makes the data request-only and not public. Since the labels are manually prepared and no artifact or reproducible labeling instructions are provided, they cannot be rebuilt from the described source.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the labeled data. Researched route: none is identified; the paper says the data are not public and are available only on request, which does not provide access."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Automatic Detection System for Rainfall-Induced Shallow Landslides Based on Deep Learning and Unmanned Aerial Vehicle (UAV) Imaging",
+      "description": "The system preprocesses UAV optical imagery, prepares labeled image samples, and uses a U-Net segmentation model with a MobileNet backbone to predict landslide pixels. The paper describes Dice Loss and Focal Loss for training and mentions an Adaptive Edge Enhancement algorithm for boundary delineation, but does not specify that component’s implementation or clearly reconcile it with the loss description. The system software displays detection results and location information. DeepLabV3 and PSP-Net are evaluated as comparisons, not separate proposed methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the workflow must be judged from the paper. Sections 2.1–2.4 give an overall sequence, 256 × 256 input/output size, U-Net with a MobileNet backbone, Adam with initial learning rate 1 × 10⁻⁴ and cosine annealing, a 100-epoch schedule with the backbone frozen for 50 epochs, batch size 16, and a random 90%/10% train/validation split. They also name histogram stretching and contrast enhancement, augmentation operations, and Dice plus Focal loss. However, the architecture and the specific MobileNet/U-Net integration are not sufficiently specified, and the Adaptive Edge Enhancement algorithm is invoked for boundary delineation without its implementation or parameters. The paper does not reconcile this component with its stated hybrid loss. Kalman filtering is also mentioned for coordinates without its settings. Thus, although several training values and broad steps are given, the defining added boundary component and other workflow details are missing; the method is UNLIKELY to be rebuilt equivalently from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links are provided, so no accessible paper link supplies the authors’ code, weights, or configuration. No published implementation route is identified; the method’s own implementation is therefore not clearly obtainable."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The method artifact is not clearly obtainable and its likelihood is UNLIKELY. Both required main-experiment datasets are also not clearly obtainable and are assessed UNLIKELY; the manually labeled image data are not excluded as a source dataset because the landslide image dataset is neither available nor likely."
+}

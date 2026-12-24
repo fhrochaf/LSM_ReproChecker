@@ -1,0 +1,255 @@
+{
+  "datasets": [
+    {
+      "name": "Nepal landslide dataset for semantic segmentation",
+      "description": "The authors' released dataset of Landsat-8 sub-images used as model inputs. Scenes were selected using the cataloged event locations and dates, choosing the closest-date image that met the maximum 30% cloud-coverage criterion. The authors generated 275 patches using bands 6-5-4, then randomly assigned 230 to training, 35 to validation, and 10 to testing. Training patches were augmented, and pixel values were normalized to [0,1].",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landsat-8 satellite scenes"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.3675410",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.3675410",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/3675410",
+          "note": null,
+          "name": "Nepal landslide dataset for semantic segmentation",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Nepal landslide dataset for semantic segmentation"
+          ],
+          "specifies": [
+            "Nepal landslide dataset for semantic segmentation"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1"
+          ],
+          "evidence": "The open Zenodo record is titled “Nepal landslide dataset for semantic segmentation” and names the publication’s authors as its creators. Its description lists 230 training, 35 validation, and 10 test GeoTIFF images with associated PNG masks, matching the reported dataset; the record links to the dataset archive.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1",
+          "note": null,
+          "name": "Nepal landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Nepal landslide dataset for semantic segmentation"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The resolved Zenodo file endpoint returned a 4.6 MB application/octet-stream file named “Nepal landslide dataset.rar.” The publication links to the corresponding Zenodo record for its author-released Nepal landslide dataset; the archive itself was not inspected, so no specific records or splits are confirmed from this file page.",
+          "found_on": "https://doi.org/10.5281/zenodo.3675410"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.3675410 is titled “Nepal landslide dataset for semantic segmentation,” names the paper’s authors as creators, and describes the 230 training, 35 validation, and 10 test images with masks. It links to the accessible dataset archive, so the dataset artifact was given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible DOI https://doi.org/10.5281/zenodo.3675410 leads to the named dataset record, and its accessible archive link https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1 provides the dataset. Researched route: none is needed; dataset_access is null because the artifact is provided by the paper links."
+    },
+    {
+      "name": "Google Earth imagery",
+      "description": "Imagery visually assessed by the authors when compiling the Nepal landslide scar dataset and its reference masks; it is not described as a model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Google Inc.",
+      "derived_from": null,
+      "link": "https://www.google.com.br/intl/pt-BR/earth/",
+      "link_assessment": [
+        {
+          "url": "https://www.google.com.br/intl/pt-BR/earth/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://mapsplatform.google.com/maps-products/earth/capabilities/?utm_source=google_earth&utm_medium=site&utm_campaign=next-25&utm_content=legacy",
+          "note": null,
+          "name": "Google Earth",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to Google’s Earth capabilities page, which describes imagery and geospatial features but does not provide the imagery itself or a specific dataset record. It is relevant as Google’s provider page for the Google Earth imagery used for visual assessment, but does not itself provide that dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Google Earth link resolves to a provider capabilities page, not to imagery or a record of the imagery used. The access notes describe free viewing and historical imagery where available, but dates and availability vary by location and this is not a verified route to download the underlying images. The paper says Google Earth imagery was visually assessed to compile the Nepal scar masks, but does not identify the imagery dates or specific images. Thus the records used cannot be pinned down from the paper and source found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.google.com.br/intl/pt-BR/earth/ is accessible but resolves to a capabilities page, not the imagery. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery is described as free viewing, but does not verify a route to download the imagery used; the assessment says the specific images cannot be pinned down and rates reconstruction as unlikely."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The authors apply the U-Net semantic-segmentation architecture to three-channel Landsat-8 image patches using the false-color band combination 6-5-4. The contracting and expanding paths produce pixel-level landslide-scar masks. Training uses augmented, normalized patches and a combined weighted binary cross-entropy and weighted dice loss. The paper describes the architecture as implemented in Keras with a TensorFlow backend.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ronneberger et al. (2015)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation: the TensorFlow and Keras links are general documentation, and the other checked software links do not provide the paper’s code, weights, or configuration. The paper gives a useful outline of U-Net: the 3-channel 256 × 256 input, 23 convolutional layers, repeated convolution/ReLU and max-pooling in the contracting path, and a symmetric expanding path with transposed convolutions and a final 1 × 1 convolution. It also identifies Landsat bands 6-5-4, normalization to [0,1], random patch splits, augmentation types, SGD with Nesterov momentum (learning rate 0.0001, momentum 0.9), early stopping, and a maximum of 200 epochs. However, it does not give the weights or full specification of the combined weighted binary cross-entropy and weighted dice loss, the augmentation parameters, or the batch size. Those missing values and details prevent a reader from rebuilding an equivalent workflow with the described behavior.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible TensorFlow (https://www.tensorflow.org/) and Keras (https://keras.io) links are general documentation; the accessible Landsatxplore (https://github.com/yannforget/landsatxplore) and GRASS GIS (https://grass.osgeo.org/) links do not provide U-Net. No checked link provides the cited implementation from Ronneberger et al. (2015), and no researched implementation route is given; the workflow assessment rates rebuilding the method as unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "http://tensorflow.org/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.tensorflow.org/",
+      "note": null,
+      "name": "TensorFlow",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The link resolves to TensorFlow’s official homepage, which offers general framework and API information, not code or artifacts from this publication. TensorFlow is the third-party backend used to implement U-Net; the page does not provide the paper’s implementation.",
+      "found_on": null
+    },
+    {
+      "url": "https://keras.io",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://keras.io",
+      "note": null,
+      "name": "Keras",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible Keras homepage provides general framework guides, API documentation, and code examples. Keras is a third-party framework used to implement U-Net in the paper; this page does not provide the study’s code, dataset, or U-Net-specific settings.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/yannforget/landsatxplore",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/yannforget/landsatxplore",
+      "note": null,
+      "name": "Landsatxplore",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The repository README describes landsatxplore as a Python package for searching and downloading Landsat scenes through EarthExplorer, and the file listing contains its source code. It is a third-party tool, not the authors’ U-Net implementation or the Nepal landslide dataset; the page does not specify the study’s scene selection or other paper-specific settings.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.google.com.br/intl/pt-BR/earth/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://mapsplatform.google.com/maps-products/earth/capabilities/?utm_source=google_earth&utm_medium=site&utm_campaign=next-25&utm_content=legacy",
+      "note": null,
+      "name": "Google Earth",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to Google’s Earth capabilities page, which describes imagery and geospatial features but does not provide the imagery itself or a specific dataset record. It is relevant as Google’s provider page for the Google Earth imagery used for visual assessment, but does not itself provide that dataset.",
+      "found_on": null
+    },
+    {
+      "url": "http://grass.osgeo.org",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://grass.osgeo.org/",
+      "note": null,
+      "name": "GRASS GIS",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The official GRASS GIS site describes it as a geospatial processing system with raster, vector, and imagery capabilities. It is third-party software, not the paper’s U-Net implementation or either named dataset; the inspected page does not provide code, data, or settings for those analysis items.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.3675410",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/3675410",
+      "note": null,
+      "name": "Nepal landslide dataset for semantic segmentation",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Nepal landslide dataset for semantic segmentation"
+      ],
+      "specifies": [
+        "Nepal landslide dataset for semantic segmentation"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1"
+      ],
+      "evidence": "The open Zenodo record is titled “Nepal landslide dataset for semantic segmentation” and names the publication’s authors as its creators. Its description lists 230 training, 35 validation, and 10 test GeoTIFF images with associated PNG masks, matching the reported dataset; the record links to the dataset archive.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required main-experiment input, Nepal landslide dataset for semantic segmentation, is provided through the paper-linked Zenodo record and archive. U-Net is not provided by the checked links and is assessed as unlikely to be rebuilt; Google Earth imagery is from an additional experiment and is not required."
+}

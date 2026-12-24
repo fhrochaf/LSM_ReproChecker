@@ -1,0 +1,138 @@
+{
+  "datasets": [
+    {
+      "name": "LiDAR-derived DEM",
+      "description": "The DEM is generated in Global Mapper from airborne LiDAR point-cloud data collected over the Jiuzhaigou study area. The paper reports 0.5 m spatial resolution for the LiDAR data. DEM patches are an input to DemDet’s geometric feature-extraction branch.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "airborne LiDAR point-cloud data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides the DEM or its source point cloud. Section 2.1 identifies the LiDAR system (Leica ALS80-HP), point density (>50 points/m²), 0.5 m spatial resolution, and Jiuzhaigou study area, and says the DEM was generated from LiDAR data using Global Mapper. However, it gives no retrieval source or acquisition date, and does not provide the point cloud or enough detail to reproduce the DEM generation. The study area is described but the exact input records/extent are not supplied. The DEM therefore cannot be obtained as used from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the DEM. Researched route: none is identified; the assessment states that neither the DEM nor its source point cloud can be retrieved from the sources found."
+    },
+    {
+      "name": "optical images",
+      "description": "Optical images from the Jiuzhaigou earthquake zone are used as an input modality and cut into 1024 × 1024 patches for the training and testing areas. The paper does not identify the sensor, acquisition dates, or a retrieval source.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides these images. Section 2.2 says the dataset uses optical images from the Jiuzhaigou earthquake zone, and describes cutting landslide-centered 1024 × 1024 patches, but does not identify the sensor, image product, acquisition dates, provider, or source. Thus neither the exact acquisitions nor the inputs used for the patches can be pinned down or retrieved from the paper and sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the optical images. Researched route: none is identified, and the sensor, image product, acquisition dates, and source are unspecified."
+    },
+    {
+      "name": "slope, aspect, and curvature",
+      "description": "These geometric target layers are calculated from the DEM using the paper’s stated formulas and used as auxiliary MSE supervision for training DemDet’s geometric feature-extraction branch.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "LiDAR-derived DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these derived target layers. The paper gives formulas for calculating slope, aspect, and curvature from a 3 × 3 DEM patch (Equations 1–6), so the conversion is described. But the required LiDAR-derived DEM is not supplied and, as assessed above, its point-cloud source is not retrievable from the checked sources. These layers therefore cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these derived target layers. Researched route: none is identified; although the paper gives calculation formulas, the required LiDAR-derived DEM is not available from the sources found."
+    },
+    {
+      "name": "landslide database of the study area",
+      "description": "The authors revise the extant landslide mapping using the newly collected data. The resulting database contains 3245 mapped landslides: 1487 new and 1758 ancient. Landslide-centered 1024 × 1024 patches are extracted to preserve landslides, and the labels are split by spatial training and testing areas (1279 training patches and 354 testing patches). The paper does not describe a validation split.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; revised from the extant mapping results of Tang et al. [58]",
+      "derived_from": [
+        "extant landslide mapping results [58]",
+        "airborne LiDAR data",
+        "optical images from the Jiuzhaigou earthquake zone"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the database or labels. Section 2.2 reports that specialists revised the extant mapping from Tang et al. [58] using newly collected LiDAR and optical data, producing 3,245 mapped landslides (1,487 new and 1,758 ancient). It describes landslide-centered 1024 × 1024 patches and gives 1,279 training and 354 testing patches, with a spatial training/testing-area split. But the hand-revised landslide boundaries and exact spatial areas/patch membership are not shared; the citation to Tang et al. [58] does not itself provide the revised labels, and no checked source provides the underlying records. The stated counts and procedure are not enough to recreate the hand-labeled database or the patches as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the revised database, labels, or patches. Researched route: none is identified; the cited extant mapping does not provide the authors’ revised labels or the underlying records."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DemDet",
+      "description": "DemDet uses LiDAR-derived DEM, hillshade maps, and optical images. A DEM branch extracts geometric features using residual and deformable convolutions, trained with slope, aspect, and curvature targets computed from the DEM. SegFormer encoders extract features from the hillshade and optical images; an attention-based decoder fuses the modalities and predicts pixel-wise landslide labels. The paper’s reported input combinations and component ablations are evaluations of this method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "PaddleSeg; SegFormer [60]",
+      "link": "https://github.com/PaddlePaddle/PaddleSeg",
+      "workflow_assessment": {
+        "reasoning": "The checked PaddleSeg GitHub link provides a general third-party segmentation toolkit, not the authors' DemDet code, weights, or configuration, so the method's likelihood is judged from the paper's description. The paper gives the broad workflow, inputs, loss terms, two-stage training outline, and some settings (1024 × 1024 patches, batch size 2, and 10,000 decoder iterations). It also describes the DEM feature branch, SegFormer encoders, and attention-based multimodal decoder. However, important implementation details needed to build an equivalent are missing or underspecified: the exact SegFormer encoder variant/configuration and relevant initialization details; complete layer dimensions and settings for the residual/deformable-convolution branch and fusion/attention modules; preprocessing and normalization details; and training settings for the feature-extraction stages, including optimizer, learning rate, and augmentation. The paper does not specify enough of the contributed architecture and training workflow to rebuild DemDet as described. The PaddleSeg link is only a general framework, not an authors' implementation.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked link https://github.com/PaddlePaddle/PaddleSeg is ACCESSIBLE but THIRD_PARTY and provides only the general PaddleSeg toolkit; its provides list does not name DemDet or its adapted code, weights, or configuration. No route to a published implementation of DemDet is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/PaddlePaddle/PaddleSeg",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/PaddlePaddle/PaddleSeg",
+      "note": null,
+      "name": "PaddleSeg",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible GitHub repository is PaddlePaddle’s general-purpose image segmentation toolkit; its README describes segmentation models, source code, and configuration files, not a publication-specific DemDet implementation or the paper’s datasets. It is a third-party framework cited as the source of adapted code, but this page does not provide DemDet’s adapted code, so provides is empty.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets—LiDAR-derived DEM, optical images, slope, aspect, and curvature, and the landslide database of the study area—are not available and are assessed UNLIKELY to be obtained or rebuilt. DemDet’s implementation is also not provided by the PaddleSeg link and is assessed UNLIKELY to be rebuilt, so neither the required data nor method artifacts are available or likely."
+}

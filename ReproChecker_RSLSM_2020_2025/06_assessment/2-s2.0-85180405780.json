@@ -1,0 +1,135 @@
+{
+  "datasets": [
+    {
+      "name": "multi-temporal Sentinel-2 images",
+      "description": "Four-band (red, green, blue, and near-infrared) imagery used as model input. For model development, the authors selected multi-temporal images from 2015–2023 for five landslide-dense regions in northwestern Vietnam, extracted eight image areas of 100–225 km² each, and cut them into patches for the tested input sizes. Separate testing areas along the Da River in Hoa Binh province were stated to be outside the training and validation areas. The paper does not provide retrieval links for the imagery. Its later application to 65 images collected from 2016–2023 is a time-series demonstration after model selection, not part of the main experiment.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN",
+        "access_notes": "Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the imagery used. The Copernicus Sentinel-2 Data Space source (https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2) offers an open route to scenes, but not the prepared image areas. The paper identifies four bands and a broad period of 2015–2023, and describes five landslide-dense regions, three image dates per region, and eight extracted areas of 100–225 km². It does not give the product level, exact acquisition dates or scene identifiers, or precise extents for the selected areas. It says the separate Da River testing areas were outside training and validation areas, but does not pin down the exact image records. This is the open global archive case: the general product is available, but the records and selections used are not identifiable enough to retrieve the same imagery.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides these images; the landing page is NOT_ACCESSIBLE and has no links. Researched route: the open Copernicus Sentinel-2 Data Space page (https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2) provides a route to Sentinel-2 scenes, but not the paper’s prepared areas or identifiable scene selections."
+    },
+    {
+      "name": "input masks",
+      "description": "Author-prepared landslide-trace labels. Interpreters digitized landslide boundaries using the paper’s indicators, rasterized the boundaries with landslide pixels set to 1 and other pixels to 0, and checked or corrected the delineations during field trips from 2021 to 2023. The labels were used for training and validation, and for testing where reference labels were available; the paper does not state the split proportions. The paper says, “Data will be made available on request,” but gives no retrieval link.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "multi-temporal Sentinel-2 images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the masks. The paper’s data-availability statement says, “Data will be made available on request,” which is not a retrieval route. The paper describes rasterizing interpreted landslide boundaries to binary masks and says interpreters checked or corrected delineations during field trips from 2021 to 2023. But the boundaries were drawn and field-corrected by the authors, so they cannot be rebuilt from this description alone. The paper also does not state the training, validation, and testing split proportions or exact membership. This is the own hand-labelled data case: it is not shared through an accessible link and cannot be reconstructed from the described preparation steps.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the masks, and the paper’s “Data will be made available on request” statement is not a retrieval link. Researched route: none is given; the description says the labels were author-interpreted and field-corrected, so the masks are not reconstructible from the described steps."
+    },
+    {
+      "name": "3D models in Google Earth Pro",
+      "description": "High-resolution imagery and 3D views used by interpreters to inspect landslide locations and distinguish landslide traces from harvested plantation areas while preparing the labels. This imagery is supporting material for label interpretation, not a model input. The paper does not specify acquisition dates or a retrieval link.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth Pro",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth Pro is a Google application that displays Google’s imagery, terrain and available 3D models.",
+        "access": "OPEN",
+        "access_notes": "Google Earth Pro is available from Google at no charge, and Google’s help explains how to view imagery over time. The models are accessed in the Earth viewer; I found no separate public download catalogue for the 3D models themselves.",
+        "source_url": "https://www.google.com/earth/about/versions"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Google Earth Pro access source (https://www.google.com/earth/about/versions) provides the application, not a dataset record or download of the 3D models and imagery used by interpreters. The paper says this material was used to inspect locations and distinguish landslide traces from harvested plantations, but gives no acquisition dates or specific imagery/model records. A general imagery-viewing route does not pin down which dated imagery or 3D views informed the labels. This is the generic viewer case: the application is accessible, but the specific material used cannot be identified and retrieved.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the imagery or 3D models. Researched route: the Google Earth Pro page (https://www.google.com/earth/about/versions) provides the application, not the specific imagery or models used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The authors implement a U-shaped encoder–decoder segmentation network to predict binary landslide-trace masks from four-band Sentinel-2 patches. They compare 32 × 32, 64 × 64, and 128 × 128 patch sizes; the 32 × 32 model is selected for the subsequent application.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors (using the Keras API in TensorFlow)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes a U-shaped encoder–decoder, four-band inputs, convolution and normalization layers, pooling, skip connections, and the three patch sizes; it also reports Adam as the selected optimizer and says training could stop after 500 epochs. However, it does not specify the loss function or the exact training/validation split or sample assignment, and its training/stopping description is not consistent enough to reproduce precisely. Image preprocessing and normalization are not fully specified, and dropout is stated only as “around 1.0.” This is the new deep-learning method with missing implementation and training details case; an equivalent workflow cannot be rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides U-Net code, weights, or configuration; the landing page is NOT_ACCESSIBLE and has no links. No researched route to the authors’ implementation is given, and the supplied assessment says the workflow cannot be rebuilt from the description alone."
+    },
+    {
+      "name": "U2-Net",
+      "description": "The authors implement a nested U-shaped network with residual U-blocks and a fusion module to produce landslide-probability maps from four-band Sentinel-2 patches. They compare 32 × 32, 64 × 64, and 128 × 128 patch sizes; these are configurations of the same architecture, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors (using the Keras API in TensorFlow)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives a structural description: six encoder stages, five decoder stages, residual U-blocks, dilated convolutions in later encoder stages, a fusion module, and sigmoid probability maps. But it does not specify the loss function, exact training/validation split or sample assignment, or a sufficiently clear training/stopping protocol. Input preprocessing and normalization are not fully given, and patch-size descriptions differ between sections. This is the new deep-learning method with missing implementation and training details case; the described implementation is insufficient to rebuild an equivalent workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides U2-Net code, weights, or configuration; the landing page is NOT_ACCESSIBLE and has no links. No researched route to the authors’ implementation is given, and the supplied assessment says the workflow is insufficient to rebuild."
+    },
+    {
+      "name": "U-Net3 +",
+      "description": "The authors implement a U-shaped encoder–decoder with full-scale inter- and intra-decoder skip connections and deep supervision to segment landslide traces from four-band Sentinel-2 patches. They compare 32 × 32, 64 × 64, and 128 × 128 patch sizes; these are configurations of the same architecture, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors (using the Keras API in TensorFlow)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes full-scale inter- and intra-decoder connections, five feature maps with 64 filters, batch normalization and ReLU, bilinear upsampling, and deep supervision. It does not define the “hybrid loss function,” exact training/validation split or sample assignment, or a sufficiently clear training/stopping protocol. The encoder is said to match U-Net, but input preprocessing is not completely specified, and dropout is stated only as “around 1.0.” This is the new deep-learning method with a missing loss and other implementation/training details case; an equivalent workflow cannot be rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides U-Net3 + code, weights, or configuration; the landing page is NOT_ACCESSIBLE and has no links. No researched route to the authors’ implementation is given, and the supplied assessment says the workflow cannot be rebuilt from the description alone."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets, multi-temporal Sentinel-2 images and input masks, are not AVAILABLE and are assessed UNLIKELY to reproduce; the support-only 3D models are excluded. U-Net, U2-Net, and U-Net3 + are also not AVAILABLE and are assessed UNLIKELY to rebuild, so none of the required data or methods is likely to be obtained or reconstructed."
+}

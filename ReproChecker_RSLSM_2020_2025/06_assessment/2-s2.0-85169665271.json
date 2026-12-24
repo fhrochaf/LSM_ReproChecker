@@ -1,0 +1,73 @@
+{
+  "datasets": [
+    {
+      "name": "Milin Sentinel-1A SAR amplitude images",
+      "description": "Pre- and post-event dual-polarization SAR amplitude imagery for the Milin earthquake area. The authors registered the images, formed seven dual-band combinations, resampled them to 10 × 10 m, and divided them into nonoverlapping 128 × 128-pixel blocks. The image acquisition dates are not given in the available text. The paper later says the Milin data were used solely as a training set, with no test or validation partition.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1A SAR amplitude images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides these images. Section III identifies Sentinel-1A dual-polarization SAR amplitude data for the Milin earthquake area and describes registration, seven dual-band combinations, resampling to 10 × 10 m, and nonoverlapping 128 × 128-pixel blocks (Table II and Fig. 3(b)). But the paper does not give the acquisition dates or identify the individual pre- and post-event scenes. It says to prioritize images closest to the event, but that does not pin down the acquisitions. The area is shown in Fig. 3(b), but the paper gives no precise retrieval extent in the text. Thus the sensor and general area are not enough to identify the records used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none provide the images; the landing page is NOT_ACCESSIBLE and lists no links, and the link checks are empty. Researched route: no dataset_access route is supplied, and the assessment says the acquisitions cannot be identified from the available details (UNLIKELY)."
+    },
+    {
+      "name": "Milin earthquake landslide labels",
+      "description": "The vector landslide inventory was converted to pixel labels at 10 × 10 m using nearest-neighbor allocation; landslide pixels were set to 1 and non-landslide pixels to 0. The paper says these labels were used with the Milin training data and later clarifies that Milin was not partitioned into test or validation sets.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Hu et al., “Landslides and dammed lakes triggered by the 2017 Ms6. 9 Milin earthquake in the Tsangpo gorge”",
+      "derived_from": [
+        "Milin earthquake landslide vector inventory"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides the vector inventory or the derived labels. Section III says the Milin vector landslide data were created by Hu et al. [39] and describes the mechanical conversion to 10 × 10 m pixel labels using nearest-neighbor allocation, with landslide pixels set to 1 and non-landslide pixels to 0. That conversion is specified, but the paper and checked sources do not provide an accessible record for the source inventory. Without the vector boundaries, the raster labels cannot be recreated from the conversion description alone. The paper also clarifies that Milin was used solely for training and was not partitioned into test or validation sets.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none provide the vector inventory or labels; the landing page is NOT_ACCESSIBLE and lists no links, and the link checks are empty. Researched route: no dataset_access route is supplied, and the assessment says the inventory is not accessible and the labels cannot be recreated from the conversion description alone (UNLIKELY)."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SPAUNet",
+      "description": "The authors construct a UNet with a pixel-attention module applied after each upsampling stage. The module computes pixel-attention weights with convolution and sigmoid activation, reweights features, and adds them to the original features. Registered pre- and post-event Sentinel-1 SAR amplitude imagery is arranged into seven dual-band input combinations and passed to the network for pixel-wise mapping; the groups differ in their polarization-amplitude combinations. The study compares those input configurations in the Milin and Papua New Guinea event experiments.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. Sections II and III describe a UNet with four downsampling stages and a pixel-attention module after each upsampling stage. The module uses convolution and sigmoid activation to compute attention weights, multiplies them element-wise with features, and adds the result to the input features. The paper also gives the input concept (registered pre- and post-event SAR amplitude images arranged into seven dual-band combinations), Dice loss, Adam, horizontal and vertical flips, candidate learning rates (1e-3, 5e-4, 1e-4), candidate filter counts and batch sizes, and 128 × 128-pixel blocks. However, it does not specify the attention module’s precise layer structure and settings or enough of the UNet configuration to build an equivalent network. It gives no epoch count or stopping rule. The split description is also unclear: Table II describes an 80/20 training/testing division of blocks, while the text says Milin was used only for training and not partitioned into test or validation sets; for Papua New Guinea it describes separate training and validation areas. The paper reports some optimal settings in the results, but the exact training protocol is not fully pinned down. These missing architecture and training details make an equivalent rebuild unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides SPAUNet code, weights, or configuration: the landing page is NOT_ACCESSIBLE with no links, and the link checks are empty. No published implementation route is identified in the supplied material; the workflow assessment assigns UNLIKELY because key architecture and training details are insufficient for an equivalent rebuild."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The two required Milin datasets and SPAUNet have no available artifact or identified alternative route, and their supplied likelihood assessments are all UNLIKELY. No checked link provides any of these artifacts."
+}

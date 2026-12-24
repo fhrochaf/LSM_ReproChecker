@@ -1,0 +1,51 @@
+{
+  "datasets": [
+    {
+      "name": "point cloud",
+      "description": "The authors generated the point cloud through space triangulation encryption processing based on UAV tilt photography products. They cropped it to the research-area boundary; the data has XYZ coordinates and RGB color information, but no reflection intensity. For the experiment, it was downsampled and used to form neighborhood samples. The regional split assigned separate areas to training and testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV tilt photography products"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the point cloud. The paper’s Data availability statement says, “No data was used for the research described in the article,” despite Section 3.2 describing the study data. That section says the authors generated the cloud from UAV tilt photography products, cropped it to the research-area boundary, and labelled it using an interpreted landslide vector boundary. The study location is identified generally as a valley about 5 km upstream of Baige, and Fig. 5 indicates a regional training/testing split. But the paper does not identify the UAV products or acquisition details, provide the point cloud or crop boundary, or share the interpreted labels. The sampling details do not reconstruct the missing source cloud or hand-interpreted labels. The authors’ derived dataset therefore cannot be obtained or rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or link assessment is provided. Researched route: no dataset access route is identified; the assessment says the cloud and its missing source/acquisition details and interpreted labels cannot be obtained or rebuilt as used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DGA-Net",
+      "description": "The authors’ dynamic graph attention network first downsamples the point cloud using a voxel-based strategy that selects the nearest original point to each voxel center, then forms neighborhood samples. In its encoder, k-nearest neighbors are recomputed in each layer’s feature space; shared MLPs construct edge features, and attention weights aggregate these into updated point features. The decoder combines low- and high-level features through skip connections and classifies each point as landslide or non-landslide. At prediction time, repeated predictions for a point are accumulated and normalized; thresholding those probabilities produces the final segmentation.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "The checked-links list is empty, so no accessible link provides the authors’ code, weights or configuration; the paper’s description alone decides this. Sections 2.1–2.2 explain the encoder-decoder workflow, feature-space k-NN graph updates, shared-MLP edge features, attention aggregation and skip connections, and give equations for the edge and attention operations. The paper also gives sampling values (voxel diameter 20 and 64 neighboring points), k-NN search of 20, cross-entropy loss, Adam, batch size 64, 100 epochs, initial learning rate 0.001 and a learning-rate reduction rule. It says the study area was split into regional training and testing areas. However, the layer-by-layer network architecture and feature/channel dimensions needed to implement the authors’ specific network are not specified clearly enough in the text. That missing architecture detail makes the method insufficiently rebuildable. The point cloud and interpreted labels are also unavailable, as noted in the dataset assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-links list is empty and no method link is identified, so the publication provides no code, weights, or configuration for DGA-Net. No published implementation route is identified; the given assessment rates reconstruction as unlikely because key architecture details are unspecified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required INPUT dataset, point cloud, has no identified artifact or researched route and is assessed as unlikely to be obtained or rebuilt. DGA-Net has no implementation link and is assessed as unlikely to be reconstructed."
+}

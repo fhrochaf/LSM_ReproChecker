@@ -1,0 +1,135 @@
+{
+  "datasets": [
+    {
+      "name": "DTM",
+      "description": "The authors derive the 10.7 cm/pixel DTM from their UAV survey. For the mapping workflow, they derive slope, aspect, and curvature from the DTM, calculate texture using the Mexican hat wavelet, segment the feature layers, and calculate object-level statistics used by the classifiers. Data are available on request from the corresponding author.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the DTM; the paper’s data availability statement says it is available on request. The paper identifies a UAV survey on November 20, 2018, covering landslides along NH-75 with 795 images, and reports a 10.7 cm/pixel DTM for the 1.16 km² study area. This gives the survey date, resolution, and general extent, but not the UAV source images, exact spatial records, or enough processing details to recreate the derived terrain model. The cited request-only route does not provide the artifact.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link is listed; the landing page is NOT_ACCESSIBLE and has no links. Researched route: no dataset-access route is given, and the paper’s on-request statement does not provide the artifact."
+    },
+    {
+      "name": "ortho-mosaic",
+      "description": "The 2.7 cm/pixel UAV-derived ortho-mosaic was visually interpreted, along with fieldwork and inventory data, in preparing the reference landslide map. It supports preparation of the reference labels; it is not described as a classifier input. Data are available on request from the corresponding author.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the ortho-mosaic; the paper says it is available on request. The paper identifies the UAV survey date as November 20, 2018, reports 795 images, and gives the mosaic’s 2.7 cm/pixel resolution. It does not provide the images, exact image records, or sufficient processing details to recreate the authors’ mosaic. The stated resolution and broad study-area context do not identify the mosaic itself.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link is listed; the landing page is NOT_ACCESSIBLE and has no links. Researched route: no dataset-access route is given, and the paper’s on-request statement does not provide the artifact."
+    },
+    {
+      "name": "landslide map of the study area",
+      "description": "The authors prepared the reference map using fieldwork, inventory data, and visual interpretation of the ortho-mosaic. Manually labelled landslide and non-landslide objects from the training region were split into 80% for fitting and 20% for validation. A separate test-region reference inventory was used to compare against the predicted inventory. Data are available on request from the corresponding author.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "ortho-mosaic",
+        "fieldwork and inventory data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides this author-prepared map; the paper says the data are available on request. The paper says it was prepared from fieldwork, inventory data, and visual interpretation of the ortho-mosaic. Manually labelled landslide and non-landslide objects from a 0.16 km² training region were randomly divided 80%/20% for training and validation. The split procedure and general region are described, but the manually created map and object labels are not accessible or reconstructible from the description. The figure and the paper’s general account do not supply the exact interpreted boundaries or labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link is listed; the landing page is NOT_ACCESSIBLE and has no links. Researched route: no dataset-access route is given, and the paper’s on-request statement does not provide the artifact."
+    },
+    {
+      "name": "reference landslide inventory for the prediction region",
+      "description": "Reference inventory for the separate 0.15 km² region used to compare against the landslide mapping produced by the trained RF model. The paper says the reference inventory was prepared using field surveys and visual interpretation of aerial photographs; the reference landslide inventory for the test region is shown in Fig. 15. The paper says data are available on request from the corresponding author.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "field surveys and visual interpretation of aerial photographs"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides this inventory; the paper says the data are available on request. The paper identifies a separate 0.15 km² prediction region and says its reference inventory was prepared using field surveys and visual interpretation of aerial photographs; Fig. 15 displays the inventory. The paper does not pin down the photographs’ dates or records, provide the field observations, or share the manually interpreted boundaries. The figure and broad area description are not enough to recover the inventory as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link is listed; the landing page is NOT_ACCESSIBLE and has no links. Researched route: no dataset-access route is given, and the paper’s on-request statement does not provide the artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "RF algorithm",
+      "description": "The shared workflow derives slope, aspect, and curvature from the UAV-derived DTM, calculates DTM texture with a two-dimensional discrete wavelet transform using the Mexican hat wavelet, segments the feature layers with multi-resolution segmentation, and calculates object statistics. Manually labelled landslide and non-landslide objects are used to train the RF classifier; this variant uses 100 decision trees. The code is available on request from the corresponding author.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the paper says code is available on request. The paper describes the main workflow: derive slope, aspect, and curvature from the DTM; calculate texture using a 2D discrete wavelet transform with a Mexican hat wavelet; apply multi-resolution segmentation; calculate object-level min, max, mean, and standard deviation; and classify manually labelled objects with an RF using 100 decision trees. It gives the final MRS scale (80), shape and compactness weights (0.9 and 0.5), and a random 80/20 training/validation split. However, it does not state the numeric wavelet scale, fully specify how the input layers are produced, or explain in detail how labelled training objects are selected. It also gives the RF tree count but not the rest of its classifier settings. These gaps leave material parts of the input and classifier workflow under-specified, so the method is unlikely to be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The method has no listed link, and the checked-link list is empty; the landing page is NOT_ACCESSIBLE and has no links. The paper says the code is available on request, which does not provide the authors’ implementation, and no published implementation route is identified."
+    },
+    {
+      "name": "SVM algorithm",
+      "description": "This variant uses the same DTM-derived features, wavelet texture, segmentation, object statistics, and manually labelled objects as the RF variant. The SVM classifier assigns landslide and non-landslide classes using a linear kernel (C = 1000; gamma = 0.001). The code is available on request from the corresponding author.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the paper says code is available on request. The paper describes the shared feature and segmentation workflow, including the object statistics, final MRS scale (80), and shape and compactness weights (0.9 and 0.5). It specifies a linear-kernel SVM with C = 1000 and gamma = 0.001, and a random 80/20 training/validation split. However, the numeric wavelet scale, full details for producing the input layers, and the procedure for selecting labelled training objects are not specified. The paper’s reported gamma does not resolve these missing workflow details. The method is therefore unlikely to be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The method has no listed link, and the checked-link list is empty; the landing page is NOT_ACCESSIBLE and has no links. The paper says the code is available on request, which does not provide the authors’ implementation, and no published implementation route is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required DTM, landslide map of the study area, and reference landslide inventory for the prediction region are not available and are assessed as unlikely to be reconstructed. Neither the RF algorithm nor the SVM algorithm has an obtainable implementation, and both are assessed as unlikely to be rebuilt equivalently."
+}

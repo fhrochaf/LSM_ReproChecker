@@ -1,0 +1,287 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset — RGB imagery",
+      "description": "TripleSat RGB imagery collected over Bijie between May and August 2018 at 0.8 m GSD. The authors use it as model input and partition the dataset into training, validation and test subsets in a 6:2:2 ratio.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "TripleSat RGB imagery collected between May and August 2018"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.17599856",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.17599856",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17599856",
+          "note": null,
+          "name": "Zenodo repository (study data)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Bijie landslide dataset — RGB imagery",
+            "Landslide4Sense 2022 — input layers"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://zenodo.org/records/17599856/files/D2FLS-Net_Dataset.zip?download=1"
+          ],
+          "evidence": "The open Zenodo record is titled “D2FLS-Net:Dual-Stage DEM-guided Fusion Transformer for landslide segmentation,” credits Zhao, Chengwei, and describes the record as data availability for the study. Its archive preview lists Bijie_dataset.zip and L4S2022_dataset.zip, matching the two study datasets; the record provides data, but no code, model weights, or exact selections or splits are shown.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/17599856/files/D2FLS-Net_Dataset.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17599856/files/D2FLS-Net_Dataset.zip?download=1",
+          "note": null,
+          "name": "D2FLS-Net_Dataset.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Bijie landslide dataset — RGB imagery",
+            "Landslide4Sense 2022 — input layers"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The linked Zenodo file resolves as a downloadable 666,831,367-byte archive. Its Zenodo record is titled for D2FLS-Net, and the archive preview lists Bijie_dataset.zip and L4S2022_dataset.zip, matching the two datasets used in the paper; the preview does not show specific records, splits, or other selection details.",
+          "found_on": "https://doi.org/10.5281/zenodo.17599856"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible study Zenodo record, https://doi.org/10.5281/zenodo.17599856, and its downloadable D2FLS-Net_Dataset.zip provide the study data; the checked archive preview lists Bijie_dataset.zip. The paper’s Data availability statement points to this record. The dataset artifact was given by an accessible checked link, so the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://doi.org/10.5281/zenodo.17599856 and its accessible D2FLS-Net_Dataset.zip provide this dataset. Researched route: none needed; no separate dataset_access route is supplied."
+    },
+    {
+      "name": "Landslide4Sense 2022 — input layers",
+      "description": "The benchmark has 14 layers resampled to 10 m: Sentinel-2 bands B1–B12, a DEM and slope derived from ALOS PALSAR. The paper says it processes each dataset independently and partitions it into training, validation and test subsets in a 6:2:2 ratio. Although the network description refers to RGB and DEM inputs, the paper does not specify how the benchmark’s 12 Sentinel-2 bands are selected or arranged as RGB inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landslide4Sense 2022 benchmark"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.17599856",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.17599856",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17599856",
+          "note": null,
+          "name": "Zenodo repository (study data)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Bijie landslide dataset — RGB imagery",
+            "Landslide4Sense 2022 — input layers"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://zenodo.org/records/17599856/files/D2FLS-Net_Dataset.zip?download=1"
+          ],
+          "evidence": "The open Zenodo record is titled “D2FLS-Net:Dual-Stage DEM-guided Fusion Transformer for landslide segmentation,” credits Zhao, Chengwei, and describes the record as data availability for the study. Its archive preview lists Bijie_dataset.zip and L4S2022_dataset.zip, matching the two study datasets; the record provides data, but no code, model weights, or exact selections or splits are shown.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.10463239",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10463239",
+          "note": null,
+          "name": "Landslide4Sense 2022 dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Landslide4Sense 2022 — input layers"
+          ],
+          "specifies": [
+            "Landslide4Sense 2022 — input layers"
+          ],
+          "found_links": [],
+          "evidence": "The accessible Zenodo record identifies this as the Landslide4Sense reference benchmark dataset, created by Ghorbanzadeh and coauthors, so it is a third-party dataset reused in the paper. It provides training, validation, and test data with 14 bands, including Sentinel-2 imagery, a DEM, and slope; the page also lists the split sizes and 128 × 128 patch structure.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/17599856/files/D2FLS-Net_Dataset.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17599856/files/D2FLS-Net_Dataset.zip?download=1",
+          "note": null,
+          "name": "D2FLS-Net_Dataset.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Bijie landslide dataset — RGB imagery",
+            "Landslide4Sense 2022 — input layers"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The linked Zenodo file resolves as a downloadable 666,831,367-byte archive. Its Zenodo record is titled for D2FLS-Net, and the archive preview lists Bijie_dataset.zip and L4S2022_dataset.zip, matching the two datasets used in the paper; the preview does not show specific records, splits, or other selection details.",
+          "found_on": "https://doi.org/10.5281/zenodo.17599856"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible study Zenodo record, https://doi.org/10.5281/zenodo.17599856, and its downloadable D2FLS-Net_Dataset.zip provide the study data; the checked archive preview lists L4S2022_dataset.zip. The accessible third-party benchmark record, https://doi.org/10.5281/zenodo.10463239, also provides Landslide4Sense 2022. The dataset artifact was given by an accessible checked link, so the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://doi.org/10.5281/zenodo.17599856 and its D2FLS-Net_Dataset.zip provide this dataset; the accessible third-party benchmark record https://doi.org/10.5281/zenodo.10463239 also provides it. Researched route: none needed; no separate dataset_access route is supplied."
+    }
+  ],
+  "methods": [
+    {
+      "name": "D2FLS-Net-S",
+      "description": "The Swin-S version of the proposed D2FLS-Net. It uses a Swin-Transformer backbone, the DSDF module for early DEM guidance at stage 1 and high-level RGB–DEM cross-attention at stage 4, the DEM-gated T-PACE module at stage 3, and an FPN decoder to predict landslide/background masks. The paper evaluates it on both datasets; its backbone is the small-capacity configuration.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration. The study Zenodo record and archive provide data, not a method implementation; the National Bureau of Statistics portal is unrelated. From the paper alone, a reader can identify the Swin-S backbone configuration and follow the general DSDF, T-PACE, and FPN workflow and equations. But important implementation and training details are missing: for example, the custom attention and gating specifications are incomplete, the Dice-loss use and λ are not fixed, and epochs or a stopping rule and augmentation settings are not given. The paper also leaves input preprocessing details unclear. These omissions prevent rebuilding an equivalent workflow with the described behavior. UNLIKELY applies because method-specific and training details are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible study Zenodo record and D2FLS-Net_Dataset.zip provide data, not this method’s implementation; https://data.stats.gov.cn/ is an unrelated general portal and provides no named method. No published implementation route is given, and the assessment says the implementation details are insufficient to rebuild an equivalent workflow."
+    },
+    {
+      "name": "D2FLS-Net-B",
+      "description": "The Swin-B version of the proposed D2FLS-Net, with the same DSDF, T-PACE and FPN workflow as the other capacity variants, but a medium-capacity Swin backbone. It is evaluated on both datasets.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration. The study Zenodo record and archive provide data, not a method implementation; the National Bureau of Statistics portal is unrelated. From the paper alone, a reader can identify the Swin-B backbone configuration and follow the general DSDF, T-PACE, and FPN workflow and equations. But important implementation and training details are missing: for example, the custom attention and gating specifications are incomplete, the Dice-loss use and λ are not fixed, and epochs or a stopping rule and augmentation settings are not given. The paper also leaves input preprocessing details unclear. These omissions prevent rebuilding an equivalent workflow with the described behavior. UNLIKELY applies because method-specific and training details are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible study Zenodo record and D2FLS-Net_Dataset.zip provide data, not this method’s implementation; https://data.stats.gov.cn/ is an unrelated general portal and provides no named method. No published implementation route is given, and the assessment says the implementation details are insufficient to rebuild an equivalent workflow."
+    },
+    {
+      "name": "D2FLS-Net-L",
+      "description": "The Swin-L version of the proposed D2FLS-Net, with the same DSDF, T-PACE and FPN workflow as the other capacity variants, but a large-capacity Swin backbone. It is evaluated on both datasets.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration. The study Zenodo record and archive provide data, not a method implementation; the National Bureau of Statistics portal is unrelated. From the paper alone, a reader can identify the Swin-L backbone configuration and follow the general DSDF, T-PACE, and FPN workflow and equations. But important implementation and training details are missing: for example, the custom attention and gating specifications are incomplete, the Dice-loss use and λ are not fixed, and epochs or a stopping rule and augmentation settings are not given. The paper also leaves input preprocessing details unclear. These omissions prevent rebuilding an equivalent workflow with the described behavior. UNLIKELY applies because method-specific and training details are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible study Zenodo record and D2FLS-Net_Dataset.zip provide data, not this method’s implementation; https://data.stats.gov.cn/ is an unrelated general portal and provides no named method. No published implementation route is given, and the assessment says the implementation details are insufficient to rebuild an equivalent workflow."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Zenodo repository",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.17599856"
+      }
+    ],
+    "author_statement": "Data Availability: All relevant data for this study are publicly available from the Zenodo repository (<https://doi.org/10.5281/zenodo.17599856>)."
+  },
+  "links": [
+    {
+      "url": "https://data.stats.gov.cn/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://data.stats.gov.cn/dg/website/page.html#/pc/national/home",
+      "note": null,
+      "name": "National Bureau of Statistics of China",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The link resolves to the National Bureau of Statistics of China’s general data portal, rather than to a specific dataset record or download page. The page text says it requires JavaScript, and it does not expose a dataset or method associated with this paper; the portal itself therefore provides none of the paper’s named datasets or methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.17599856",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/17599856",
+      "note": null,
+      "name": "Zenodo repository (study data)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Bijie landslide dataset — RGB imagery",
+        "Landslide4Sense 2022 — input layers"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://zenodo.org/records/17599856/files/D2FLS-Net_Dataset.zip?download=1"
+      ],
+      "evidence": "The open Zenodo record is titled “D2FLS-Net:Dual-Stage DEM-guided Fusion Transformer for landslide segmentation,” credits Zhao, Chengwei, and describes the record as data availability for the study. Its archive preview lists Bijie_dataset.zip and L4S2022_dataset.zip, matching the two study datasets; the record provides data, but no code, model weights, or exact selections or splits are shown.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.10463239",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10463239",
+      "note": null,
+      "name": "Landslide4Sense 2022 dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Landslide4Sense 2022 — input layers"
+      ],
+      "specifies": [
+        "Landslide4Sense 2022 — input layers"
+      ],
+      "found_links": [],
+      "evidence": "The accessible Zenodo record identifies this as the Landslide4Sense reference benchmark dataset, created by Ghorbanzadeh and coauthors, so it is a third-party dataset reused in the paper. It provides training, validation, and test data with 14 bands, including Sentinel-2 imagery, a DEM, and slope; the page also lists the split sizes and 128 × 128 patch structure.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required main-experiment datasets, Bijie landslide dataset — RGB imagery and Landslide4Sense 2022 — input layers, are available through the study Zenodo links. The authors’ implementations of D2FLS-Net-S, D2FLS-Net-B, and D2FLS-Net-L are not provided and are assessed as unlikely to be reconstructed."
+}

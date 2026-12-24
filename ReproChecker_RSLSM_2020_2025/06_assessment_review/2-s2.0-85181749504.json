@@ -1,0 +1,4 @@
+{
+  "reviewer_reproducibility_status": "LEVEL_3A",
+  "reviewer_reproducibility_assessment": "The authors shared code for data acquisition (https://drive.google.com/file/d/1SBAN6n1dQvY8Wf8AHenQ1PuZNCGWfj5Z/view) and data processing (https://drive.google.com/file/d/1u7TF08iXF5RqPAjxZMGfn55IVGwGJ6Wr/view). The labeled dataset utilized (Landslide4sense) was provided with a not accessible link, but an expert can retrieve it as it is a well-known dataset. The code for the CNN model and weights were not identified."
+}

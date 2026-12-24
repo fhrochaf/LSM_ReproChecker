@@ -1,0 +1,275 @@
+{
+  "datasets": [
+    {
+      "name": "QTP dataset",
+      "description": "The 516 optical remote-sensing images used as model inputs in the target-region experiment. They cover the Qinghai-Tibet Plateau region and have spatial resolution up to 0.61 m. The images were acquired using Google Earth Pro and include imagery tiles from CNES Airbus and Maxar Technologies. For the main 80:20 train-test evaluation, 5% of the images were held out for validation and the other 490 were split into 392 training and 98 test images. The paper also reports a 50:50 sensitivity experiment using 245 training and 245 test images.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; imagery acquired using Google Earth Pro, with tiles from CNES Airbus and Maxar Technologies",
+      "derived_from": [
+        "Google Earth Pro imagery"
+      ],
+      "link": "http://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/zwang-iggcas/landslide-area-delimitation",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/zwang-iggcas/landslide-area-delimitation",
+          "note": null,
+          "name": "Implementation code",
+          "artifact_kind": [
+            "CODE",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "QTP dataset",
+            "Mask R-CNN",
+            "U-Net"
+          ],
+          "specifies": [
+            "QTP dataset",
+            "Mask R-CNN",
+            "U-Net"
+          ],
+          "found_links": [
+            "https://github.com/Jiang-CHD-YunNan/LRSTTC",
+            "https://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset"
+          ],
+          "evidence": "The repository README identifies this code as accompanying the paper and names its authors; its scripts implement Mask R-CNN and U-Net pretraining and transfer/testing. The README links the LRSTTC dataset and QTP dataset, and its script names indicate the QTP transfer workflow.",
+          "found_on": null
+        },
+        {
+          "url": "http://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset",
+          "note": null,
+          "name": "Qinghai-Tibet Plateau (QTP) Landslides Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "QTP dataset"
+          ],
+          "specifies": [
+            "QTP dataset"
+          ],
+          "found_links": [],
+          "evidence": "The IEEE DataPort page is titled “Qinghai-Tibet Plateau (QTP) Landslides Dataset” and its abstract matches the publication; its instructions say the dataset contains training, validation, and testing folders, each with input optical images and annotated masks. This is the dataset’s own page and provides access to the QTP dataset, although downloading its files requires an IEEE DataPort subscription.",
+          "found_on": null
+        },
+        {
+          "url": "http://dx.doi.org/10.21227/g6nd-zt37",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset",
+          "note": null,
+          "name": "Qinghai-Tibet Plateau (QTP) landslides dataset record",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "QTP dataset"
+          ],
+          "specifies": [
+            "QTP dataset"
+          ],
+          "found_links": [],
+          "evidence": "The IEEE DataPort page identifies the Qinghai-Tibet Plateau (QTP) Landslides Dataset and describes input optical images with annotated masks, organized into training, validation, and testing folders. It is the dataset record associated with the paper, but downloading the dataset requires an IEEE DataPort subscription.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth Pro imagery: Google Earth Pro provides Google Earth satellite and aerial imagery, including historical imagery where available.",
+        "access": "OPEN",
+        "access_notes": "Google Earth Pro imagery: Google Earth Pro imagery can be viewed through the free desktop application without an account. This is viewing access; the imagery is not an open archive of downloadable source scenes, and use is subject to Google’s terms.",
+        "source_url": "https://www.google.com/help/terms_maps"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The dataset’s own IEEE DataPort record, https://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset (also reached through DOI 10.21227/g6nd-zt37), is checked as ACCESSIBLE and provides the QTP dataset, including optical images and annotated masks organized into training, validation, and testing folders. Download requires an IEEE DataPort subscription. Since the checked record provides the dataset artifact, likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible IEEE DataPort dataset page (https://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset) and DOI link (http://dx.doi.org/10.21227/g6nd-zt37) provide the QTP dataset; downloads require a subscription. The accessible GitHub implementation link names the QTP dataset but its checked artifact is code and documentation, not the data. Researched route: Google Earth Pro provides source imagery for viewing, not the prepared QTP dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Mask R-CNN",
+      "description": "The authors train a prior Mask R-CNN on the LRSTTC dataset, then fine-tune it with annotated QTP images for the target-region evaluation. It uses a ResNet-50 backbone with a feature pyramid network and predicts landslide instances through region proposals, classification and box refinement, and per-instance masks. The authors add post-processing that calculates pairwise mask IoU and retains the higher-scoring mask when overlap exceeds 0.01.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "PyTorch; Mask R-CNN [14]",
+      "link": "https://github.com/zwang-iggcas/landslide-area-delimitation",
+      "workflow_assessment": {
+        "reasoning": "The accessible authors’ GitHub repository, https://github.com/zwang-iggcas/landslide-area-delimitation, is checked as providing the paper’s implementation code, including Mask R-CNN scripts for pretraining and transfer/testing. The implementation artifact is given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible authors’ GitHub link (https://github.com/zwang-iggcas/landslide-area-delimitation) is checked as OWN_ARTIFACT and provides implementation code naming Mask R-CNN, including pretraining and transfer/testing scripts."
+    },
+    {
+      "name": "U-Net",
+      "description": "The authors train a prior U-Net on the LRSTTC dataset, then fine-tune it with annotated QTP images. Input images are resized to 256 × 256 pixels with three color channels. Its encoder-decoder network with skip connections produces a per-pixel landslide logit map; a quantile threshold converts the output to a binary mask. Unlike Mask R-CNN, it predicts a semantic mask rather than separate landslide instances.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/zwang-iggcas/landslide-area-delimitation",
+      "workflow_assessment": {
+        "reasoning": "The accessible authors’ GitHub repository, https://github.com/zwang-iggcas/landslide-area-delimitation, is checked as providing the paper’s implementation code, including U-Net scripts for pretraining and transfer/testing. The implementation artifact is given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible authors’ GitHub link (https://github.com/zwang-iggcas/landslide-area-delimitation) is checked as OWN_ARTIFACT and provides implementation code naming U-Net, including pretraining and transfer/testing scripts."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/zwang-iggcas/landslide-area-delimitation",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/zwang-iggcas/landslide-area-delimitation",
+      "note": null,
+      "name": "Implementation code",
+      "artifact_kind": [
+        "CODE",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "QTP dataset",
+        "Mask R-CNN",
+        "U-Net"
+      ],
+      "specifies": [
+        "QTP dataset",
+        "Mask R-CNN",
+        "U-Net"
+      ],
+      "found_links": [
+        "https://github.com/Jiang-CHD-YunNan/LRSTTC",
+        "https://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset"
+      ],
+      "evidence": "The repository README identifies this code as accompanying the paper and names its authors; its scripts implement Mask R-CNN and U-Net pretraining and transfer/testing. The README links the LRSTTC dataset and QTP dataset, and its script names indicate the QTP transfer workflow.",
+      "found_on": null
+    },
+    {
+      "url": "http://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset",
+      "note": null,
+      "name": "Qinghai-Tibet Plateau (QTP) Landslides Dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "QTP dataset"
+      ],
+      "specifies": [
+        "QTP dataset"
+      ],
+      "found_links": [],
+      "evidence": "The IEEE DataPort page is titled “Qinghai-Tibet Plateau (QTP) Landslides Dataset” and its abstract matches the publication; its instructions say the dataset contains training, validation, and testing folders, each with input optical images and annotated masks. This is the dataset’s own page and provides access to the QTP dataset, although downloading its files requires an IEEE DataPort subscription.",
+      "found_on": null
+    },
+    {
+      "url": "http://dx.doi.org/10.21227/g6nd-zt37",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://ieee-dataport.org/documents/qinghai-tibet-plateau-qtp-landslides-dataset",
+      "note": null,
+      "name": "Qinghai-Tibet Plateau (QTP) landslides dataset record",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "QTP dataset"
+      ],
+      "specifies": [
+        "QTP dataset"
+      ],
+      "found_links": [],
+      "evidence": "The IEEE DataPort page identifies the Qinghai-Tibet Plateau (QTP) Landslides Dataset and describes input optical images with annotated masks, organized into training, validation, and testing folders. It is the dataset record associated with the paper, but downloading the dataset requires an IEEE DataPort subscription.",
+      "found_on": null
+    },
+    {
+      "url": "https://earth.google.com",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://earth.google.com/web/",
+      "note": null,
+      "name": "Google Earth imagery",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL resolved to https://earth.google.com/web/ with HTTP 200, but the fetched page contained no readable text, so its contents could not be inspected. I could not verify whether it provides the imagery or dataset cited in the paper.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/labelmeai/labelme",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/wkentaro/labelme",
+      "note": null,
+      "name": "Labelme",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to the accessible wkentaro/labelme GitHub repository, whose README describes a general-purpose Python image annotation tool and whose file listing contains its source code. This is third-party software, not code or data for the paper’s Mask R-CNN or U-Net methods or the QTP dataset; the repository shows no paper-specific settings or dataset selections.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/Jiang-CHD-YunNan/LRSTTC",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/Jiang-CHD-YunNan/LRSTTC",
+      "note": null,
+      "name": "LRSTTC dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "LRSTTC dataset"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The repository README describes and offers the LRSTTC optical remote-sensing landslide dataset, and asks users to cite a 2022 Remote Sensing paper by Jiang et al.; it is therefore a third-party dataset, not an artifact produced for this publication. The README links to the dataset downloads at https://drive.google.com/drive/folders/1rHdkWwyG6hcthKcHvNF8DNIpDouEeWO4?usp=sharing and https://pan.baidu.com/s/1uuWvnS3wErSFTfbcuL-YWQ. It provides no code, weights, or configuration for Mask R-CNN or U-Net.",
+      "found_on": "https://github.com/zwang-iggcas/landslide-area-delimitation"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The publication links provide both required artifacts: the QTP dataset through IEEE DataPort and the Mask R-CNN and U-Net implementations through the authors’ GitHub repository. These cover the required data and methods."
+}

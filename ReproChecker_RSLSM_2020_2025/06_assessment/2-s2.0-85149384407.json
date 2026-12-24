@@ -1,0 +1,95 @@
+{
+  "datasets": [
+    {
+      "name": "pre-event and postevent aerial photos",
+      "description": "Paired aerial photos for areas A–D, acquired with a Zeiss RMK TOP 15 aerial survey camera at a flight altitude of 2400 m. The paper reports 5 m spatial resolution and source images of 2698 × 2698 pixels. The authors cropped the photos into 256 × 256 pixel patches with 20% overlap, applied flip, rotate, blur, and GridMask augmentation, and report 1296 sets of data. For the principal comparison, these data were randomly divided into training, validation, and test sets in a 3:1:1 ratio. The same areas also appear in the separately described generalization experiment, using areas A–C for training and area D for testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Geotechnical Engineering Office (GEO) of the Hong Kong Civil Engineering and Development Department",
+      "derived_from": [
+        "aerial orthophotographs of areas A–D"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or access route is provided (the checked-links list is empty and dataset_access is null). The paper identifies the source as the Geotechnical Engineering Office and describes aerial photos for areas A–D, collected with a Zeiss RMK TOP 15 camera at 2400 m, with 5 m resolution and 2698 × 2698 source images. It gives the 256 × 256 patch size, 20% overlap, augmentation types, 1296 data sets, and the random 3:1:1 split; the separate generalization split uses A–C for training and D for testing. But it gives no accessible source record, exact acquisition dates for the pre- and postevent images, or precise image records/footprints. The cited prior work [27] is not a checked data link. The department’s provision of the photographs is acknowledged, but the data used cannot be pinned down and retrieved from the sources supplied.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is supplied. Researched route: dataset_access is null, and no source record or other retrieval route is identified; the described GEO source does not identify the exact image records."
+    },
+    {
+      "name": "Ground truth of landslide",
+      "description": "Reference landslide labels shown as ground truth and used to train, validate, and test the mapping network with the image patches and the random 3:1:1 split. The paper says historical landslide data are recorded through the Enhanced Natural Terrain Landslide Inventory, but does not explain how the inventory was converted into the ground-truth masks. The same area labels are also used in the separately described generalization experiment.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Enhanced Natural Terrain Landslide Inventory"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access is supplied for the labels. The paper says historical landslide data are recorded through the Enhanced Natural Terrain Landslide Inventory, but gives no accessible inventory record or specific entries for areas A–D. It also does not explain how the inventory was converted into the ground-truth masks, so the labels used cannot be reconstructed from the inventory name alone. The patching and split proportions are described (random 3:1:1 for the main experiment; A–C versus D for generalization), but they do not resolve the missing source records or label-conversion procedure. The paper’s dataset description and the absence of a checked inventory link decide this assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the labels or an inventory record. Researched route: dataset_access is null, and no specific Enhanced Natural Terrain Landslide Inventory entries or route to the ground-truth masks are given."
+    },
+    {
+      "name": "postevent DEM data",
+      "description": "Postevent DEM data obtained from relevant departments in Hong Kong. MFENet's FDCM uses the DEM with D8 to calibrate landslide flow direction. The paper also evaluates the DEM as an optional additional feature, but does not specify a product name, version, resolution, or retrieval link.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "relevant departments in Hong Kong",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or access route is provided; dataset_access is null. The paper only says the postevent DEM was obtained from relevant departments in Hong Kong and used with D8 for flow-direction calibration, and also tested as an additional feature. It does not identify a product, version, resolution, acquisition or publication date, or a specific department record. Thus neither the DEM records used nor the layer to retrieve can be pinned down from the source description. The paper’s Section III-A passage on obtaining DEM data from relevant departments is the deciding source.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is supplied. Researched route: dataset_access is null, and no product, version, or specific departmental record is identified for the DEM used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MFENet",
+      "description": "The authors’ multilevel feature enhancement network processes paired pre-event and postevent aerial images with a weight-sharing Siamese feature extractor using ResNet-34, then applies PFEM to enhance postevent features and BFDEM to enhance bitemporal difference features for landslide-change prediction. FDCM uses the DEM and D8 to calibrate landslide flow directions. The principal comparison uses no additional features as network inputs.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet-34 [37]; PyTorch",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration (the checked-links list is empty). The paper gives substantial implementation detail: a weight-sharing Siamese ResNet-34 feature extractor, PFEM and BFDEM operations and equations, the combined BCE/SSIM/IoU loss, and D8-based flow-direction calibration. It also states PyTorch, Adam, initial learning rate 0.0001, batch size 8, 100 epochs, 256 × 256 patches, augmentation types, and the train/validation/test proportions. However, key reconstruction details remain underspecified: the precise upsampling and decoder layout referenced through the architecture figure is not fully specified in the text, and augmentation parameters and some preprocessing/configuration choices are absent. These omissions matter for rebuilding the authors’ specific network and training workflow, rather than only implementing a broadly similar change-detection model. The methodology sections and implementation-details section are the deciding sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-links list is empty, so no accessible paper link provides MFENet code, weights, or configuration; the landing page is NOT_ACCESSIBLE and has no links. No researched published implementation of the authors’ MFENet implementation is identified; citing ResNet-34 and PyTorch does not provide the authors’ implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "MFENet’s implementation is not clearly obtainable and its supplied likelihood is UNLIKELY. All three required MAIN-experiment datasets are also not clearly obtainable and assessed UNLIKELY, with no available derived dataset that would remove a source dataset from the requirements."
+}

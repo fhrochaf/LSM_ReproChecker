@@ -1,0 +1,74 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie’s landslide dataset",
+      "description": "The open-source dataset contains RGB imagery of landslide and non-landslide samples from Bijie City, Guizhou Province, China, with 0.8 m ground resolution. The method uses the RGB imagery, resized or padded to 512 × 512 pixels, and the authors randomly divided the dataset into training, validation, and test sets in an 8:1:1 ratio. Although the source dataset also includes DEM data, the paper describes the network input as RGB imagery. The source dataset is linked; the paper’s general data-availability statement says data presented in the study are available on request and are not publicly available due to privacy reasons.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the source dataset was obtained from Prof. Shunping Ji’s team at Wuhan University",
+      "derived_from": [
+        "Bijie’s landslide dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie’s landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie’s landslide dataset"
+          ],
+          "specifies": [
+            "Bijie’s landslide dataset"
+          ],
+          "found_links": null,
+          "evidence": "The page describes the open Bijie landslide dataset and its optical imagery, boundary masks/shapefiles, DEMs, and polygon coordinates; it reports 770 landslide and 2,003 non-landslide samples cropped from TripleSat imagery acquired May–August 2018. It cites the earlier Ji et al. dataset paper, consistent with the publication obtaining the dataset from Prof. Shunping Ji’s team, so this is a third-party dataset page rather than an artifact produced for the current publication.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Bijie dataset page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) is accessible and provides the third-party source data: optical imagery, masks/shapefiles, DEMs, and polygon coordinates. It identifies TripleSat imagery from May–August 2018 and reports 770 landslide and 2,003 non-landslide samples. It does not provide the authors’ prepared version or their exact split. However, the paper identifies Bijie City as the area, says the RGB images were resized or padded to 512 × 512, and gives a random 8:1:1 training/validation/test split. These are sufficient to recreate the described preparation from the source data; exact random membership is not required. The paper’s statement that its data are available on request does not prevent obtaining the linked source data or rebuilding these stated transformations.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: http://gpcv.whu.edu.cn/data/Bijie_pages.html is ACCESSIBLE and THIRD_PARTY, and provides Bijie’s landslide dataset. Researched route: no separate dataset_access route is supplied; the accessible paper link provides the source data, from which the described preparation is likely to be reconstructed."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MsASNet",
+      "description": "The authors’ U-Net-inspired encoder–decoder takes RGB remote-sensing images resized or padded to 512 × 512 pixels. A Pyramid Visual Field Receptor pools and fuses multiscale features, CBAM channel-and-spatial attention is applied before decoder upsampling modules, and transposed convolution performs learned upsampling. The neural network produces pixel-level landslide segmentations. The U-Net and module configurations in the ablation study assess components of MsASNet and are not separate proposed methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, weights, or configuration. The paper describes a U-Net-inspired encoder–decoder, RGB inputs at 512 × 512, channel dimensions and downsampling sizes, a Pyramid Visual Field Receptor, CBAM before decoder upsampling, and transposed-convolution upsampling. It also gives SGD, batch size 8, learning rate 0.0001, and 200 epochs. But the textual description does not specify enough implementation detail for the added modules and blocks (including the receptor’s pooling scales and fusion settings), and it does not state the loss function or augmentation settings. The paper gives the split ratio but not a seed or precise training-sample membership. The missing component and training details mean an equivalent workflow cannot be confidently rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link is provided that gives MsASNet code, weights, or configuration; the link checks are empty. No published implementation route is identified, and the supplied workflow assessment rates reconstruction as UNLIKELY because key module and training details are missing."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required Bijie’s landslide dataset is provided through the accessible third-party link http://gpcv.whu.edu.cn/data/Bijie_pages.html. MsASNet has no available implementation artifact and is assessed as unlikely to be reconstructed, so the data—not the method—determines the verdict."
+}

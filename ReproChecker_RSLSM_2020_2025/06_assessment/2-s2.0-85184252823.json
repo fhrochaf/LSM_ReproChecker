@@ -1,0 +1,419 @@
+{
+  "datasets": [
+    {
+      "name": "post-event aerial imagery",
+      "description": "GSI aerial imagery taken on April 20, 2016. The authors exported it through QGIS, cropped it to the study area, and used it at 0.5 m resolution. Its RGB channels are direct classifier inputs; the imagery was also used to derive the optical change layers.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Geospatial Information Authority of Japan (GSI); prepared by the authors",
+      "derived_from": [
+        "GSI aerial imagery, April 20, 2016"
+      ],
+      "link": "https://maps.gsi.go.jp/development/ichiran.html#fukkyukizu",
+      "link_assessment": [
+        {
+          "url": "https://maps.gsi.go.jp/development/ichiran.html#fukkyukizu",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://maps.gsi.go.jp/development/ichiran.html#fukkyukizu",
+          "note": null,
+          "name": "post-event aerial imagery",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [
+            "post-event aerial imagery"
+          ],
+          "found_links": null,
+          "evidence": "The accessible GSI tile catalogue lists 2016 Kumamoto earthquake orthophoto layers, including imagery of the Nishihara district dated April 20, 2016, consistent with the cited source and date. This is a provider catalogue, not the imagery dataset’s own access page, so it does not provide the named dataset; it also lists the separate Kumamoto emergency restoration basemap.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked GSI catalogue at https://maps.gsi.go.jp/development/ichiran.html#fukkyukizu is accessible but is a catalogue, not the imagery itself. It lists Kumamoto orthophoto layers including Nishihara imagery dated April 20, 2016. The paper specifies GSI aerial imagery from that date, the Nishihara 2 district, a study footprint of about 42.71 km², and export/cropping in QGIS at 0.5 m resolution. The date, source, and area are sufficiently pinned down to retrieve the relevant imagery and prepare the study-area image; the catalogue is the deciding source.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible GSI catalogue at https://maps.gsi.go.jp/development/ichiran.html#fukkyukizu specifies the dated imagery but provides no dataset artifact. Researched route: dataset_access is null, so no separate provider-product route was found; the supplied assessment rates reconstruction as LIKELY."
+    },
+    {
+      "name": "grayscale index change",
+      "description": "Author-derived optical input layer, calculated by subtracting the pre-event grayscale index from the post-event grayscale index. It was resampled and co-registered to the 0.5 m post-event imagery and normalized.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GeoEye-1 multispectral satellite imagery, March 17, 2016",
+        "GSI aerial imagery, April 20, 2016"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies this author-derived layer. The paper identifies the source images as GeoEye-1 multispectral imagery from March 17, 2016 (DigitalGlobe) and GSI aerial imagery from April 20, 2016, and specifies the grayscale formula, subtraction order, resampling/co-registration to the 0.5 m post-event image, and normalization. The GSI catalogue identifies the matching dated post-event imagery; the paper’s sensor, date, and study-area description identify the pre-event source. The derivation is described sufficiently to recreate the layer from those source images.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link is supplied for this derived layer. Researched route: dataset_access is null and no separate route to the layer was found; the supplied assessment rates reconstruction from the identified source imagery and described processing as LIKELY."
+    },
+    {
+      "name": "vegetation index change",
+      "description": "Author-derived optical input layer, calculated by subtracting the pre-event vegetation index from the post-event vegetation index. It was resampled and co-registered to the 0.5 m post-event imagery and normalized.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GeoEye-1 multispectral satellite imagery, March 17, 2016",
+        "GSI aerial imagery, April 20, 2016"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies this author-derived layer. The paper identifies GeoEye-1 multispectral imagery dated March 17, 2016 and GSI aerial imagery dated April 20, 2016, gives the vegetation-index formula and states that the pre-event index is subtracted from the post-event index. It also specifies co-registration/resampling to the 0.5 m post-event imagery and normalization. The GSI catalogue lists the relevant post-event layer; the paper’s named sensor, date, and study area pin down the pre-event source sufficiently for retrieval and derivation.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link is supplied for this derived layer. Researched route: dataset_access is null and no separate route to the layer was found; the supplied assessment rates reconstruction from the identified source imagery and described processing as LIKELY."
+    },
+    {
+      "name": "HV amplitude difference",
+      "description": "Author-derived input layer representing the temporal difference in HV amplitude between the pre-event and post-event acquisitions. The ALOS-2 PALSAR-2 imagery was speckle-filtered and calibrated; the difference layer was resampled and co-registered to the 0.5 m post-event imagery and normalized.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; SAR data provided by JAXA",
+      "derived_from": [
+        "ALOS-2 PALSAR-2 level 1.5 imagery, January 26, 2016 and April 19, 2016"
+      ],
+      "link": "https://satpf.jp/spf_atl/article/view/273?lang=en",
+      "link_assessment": [
+        {
+          "url": "https://satpf.jp/spf_atl/article/view/273?lang=en",
+          "status": "BROKEN",
+          "http_status": 503,
+          "final_url": "https://satpf.jp/spf_atl/article/view/273?lang=en",
+          "note": null,
+          "name": "HV amplitude difference",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was reported as BROKEN (HTTP 503) and was not accessible for inspection. This does not establish that the artifact is gone, so its contents and relevance could not be determined.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked JAXA link, https://satpf.jp/spf_atl/article/view/273?lang=en, is inaccessible (HTTP 503), so it does not provide the derived difference layer. The paper identifies the source as ALOS-2 PALSAR-2 Level 1.5, ScanSAR Wide Beam Dual mode, with pre-event acquisition January 26, 2016 and post-event acquisition April 19, 2016, and states the study region and processing: Enhanced Lee filtering with a 3 × 3 window, calibration, difference generation, and resampling/co-registration to the post-event imagery. It also says the SAR data were made publicly available by JAXA. Those details identify the records and the main derivation steps; the broken link does not negate that route.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://satpf.jp/spf_atl/article/view/273?lang=en is BROKEN (HTTP 503), so it provides no checked artifact. Researched route: dataset_access is null; the supplied assessment identifies the dated JAXA source acquisitions and rates reconstruction of the layer as LIKELY."
+    },
+    {
+      "name": "slope",
+      "description": "Topographic input derived from the approximately 30 m ASTER GDEM. The authors resampled and co-registered it to the post-event imagery and normalized it.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; NASA/METI and the ASTER Science Team",
+      "derived_from": [
+        "ASTER Global Digital Elevation Model Version 3 (GDEM-003)"
+      ],
+      "link": "https://doi.org/10.5067/ASTER/ASTGTM.003",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5067/ASTER/ASTGTM.003",
+          "status": "RESOLVES",
+          "http_status": 202,
+          "final_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-astgtm-003",
+          "note": null,
+          "name": "ASTER Global Digital Elevation Model Version 3 (GDEM-003)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "ASTER Global Digital Elevation Model Version 3 (GDEM-003)"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The DOI resolves to NASA Earthdata’s catalog record for ASTER GDEM Version 3, identifying it as a global, approximately 30 m (1 arc-second) elevation dataset produced collaboratively by NASA and METI. It provides the source DEM used to derive the paper’s slope and curvature inputs, not those derived layers themselves; the catalog record does not specify the study’s selected tiles or processing.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked ASTER GDEM Version 3 DOI, https://doi.org/10.5067/ASTER/ASTGTM.003, resolves to an accessible NASA Earthdata record providing the source DEM, not the author-derived slope layer. The paper identifies the product/version (GDEM-003, approximately 30 m), study footprint, and says slope was derived from the DEM in ArcGIS, then co-registered/resampled to the post-event imagery and normalized. This is a standard derivation from a pinned global elevation product and stated area; the cited record and paper provide enough to recreate the input layer.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://doi.org/10.5067/ASTER/ASTGTM.003 is accessible and provides the source ASTER GDEM, not the derived slope layer. Researched route: dataset_access is null and no separate route to the slope artifact was found; the supplied assessment rates its derivation as LIKELY."
+    },
+    {
+      "name": "curvature",
+      "description": "Topographic input derived from the approximately 30 m ASTER GDEM. The authors resampled and co-registered it to the post-event imagery and normalized it.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; NASA/METI and the ASTER Science Team",
+      "derived_from": [
+        "ASTER Global Digital Elevation Model Version 3 (GDEM-003)"
+      ],
+      "link": "https://doi.org/10.5067/ASTER/ASTGTM.003",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5067/ASTER/ASTGTM.003",
+          "status": "RESOLVES",
+          "http_status": 202,
+          "final_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-astgtm-003",
+          "note": null,
+          "name": "ASTER Global Digital Elevation Model Version 3 (GDEM-003)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "ASTER Global Digital Elevation Model Version 3 (GDEM-003)"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The DOI resolves to NASA Earthdata’s catalog record for ASTER GDEM Version 3, identifying it as a global, approximately 30 m (1 arc-second) elevation dataset produced collaboratively by NASA and METI. It provides the source DEM used to derive the paper’s slope and curvature inputs, not those derived layers themselves; the catalog record does not specify the study’s selected tiles or processing.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked ASTER GDEM Version 3 DOI, https://doi.org/10.5067/ASTER/ASTGTM.003, provides the accessible source DEM but not the author-derived curvature layer. The paper pins the source product/version and area, identifies ArcGIS as the software used to derive curvature, describes it as the second derivative of the surface, and states that the result was co-registered/resampled and normalized. This gives a reproducible standard terrain-derivative workflow from the cited DEM, although particular ArcGIS settings are not reported.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://doi.org/10.5067/ASTER/ASTGTM.003 is accessible and provides the source ASTER GDEM, not the derived curvature layer. Researched route: dataset_access is null and no separate route to the curvature artifact was found; the supplied assessment rates its derivation as LIKELY."
+    },
+    {
+      "name": "mean annual precipitation",
+      "description": "Input prepared by summing the 1970–2000 monthly precipitation averages from WorldClim database version 2, at 30 arc-second resolution. The authors resampled and co-registered it to the post-event imagery and normalized it.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; WorldClim database",
+      "derived_from": [
+        "WorldClim database version 2"
+      ],
+      "link": "https://www.worldclim.org/data/index.html",
+      "link_assessment": [
+        {
+          "url": "https://www.worldclim.org/data/index.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.worldclim.org/data/index.html",
+          "note": null,
+          "name": "WorldClim database version 2",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the WorldClim data website, describing WorldClim climate data and linking to separate historical and future data pages. It is a third-party portal, not the dataset’s own record or download page, so it does not itself provide the paper’s mean annual precipitation dataset or specify the WorldClim v2 records used.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked WorldClim link, https://www.worldclim.org/data/index.html, is an accessible portal rather than the precipitation data’s own record/download page. The paper identifies WorldClim version 2, monthly precipitation averages for 1970–2000, 30 arc-second resolution, and the operation of summing monthly averages; it also states the study-area alignment and normalization. The product/version, time period, resolution, and derivation are specified sufficiently to select the corresponding WorldClim records and rebuild the input.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.worldclim.org/data/index.html is an accessible WorldClim portal, but it does not provide the named precipitation dataset. Researched route: dataset_access is null and no separate product route was found; the supplied assessment rates reconstruction from the specified WorldClim records as LIKELY."
+    },
+    {
+      "name": "surficial geology",
+      "description": "The categorical geology layer was resampled to the post-event imagery resolution. The authors converted categories to numeric values based on landslide-occurrence percentages in the training data, then normalized the resulting feature.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Geological Survey of Japan and National Institute of Advanced Industrial Science and Technology",
+      "derived_from": [
+        "Seamless Digital Geological Map of Japan (1:200,000)"
+      ],
+      "link": "https://gbank.gsj.jp/seamless/",
+      "link_assessment": [
+        {
+          "url": "https://gbank.gsj.jp/seamless/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://gbank.gsj.jp/seamless/",
+          "note": null,
+          "name": "Seamless Digital Geological Map of Japan (1:200,000)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "surficial geology"
+          ],
+          "specifies": [],
+          "found_links": [
+            "./download/seamlessV2.zip",
+            "./download/seamlessV2_level3.zip",
+            "./download/seamlessV2_level4.zip"
+          ],
+          "evidence": "The GSJ/AIST page describes the Seamless Geological Map of Japan and links to a data-use page offering downloadable nationwide geological-map shapefiles, so it provides the third-party geology dataset used as “surficial geology.” The page identifies current V2 downloads, but does not establish which version or selection the paper used.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GSJ/AIST link, https://gbank.gsj.jp/seamless/, provides downloadable nationwide geological-map shapefiles, but does not provide the paper’s author-prepared numeric feature layer or establish which version/selection was used. The paper identifies the Seamless Digital Geological Map of Japan at 1:200,000, the study area, nearest-neighbor resampling, and the transformation of categories to landslide-occurrence percentages in the training data followed by normalization. Those steps describe how to derive the feature from the available geological map and training labels; the linked download page supplies the source map.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible third-party link https://gbank.gsj.jp/seamless/ provides downloadable geological-map data and names surficial geology in its provides field. Researched route: none is needed to establish availability; dataset_access is null."
+    },
+    {
+      "name": "landslide probability",
+      "description": "Input from the USGS preferred landslide model, resampled and co-registered to the post-event imagery, then normalized for use by the classifier.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; USGS Ground Failure products",
+      "derived_from": [
+        "USGS preferred landslide model"
+      ],
+      "link": "https://earthquake.usgs.gov/data/ground-failure/",
+      "link_assessment": [
+        {
+          "url": "https://earthquake.usgs.gov/data/ground-failure/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://earthquake.usgs.gov/data/ground-failure/",
+          "note": null,
+          "name": "landslide probability",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible USGS page describes its Ground Failure product as providing near-real-time spatial estimates of earthquake-triggered landslide and liquefaction hazard, and links to event maps, archives, and scientific background. It is a USGS product portal, not the specific dataset record or download page for the paper's “landslide probability” input, so it does not itself provide that dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked USGS Ground Failure page, https://earthquake.usgs.gov/data/ground-failure/, is an accessible product portal, not the specific data record for this input. The paper names the USGS preferred landslide model, identifies the 2016 Kumamoto earthquake context and study area, and gives the model’s approximate 250 m resolution. Together with the portal’s links to event maps and archives, those details identify the relevant event product sufficiently to obtain and resample it to the post-event imagery.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://earthquake.usgs.gov/data/ground-failure/ is an accessible USGS portal but provides no specific landslide-probability dataset artifact. Researched route: dataset_access is null and no separate product route was found; the supplied assessment rates obtaining and resampling the event product as LIKELY."
+    },
+    {
+      "name": "NIED landslide inventory for the 2016 Kumamoto earthquake",
+      "description": "The authors used the inventory version published on April 21, 2016, containing 264 human-delineated landslide features. They rasterized the polygons and used nearest-neighbor interpolation to match the post-event imagery resolution. Samples from model-development regions were used for fitting and hold-out validation; samples from distinct testing regions formed the independent test set. Development and test samples were class-balanced.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "National Research Institute for Earth Science and Disaster Resilience (NIED 2016a); labels prepared by the authors",
+      "derived_from": [
+        "NIED inventory for the 2016 Kumamoto earthquake, version published April 21, 2016"
+      ],
+      "link": "http://www.bosai.go.jp/mizu/dosha.html",
+      "link_assessment": [
+        {
+          "url": "http://www.bosai.go.jp/mizu/dosha.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.bosai.go.jp/mizu/dosha.html",
+          "note": null,
+          "name": "NIED landslide inventory for the 2016 Kumamoto earthquake",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "NIED landslide inventory for the 2016 Kumamoto earthquake"
+          ],
+          "specifies": [
+            "NIED landslide inventory for the 2016 Kumamoto earthquake"
+          ],
+          "found_links": null,
+          "evidence": "The NIED page describes landslide-distribution maps and offers downloadable KML files. It identifies an initial version dated April 21 and subsequent additions and updates, so it provides the cited NIED data; the page describes NIED-produced interpretations, making this a third-party dataset rather than an author-created artifact.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible NIED link, http://www.bosai.go.jp/mizu/dosha.html, provides downloadable inventory KMLs and identifies an initial April 21 version as well as later updates; it does not provide the authors’ raster labels or sampled partitions. The paper specifies that it used the April 21, 2016 version and describes 264 human-delineated features, rasterization, nearest-neighbor conversion to the imagery resolution, spatial development/testing regions, class balancing, and sampling proportions, with the regional arrangement illustrated in Fig. 9. This pins down the raw inventory and gives a procedure to rebuild equivalent labels and partitions; exact random sample membership is not supplied but is not needed to reconstruct an equivalent split.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible third-party link http://www.bosai.go.jp/mizu/dosha.html provides downloadable NIED inventory KMLs and names the inventory in its provides field. Researched route: none is needed to establish availability; dataset_access is null."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Model 4 (Preferred Model)",
+      "description": "The authors’ proposed pixel-based logistic-regression classifier uses the post-event RGB aerial imagery, grayscale-index change, vegetation-index change, HV-amplitude difference, and selected geospatial inputs: geology, slope, precipitation, curvature, and landslide probability. Data layers are co-registered, resampled as needed, and normalized; ROC-based feature ranking informs feature selection. Logistic regression predicts landslide probabilities, followed by thresholding and median-filter post-processing. Models 1–3 and 5 are tested feature-combination variants of this classifier; Model 4 is the preferred combination. The decision is made by logistic regression, so the method is not hybrid.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ code, weights, or configuration. The paper describes the workflow and inputs; specifies the selected features (RGB, grayscale and vegetation change, HV difference, and five geospatial inputs); gives the ROC feature-ranking criterion and 0.55 selection cutoff, normalization formula, logistic-regression equations, and model coefficients; and describes the sampling and evaluation protocol. It specifies the development/testing grid regions, class-balancing proportions, 25% hold-out validation, independent testing, and five-pass 21 × 21 median-filter post-processing. The 0.70 probability threshold is given for the final map, although the precise threshold used for the reported testing metrics is less clear; normalization statistics and some fitting settings are also not listed. These omissions limit exact duplication, but the described components and values are sufficient to rebuild an equivalent logistic-regression workflow. The sampling membership itself need not match exactly.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no method link is supplied, and the landing page is NOT_ACCESSIBLE with no links; no accessible link provides the authors’ code, weights, or configuration. Researched route: no published implementation of this authors’ NEW_CODE method is identified; the supplied workflow assessment rates an equivalent workflow as LIKELY to rebuild."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Model 4 (Preferred Model) is not available, though its workflow is rated LIKELY to rebuild. Among required data, surficial geology and the NIED landslide inventory are available, while grayscale index change, vegetation index change, HV amplitude difference, slope, curvature, mean annual precipitation, and landslide probability are not available but are rated LIKELY; post-event aerial imagery is excluded as a source of likely derived data."
+}

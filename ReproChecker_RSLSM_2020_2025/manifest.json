@@ -1,0 +1,338 @@
+{
+  "run_id": "6d7cdf513b6d40efbebb7360d20b9150",
+  "thread_id": "6d7cdf513b6d40efbebb7360d20b9150-check_links-b00082",
+  "name": "original_query_rerun",
+  "created_at": "2026-12-13T23:05:58+00:00",
+  "reprochecker_version": "0.2.0.dev0",
+  "status": "completed",
+  "stages": {
+    "build_query": {
+      "status": "done",
+      "copied_from": "original query run"
+    },
+    "scopus_search": {
+      "status": "done",
+      "copied_from": "original query run"
+    },
+    "screen_abstracts": {
+      "status": "done",
+      "copied_from": "original query run"
+    },
+    "acquire_fulltext": {
+      "status": "done",
+      "copied_from": "original query run"
+    },
+    "analyze_papers": {
+      "status": "done",
+      "started_at": "2026-12-13T23:06:36+00:00",
+      "progress": {
+        "done": 313,
+        "total": 313,
+        "failed": 0,
+        "unit": "papers",
+        "updated_at": "2026-12-14T02:57:48+00:00"
+      },
+      "finished_at": "2026-12-14T02:57:48+00:00",
+      "outputs": {
+        "scopus_search.csv": "840073528f7299cf9c8202d7cd9ac8172f3162a396d6ed9ef805e0b7d46a59ef"
+      },
+      "processed": 313,
+      "skipped_unchanged": 0,
+      "failed": 0,
+      "analyzed": 313
+    },
+    "research_datasets": {
+      "status": "done",
+      "started_at": "2026-12-21T12:20:52+00:00",
+      "progress": {
+        "done": 0,
+        "total": 0,
+        "failed": 0,
+        "unit": "datasets",
+        "updated_at": "2026-12-21T12:20:53+00:00",
+        "kept": 175
+      },
+      "finished_at": "2026-12-21T12:20:54+00:00",
+      "outputs": {
+        "dataset_access_reference.json": "e828346ef1239e0750b759a239878210ec685bab038e16de1588612713929df6",
+        "scopus_search.csv": "8659bfdde4656d048120f9768f87f9c4dc58aba18510ef9990b3378da0bc93df"
+      },
+      "researched": 0,
+      "failed": 0,
+      "reference_entries": 175
+    },
+    "assess_description": {
+      "status": "done",
+      "started_at": "2026-12-21T12:20:54+00:00",
+      "progress": {
+        "done": 60,
+        "total": 60,
+        "failed": 0,
+        "unit": "papers",
+        "updated_at": "2026-12-21T12:26:50+00:00",
+        "kept": 253
+      },
+      "finished_at": "2026-12-21T12:26:50+00:00",
+      "outputs": {
+        "scopus_search.csv": "c6cddbd6ddede682fe4f6a93bb7e45b459226b02e0eb34c66f9f6ed464ee7b0e"
+      },
+      "processed": 60,
+      "skipped_unchanged": 253,
+      "failed": 0,
+      "assessed": 313
+    },
+    "assess_papers": {
+      "status": "done",
+      "started_at": "2026-12-21T12:26:50+00:00",
+      "progress": {
+        "done": 60,
+        "total": 60,
+        "failed": 0,
+        "unit": "papers",
+        "updated_at": "2026-12-21T12:31:09+00:00",
+        "kept": 253,
+        "counts": {
+          "assessed": 313,
+          "by_status": {
+            "LEVEL_4": 23,
+            "LEVEL_2": 82,
+            "LEVEL_3A": 26,
+            "LEVEL_3B": 27,
+            "LEVEL_1": 155
+          }
+        }
+      },
+      "finished_at": "2026-12-21T12:31:09+00:00",
+      "outputs": {
+        "scopus_search.csv": "e300462939a5ef1f106e7b3103416e884f9cc1fa05e1bdc1775b19a09f43a3f7"
+      },
+      "processed": 60,
+      "skipped_unchanged": 253,
+      "failed": 0,
+      "assessed": 313,
+      "by_status": {
+        "LEVEL_4": 23,
+        "LEVEL_2": 82,
+        "LEVEL_3A": 26,
+        "LEVEL_3B": 27,
+        "LEVEL_1": 155
+      }
+    },
+    "export": {
+      "status": "done",
+      "started_at": "2026-12-21T12:31:10+00:00",
+      "finished_at": "2026-12-21T12:31:11+00:00",
+      "outputs": {
+        "summary.json": "7db350c9c345153d730736010edc213cbc9551f3b1fa33eae9a717d3cf87121a",
+        "scopus_search.csv": "e300462939a5ef1f106e7b3103416e884f9cc1fa05e1bdc1775b19a09f43a3f7"
+      },
+      "records": 2766,
+      "screened": 2766,
+      "included": 314,
+      "full_texts": 313,
+      "analyzed": 313,
+      "assessed": 313,
+      "reports_written": 314,
+      "reports_invalid": []
+    },
+    "check_links": {
+      "status": "done",
+      "started_at": "2026-12-21T11:57:22+00:00",
+      "progress": {
+        "done": 60,
+        "total": 60,
+        "failed": 0,
+        "unit": "papers",
+        "updated_at": "2026-12-21T12:20:52+00:00",
+        "kept": 253
+      },
+      "finished_at": "2026-12-21T12:20:52+00:00",
+      "outputs": {
+        "scopus_search.csv": "8659bfdde4656d048120f9768f87f9c4dc58aba18510ef9990b3378da0bc93df"
+      },
+      "processed": 60,
+      "skipped_unchanged": 253,
+      "failed": 0,
+      "checked": 313,
+      "adopted_from_analysis": 0
+    }
+  },
+  "gates": [
+    {
+      "stage": "analyze_papers",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-14T02:57:49+00:00"
+    },
+    {
+      "stage": "research_datasets",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-14T03:09:39+00:00"
+    },
+    {
+      "stage": "assess_description",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-14T03:39:04+00:00"
+    },
+    {
+      "stage": "assess_papers",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-14T03:53:58+00:00"
+    },
+    {
+      "stage": "export",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-14T03:54:01+00:00"
+    },
+    {
+      "stage": "assess_papers",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-14T08:47:46+00:00"
+    },
+    {
+      "stage": "export",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-14T08:47:48+00:00"
+    },
+    {
+      "stage": "check_links",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T10:23:12+00:00"
+    },
+    {
+      "stage": "research_datasets",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T10:23:20+00:00"
+    },
+    {
+      "stage": "assess_description",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T10:27:16+00:00"
+    },
+    {
+      "stage": "assess_papers",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T10:30:16+00:00"
+    },
+    {
+      "stage": "export",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T10:30:25+00:00"
+    },
+    {
+      "stage": "check_links",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T11:42:31+00:00"
+    },
+    {
+      "stage": "research_datasets",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T11:42:33+00:00"
+    },
+    {
+      "stage": "assess_description",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T11:42:43+00:00"
+    },
+    {
+      "stage": "assess_papers",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T11:42:52+00:00"
+    },
+    {
+      "stage": "export",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T11:42:54+00:00"
+    },
+    {
+      "stage": "check_links",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T12:20:52+00:00"
+    },
+    {
+      "stage": "research_datasets",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T12:20:54+00:00"
+    },
+    {
+      "stage": "assess_description",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T12:26:50+00:00"
+    },
+    {
+      "stage": "assess_papers",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T12:31:10+00:00"
+    },
+    {
+      "stage": "export",
+      "action": "approve",
+      "mode": "auto",
+      "feedback": null,
+      "edited": [],
+      "at": "2026-12-21T12:31:11+00:00"
+    }
+  ]
+}

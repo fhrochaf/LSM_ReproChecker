@@ -1,0 +1,262 @@
+{
+  "datasets": [
+    {
+      "name": "Wenchuan UAV images",
+      "description": "Post-earthquake imagery of Wenchuan County acquired on 15 August 2010 with an SF-300 UAV carrying a Canon EOS 5D Mark II camera. The RGB images have 0.25 m spatial resolution and original image dimensions of 5616 × 3744 pixels. The authors manually selected images, resized them to 512 × 512 pixels, and augmented the image samples with 90°, 180°, and 270° rotations and horizontal and vertical flips. The resulting 852 images were split into 596 training, 170 validation, and 86 test images.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "post-earthquake Wenchuan UAV images acquired on 15 August 2010"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides these images. Section 2.1.2 identifies the UAV, camera, Wenchuan County, acquisition date (15 August 2010), RGB channels, resolution, and original image dimensions, but the authors say they selected images by hand based on sharpness and landslide count. The paper gives the resulting sample count and split sizes, but not the source images or enough detail to reproduce that manual selection. The source imagery as used therefore cannot be obtained or rebuilt from the information given.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link provides these images. Researched route: no dataset-access route was identified; the reported manual image selection cannot be reconstructed from the available details."
+    },
+    {
+      "name": "seismic landslide annotations",
+      "description": "The authors annotated landslides in the Wenchuan UAV images using Labelme and prepared the dataset in COCO format. The annotations were used as reference labels for the 596 training images, 170 validation images, and 86 test images; the paper reports 3560, 898, and 476 landslides in those respective splits.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "post-earthquake Wenchuan UAV images acquired on 15 August 2010"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides the annotations. Section 2.1.2 says landslides were manually drawn with Labelme and prepared in COCO format; Table 1 gives image and landslide counts for the training, validation, and test splits. However, the hand-drawn reference boundaries themselves are not shared, and a reader cannot reproduce them exactly from the description or from the source imagery.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link provides the annotations. Researched route: none was identified; the paper describes manual annotation and split counts, but does not provide the reference boundaries or an access route."
+    },
+    {
+      "name": "Microsoft Common Objects in Context (MS COCO)",
+      "description": "The Mask R-CNN model files were pretrained with MS COCO and used to initialize the models for the main Wenchuan experiment. The paper provides a model-zoo URL for downloading those pretrained files.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Lin et al. [26]",
+      "derived_from": null,
+      "link": "https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md",
+      "link_assessment": [
+        {
+          "url": "https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md",
+          "note": null,
+          "name": "Detectron2 Model Zoo (pre-trained MS COCO model files)",
+          "artifact_kind": [
+            "MODEL_WEIGHTS",
+            "CONFIGURATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Microsoft Common Objects in Context (MS COCO)"
+          ],
+          "specifies": [
+            "Microsoft Common Objects in Context (MS COCO)"
+          ],
+          "found_links": null,
+          "evidence": "The Detectron2 Model Zoo page documents downloadable pretrained model weights and links to their configuration files; it states that COCO models were trained on train2017 and evaluated on val2017. This is a third-party Detectron2 resource, not a dataset download or a custom artifact from the paper; it provides the MS COCO-pretrained model files cited by the findings.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "MS COCO is a large-scale image dataset for object recognition and segmentation, maintained by the COCO project with Microsoft among its organizers.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The official COCO download page provides dataset splits for download and says users agree to the terms of use when downloading; the paper's pretrained model files are also identified as downloadable through its model-zoo link.",
+        "source_url": "https://cocodataset.org/dataset/download.htm"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Detectron2 Model Zoo link provides pretrained model files and configurations, not the COCO dataset itself. The dataset_access information identifies the official COCO download page as an open-registration route, and the paper names MS COCO; the checked Model Zoo page also specifies COCO train2017/val2017 for its models. This identifies the standard dataset records used as the pretraining source well enough to retrieve them, although the paper does not identify a specific COCO checkpoint matching each study model.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Detectron2 Model Zoo link provides pretrained model files and configurations, not the dataset itself. Researched route: the dataset access identifies the official COCO download page as an OPEN_REGISTRATION route to the dataset."
+    },
+    {
+      "name": "dataset of UAV seismic landslide photos",
+      "description": "The authors selected Wenchuan County post-earthquake imagery collected with an SF-300 UAV equipped with a Canon EOS 5D Mark II camera on 15 August 2010. The source imagery has three RGB channels, 0.25 m spatial resolution, and original image size 5616 × 3744 pixels. The authors manually selected images based on sharpness and the number of landslides, resized them to 512 × 512 pixels, and augmented them with 90°, 180°, and 270° rotations and horizontal and vertical flips. The resulting 852 landslide-containing images were split 7:2:1 into training, validation, and test sets.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Wenchuan County UAV imagery collected by an SF-300 UAV with a Canon EOS 5D Mark II camera on 15 August 2010"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides this derived image dataset. Section 2.1.2 specifies the UAV, camera, location, date, resolution, and original image dimensions, and describes resizing to 512 × 512 pixels; it also says images were manually selected for sharpness and landslide count. The paper reports 852 landslide-containing images and a 7:2:1 split, but does not provide the source images, the selected image identities, or a reproducible rule for the manual selection. The split proportions alone cannot recover the prepared samples.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link provides this prepared image dataset. Researched route: no dataset-access route was identified; the described manual selection and reported split do not recover the prepared samples."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Mask R-CNN+Swin Transformer",
+      "description": "The authors use Mask R-CNN with Swin Transformer as its feature-extraction backbone. UAV images are processed by the backbone and region proposal network, followed by ROI Align and classification, bounding-box regression, and per-ROI mask prediction; these learned components make the landslide decisions. The model uses transfer learning from MS COCO-pretrained weights. This is the paper’s best-performing proposed variant.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "MMDetection; Swin Transformer Object Detection",
+      "link": "https://github.com/open-mmlab/mmdetection; https://github.com/SwinTransformer/Swin-Transformer-Object-Detection",
+      "workflow_assessment": {
+        "reasoning": "The checked MMDetection and Swin Transformer Object Detection links provide third-party framework code, example configurations, and generic weights—not the authors’ study-specific implementation, configuration, or landslide-trained weights. The paper describes Mask R-CNN’s backbone, RPN, ROI Align, classification, box regression, and mask-generation stages, and gives the input preparation, split, augmentation, AdamW optimizer, learning rate, batch size, and 50 epochs. But it does not specify the loss, an exact Swin variant/configuration, or the study-specific model settings; it also says remaining hyperparameters were selected through validation iterations without listing them. These omissions prevent rebuilding an equivalent workflow reliably.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible MMDetection and Swin Transformer Object Detection links are THIRD_PARTY and provide framework code, generic configurations, and weights, not the authors’ study-specific implementation or configuration. The accessible Swin checkpoint is generic third-party pretrained weight, and no route to the authors’ adapted artifact was identified."
+    },
+    {
+      "name": "Mask R-CNN+ResNet101",
+      "description": "This evaluated Mask R-CNN variant uses ResNet101 as the feature-extraction backbone. It otherwise follows the same region proposal, ROI Align, classification, bounding-box regression, and mask-prediction workflow as the Swin Transformer variant. Its backbone differs from the paper’s best-performing variant.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "MMDetection; Swin Transformer Object Detection",
+      "link": "https://github.com/open-mmlab/mmdetection; https://github.com/SwinTransformer/Swin-Transformer-Object-Detection",
+      "workflow_assessment": {
+        "reasoning": "The checked MMDetection and Swin Transformer Object Detection links provide third-party framework code and generic configurations, not the authors’ study-specific implementation, configuration, or landslide-trained weights. The paper names ResNet101 and describes the general Mask R-CNN/RPN/ROI Align and mask-prediction workflow, as well as data preparation, splits, augmentation, AdamW, learning rate, batch size, and training epochs. It does not state the loss function or the complete study-specific configuration, and says remaining hyperparameters were chosen through validation iterations without giving their values. The method therefore cannot be rebuilt as described from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible MMDetection and Swin Transformer Object Detection links are THIRD_PARTY and provide framework code and generic configurations, not the authors’ study-specific implementation, configuration, or trained weights. No route to the authors’ adapted artifact was identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md",
+      "note": null,
+      "name": "Detectron2 Model Zoo (pre-trained MS COCO model files)",
+      "artifact_kind": [
+        "MODEL_WEIGHTS",
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Microsoft Common Objects in Context (MS COCO)"
+      ],
+      "specifies": [
+        "Microsoft Common Objects in Context (MS COCO)"
+      ],
+      "found_links": null,
+      "evidence": "The Detectron2 Model Zoo page documents downloadable pretrained model weights and links to their configuration files; it states that COCO models were trained on train2017 and evaluated on val2017. This is a third-party Detectron2 resource, not a dataset download or a custom artifact from the paper; it provides the MS COCO-pretrained model files cited by the findings.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/open-mmlab/mmdetection",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/open-mmlab/mmdetection",
+      "note": null,
+      "name": "MMDetection",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Mask R-CNN+Swin Transformer",
+        "Mask R-CNN+ResNet101"
+      ],
+      "specifies": [
+        "Mask R-CNN+Swin Transformer",
+        "Mask R-CNN+ResNet101"
+      ],
+      "found_links": null,
+      "evidence": "The accessible repository is owned by OpenMMLab and describes MMDetection as an open-source detection toolbox; its file listing includes source code and generic Mask R-CNN, ResNet-101, and Swin configurations. It provides framework code and architecture examples relevant to both cited adapted methods, but is not publication-produced and does not include the paper’s study-specific configurations, data, or trained weights.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/SwinTransformer/Swin-Transformer-Object-Detection",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/SwinTransformer/Swin-Transformer-Object-Detection",
+      "note": null,
+      "name": "Swin Transformer Object Detection",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Mask R-CNN+Swin Transformer",
+        "Mask R-CNN+ResNet101"
+      ],
+      "specifies": [
+        "Mask R-CNN+Swin Transformer",
+        "Mask R-CNN+ResNet101"
+      ],
+      "found_links": [
+        "configs/swin/mask_rcnn_swin_tiny_patch4_window7_mstrain_480-800_adamw_1x_coco.py",
+        "configs/mask_rcnn/mask_rcnn_r101_fpn_1x_coco.py",
+        "https://github.com/SwinTransformer/storage/releases/download/v1.0.3/mask_rcnn_swin_tiny_patch4_window7_1x.pth"
+      ],
+      "evidence": "The README describes this as the official object-detection and instance-segmentation implementation of the Swin Transformer paper, based on MMDetection, so it is third-party code used as a method source rather than code produced for the seismic-landslide study. Its file list includes Mask R-CNN Swin and ResNet-101 configs; the README also links generic Swin Mask R-CNN checkpoints, not the study’s landslide-trained weights or its Wenchuan data and annotations.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/SwinTransformer/storage/releases/download/v1.0.3/mask_rcnn_swin_tiny_patch4_window7_1x.pth",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://release-assets.githubusercontent.com/github-production-release-asset/357198522/34197980-b273-11eb-9c78-7134da7d6b14?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-21T12%3A55%3A31Z&rscd=attachment%3B+filename%3Dmask_rcnn_swin_tiny_patch4_window7_1x.pth&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-21T11%3A55%3A20Z&ske=2026-12-21T12%3A55%3A31Z&sks=b&skv=2018-11-09&sig=qxXJbhx%2FEnMPpxOxYZIDiyHAjzKpwvnMFdlCJojGfA0%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5Nzg1ODQ1OSwibmJmIjoxNzk3ODU0ODU5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.4JWpoTXRalvlFUeYvhGCgJsnfdb6RYr9NfKkT7n6L9s&response-content-disposition=attachment%3B%20filename%3Dmask_rcnn_swin_tiny_patch4_window7_1x.pth&response-content-type=application%2Foctet-stream",
+      "note": null,
+      "name": "Mask R-CNN Swin-Tiny pretrained checkpoint",
+      "artifact_kind": [
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Mask R-CNN+Swin Transformer"
+      ],
+      "specifies": [
+        "Mask R-CNN+Swin Transformer"
+      ],
+      "found_links": [],
+      "evidence": "The URL resolves to a downloadable checkpoint, and its filename identifies Mask R-CNN with a Swin-Tiny backbone (patch4, window7, 1x). It is a release asset from the SwinTransformer storage repository, not an artifact produced by the paper’s authors; it provides weights for the paper’s Swin-based method, not the MS COCO dataset itself.",
+      "found_on": "https://github.com/SwinTransformer/Swin-Transformer-Object-Detection"
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required main-experiment datasets—Wenchuan UAV images, seismic landslide annotations, and dataset of UAV seismic landslide photos—are assessed UNLIKELY to be obtained or rebuilt. Neither method’s authors’ own implementation is available or likely to be reconstructed; MS COCO is PRETRAINING-only and does not change the required-data assessment."
+}

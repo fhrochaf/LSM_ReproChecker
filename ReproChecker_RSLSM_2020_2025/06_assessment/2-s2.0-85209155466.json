@@ -1,0 +1,177 @@
+{
+  "datasets": [
+    {
+      "name": "Himalayas dataset",
+      "description": "Author-prepared source-region model inputs: 9 Sentinel-2 multispectral bands, NDVI and BSI products, and slope derived from SRTM. Sentinel-2 images with less than 10% cloud coverage from 2019–2021 were composited with the 25% percentile method; bands were standardized to 10 m resolution, and slope was exported at 10 m from 30 m SRTM data. The data were cropped into 128 × 128 pixel patches. Other models used all bands; SAM was not pretrained on this dataset.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2",
+        "SRTM"
+      ],
+      "link": "https://earthengine.google.com",
+      "link_assessment": [
+        {
+          "url": "https://earthengine.google.com",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://earthengine.google.com",
+          "note": null,
+          "name": "Google Earth Engine",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page describes Google Earth Engine as a Google platform for geospatial data and analysis and links to general datasets and API information. It is a third-party platform landing page, not a dataset record or download page, so it does not provide the Himalayas dataset or Hengduan dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine. | SRTM: The 1-arc-second Shuttle Radar Topography Mission elevation product is maintained and distributed by the USGS EROS archive.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed. | SRTM: USGS describes the product as openly distributed and directs users to search and download it through EarthExplorer; download access is through the USGS portal.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared inputs. The checked Google Earth Engine landing page (https://earthengine.google.com) is platform documentation, not a data record or download. The paper identifies Sentinel-2 imagery selected for cloud coverage below 10% from 2019–2021, composited by the 25th-percentile method, and SRTM-derived slope; it also describes 52 rectangular image pairs and 128 × 128 patches. The Copernicus Sentinel-2 access source gives a route to the underlying imagery, but the paper does not state a product level or specific scenes, and it does not provide the 52 rectangle geometries or exact patch locations. Thus the source data can be accessed, but the precise records and prepared inputs used cannot be pinned down from the paper and sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Google Earth Engine link (https://earthengine.google.com) is a third-party platform page and provides no dataset artifact. Researched route: the dataset access identifies Copernicus Sentinel-2 imagery and USGS SRTM as sources, but these are underlying products, not the authors’ prepared dataset; the precise scenes and patch locations are not pinned down."
+    },
+    {
+      "name": "Himalayas annotated landslide samples",
+      "description": "The authors prepared 3,144 annotated samples for source-domain pretraining. They interpreted landslides using high-resolution Google Earth imagery and downloaded satellite imagery, with field investigations in specific areas, and rasterized annotations into 10 m ground-truth masks using GDAL. The Himalayas data were split 9:1 for training and testing.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery",
+        "downloaded satellite imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No dataset artifact or download link is given. The paper says 3,144 samples were interpreted from high-resolution Google Earth imagery and downloaded satellite imagery, with field investigations in specific areas; labels were rasterized into 10 m masks with GDAL and the samples split 9:1 for training and testing. The Google Earth historical-imagery source describes viewing access, not a verified route to the exact image files. Acquisition dates, exact sample locations, imagery records, and the interpreted landslide annotations are not supplied. The rasterization procedure and split ratio are stated, but the hand-interpreted labels and sample selection cannot be reconstructed from the source imagery and description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is supplied. Researched route: the Google Earth historical-imagery page (https://developers.google.com/maps/documentation/earth/historical-imagery) is described as a viewing route, not a route to the exact imagery, samples, or author-interpreted annotations."
+    },
+    {
+      "name": "Hengduan dataset",
+      "description": "Author-prepared target-region model inputs: 9 Sentinel-2 multispectral bands, NDVI and BSI products, and slope derived from SRTM. Sentinel-2 images with less than 10% cloud coverage from 2019–2021 were composited with the 25% percentile method; bands were standardized to 10 m resolution, and slope was exported at 10 m from 30 m SRTM data. The data were cropped into 128 × 128 pixel patches. Other models used all bands; SAM used RGB bands. The target data were split 5:5 for transfer learning and testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2",
+        "SRTM"
+      ],
+      "link": "https://earthengine.google.com",
+      "link_assessment": [
+        {
+          "url": "https://earthengine.google.com",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://earthengine.google.com",
+          "note": null,
+          "name": "Google Earth Engine",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page describes Google Earth Engine as a Google platform for geospatial data and analysis and links to general datasets and API information. It is a third-party platform landing page, not a dataset record or download page, so it does not provide the Himalayas dataset or Hengduan dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine. | SRTM: The 1-arc-second Shuttle Radar Topography Mission elevation product is maintained and distributed by the USGS EROS archive.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed. | SRTM: USGS describes the product as openly distributed and directs users to search and download it through EarthExplorer; download access is through the USGS portal.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared target-region inputs. The checked Google Earth Engine page (https://earthengine.google.com) is a platform landing page, not the dataset. The paper describes Sentinel-2 imagery below 10% cloud cover from 2019–2021, a 25th-percentile composite, SRTM-derived slope, 10 m standardization, and 128 × 128 patches. The Copernicus Sentinel-2 access source provides a route to source imagery, but the paper gives no product level or scene IDs. It identifies the Hengduan region but not the precise crop boundaries or patch locations. It reports a 5:5 transfer/testing split, but does not provide the samples or split membership. The general preparation is described, but the exact inputs used cannot be pinned down from the available sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Google Earth Engine link (https://earthengine.google.com) is a third-party platform page and provides no dataset artifact. Researched route: the dataset access identifies Copernicus Sentinel-2 imagery and USGS SRTM as sources, but these are underlying products, not the authors’ prepared dataset; the exact scenes, crop boundaries, and patch locations are not pinned down."
+    },
+    {
+      "name": "SA-1B",
+      "description": "The large-scale image segmentation dataset used to pretrain SAM, whose parameters were frozen while the adapter was fine-tuned for the Hengduan experiment. The paper describes SA-1B as comprising 11 million images.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Kirillov et al. (2023)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "SA-1B is Meta’s large image-and-mask dataset created for training general-purpose image segmentation models.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Meta’s official SA-1B page provides the dataset under its Data License, which users must accept and follow; access is for purposes permitted by that license.",
+        "source_url": "https://ai.meta.com/datasets/segment-anything"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link is listed as providing the dataset artifact. The dataset_access source is Meta’s official SA-1B page (https://ai.meta.com/datasets/segment-anything), which offers access under its Data License. The paper names SA-1B and describes it as an 11-million-image segmentation dataset used to pretrain SAM. It does not describe an author-selected or reprocessed subset, so the named release identifies the data used; the official page provides an access route subject to its license.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is supplied. Researched route: the dataset access names Meta’s official SA-1B page (https://ai.meta.com/datasets/segment-anything), which provides access to the named dataset subject to its Data License."
+    }
+  ],
+  "methods": [
+    {
+      "name": "universal adapter module",
+      "description": "The authors insert their adapter into pretrained segmentation models, including convolutional, transformer, hybrid models, and SAM. The base model's parameters are frozen while the adapter's parameters are fine-tuned on target-region samples. The adapter uses normalization, down-projection, an attention mechanism, nonlinear activation, and up-projection with a residual connection; the segmentation network makes the pixel-level landslide decision. The results across different base models, including SAM, are applications of this adapter method, not separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "PyTorch",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the workflow and adapter structure in detail: normalization, down- and up-projections, GELU, attention and a residual connection; it gives equations for convolutional and transformer attention, the segmentation loss, and the freeze-and-fine-tune procedure. Appendix A specifies optimizers, batch sizes, epoch counts, learning rates, and loss weights for pretraining and fine-tuning. However, an implementation-defining value is missing: γ in the learning-rate equation is only stated to be less than 1, with no value. The main experiments also do not clearly pin down the adapter configuration and insertion scheme across the different base-model architectures; the bottleneck-ratio discussion reports experiments but does not unambiguously identify a complete configuration for reproducing the reported workflow. The paper therefore leaves key settings needed to rebuild an equivalent adapter workflow unspecified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked link provides the authors’ code, weights, or configuration; the landing page is not accessible and the link checks are empty. No published implementation route is identified, and the workflow assessment says key settings remain unspecified, including the value of γ and a complete adapter configuration across architectures."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required Himalayas dataset, Himalayas annotated landslide samples, and Hengduan dataset are not available and are assessed as unlikely to be reconstructed; the universal adapter module is also not clearly obtainable and is assessed as unlikely to be rebuilt. SA-1B is pretraining-only and does not change the result."
+}

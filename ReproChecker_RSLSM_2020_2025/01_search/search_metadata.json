@@ -1,0 +1,8 @@
+{
+  "request": null,
+  "request_created_at": "2026-12-13T23:05:58+00:00",
+  "query": "TITLE-ABS-KEY ( ( landslide* OR landslip* OR \"mass movement*\" OR \"slope failure*\" ) AND ( \"remote sensing\" OR \"earth observation\" OR satellite OR SAR OR \"synthetic aperture radar\" OR radar OR LiDAR OR InSAR OR interferometry OR UAV OR drone OR \"unmanned aerial vehicle\" OR \"aerial photograph*\" ) AND ( map* OR identif* OR detect* OR delineat* OR classif* ) ) AND ( PUBYEAR > 2019 AND PUBYEAR < 2026 ) AND ( LANGUAGE ( english ) ) AND ( DOCTYPE ( ar ) ) AND NOT TITLE ( \"susceptibility\" )",
+  "query_source": "provided",
+  "query_rationale": null,
+  "retrievals": []
+}

@@ -1,0 +1,111 @@
+{
+  "datasets": [
+    {
+      "name": "LCFs",
+      "description": "The input factors are elevation, slope, aspect, curvature, NDVI, MNDWI, distance to river, distance to fault, and lithology for both sites. The layers were cropped, resampled to consistent dimensions, Z-score standardized, and organized into 64 × 64 patches. The paper says the topographic factors came from a DEM; lithology and distance-to-fault factors from lithology maps (1:50,000 for Site 1 and 1:200,000 for Site 2); NDVI and MNDWI from Landsat 8 OLI data; and distance-to-river maps from a topographical map.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "DEM",
+        "lithology map",
+        "Landsat 8 OLI data",
+        "topographical map"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible link provides the prepared LCF layers. The dataset_access link, https://registry.opendata.aws/copernicus-dem, provides a route to Copernicus GLO-30 tiles, not the study’s derived factors; the paper itself only says the topographic factors came from a DEM and does not identify its product or version. Sections II-C and III-A name the nine factors, give the lithology-map scales for each site, Landsat acquisition dates, and a topographical-map source, and describe bilinear resampling, Z-score standardization, and patch dimensions. But the lithology and topographical maps are not identified as specific records, and the distance-to-river buffering and distance-to-fault preparation are not specified sufficiently to reconstruct the derived layers. The source layers and processing therefore do not pin down the LCF data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or checked artifact is provided for the prepared LCF layers. Researched route: https://registry.opendata.aws/copernicus-dem provides Copernicus GLO-30 DEM tiles, not the study’s derived LCFs."
+    },
+    {
+      "name": "Landsat 8 OLI data (Site 1)",
+      "description": "Optical imagery for Zigui County. The paper specifies 2013/09/15 as the acquisition date for the Landsat 8 OLI imagery used to prepare NDVI and MNDWI. The imagery was cropped to the study area, resampled to align with the other layers, Z-score standardized, and used in the model’s 64 × 64 input patches. The site image is 616 × 976 pixels at 15 m resolution.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landsat 8 OLI data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset_access entry provides the imagery or a route to retrieve it. Section II-C specifies Landsat 8 OLI and the acquisition date 2013/09/15; Section II-A gives the Zigui study area, while Sections II-C and III-A say the imagery was cropped, resampled by bilinear interpolation, standardized, and used in patches. These details identify the sensor, date, and approximate extent, but the sources found do not provide an acquisition record or download route, and the paper does not specify the product level or exact crop vector. With no accessible source found for the image data as used, the available information is insufficient to obtain it from the sources supplied.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or checked artifact is provided for the imagery. Researched route: no dataset_access entry or route to an acquisition record or download is given."
+    },
+    {
+      "name": "Landslide inventory map for Site 1",
+      "description": "Reference labels for Zigui County. The authors mapped 74 landslides following field surveys and image interpretation using Google Earth, then digitized and rasterized them in ArcGIS 10.3.0 at 15 m resolution. The labels were used with 64 × 64 patches; the study says the sample patches were split 30% for training and 70% for validation, and reports 570 test patches for this site.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "field surveys",
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible link provides the inventory or its raster labels. Section II-B says the authors mapped 74 landslides after field surveys and image interpretation using Google Earth, then digitized and rasterized them in ArcGIS 10.3.0 at 15 m. The checked Google Earth historical-imagery link gives a way to view imagery, not the authors’ inventory or a verified download of the underlying images; the paper does not specify the imagery dates or share the field observations and hand-drawn boundaries. Section III-H gives 64 × 64 patches and a 3:7 training/validation ratio, with 570 test patches reported, but does not supply exact patch membership. Since the reference labels were manually created and are not shared, they cannot be rebuilt from the available source.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or checked artifact is provided for the inventory or raster labels. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery offers imagery viewing, not the authors’ inventory or its labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "BisDeNet",
+      "description": "BisDeNet adapts the bilateral segmentation structure of BiSeNet, replacing its contextual path with DenseNet while retaining the spatial path and feature fusion. It uses remote-sensing imagery and landslide causative factors as inputs; the paper also tests imagery-only and factors-only input settings, but its combined-input setting uses both. The trained neural network makes the landslide/non-landslide segmentation decision.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "BiSeNet [32]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the method must be judged from the paper. Sections III-C and III-F describe retaining BiSeNet’s spatial path and feature-fusion module while replacing the context path with DenseNet; they also describe dense blocks and transition layers. Section III-H gives 64 × 64 inputs, random weight initialization, binary cross-entropy, Adam, batch size 2, 100 epochs, and a validation-loss checkpoint. However, the paper does not fully specify the particular DenseNet configuration or the dropout settings, and it gives two possible initial learning rates (0.0001 or 0.001) without identifying which was used. The procedure for generating and selecting the training samples is also incomplete, including how the described random seed-pixel selection relates to the training patches. These missing architecture and training details prevent an equivalent workflow from being rebuilt reliably.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides BisDeNet code, weights, or configuration; the link checks contain no links. The paper cites BiSeNet [32] as its base, but that does not provide the authors’ BisDeNet adaptations, and no published implementation route for BisDeNet is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets—LCFs, Landsat 8 OLI data (Site 1), and Landslide inventory map for Site 1—and the BisDeNet implementation are not available; all are assessed as UNLIKELY to obtain or rebuild. No available artifact covers the data or method."
+}

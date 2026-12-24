@@ -1,0 +1,191 @@
+{
+  "datasets": [
+    {
+      "name": "training images",
+      "description": "The authors’ curated RGB landscape-image set, assigned to five classes: landslide, stable slope, scree, fan, and cliff. Images came from the Civil Protection Centre of the University of Florence (CPC-Unifi) archive and a second catalogue assembled using Google Images, Bing Images, Flickr, and the CPC-Unifi in-house web-news catalogue for 2010–2017. After augmentation, the data were split, with about 80% (approximately 7,900 images) used for training. Images were resized to the CNN input dimensions, and slight variations were generated during training. The images are model inputs and their class labels are used for fitting.",
+      "roles": [
+        "INPUT",
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "CPC-Unifi archive of landslide and landscape imagery",
+        "Google Images",
+        "Bing Images",
+        "Flickr",
+        "CPC-Unifi in-house web-news catalogue, 2010–2017"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these images. The DOI link resolves to the Springer article but was NOT_ACCESSIBLE, and its link assessment lists no data artifact. The paper says the images were curated from the CPC-Unifi archive and gathered through Google Images, Bing Images, Flickr, and the CPC-Unifi web-news catalogue (2010–2017). It describes query terms and manual selection at a general level, estimates the source proportions, and gives per-class counts and an 80/20 training/testing split. But it gives no image-level records, exact archive contents or search results, geographic or acquisition-date coverage, reproducible selection criteria, or split membership. Expert selection and labeling are not reconstructible from the listed sources. The paper’s statement that model files are available does not provide the image dataset. The curated, labeled data as used therefore cannot be retrieved or rebuilt from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the article DOI link (https://doi.org/10.1007/s10346-020-01513-4) was NOT_ACCESSIBLE and provides no checked data artifact. Researched route: no dataset access route is identified; the described source collections and general curation procedure do not make the curated, labeled images obtainable or reproducible."
+    },
+    {
+      "name": "validation dataset",
+      "description": "A separate set of about 1,200 independent images, generated from non-filtered data to simulate operational web-mining and drone-survey imagery. The paper reports per-class counts and confusion-matrix metrics for this set, so it is used as held-out evaluation data with class references. It is separate from the training/testing split used in optimization.",
+      "roles": [
+        "INPUT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "independent non-filtered landscape images; sources are not further specified"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this dataset: the DOI page was NOT_ACCESSIBLE and its link assessment provides no data. The paper reports that the roughly 1,200 images are independent, non-filtered data intended to simulate web-mining and drone imagery, and Table 2 gives class counts. However, it does not identify the sources, records, acquisition dates or locations, or the procedure for selecting and labeling these images. The description is insufficient to locate the same examples or recreate the held-out set. The article’s supplementary-material statement concerns the LanDLC models, not this evaluation dataset.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the article DOI link (https://doi.org/10.1007/s10346-020-01513-4) was NOT_ACCESSIBLE and provides no checked data artifact. Researched route: none is identified; the paper does not specify sources or records that would locate or recreate the held-out images."
+    },
+    {
+      "name": "ImageNet",
+      "description": "ImageNet-pretrained CNN weights are the starting point for the GoogLeNet, ResNet.101, and Inception.v3 LanDLC versions. The pretrained networks are adapted to the five target landform classes; the paper does not use the original ImageNet images as task-specific training or test data.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Russakovsky et al. (2015)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset artifact; the dataset entry has no checked data link, and the checked DOI page was NOT_ACCESSIBLE. The paper identifies ImageNet/ILSVRC and cites Russakovsky et al. (2015), and the listed ImageNet access route is the ImageNet project download page, with registration and terms required. This is a named, established pretraining source, and the paper does not use its images as task-specific training or test examples; it uses CNNs pretrained on ImageNet. The paper does not identify a particular ImageNet subset or checkpoint, but the named source and cited benchmark, together with the stated download route, are sufficient to identify and obtain the pretraining dataset as referenced.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides ImageNet; the article DOI link (https://doi.org/10.1007/s10346-020-01513-4) was NOT_ACCESSIBLE. Researched route: the dataset access names the ImageNet download page (https://image-net.org/download.php), which provides access after registration or an access request and acceptance of its terms."
+    },
+    {
+      "name": "Places365",
+      "description": "Places365-pretrained GoogLeNet weights are the starting point for GP-LanDLC and are adapted to the five target landform classes.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Zhou et al. (2016)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Places365 is a scene-recognition image dataset and associated pretrained scene-classification models maintained by the MIT Places team.",
+        "access": "OPEN",
+        "access_notes": "The MIT Places website publicly releases Places365 data and downloadable Places365-CNN model weights, including GoogLeNet.",
+        "source_url": "http://places2.csail.mit.edu/download-private.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset artifact; there is no checked dataset link, and the checked DOI page was NOT_ACCESSIBLE. The paper names GoogLeNet-Places365 and cites Zhou et al. (2016), while the listed MIT Places access route publicly releases Places365 data and GoogLeNet model weights. It uses the Places365-pretrained GoogLeNet as a starting point, not the dataset’s images as task-specific examples. The name and citation identify the source, and the described access route provides a way to obtain it. Although the article does not specify particular records from Places365, record-level selection is not described as part of its task-data preparation.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides Places365; the article DOI link (https://doi.org/10.1007/s10346-020-01513-4) was NOT_ACCESSIBLE. Researched route: the dataset access names the MIT Places download page (http://places2.csail.mit.edu/download-private.html), which publicly releases Places365 data."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Go-LanDLC",
+      "description": "A transfer-learning image classifier based on GoogLeNet. The authors replace its final classification and SoftMax layers and preceding learnable layers for five classes—landslide, stable slope, scree deposit, alluvial fan, and rock cliff—then fine-tune and optimize it using RGB landscape images. It predicts a class for an image; it does not delineate landslide boundaries.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "GoogLeNet (Szegedy et al. 2015a)",
+      "link": "https://doi.org/10.1007/s10346-020-01513-4",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation: the checked DOI page was NOT_ACCESSIBLE and its link assessment lists no code, weights, or configuration. The paper names GoogLeNet and describes replacing its classification and SoftMax layers and preceding learnable layers for five classes. It gives the input size (224×224), the training parameter grid, and the selected settings for Go-LanDLC (initial learning rate 1.0×10⁻³, momentum 0.8, mini-batch 10), plus a general 80/20 split and RGB resizing. However, the replacement-layer structure and settings are not specified, and the paper does not state the loss, full optimizer configuration, epochs or stopping rule, or the settings for the image variations used during training. The training-image selection and exact split are also not reproducible from the paper. The named base alone does not specify the authors’ adaptation, so the workflow cannot be rebuilt equivalently.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked article DOI link (https://doi.org/10.1007/s10346-020-01513-4) was NOT_ACCESSIBLE and provides no code, weights, or configuration. No route to the authors’ adaptation is identified; the cited GoogLeNet base does not supply the authors’ implementation."
+    },
+    {
+      "name": "GP-LanDLC",
+      "description": "A transfer-learning image classifier based on GoogLeNet-Places365. The authors replace its final classification and SoftMax layers and preceding learnable layers for the same five landform classes, then fine-tune and optimize it using RGB landscape images. Its distinction from Go-LanDLC is the Places365-pretrained GoogLeNet base. It predicts a class for an image; it does not delineate landslide boundaries.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "GoogLeNet-Places365 (Zhou et al. 2016)",
+      "link": "https://doi.org/10.1007/s10346-020-01513-4",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ implementation: the checked DOI page was NOT_ACCESSIBLE and provides no code, weights, or configuration. The paper identifies GoogLeNet-Places365 as the base and describes replacing the final classification and SoftMax layers and preceding learnable layers for five classes. It gives 224×224 input size and the selected training settings (initial learning rate 1.0×10⁻², momentum 0.4, mini-batch 20), along with a general split and RGB resizing. But it does not specify the structure or settings of the replacement layers, the loss, complete optimizer configuration, training duration or stopping rule, or specific augmentation settings. The source images and their precise split are not available for reconstruction either. The model adaptation is not sufficiently defined by the named base, so the workflow is not rebuildable from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked article DOI link (https://doi.org/10.1007/s10346-020-01513-4) was NOT_ACCESSIBLE and provides no code, weights, or configuration. No route to the authors’ adaptation is identified; the cited GoogLeNet-Places365 base does not supply the authors’ implementation."
+    },
+    {
+      "name": "Re-LanDLC",
+      "description": "A transfer-learning image classifier based on ResNet.101. The authors replace its final classification and SoftMax layers and preceding learnable layers for the same five landform classes, then fine-tune and optimize it using RGB landscape images. Its distinction from the other versions is the 101-layer residual-learning base. It predicts a class for an image; it does not delineate landslide boundaries.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet.101 (He et al. 2015a)",
+      "link": "https://doi.org/10.1007/s10346-020-01513-4",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ implementation: the checked DOI page was NOT_ACCESSIBLE and its link assessment lists no implementation artifact. The paper names ResNet.101, describes replacing its classification and SoftMax layers and preceding learnable layers for five classes, and reports 224×224 input size and selected settings (initial learning rate 5.0×10⁻³, momentum 0.4, mini-batch 20). It does not give the new layers’ structure or settings, the loss, full optimizer configuration, number of epochs or stopping rule, or the specific augmentation settings. The data selection and exact training/testing partition are also not reproducible from the paper. The base architecture is named, but the authors’ changes are not specified well enough to rebuild an equivalent workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked article DOI link (https://doi.org/10.1007/s10346-020-01513-4) was NOT_ACCESSIBLE and provides no implementation artifact. No route to the authors’ adaptation is identified; the cited ResNet.101 base does not supply the authors’ implementation."
+    },
+    {
+      "name": "In-LanDLC",
+      "description": "A transfer-learning image classifier based on Inception.v3. The authors replace its final classification and SoftMax layers and preceding learnable layers for the same five landform classes, then fine-tune and optimize it using RGB landscape images. Its distinction from the other versions is the Inception.v3 base. It predicts a class for an image; it does not delineate landslide boundaries.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Inception.v3 (Szegedy et al. 2015b)",
+      "link": "https://doi.org/10.1007/s10346-020-01513-4",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ implementation: the checked DOI page was NOT_ACCESSIBLE and lists no code, weights, or configuration. The paper names Inception.v3, describes replacing its classification and SoftMax layers and preceding learnable layers for five classes, and reports 299×299 input size and selected settings (initial learning rate 5.0×10⁻³, momentum 0.6, mini-batch 20). It omits the replacement-layer structure and settings, loss, full optimizer configuration, epochs or stopping rule, and specific augmentation settings. The curated training images and exact split are not reproducible from the available description. Since the authors’ model changes are not detailed beyond their general description, the named base does not suffice to rebuild the method.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked article DOI link (https://doi.org/10.1007/s10346-020-01513-4) was NOT_ACCESSIBLE and provides no code, weights, or configuration. No route to the authors’ adaptation is identified; the cited Inception.v3 base does not supply the authors’ implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.1007/s10346-020-01513-4",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://link.springer.com/10.1007/s10346-020-01513-4",
+      "note": null,
+      "name": "Landslide detection by deep learning of non-nadiral and crowdsourced optical images",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The DOI resolved to the Springer page for the article, but the page content could not be inspected: it reported that a required part of the site could not load. The link was therefore not accessible for assessing its contents.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets, training images and validation dataset, are not clearly obtainable and are assessed UNLIKELY to be reconstructed; all four methods are also not clearly obtainable and assessed UNLIKELY. ImageNet and Places365 are PRETRAINING-only, so their researched access routes do not change the required-data assessment."
+}

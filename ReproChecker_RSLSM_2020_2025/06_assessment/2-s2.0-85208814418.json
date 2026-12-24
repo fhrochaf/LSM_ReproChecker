@@ -1,0 +1,74 @@
+{
+  "datasets": [
+    {
+      "name": "dataset of 21 bands",
+      "description": "The model input is a fused 21-band dataset at 10 m resolution. It comprises Sentinel-2A bands B2, B3, B4, B8, B11, and B12; NDVI; the GLCM measures contrast, mean, variance, correlation, dissimilarity, entropy, homogeneity, and second moment; and DEM, aspect, curvature, slope, TPI, and TRI. The authors stacked the features and used nearest-neighbor upsampling. The Sentinel-2A image was cloud-free and acquired on 7 December 2019; topographic features were derived from ASTER GDEM V3. The paper says the data supporting the study’s findings are available from the corresponding author upon reasonable request.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2A multispectral images",
+        "ASTER GDEM V3"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access record provides the 21-band stack; the data availability statement says the data are available from the corresponding author upon reasonable request. The paper does identify the study extent (approximately 30.46–31.06° N, 108.43–111.05° E), Sentinel-2A imagery acquired on 7 December 2019, and ASTER GDEM V3, and lists the bands and derived features. However, it does not specify the Sentinel-2 product level or fully pin down the image record and processing. It says features were stacked and nearest-neighbor upsampled, but does not give key GLCM settings needed to reproduce the texture layers. The named sources and stated extent/date help locate inputs, but do not identify or rebuild the exact derived stack; the request-only statement supplies no artifact.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links, and the landing page is NOT_ACCESSIBLE with no links; the paper’s request-only statement does not provide the dataset. Researched route: no dataset-access record or provider route is given."
+    },
+    {
+      "name": "historical landslides",
+      "description": "The authors visually interpreted 486 historical landslides using onsite inspections and remote-sensing image analysis, then rasterized the labels using ROI tools for model training and evaluation. The paper states that labeled images were divided into training and validation rasters, typically at an 8:2 ratio, and also refers to a testing dataset, but does not specify the allocation details for that test split. The data supporting the study’s findings are available from the corresponding author upon reasonable request.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access record provides these labels; the data availability statement says they are available from the corresponding author upon reasonable request. The paper identifies 486 historical landslides in the TGRA and says they were visually interpreted using onsite inspections and remote-sensing image analysis, then rasterized with ROI tools. The study area is specified, but the individual interpreted boundaries and the imagery or records used to draw them are not shared or pinned down, so the hand-drawn labels cannot be reconstructed. The paper says training and validation rasters were typically split 8:2, but does not give exact allocation details and refers to a testing dataset without specifying its split. The inventory and its partitions therefore cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links, and the landing page is NOT_ACCESSIBLE with no links; the paper’s request-only statement does not provide the labels. Researched route: no dataset-access record or provider route is given."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ENVINet5-based classification model with multisource data fusion",
+      "description": "The authors stack Sentinel-2 spectral features, GLCM texture measures, and topographic features derived from ASTER GDEM V3, then upsample them to a 21-band dataset at 10 m resolution. They train the ENVINet5 classifier on labeled raster patches; the classifier makes the landslide/non-landslide decision. Grad-CAM is used to visualize the classifier’s attention, not to make the mapping decision. The RGB-only ENVINet5 result is a comparison/ablation, not a separate method.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ENVI (version 5.6), Deep Learning module (version 1.1.3)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. The paper gives the main sequence: stack spectral, GLCM, and ASTER GDEM-derived topographic features, upsample to 21 bands at 10 m, create ROI label rasters, and train and classify with ENVINet5 in ENVI 5.6 / Deep Learning module 1.1.3. It states a 464×464 patch size, an 8:2 training/validation ratio, and selected hyperparameters for the reported run. But the ENVINet5 architecture is described only in general terms, rather than specifying the precise network configuration; the loss is not defined beyond a general description of comparing predictions with a mask. The paper also does not provide the 16 hyperparameter sets or their search procedure, exact train/test allocation, or the GLCM computation settings. Grad-CAM is described as visualization, but its specific configuration is not given. These omissions, together with the underspecified input preparation, prevent an equivalent workflow from being rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links provide code, weights, or configuration for the authors’ ENVINet5 workflow; the landing page is NOT_ACCESSIBLE and has no links. The supplied checks identify no separate published implementation route, and the paper’s described settings are not an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required input dataset and the historical landslide labels are both not clearly obtainable and assessed UNLIKELY to be reconstructed; both are used in the main experiment. The ENVINet5-based classification model with multisource data fusion has no available implementation artifact and is assessed UNLIKELY to be rebuilt."
+}

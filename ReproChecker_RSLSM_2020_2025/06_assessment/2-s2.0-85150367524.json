@@ -1,0 +1,274 @@
+{
+  "datasets": [
+    {
+      "name": "RapidEye images",
+      "description": "Five-band, 5 m orthorectified Analytic SR images (16-bit surface reflectance). The seven in-area acquisition dates are 07-11-2013, 30-11-2014, 09-11-2015, 04-11-2016, 12-11-2017, 24-10-2018, and 10-11-2019. The authors selected cloud- and shadow-free imagery, extracted bands, sharpened and mosaicked images to cover the study area, then prepared 128 × 128-pixel patches. Imagery from outside the investigation area was also used with the preliminary training labels.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye Analytic SR imagery"
+      ],
+      "link": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+      "link_assessment": [
+        {
+          "url": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+          "note": null,
+          "name": "Multi-Temporal Landslide Mapping Nepal repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "U-Net",
+            "annual landslide inventories"
+          ],
+          "specifies": [
+            "U-Net",
+            "RapidEye images",
+            "annual landslide inventories"
+          ],
+          "found_links": [
+            "Codes/train.ipynb",
+            "Codes/utils.py",
+            "Inventory/Nepal.zip"
+          ],
+          "evidence": "The repository README describes the paper’s RapidEye-based multi-temporal landslide mapping and asks users to cite the paper; its file listing includes training code and Inventory/Nepal.zip, whose README says it contains the paper’s multi-temporal Nepal inventory. The notebook defines the U-Net and its training settings, but the listing shows no trained-weight files or RapidEye imagery, and the page does not establish that it includes the separate landslides-outside-the-investigation-area training data.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The repository link, Multi-Temporal Landslide Mapping Nepal, is accessible but its checked contents do not include RapidEye imagery. The Planet Application Program Interface link resolves to general Planet documentation, not to the images or a dataset download. The paper identifies five-band, 5 m orthorectified Analytic SR imagery and gives the seven acquisition dates (Table 1 and section 2.2), as well as the study area and preprocessing (band extraction, sharpening, mosaicking, and patching). Those details substantially identify the imagery used, but the checked sources provide no imagery or dataset access route, and the paper says the best cloud- and shadow-free images were chosen without identifying particular scenes or providing them. The data are therefore not obtainable as used from the sources found; this is the case of a dataset with no accessible data artifact or demonstrated route.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Multi-Temporal Landslide Mapping Nepal repository specifies RapidEye images but its provides field names only U-Net and annual landslide inventories, and its checked contents show no imagery; the Planet Application Program Interface link resolves to general Planet documentation, not the images. Researched route: dataset_access is null and no route to the imagery is identified."
+    },
+    {
+      "name": "annual landslide inventories",
+      "description": "Two geomorphological experts manually digitized polygon inventories in the investigation area for 2013–2019 from the corresponding imagery. The authors rasterized the polygons into 5 m binary masks and prepared augmented 128 × 128-pixel patches, removing patches with no landslide information. For 2016, 70% of the in-area patches were used to retrain the model and 30% were used for testing. The in-area inventories for 2013–2015 and 2017–2019 were used for testing.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye Analytic SR imagery"
+      ],
+      "link": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+      "link_assessment": [
+        {
+          "url": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+          "note": null,
+          "name": "Multi-Temporal Landslide Mapping Nepal repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "U-Net",
+            "annual landslide inventories"
+          ],
+          "specifies": [
+            "U-Net",
+            "RapidEye images",
+            "annual landslide inventories"
+          ],
+          "found_links": [
+            "Codes/train.ipynb",
+            "Codes/utils.py",
+            "Inventory/Nepal.zip"
+          ],
+          "evidence": "The repository README describes the paper’s RapidEye-based multi-temporal landslide mapping and asks users to cite the paper; its file listing includes training code and Inventory/Nepal.zip, whose README says it contains the paper’s multi-temporal Nepal inventory. The notebook defines the U-Net and its training settings, but the listing shows no trained-weight files or RapidEye imagery, and the page does not establish that it includes the separate landslides-outside-the-investigation-area training data.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Multi-Temporal Landslide Mapping Nepal repository provides Inventory/Nepal.zip, whose README identifies it as containing the paper’s multi-temporal Nepal inventory. This is the authors’ manually digitized inventory described in sections 2.2 and 3.1, rasterized into binary masks and prepared as patches. Because the repository provides the inventory artifact, its link determines the assessment; likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Multi-Temporal Landslide Mapping Nepal repository has OWN_ARTIFACT relevance and provides annual landslide inventories; its checked contents include Inventory/Nepal.zip, identified as the paper’s multi-temporal Nepal inventory. Researched route: no separate route is needed or identified because the artifact is provided directly by the paper link."
+    },
+    {
+      "name": "landslides outside the area of investigation",
+      "description": "The authors manually digitized 55 landslides for 2016 outside the investigation area. The polygons were rasterized as binary masks, paired with image patches, and augmented to train the first-phase U-Net. The learned weights were then transferred to the investigation-area training phase. The paper says the data are openly available with the code.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye images"
+      ],
+      "link": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+      "link_assessment": [
+        {
+          "url": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+          "note": null,
+          "name": "Multi-Temporal Landslide Mapping Nepal repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "U-Net",
+            "annual landslide inventories"
+          ],
+          "specifies": [
+            "U-Net",
+            "RapidEye images",
+            "annual landslide inventories"
+          ],
+          "found_links": [
+            "Codes/train.ipynb",
+            "Codes/utils.py",
+            "Inventory/Nepal.zip"
+          ],
+          "evidence": "The repository README describes the paper’s RapidEye-based multi-temporal landslide mapping and asks users to cite the paper; its file listing includes training code and Inventory/Nepal.zip, whose README says it contains the paper’s multi-temporal Nepal inventory. The notebook defines the U-Net and its training settings, but the listing shows no trained-weight files or RapidEye imagery, and the page does not establish that it includes the separate landslides-outside-the-investigation-area training data.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Multi-Temporal Landslide Mapping Nepal repository does not establish that it contains this separate set: its checked listing includes Inventory/Nepal.zip, identified as the multi-temporal Nepal inventory, but the link assessment specifically notes that it does not establish inclusion of the outside-area training data. The paper says that 55 landslides from 2016 outside the investigation area were manually digitized and paired with image patches, but it does not give a sufficiently precise outside-area extent or provide the hand-drawn labels and corresponding image patches. Since the labels were drawn manually and RapidEye imagery is not provided by the checked sources, the separate training dataset cannot be rebuilt as used. This is the case of authors’ hand-labelled data not established as shared and not rebuildable from the described source.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Multi-Temporal Landslide Mapping Nepal repository provides annual landslide inventories, but does not establish that Inventory/Nepal.zip contains this separate outside-area training set. Researched route: dataset_access is null and no route to the outside-area labels and image patches is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The authors implement a deep U-Net for pixel-level landslide segmentation from five-band RapidEye imagery. They first train on 55 manually mapped landslides outside the investigation area, using augmented 128 × 128-pixel image patches and corresponding binary masks. They then transfer the learned weights and retrain on the 2016 in-area training split (70%); the remaining 30% of 2016 and the in-area inventories for 2013–2015 and 2017–2019 are used for testing. The network has five convolutional blocks and ten convolutional layers; its learned pixel predictions distinguish landslide from non-landslide. The authors use Tversky loss and remove predicted detections below 200 m².",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+      "workflow_assessment": {
+        "reasoning": "The accessible Multi-Temporal Landslide Mapping Nepal repository provides the authors’ implementation: its checked contents include Codes/train.ipynb and Codes/utils.py, and the assessment says the notebook defines the U-Net and its training settings. Since the implementation artifact is given by that link, likelihood is null; this assessment does not judge the completeness of the paper’s description.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible Multi-Temporal Landslide Mapping Nepal repository has OWN_ARTIFACT relevance and provides U-Net; its checked contents include Codes/train.ipynb and Codes/utils.py, and the notebook defines the implementation and training settings. The imgaug documentation and Planet documentation are third-party materials and do not provide the authors’ U-Net implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/kushanavbhuyan/Multi-Temporal-Landslide-Mapping-Nepal",
+      "note": null,
+      "name": "Multi-Temporal Landslide Mapping Nepal repository",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "U-Net",
+        "annual landslide inventories"
+      ],
+      "specifies": [
+        "U-Net",
+        "RapidEye images",
+        "annual landslide inventories"
+      ],
+      "found_links": [
+        "Codes/train.ipynb",
+        "Codes/utils.py",
+        "Inventory/Nepal.zip"
+      ],
+      "evidence": "The repository README describes the paper’s RapidEye-based multi-temporal landslide mapping and asks users to cite the paper; its file listing includes training code and Inventory/Nepal.zip, whose README says it contains the paper’s multi-temporal Nepal inventory. The notebook defines the U-Net and its training settings, but the listing shows no trained-weight files or RapidEye imagery, and the page does not establish that it includes the separate landslides-outside-the-investigation-area training data.",
+      "found_on": null
+    },
+    {
+      "url": "https://imgaug.readthedocs.io/en/latest/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://imgaug.readthedocs.io/en/latest/",
+      "note": null,
+      "name": "imgaug documentation",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page documents imgaug, a third-party library for image augmentation in machine-learning experiments. It provides library documentation, not the publication’s datasets or implementation of U-Net.",
+      "found_on": null
+    },
+    {
+      "url": "https://api.planet.com",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://docs.planet.com/",
+      "note": null,
+      "name": "Planet Application Program Interface",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to Planet Documentation, with general information and developer resources for Planet APIs. It is third-party documentation, not access to the paper’s RapidEye images or another named dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us20002926/executive",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us20002926/executive",
+      "note": null,
+      "name": "USGS M 7.8 earthquake event page",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The URL points to a specific USGS earthquake event page (event ID us20002926), a third-party source rather than an artifact produced by the paper’s authors. The inspected page exposed only the event-page application notice, not event details or downloadable data; it does not give access to any of the paper’s listed datasets or methods.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The repository link makes the U-Net implementation and annual landslide inventories available, but the required RapidEye images and separate outside-area training data are not clearly obtainable and are assessed UNLIKELY. Thus the method artifact is available, while the required data are not all available."
+}

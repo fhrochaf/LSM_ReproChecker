@@ -1,0 +1,244 @@
+{
+  "datasets": [
+    {
+      "name": "TripleSat",
+      "description": "Bijie satellite imagery at 0.8 m resolution was prepared as RGB image patches. For each landslide sample, the authors concatenated three distinct non-landslide samples; the resulting composite images were part of the 5,505-image dataset, randomly split 70% for training and 30% for testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; imagery acquired from TripleSat (Ji et al. 2020)",
+      "derived_from": [
+        "TripleSat"
+      ],
+      "link": "https://github.com/Bynus5/Landslide-dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Bynus5/Landslide-dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Bynus5/LSL-SS-Net-Landslide-dataset-main",
+          "note": null,
+          "name": "LSL-SS-Net Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "TripleSat",
+            "Sentinel-2 L2A",
+            "landslide ground truth data"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://pan.baidu.com/s/1pZasNYN5j7lLGZLniC04hg?pwd=1234",
+            "https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main/"
+          ],
+          "evidence": "The resolved GitHub repository README identifies the LSL-SS-Net Landslide Dataset, cites the publication, and describes full-scene imagery, TIFF patches, JSON annotations, and shapefiles for Bijie, Jiuzhaigou, and Taitung. It links dataset downloads on Baidu Netdisk and Hugging Face; the Hugging Face page lists the dataset ZIP. These materials provide the paper’s imagery and ground-truth data, but the page does not give exact sensor records or splits, and it provides no method code.",
+          "found_on": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main",
+          "note": null,
+          "name": "LSL-SS-Net-Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "TripleSat",
+            "Sentinel-2 L2A",
+            "landslide ground truth data"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://pan.baidu.com/s/1pZasNYN5j7lLGZLniC04hg?pwd=1234"
+          ],
+          "evidence": "The Hugging Face dataset card describes a composite landslide dataset covering Bijie, Jiuzhaigou, and Taitung, with full-scene imagery, TIFF patches, JSON annotations, and shapefiles; its 3.85 GB file listing includes LSL-SS-Net-Landslide_Dataset.zip. The card cites the publication, supporting that this is the authors’ dataset and that it provides the imagery and ground-truth data used in the study. It links to the dataset download on Baidu Netdisk.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub link (resolving to the LSL-SS-Net Landslide Dataset repository) and its linked Hugging Face dataset page are accessible and identify an author dataset containing the Bijie imagery, with full-scene imagery and TIFF patches; the Hugging Face page lists the dataset ZIP. The link assessment says these materials provide the paper’s imagery. The dataset artifact is therefore provided by the accessible links; under the task rules, I do not assess missing record or split details.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub link (https://github.com/Bynus5/Landslide-dataset, resolving to the LSL-SS-Net dataset repository) and accessible Hugging Face link (https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main/) both name TripleSat and provide the dataset. Researched route: dataset_access is null, so no separate researched route is recorded."
+    },
+    {
+      "name": "Sentinel-2 L2A",
+      "description": "Imagery for Jiuzhaigou and Taitung was acquired from Google Earth Engine at 10 m resolution and prepared as RGB image patches. For each landslide sample, the authors concatenated three distinct non-landslide samples; the resulting composite images were part of the 5,505-image dataset, randomly split 70% for training and 30% for testing. The paper does not state the image acquisition dates.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; imagery acquired from Google Earth Engine",
+      "derived_from": [
+        "Sentinel-2 L2A"
+      ],
+      "link": "https://github.com/Bynus5/Landslide-dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Bynus5/Landslide-dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Bynus5/LSL-SS-Net-Landslide-dataset-main",
+          "note": null,
+          "name": "LSL-SS-Net Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "TripleSat",
+            "Sentinel-2 L2A",
+            "landslide ground truth data"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://pan.baidu.com/s/1pZasNYN5j7lLGZLniC04hg?pwd=1234",
+            "https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main/"
+          ],
+          "evidence": "The resolved GitHub repository README identifies the LSL-SS-Net Landslide Dataset, cites the publication, and describes full-scene imagery, TIFF patches, JSON annotations, and shapefiles for Bijie, Jiuzhaigou, and Taitung. It links dataset downloads on Baidu Netdisk and Hugging Face; the Hugging Face page lists the dataset ZIP. These materials provide the paper’s imagery and ground-truth data, but the page does not give exact sensor records or splits, and it provides no method code.",
+          "found_on": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main",
+          "note": null,
+          "name": "LSL-SS-Net-Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "TripleSat",
+            "Sentinel-2 L2A",
+            "landslide ground truth data"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://pan.baidu.com/s/1pZasNYN5j7lLGZLniC04hg?pwd=1234"
+          ],
+          "evidence": "The Hugging Face dataset card describes a composite landslide dataset covering Bijie, Jiuzhaigou, and Taitung, with full-scene imagery, TIFF patches, JSON annotations, and shapefiles; its 3.85 GB file listing includes LSL-SS-Net-Landslide_Dataset.zip. The card cites the publication, supporting that this is the authors’ dataset and that it provides the imagery and ground-truth data used in the study. It links to the dataset download on Baidu Netdisk.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub repository and linked Hugging Face dataset page are accessible and identify the authors’ composite dataset, including imagery for Jiuzhaigou and Taitung; the Hugging Face page lists the dataset ZIP. The link assessment says these materials provide the paper’s imagery. The dataset artifact is therefore provided by the accessible links; under the task rules, I do not assess the paper’s missing acquisition dates or split details.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub link (https://github.com/Bynus5/Landslide-dataset, resolving to the LSL-SS-Net dataset repository) and accessible Hugging Face link (https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main/) both name Sentinel-2 L2A and provide the dataset. Researched route: dataset_access is null, so no separate researched route is recorded."
+    },
+    {
+      "name": "landslide ground truth data",
+      "description": "Ground-truth mask labels for the Bijie, Jiuzhaigou, and Taitung patches in the authors’ 5,505-image dataset. The paper describes the 70% training and 30% testing split but does not specify the original source or preparation procedure for these areas’ labels, nor a separate validation split.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; original label source not specified",
+      "derived_from": null,
+      "link": "https://github.com/Bynus5/Landslide-dataset",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Bynus5/Landslide-dataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Bynus5/LSL-SS-Net-Landslide-dataset-main",
+          "note": null,
+          "name": "LSL-SS-Net Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "TripleSat",
+            "Sentinel-2 L2A",
+            "landslide ground truth data"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://pan.baidu.com/s/1pZasNYN5j7lLGZLniC04hg?pwd=1234",
+            "https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main/"
+          ],
+          "evidence": "The resolved GitHub repository README identifies the LSL-SS-Net Landslide Dataset, cites the publication, and describes full-scene imagery, TIFF patches, JSON annotations, and shapefiles for Bijie, Jiuzhaigou, and Taitung. It links dataset downloads on Baidu Netdisk and Hugging Face; the Hugging Face page lists the dataset ZIP. These materials provide the paper’s imagery and ground-truth data, but the page does not give exact sensor records or splits, and it provides no method code.",
+          "found_on": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main",
+          "note": null,
+          "name": "LSL-SS-Net-Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "TripleSat",
+            "Sentinel-2 L2A",
+            "landslide ground truth data"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://pan.baidu.com/s/1pZasNYN5j7lLGZLniC04hg?pwd=1234"
+          ],
+          "evidence": "The Hugging Face dataset card describes a composite landslide dataset covering Bijie, Jiuzhaigou, and Taitung, with full-scene imagery, TIFF patches, JSON annotations, and shapefiles; its 3.85 GB file listing includes LSL-SS-Net-Landslide_Dataset.zip. The card cites the publication, supporting that this is the authors’ dataset and that it provides the imagery and ground-truth data used in the study. It links to the dataset download on Baidu Netdisk.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub repository and linked Hugging Face dataset page are accessible and describe the authors’ dataset as including JSON annotations and shapefiles for the study areas; the link assessment identifies these materials as providing the ground-truth data. The dataset artifact is therefore provided by the accessible links; under the task rules, I do not assess the paper’s missing label-source and preparation details or split membership.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub link (https://github.com/Bynus5/Landslide-dataset, resolving to the LSL-SS-Net dataset repository) and accessible Hugging Face link (https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main/) both name and provide the ground-truth data. Researched route: dataset_access is null, so no separate researched route is recorded."
+    }
+  ],
+  "methods": [
+    {
+      "name": "LSL-SS-Net",
+      "description": "The authors combine a proposed level set loss (LSL) with cross-entropy loss to train semantic-segmentation networks on RGB satellite-image patches. LSL uses a fast region-scalable fitting energy and a Laplacian-of-Gaussian boundary term, with a differentiable tanh substitute for the Heaviside function; its gradients update network weights during backpropagation. The authors evaluate this method with U-Net, ResU-Net, PSPNet, DeepLabv3+, HrNet, and Segformer; these are network integrations of the proposed loss, not separate proposed methods. The reported optimal/default Gaussian-kernel parameter is 2.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the paper’s statement that code is available from the corresponding author upon reasonable request is not an accessible artifact. The paper explains the proposed loss conceptually—FRSF energy, a Laplacian-of-Gaussian boundary term, a differentiable tanh substitute, and combination with cross-entropy—and gives several settings, including λ0 = λ1 = ω = 1, Gaussian-kernel parameter 2, Adam, learning rate 0.001, weight decay 0.0005, batch size 16, and 100 epochs. But the equations referenced as defining the energy, loss, gradients, and their combination are not legible or present in the supplied paper text, so the exact decision/loss calculation cannot be reconstructed. The training split is described as a random 70/30 split, but the fine-tuning protocol for unexplored regions is only described as using less than 20% of landslide samples, without a precise selection procedure. These omissions leave the defining loss implementation and parts of the workflow underspecified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible GitHub repository link (https://github.com/Bynus5/Landslide-dataset) and Hugging Face link (https://huggingface.co/datasets/Byuns5/LSL-SS-Net-Landslide-Dataset/tree/main/) provide dataset artifacts, not LSL-SS-Net code, weights, or configuration; the landing page is NOT_ACCESSIBLE and has no links. The stated code availability upon reasonable request is not an artifact, and no published implementation route is recorded."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required MAIN-experiment datasets—TripleSat, Sentinel-2 L2A, and landslide ground truth data—are provided by the accessible GitHub and Hugging Face links. LSL-SS-Net’s implementation is not clearly obtainable, and its supplied likelihood is UNLIKELY; thus the data, but not the method, are made available."
+}

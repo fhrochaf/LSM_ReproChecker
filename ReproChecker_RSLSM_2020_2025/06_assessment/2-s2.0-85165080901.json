@@ -1,0 +1,173 @@
+{
+  "datasets": [
+    {
+      "name": "landslide image dataset for classification",
+      "description": "The authors obtained RGB images for 307 landslide samples and 307 non-landslide sample points selected from the study area through Google Earth, covering March 2017–November 2018, with a stated pixel size of 500 × 500. They split the images 8:2 into 492 training images and 122 validation images, then resized them to 224 × 224 for model input and applied random horizontal and vertical flips. The paper does not give a direct retrieval link for the image collection or prepared image dataset.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; imagery obtained through Google Earth.",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared image dataset. Section 2.2 says the authors obtained images through Google Earth for 307 landslide and 307 author-selected non-landslide samples, over March 2017–November 2018, at 500 × 500 pixels. Sections 2.2 and 4.1 give the 8:2 train/validation division (492/122 images), resizing to 224 × 224, and augmentation. The Google Earth historical-imagery source at https://developers.google.com/maps/documentation/earth/historical-imagery is a viewing route, not a verified download of the image files. Individual image dates and exact image records are not pinned down, and the selected negative-sample locations are not provided. This is the case where a general archive/viewing route exists but the records used cannot be identified well enough; the dataset cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the prepared image dataset. Researched route: the Google Earth historical-imagery page (https://developers.google.com/maps/documentation/earth/historical-imagery) is a viewing route, not a verified download of the specific images used; the image records and selected negative-sample locations cannot be identified."
+    },
+    {
+      "name": "landslide knowledge graph",
+      "description": "The authors constructed landslide and non-landslide entities and their attribute features, formed triples, and used TransE to produce 50-dimensional entity vectors. The knowledge features include slope, elevation, aspect, landform type, precipitation, stratigraphic lithology, water-system distance, road distance, plane curvature, profile curvature and NDVI. The graph entities/triples are used to train and validate TransE and are used as model input. The paper does not provide a retrieval link for the prepared knowledge graph.",
+      "roles": [
+        "INPUT",
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors.",
+      "derived_from": [
+        "Loess Plateau Landslide Database",
+        "Aster satellite 30 m resolution DEM",
+        "China 1 km resolution 2018 precipitation data",
+        "Loess Plateau 1:250,000 geomorphology database",
+        "1 km resolution monthly NDVI dataset of China",
+        "1:250,000 national basic geographic database",
+        "1:200,000 digital geological map of China"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ graph. Sections 2.2–2.3 and Table 1 name source data and factors, including a 30 m ASTER DEM, 2018 precipitation, geomorphology, NDVI, geographic data, and geological data, and describe some derived layers such as slope and distance factors. The Data Availability Statement names source portals (gscloud.cn, geodata.cn, webmap.cn, and dcc.ngac.org.cn), but those sources do not provide the prepared graph. The paper does not sufficiently specify the graph’s entities, triples, and sample-level construction or selection; it also says landform type was obtained by visual inspection. This is the case of authors’ derived data whose sources are partly named but whose construction and records are not specified enough to rebuild the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the authors’ graph. Researched route: none is specified for the prepared graph; the named source portals do not provide it, and the graph’s construction is not specified sufficiently to rebuild it."
+    },
+    {
+      "name": "landslide and non-landslide sample labels",
+      "description": "Reference class labels for the image-classification task: 307 landslide samples from the Loess Plateau landslide data and 307 non-landslide points selected by the authors. The labels are paired with the image data and split 8:2 into training and validation sets; the paper reports no separate test set.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; the landslide samples are based on the Loess Plateau Landslide Database constructed by Sheng Hu’s team [36].",
+      "derived_from": [
+        "Loess Plateau Landslide Database",
+        "non-landslide sample points selected from the study area"
+      ],
+      "link": "https://doi.org/10.3974/geodb.2020.04.08.V1",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.3974/geodb.2020.04.08.V1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.geodoi.ac.cn/edoi.aspx?DOI=10.3974/geodb.2020.04.08.V1",
+          "note": null,
+          "name": "High-resolution Image based Landslides Dataset in Loess Plateau",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "landslide and non-landslide sample labels"
+          ],
+          "specifies": [
+            "landslide and non-landslide sample labels"
+          ],
+          "found_links": null,
+          "evidence": "The accessible DOI record describes a 307-landslide inventory by Hu and colleagues and lists a downloadable archive with landslide codes, coordinates, and other attributes. This is the third-party source for the landslide portion of the cited labels, but the page does not provide the authors’ selected non-landslide points or their FIT/VALIDATION split, so it is not the complete paired label set.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible DOI record at https://doi.org/10.3974/geodb.2020.04.08.V1 provides the third-party 307-landslide inventory, including codes, coordinates, and attributes, but its link assessment says it does not provide the authors’ selected non-landslide points or the complete paired labels and FIT/VALIDATION split. Sections 2.2 and 4.1 report 307 landslide samples, 307 non-landslide points selected from the study area, and an 8:2 division (492 training and 122 validation images), but give neither the negative-point locations nor a procedure to reconstruct their selection. The landslide source is available, but the author-selected paired labels cannot be rebuilt. This is the case of a partial source plus an unspecified author-created selection.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible DOI record at https://doi.org/10.3974/geodb.2020.04.08.V1 is assessed as THIRD_PARTY and names this dataset in its provides field, so it counts as available. Its assessment notes that the record does not include the authors’ selected non-landslide points or the complete paired labels and split. Researched route: none is separately specified."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The ResNet model was loaded with weights pretrained on ImageNet before training for landslide recognition. The paper does not give an ImageNet retrieval link.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ImageNet",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies an artifact, so the likelihood is not null. Section 4.1 identifies ImageNet as the ResNet pretraining dataset. The dataset-access source, https://image-net.org/download.php, gives a route to downloads after login or access request and acceptance of the stated terms. The named dataset and access route identify what is needed for pretraining; the paper’s lack of a separate retrieval link does not prevent obtaining the named data. This is the case of a named dataset with an identified access route.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides ImageNet. Researched route: the ImageNet download page (https://image-net.org/download.php) offers access after login or an access request and acceptance of the stated terms."
+    }
+  ],
+  "methods": [
+    {
+      "name": "FKGRNet model based on the feature classifier",
+      "description": "This variant combines RGB landslide imagery with entity vectors from a landslide knowledge graph. ResNet extracts image features and generates image-class probabilities; TransE embeds knowledge-graph triples, and the feature classifier compares an entity vector with landslide and non-landslide vectors to generate a knowledge-based class probability. Bayesian fusion combines the image and knowledge-graph probabilities for the final classification. The paper evaluates different ResNet depths as configurations of this method, not as separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": true,
+      "source": "The authors' FKGRNet implementation, based on ResNet [22] and TransE [28], run in PyTorch.",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the broad sequence: ResNet extracts image features and produces class probabilities; TransE embeds knowledge-graph triples; a feature classifier compares entity vectors; and Bayesian fusion combines the image and graph probabilities. It gives the knowledge attributes and some processing, a 50-dimensional embedding, TransE learning rate 0.005 and 200 epochs, and ResNet training settings in Section 4.1 (224 × 224 inputs, 50 epochs, batch size 32, Adam, initial learning rate 0.001 with halving every five epochs, flips and normalization). However, the graph data are not provided, the TransE objective and negative-sampling/optimization details are not sufficiently specified, and the loss/training details for the fused classifier are missing. The feature-classifier description also leaves the random comparison-set selection unclear and presents inconsistent distance formulations. These are missing method-specific steps and values, so a reader could not rebuild an equivalent workflow with the described behavior. This is the case of a described public base with insufficient details for the authors’ added components and training.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ code, weights, or configuration for this method; the landing page has no links and the link checks are empty. ResNet and TransE are cited bases, not the authors’ implementation of this method."
+    },
+    {
+      "name": "FKGRNet model based on feature splicing",
+      "description": "This variant uses the same RGB imagery and TransE-derived knowledge-graph entity vectors, but concatenates the knowledge vector with ResNet image features rather than separately classifying the knowledge vector and applying Bayesian fusion. A fully connected layer performs the final binary landslide classification. The paper evaluates different ResNet depths as configurations of this method, not as separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "The authors' FKGRNet implementation, based on ResNet [22] and TransE [28], run in PyTorch.",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes extracting ResNet image features, producing 50-dimensional TransE knowledge vectors, concatenating them, and using a fully connected layer for binary classification. It gives some factor processing, the ResNet input and training settings in Section 4.1, and the TransE learning rate (0.005) and epochs (200). But the graph data are not provided, the TransE objective and negative-sampling/optimization details are not sufficiently specified, and the loss and training details for the final classifier are missing. The splicing description is also unclear about the resulting feature dimension: it calls the joined representation 512-dimensional while separately describing a 50-dimensional knowledge vector. These missing data and method details prevent rebuilding an equivalent workflow from the description alone. This is the case of a named base and fusion operation whose implementation and training details are not specified enough.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ code, weights, or configuration for this method; the landing page has no links and the link checks are empty. ResNet and TransE are cited bases, not the authors’ implementation of this method."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The accessible DOI link makes “landslide and non-landslide sample labels” available, while the image dataset and knowledge graph remain unavailable and are assessed UNLIKELY to reconstruct; ImageNet is pretraining-only. Neither FKGRNet method has an implementation artifact, and both are assessed UNLIKELY to rebuild, so the available required data does not support the higher level that requires both data and methods."
+}

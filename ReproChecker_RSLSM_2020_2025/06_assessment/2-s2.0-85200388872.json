@@ -1,0 +1,86 @@
+{
+  "datasets": [
+    {
+      "name": "Prepared Landslide4sense input patches",
+      "description": "The authors prepare six model-input layers from Landslide4sense patches: blue, green, and red bands, NDVI calculated from the red and near-infrared bands, slope, and elevation. The underlying benchmark patches contain 14 bands: 12 Sentinel-2 bands and slope and DEM from ALOS PALSAR. The methods section says the data are split into 3039 training patches and 760 testing patches; the abstract gives a conflicting account of 3799 training samples and 245 testing samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; prepared from the Landslide4sense dataset cited to O. Ghorbanzadeh et al., IEEE Trans. Remote Sens. 60, 1–17 (2022)",
+      "derived_from": [
+        "Landslide4sense dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense dataset: Landslide4Sense is a multisource landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence (IARAI), with Sentinel-2 and ALOS PALSAR-derived inputs.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense dataset: The benchmark data are publicly downloadable from the dataset’s Zenodo record; IARAI also provides the benchmark description and baseline materials on GitHub.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The prepared six-layer inputs are not supplied by an accessible checked link; the checked-links list is empty and the dataset entry has no artifact link. The dataset_access source, https://zenodo.org/records/10463239, provides a public route to the underlying Landslide4Sense benchmark, not the authors’ prepared patches. The paper identifies the benchmark, its four regions and 14 source bands, and specifies the six layers used: blue, green, red, NDVI calculated from red and NIR, slope, and elevation. These layers can be derived from the benchmark patches. The methods section says the 3799 labeled patches were split into 3039 training and 760 testing patches, which is enough to recreate an equivalent split; exact membership is not required. The abstract’s conflicting statement of 3799 training samples and 245 testing samples is a reporting inconsistency, but the methods section gives the partition used for the prepared data.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset artifact link is listed, and the checked-links list is empty. Researched route: https://zenodo.org/records/10463239 provides the underlying Landslide4Sense benchmark, not these authors’ prepared six-layer patches; the given assessment says the patches can likely be derived from that benchmark."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ResNet18",
+      "description": "The authors prepare six input layers from the Landslide4sense patches: the blue, green, and red bands, NDVI computed from the red and near-infrared bands, slope, and elevation. ResNet18 then predicts landslide labels. The paper describes a convolutional network with average pooling, a fully connected layer, and SoftMax, and reports it as the best-performing model.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ code, weights, or configuration; the checked-links list is empty. The paper identifies ResNet18, describes convolutional layers, average pooling, a fully connected layer, and SoftMax, and gives a diagram of its architecture. It also specifies the six input layers. However, it does not state the training loss, optimiser, learning rate, epochs or stopping rule, batch size, or augmentation. Although the methods section gives a 3039/760 training/test split, the abstract reports conflicting sample counts. The missing training configuration prevents rebuilding the complete workflow from the paper’s description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link is listed that provides the authors’ ResNet18 code, weights, or configuration; the checked-links list is empty. No researched route to the authors’ implementation is given."
+    },
+    {
+      "name": "U-Net",
+      "description": "The authors apply U-Net to the same six-layer input data used by the other models. The described network has contracting and expanding paths with convolutional, max-pooling, and transposed-convolution operations; the paper says it is implemented using Keras.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies an implementation or configuration; the checked-links list is empty. The paper describes the contracting and expanding paths, convolution, max pooling and transposed convolution, and provides an architecture diagram with layer dimensions; it also says the model was implemented using Keras and identifies the six input layers. It does not state the training loss, optimiser, learning rate, epochs or stopping rule, batch size, or augmentation. The training/test counts conflict between the abstract and methods section. These omissions prevent rebuilding the full training workflow from the paper’s description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link is listed that provides the authors’ U-Net code, weights, or configuration; the checked-links list is empty. No researched route to the authors’ implementation is given."
+    },
+    {
+      "name": "VGG16",
+      "description": "The authors apply VGG16 to the same six-layer input data used by the other models. The paper describes sequential convolutional and pooling layers followed by dense layers.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ code, weights, or configuration; the checked-links list is empty. The paper names VGG16, gives a broad sequential-layer description and an architecture diagram, and identifies the six input layers. It does not provide the training loss, optimiser, learning rate, epochs or stopping rule, batch size, or augmentation. The abstract and methods section also report conflicting training/test counts. The missing training configuration prevents rebuilding the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link is listed that provides the authors’ VGG16 code, weights, or configuration; the checked-links list is empty. No researched route to the authors’ implementation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required Prepared Landslide4sense input patches are not available as an artifact, but are assessed as likely to be reconstructed from the publicly routed source benchmark. None of the ResNet18, U-Net, or VGG16 implementations is available, and each is assessed as unlikely to be rebuilt completely from the described workflow."
+}

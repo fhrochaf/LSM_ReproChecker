@@ -1,0 +1,101 @@
+{
+  "datasets": [
+    {
+      "name": "samples of five landforms",
+      "description": "Polygons shown in Fig. 12 were used to select samples of landslide, building, field, forest and water classes and calculate the quantitative detection accuracies. The paper does not identify an external inventory or other source for these evaluation samples.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the sample polygons or records. Section 5.4 and Fig. 12 say that the authors selected polygons for five landforms to calculate accuracy, but give no digital polygon data, coordinates, or reproducible selection procedure. Fig. 12 provides a visual indication of their locations, not exact sample boundaries or membership. The samples are authors' own data with no identified external source, and reconstructing the hand-selected samples from the figure would not recover them as used. This is the case of author-prepared samples that are not shared and cannot be rebuilt from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed, and no link provides the sample polygons. Researched route: none is identified; Fig. 12 shows locations but not exact boundaries or sample membership, and the assessment says the author-prepared samples cannot be reconstructed as used."
+    },
+    {
+      "name": "PALSAR-2 datasets",
+      "description": "A pair of fully polarimetric stripmap scenes in HH, HV, VH, and VV: pre-event acquisition on 12 August 2015 and post-event acquisition on 30 December 2015. The authors performed radiometric correction, geocoding, and co-registration using SNAP v5.0; the resulting imagery had 5.13 m ground resolution in both azimuth and range. The paper states that JAXA donated the experimental data.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors (input scenes donated by JAXA)",
+      "derived_from": [
+        "ALOS-2 PALSAR-2"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): ALOS-2 PALSAR-2: ALOS-2 PALSAR-2 is L-band SAR imagery collected by JAXA’s ALOS-2 satellite and distributed by JAXA and partner portals for some products.",
+        "access": "RESTRICTED",
+        "access_notes": "ALOS-2 PALSAR-2: JAXA’s public Google Earth Engine release covers specified later StripMap observations and some archive data; NASA’s ASF release is for ScanSAR, not the high-resolution StripMap acquisitions described here. I found no public access route confirming availability of these particular case-study acquisitions; the matching high-resolution scenes appear to require a JAXA data request or other restricted access.",
+        "source_url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_1_StripMap_202401"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the two scenes or the prepared imagery. Section 2.2 pins down the acquisitions as ascending Stripmap quad-pol scenes from 12 August 2015 and 30 December 2015, with the study location, orbit/incidence details and polarizations; Section 3 also describes radiometric correction, geocoding and co-registration in SNAP v5.0. These details identify the intended acquisitions and preparation, but the dataset_access notes for the JAXA ALOS-2 PALSAR-2 source say that the checked Google Earth Engine collection covers specified later StripMap observations and that no public route was found for these particular scenes; matching high-resolution acquisitions appear to require a JAXA request or other restricted access. The paper's acknowledgment that JAXA donated the experimental data does not provide a retrieval route. This is the case of specified but restricted data with no confirmed route.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed, and no link provides the scenes or prepared imagery; the paper’s statement that JAXA donated the data gives no retrieval route. Researched route: the ALOS-2 PALSAR-2 Google Earth Engine catalogue at https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_1_StripMap_202401 does not confirm access to these acquisitions, which the assessment says appear to require restricted access."
+    },
+    {
+      "name": "optical images obtained using Google Earth",
+      "description": "Images dated 29 September 2015 and 4 February 2016 are shown for visual comparison and to help characterize landforms and changes. The paper notes that the dates do not match the PALSAR-2 acquisitions, and that the later image is considerably distant from the corresponding SAR acquisition. These images are not method inputs.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "These are historical Google Earth imagery views, distributed through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides historical imagery viewing; Google Earth Pro can export a rendered image. This does not provide the underlying original satellite scene as a separate downloadable product.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the actual rendered images as used. The Google Earth historical-imagery source linked in dataset_access explains a viewing route and that Google Earth Pro can export rendered views, rather than providing the original satellite scenes. The paper identifies the dates as 29 September 2015 and 4 February 2016, locates the study area in Shenzhen, and shows the image extent alongside the PALSAR footprint in Fig. 3. Those dates and the depicted location/extent give a reader a practical way to retrieve corresponding historical views for the visual comparison, although not the underlying original scenes. This is the case where the named imagery service, dates and study area pin down the views sufficiently for the stated supporting use.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed, and no link provides the rendered images used. Researched route: the Google Earth historical imagery page at https://developers.google.com/maps/documentation/earth/historical-imagery describes access to historical views and Google Earth Pro export; the stated dates and study area identify corresponding views for the supporting comparison, though not the original satellite scenes."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CD-AHP",
+      "description": "The method takes pre- and post-event quad-polarimetric SAR data. It detects changes by testing equality of corresponding complex covariance matrices, and uses post-event Yamaguchi decomposition and the rotated-matrix correlation coefficient to score candidate surface-scattering pixels with an analytic hierarchy process (AHP). It thresholds the AHP score, applies morphological opening and closing to the change and AHP masks, then fuses them with a logical AND. The change-detection threshold is selected using the landslide-area probability analysis described in the paper.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "Nielsen, A.A., Conradsen, K., Skriver, H. (2015), “Change detection in full and dual polarization, single- and multifrequency SAR data.”",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors' implementation, weights or configuration; the methods link list is empty. The paper gives a substantial workflow: pre-process the pre/post quad-pol data in SNAP v5.0; test equality of complex covariance matrices for change detection; calculate post-event Yamaguchi decomposition and rotated-matrix correlation; score the parameters with the AHP table and weights; threshold the AHP score at 3; apply opening and closing; and fuse the masks with logical AND. It also states the change threshold as P_eq = 0.00001 and describes how that value was selected. However, it does not specify the structuring element or size/settings for morphological opening and closing, nor the spatial averaging/look settings that affect the matrix and correlation estimates. These are workflow parameters needed to reproduce equivalent outputs, and the checked links do not fill the gaps. This is the case of a described rule-based method with missing processing parameters.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The methods link list is empty, so no accessible paper link provides CD-AHP code, configuration, or other author implementation. Nielsen, Conradsen, and Skriver (2015) is cited as a source, but no route to a published implementation of the authors’ adapted CD-AHP method is identified; the workflow description is not an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-test samples of five landforms and MAIN-input PALSAR-2 datasets are not clearly obtainable and are assessed UNLIKELY; CD-AHP is also not clearly obtainable and is assessed UNLIKELY. The optical images are SUPPORT-only, so they do not change the status."
+}

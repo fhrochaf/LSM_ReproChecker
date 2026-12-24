@@ -1,0 +1,51 @@
+{
+  "datasets": [
+    {
+      "name": "Dataset #4",
+      "description": "Bitemporal imagery for landslide events in the Kupang area, Indonesia, with spatial resolution 0.59 m/pixel. The paper says this dataset was derived from GVLM and uses it as the bitemporal input pair.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Zhang et al. [70]",
+      "derived_from": [
+        "GVLM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or dataset_access route is supplied. Section III-A identifies Dataset #4 as the Kupang-area pair at 0.59 m/pixel and says it was derived from the publicly accessible GVLM dataset, citing Zhang et al. [70]. That names a possible source, but the supplied materials do not include an accessible GVLM record or download link. The paper does not specify the acquisition dates, exact image records or extent, or how the GVLM data was selected or processed into the pair used. Thus the source and spatial resolution are named, but the exact imagery as used cannot be pinned down from the supplied paper and sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is supplied, and the landing page is NOT_ACCESSIBLE with no links. Researched route: dataset_access is null; although the paper cites GVLM as the source, no accessible GVLM record or download route is supplied, and the exact imagery used for Dataset #4 cannot be pinned down from the supplied information."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Spectral–Spatial Similarity based on Adaptive Region (S 3AR)",
+      "description": "For each pixel in the bitemporal images, the method iteratively grows a spectrally homogeneous adaptive region, describes its shape using distances along direction lines, and combines the shape-vector difference with the difference in average region brightness to create a change-magnitude image. Otsu thresholding turns that image into a binary landslide inventory map. The parameter experiments are analyses of this method, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. Sections II-A–C describe adaptive-region growth, shape vectors sampled along direction lines, a change magnitude combining vector and average-brightness differences, and Otsu thresholding; Algorithm 1 gives the shape-vector procedure. However, the adaptive-region thresholds T1 and T2 and direction count N are key method parameters. The paper points to Table II for parameter settings, but their values are not present in the supplied text; the discussion instead notes that settings require trial and error. The neighborhood definition and some details of the region-growth implementation are also not fully specified. Because these missing values and details affect the rule-based workflow, an equivalent implementation cannot be rebuilt confidently from the supplied description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link is supplied that provides the authors’ code, weights, or configuration; the landing page is NOT_ACCESSIBLE with no links. No published implementation route is identified; the supplied method description also leaves key parameter values and implementation details insufficiently specified for confident reconstruction."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required main-experiment dataset, Dataset #4, is not clearly obtainable and is assessed UNLIKELY to reconstruct. The authors’ S 3AR implementation is also not clearly obtainable and is assessed UNLIKELY to rebuild, so neither required data nor method is available or likely to be recovered."
+}

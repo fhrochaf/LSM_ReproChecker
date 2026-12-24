@@ -1,0 +1,81 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4Sense (L4S) benchmark data set",
+      "description": "The model uses 128 × 128 image patches from the L4S training set for self-supervised feature learning without labels and uses L4S test patches to generate predictions. The benchmark provides Sentinel-2 multispectral bands 1–12, a DEM and a slope layer from ALOS PALSAR. The authors evaluate seven channel selections: RGB; RGBNIR; RGB with DEM; RGBNIR with slope; RGB with DEM and slope; RGBNIR with DEM and slope; and all 14 layers. The test set contains 800 patches. The paper says the validation imagery was not used for SSL training.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ghorbanzadeh et al. [13], “Landslide4Sense: Reference benchmark data and deep learning models for landslide detection”",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Landslide4Sense is a landslide-detection benchmark maintained by the Landslide4Sense authors, with Sentinel-2 and ALOS PALSAR-derived layers and labels.",
+        "access": "OPEN",
+        "access_notes": "The benchmark’s 3,799 training, 245 validation and 800 test patches are available from the open Zenodo record without a researcher application.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies the Landslide4Sense 2022 benchmark, its 128 × 128 patches, 14 layers (Sentinel-2 bands 1–12, DEM, and slope), and uses all 3,799 training patches for unlabeled SSL and the 800 test patches for evaluation. The dataset_access source, the open Zenodo record at https://zenodo.org/records/10463239, provides the benchmark patches and labels, so the artifact is given. The paper reports 254 validation patches, while the access notes report 245; that discrepancy does not prevent obtaining the stated training and test sets from the fixed benchmark record.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the benchmark. Researched route: the open Zenodo record at https://zenodo.org/records/10463239 provides the benchmark patches and labels, so the dataset can be obtained there, but not directly through a paper link."
+    },
+    {
+      "name": "1% labeled training patches",
+      "description": "The authors select 40 labeled training patches for downstream decoder training. Selection is random, subject to each patch containing more than 50 landslide pixels.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landslide4Sense (L4S) benchmark data set"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense (L4S) benchmark data set: Landslide4Sense is a landslide-detection benchmark maintained by the Landslide4Sense authors, with Sentinel-2 and ALOS PALSAR-derived layers and labels.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense (L4S) benchmark data set: The benchmark’s 3,799 training, 245 validation and 800 test patches are available from the open Zenodo record without a researcher application.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s implementation details and the description of Fig. 5 specify 40 randomly selected training patches, each containing more than 50 landslide pixels, from the L4S training set. The Zenodo record at https://zenodo.org/records/10463239 supplies the source data, but does not provide this prepared subset. The random draw and eligibility condition are described, so a reader can recreate an equivalent set, although the paper does not identify the exact selected patches or a random seed. This is a study-derived sample, not the benchmark as released.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the selected 40-patch subset. Researched route: https://zenodo.org/records/10463239 provides the source L4S data, not this prepared subset; the described random selection and eligibility condition make an equivalent subset likely to be recreated, but do not identify the exact patches."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SwAV-based SSL model",
+      "description": "The authors implement SwAV-based self-supervised feature learning using a ResNet-18 encoder and augmented views of unlabeled L4S training patches. For the downstream task, they use the learned encoder in a ResNet-18-based U-Net, freeze the encoder weights, and train the decoder on labeled patches to produce pixel-wise landslide probabilities. The method is evaluated with 1% and 10% labeled data and multiple band selections; these are settings of the same proposed method, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; SwAV framework by Caron et al. [27]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives the broad workflow: SwAV with a ResNet-18 encoder on augmented unlabeled L4S patches, followed by a ResNet-18-based U-Net with frozen encoder and trainable decoder; it also states view sizes, batch sizes, epoch counts, the downstream learning-rate schedule, Adam, and binary cross-entropy. However, key implementation details are missing: the custom U-Net decoder structure and settings, the SwAV-specific configuration (including prototype count and full augmentation and optimization settings), and sufficiently precise preprocessing and normalization details. The general SwAV description and citation to Caron et al. [27] do not specify these study-specific choices. A reader therefore cannot rebuild an equivalent workflow from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links are provided, and no accessible link gives the authors’ code, weights, or configuration. The citation to Caron et al. [27] identifies the SwAV framework, not the authors’ implementation; the workflow assessment finds key study-specific details missing and reconstruction unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required data is the 1% labeled training patches: their exact selection is not provided, but an equivalent subset is assessed as likely to be recreated; the L4S source dataset is excluded because it underlies that likely-derived subset. The SwAV-based SSL model artifact is not clearly obtainable and its reconstruction is assessed as unlikely, so some required data, but not the method, is likely to be rebuilt."
+}

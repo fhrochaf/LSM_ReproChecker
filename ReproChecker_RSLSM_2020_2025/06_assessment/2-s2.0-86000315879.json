@@ -1,0 +1,101 @@
+{
+  "datasets": [
+    {
+      "name": "Tibetan Plateau landslide remote sensing image dataset—images",
+      "description": "The model input consists of single-period remote-sensing image samples collected for the Tibetan Plateau dataset, resized to 640 × 640 pixels. The authors describe identifying sample locations using reference literature and field surveys and obtaining corresponding imagery; they also expand the collection through visual interpretation on Google Earth. The image dataset is divided into training, validation, and test portions at 7:1:2.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared images or labels. The listed Google Earth historical-imagery source is a viewing route, not a verified download of the underlying image files; the paper also notes that image dates and availability vary by location. The paper gives the broad study region, says sample locations were identified using reference literature and field surveys, and describes adding samples through visual interpretation on Google Earth, but does not identify the individual imagery records, acquisition dates, or a reproducible set of sample locations. Images were resized to 640 × 640, labeled in LabelMe, and split 7:1:2, but the hand-drawn/refined labels and selected samples are not shared or reconstructible from those instructions. This is the case of authors’ own prepared data with an open viewing route but insufficient identification and preparation detail; it is UNLIKELY to obtain the dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link was provided or checked. Researched route: the Google Earth historical-imagery page (https://developers.google.com/maps/documentation/earth/historical-imagery) provides a viewing route, not a verified download of the prepared images, samples, or labels; the assessed dataset is therefore not clearly obtainable as used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "GLDM-S",
+      "description": "GLDM adapts YOLOX by adding ASFF after PAFPN to fuse multi-scale features before the detection head predicts object classes and locations; non-maximum suppression removes redundant boxes. GLDM-S is the small width/depth configuration, with the selected PAFPN-ASFF fusion arrangement.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOX (Ge et al. 2021); ASFF (Hsu and Lin 2021; Ju et al. 2021)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper identifies YOLOX as the base, describes adding ASFF after PAFPN, gives the S width/depth and bottleneck settings in Table 2, and describes the detection flow and a 640 × 640 input. It also gives the 7:1:2 data split and many augmentation and training values in Table 3. However, key training details needed to rebuild an equivalent are absent, including the optimizer, batch size, and the loss specification; the ASFF description does not fully specify its implementation beyond the fusion concept and placement. The missing training and component details make this adapted deep-learning workflow UNLIKELY to rebuild from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link or checked link provides GLDM-S code, weights, or configuration; the link checks are empty. No published implementation of this GLDM adaptation was found as a separate route, and the cited YOLOX and ASFF are only its bases, not the authors' implementation."
+    },
+    {
+      "name": "GLDM-M",
+      "description": "GLDM adapts YOLOX by adding ASFF after PAFPN to fuse multi-scale features before the detection head predicts object classes and locations; non-maximum suppression removes redundant boxes. GLDM-M uses the medium width/depth configuration, with the selected PAFPN-ASFF fusion arrangement.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOX (Ge et al. 2021); ASFF (Hsu and Lin 2021; Ju et al. 2021)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper identifies YOLOX as the base, describes adding ASFF after PAFPN, gives the M width/depth and bottleneck settings in Table 2, and describes the detection flow and a 640 × 640 input. It also gives the 7:1:2 data split and many augmentation and training values in Table 3. However, key training details needed to rebuild an equivalent are absent, including the optimizer, batch size, and the loss specification; the ASFF description does not fully specify its implementation beyond the fusion concept and placement. The missing training and component details make this adapted deep-learning workflow UNLIKELY to rebuild from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link or checked link provides GLDM-M code, weights, or configuration; the link checks are empty. No published implementation of this GLDM adaptation was found as a separate route, and the cited YOLOX and ASFF are only its bases, not the authors' implementation."
+    },
+    {
+      "name": "GLDM-L",
+      "description": "GLDM adapts YOLOX by adding ASFF after PAFPN to fuse multi-scale features before the detection head predicts object classes and locations; non-maximum suppression removes redundant boxes. GLDM-L uses the large width/depth configuration, with the selected PAFPN-ASFF fusion arrangement.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOX (Ge et al. 2021); ASFF (Hsu and Lin 2021; Ju et al. 2021)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper identifies YOLOX as the base, describes adding ASFF after PAFPN, gives the L width/depth and bottleneck settings in Table 2, and describes the detection flow and a 640 × 640 input. It also gives the 7:1:2 data split and many augmentation and training values in Table 3. However, key training details needed to rebuild an equivalent are absent, including the optimizer, batch size, and the loss specification; the ASFF description does not fully specify its implementation beyond the fusion concept and placement. The missing training and component details make this adapted deep-learning workflow UNLIKELY to rebuild from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link or checked link provides GLDM-L code, weights, or configuration; the link checks are empty. No published implementation of this GLDM adaptation was found as a separate route, and the cited YOLOX and ASFF are only its bases, not the authors' implementation."
+    },
+    {
+      "name": "GLDM-X",
+      "description": "GLDM adapts YOLOX by adding ASFF after PAFPN to fuse multi-scale features before the detection head predicts object classes and locations; non-maximum suppression removes redundant boxes. GLDM-X uses the extra-large width/depth configuration, with the selected PAFPN-ASFF fusion arrangement.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOX (Ge et al. 2021); ASFF (Hsu and Lin 2021; Ju et al. 2021)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper identifies YOLOX as the base, describes adding ASFF after PAFPN, gives the X width/depth and bottleneck settings in Table 2, and describes the detection flow and a 640 × 640 input. It also gives the 7:1:2 data split and many augmentation and training values in Table 3. However, key training details needed to rebuild an equivalent are absent, including the optimizer, batch size, and the loss specification; the ASFF description does not fully specify its implementation beyond the fusion concept and placement. The missing training and component details make this adapted deep-learning workflow UNLIKELY to rebuild from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link or checked link provides GLDM-X code, weights, or configuration; the link checks are empty. No published implementation of this GLDM adaptation was found as a separate route, and the cited YOLOX and ASFF are only its bases, not the authors' implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN input dataset, Tibetan Plateau landslide remote sensing image dataset—images, is not clearly obtainable and is assessed UNLIKELY to reconstruct; the Google Earth route does not provide the prepared samples and labels. None of GLDM-S, GLDM-M, GLDM-L, or GLDM-X has an available implementation, and each is assessed UNLIKELY to rebuild from the description."
+}

@@ -1,0 +1,122 @@
+{
+  "datasets": [
+    {
+      "name": "slope data",
+      "description": "Slope derived from a 12.5-m-resolution DEM created from ALOS PALSAR data. It was supplied as an additional input layer in the six-layer CNN variant.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "12.5-m resolution digital elevation model created from ALOS PALSAR data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the derived slope layer. The paper says it was extracted from a 12.5-m-resolution DEM created from ALOS PALSAR data and used as an additional input, but does not identify a specific DEM product or record, its version, or enough detail about creating the DEM and deriving slope. Kodagu is the study area, but the source and processing do not pin down the layer as used. The described data and preparation are insufficient to rebuild the authors’ derived data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked links are given; the landing page is NOT_ACCESSIBLE and lists no links. Researched route: none is specified, and the described DEM does not identify a product or record from which the slope layer can be obtained."
+    },
+    {
+      "name": "PlanetScope imagery",
+      "description": "Cloud-free, 3-m PlanetScope Dove multispectral imagery in RGB and NIR bands is used as CNN input. NDVI is derived from the four bands and included as an additional input layer. The paper also describes pre- and post-event PlanetScope imagery as the basis for manual landslide delineation, but does not give acquisition dates. CNN inputs are arranged in 32 × 32-pixel windows.",
+      "roles": [
+        "INPUT",
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Planet Labs Inc.",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "PlanetScope is Planet Labs’ near-daily, high-resolution satellite imagery product.",
+        "access": "PAID",
+        "access_notes": "Planet’s commercial platform offers PlanetScope imagery and its historical archive by subscription or purchase. Planet also has limited free research access, but it is restricted to eligible university-affiliated researchers and institutions; it is not an access route open to every researcher.",
+        "source_url": "https://www.planet.com/pricing"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery. The paper identifies 3-m PlanetScope Dove imagery and its RGB/NIR bands, says cloud-free pre- and post-event imagery was used for manual mapping, and describes 32 × 32-pixel CNN windows and NDVI derived from the bands. Kodagu and the August 2018 event give spatial and temporal context, but the paper does not specify acquisition dates or the specific scenes. Planet’s pricing page, the source named in dataset access, offers paid archive access and limited eligible research access; it is not the imagery itself and does not identify the records used. Thus the imagery as used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked links are given; the landing page is NOT_ACCESSIBLE and lists no links. Researched route: the dataset access names Planet’s pricing page (https://www.planet.com/pricing), which offers paid access to the PlanetScope product, though it does not identify the scenes used."
+    },
+    {
+      "name": "training dataset of polygons of the landslides for the Kodagu district",
+      "description": "The authors manually delineate 343 landslide polygons using visual interpretation of high-resolution PlanetScope imagery; they also state that Geological Survey of India landslide point data informed preparation of the reference boundaries. The inventory is divided into four folds. Each run uses three folds for training and holds out one fold; the paper calls the held-out data testing in its cross-validation description and validation in its comparison section.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope imagery",
+        "landslide point data provided by the Geological Survey of India"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope imagery: PlanetScope is Planet Labs’ near-daily, high-resolution satellite imagery product.",
+        "access": "PAID",
+        "access_notes": "PlanetScope imagery: Planet’s commercial platform offers PlanetScope imagery and its historical archive by subscription or purchase. Planet also has limited free research access, but it is restricted to eligible university-affiliated researchers and institutions; it is not an access route open to every researcher.",
+        "source_url": "https://www.planet.com/pricing"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the polygons. The paper says the authors manually delineated 343 landslides by visual interpretation of high-resolution PlanetScope imagery, with Geological Survey of India landslide point data informing the reference boundaries. It gives the study area and event context, reports polygon counts and areas, and describes random fourfold cross-validation with 75% used for training and 25% held out; exact fold membership is not needed to reproduce that procedure. However, the hand-drawn labels are not shared and cannot be rebuilt from the description. The PlanetScope acquisition dates and a specific accessible source for the GSI points are also absent. Planet’s pricing page gives a route to imagery, not the prepared inventory.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link to the polygons or checked links are given; the landing page is NOT_ACCESSIBLE and lists no links. Researched route: the named Planet pricing page (https://www.planet.com/pricing) offers imagery, not the authors’ prepared polygon inventory; no route to the polygons is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CNN_RBGI, N",
+      "description": "The authors trained a CNN in eCognition using 32×32-pixel patches with RGB, infrared, and NDVI input layers. Its architecture uses a 5×5 convolutional kernel followed by two 3×3 convolutional layers and 2×2 max-pooling layers. This is the optical-only variant; the CNN makes the landslide detection decision.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Trimble’s eCognition software (eCognition Developer 2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, weights, or configuration. The paper describes a 32 × 32 input window with RGB, infrared, and NDVI layers; a first convolutional layer with a 5 × 5 kernel, two further 3 × 3 convolutional layers, and two 2 × 2 max-pooling layers. It also gives SGD, batch size 50, learning rate 0.0001, and 3000 epochs, and describes fourfold training and held-out evaluation. But it does not give a complete architecture specification, including defining layer details, or specify the loss. The description also does not fully detail input-patch and sample preparation. These omissions prevent rebuilding an equivalent workflow from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides this method’s code, weights, or configuration; the landing page is NOT_ACCESSIBLE and has no links. The paper identifies eCognition as the base tool, but no researched route to the authors’ implementation or configuration is given."
+    },
+    {
+      "name": "CNN_RBGI, N, S",
+      "description": "This variant uses the same CNN architecture and patch size as CNN_RBGI, N, but adds slope as an input layer alongside RGB, infrared, and NDVI. The CNN makes the landslide detection decision.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Trimble’s eCognition software (eCognition Developer 2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, weights, or configuration. The paper says this variant uses the same CNN architecture and training setup as the optical-only variant, adding slope to RGB, infrared, and NDVI. It gives the patch size, kernel and pooling sizes, SGD, batch size, learning rate, epochs, and fourfold evaluation, but does not fully specify the architecture’s defining details or the loss. Input-patch and sample preparation are also not fully described, and the slope layer’s derivation is underspecified. The description alone is insufficient to rebuild an equivalent workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides this method’s code, weights, or configuration; the landing page is NOT_ACCESSIBLE and has no links. The paper identifies eCognition as the base tool, but no researched route to the authors’ implementation or configuration is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The two methods have no clearly obtainable implementation and are assessed UNLIKELY to be rebuilt. Required MAIN datasets—slope data, PlanetScope imagery, and the training dataset of polygons of the landslides for the Kodagu district—are not made available; their supplied likelihood assessments are UNLIKELY, including for PlanetScope imagery despite the paid product route."
+}

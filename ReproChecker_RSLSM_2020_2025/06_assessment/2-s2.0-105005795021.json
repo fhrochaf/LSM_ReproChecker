@@ -1,0 +1,129 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset",
+      "description": "Used to train the initial Cascade R-CNN detector, which identifies image blocks containing landslides before the detector is transferred and fine-tuned on Southeast Tibet data. The paper does not describe preparing a new version of the Bijie dataset.",
+      "roles": [
+        "INPUT",
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ji et al. (2020)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies the dataset as the Bijie landslide dataset (Ji et al. 2020), uses it to train the initial detector, and does not describe re-patching, re-splitting, or otherwise preparing a new version. The Wuhan University GPCV dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html), identified in dataset_access as an open collection with an access/download section, is the route to its image samples, boundary data, and DEMs. No separate checked dataset link or link_assessment is supplied, so the artifact is not treated as given. The named benchmark and open download route identify the records as used; this is the case of a public benchmark used as released.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or link assessment is supplied. Researched route: the Wuhan University GPCV Bijie page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) is identified as an open dataset page with an access/download section, making the dataset obtainable but not directly provided by the paper."
+    },
+    {
+      "name": "satellite images of southeastern Tibet",
+      "description": "High-resolution imagery acquired through Google Earth Pro for Langxian, Miling, and Motuoxian counties. Table 1 lists WorldView-3 imagery for Milingxian (2018–2022), Pléiades imagery for Milingxian (2018–2022) and Langxian (2019–2021), and GeoEye-1 imagery for Motuoxian (2020–2023). The study uses true-color RGB imagery; source resolutions are unified to a 1.07 m pixel size. For detection, the study divides the imagery into 168 grid cells and then into 512-pixel image blocks.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; imagery acquired through Google Earth Pro",
+      "derived_from": [
+        "WorldView-3",
+        "Pléiades",
+        "GeoEye-1"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): WorldView-3: WorldView-3 is high-resolution satellite imagery collected by Maxar’s WorldView-3 satellite and commercially distributed by Maxar, now Vantor.",
+        "access": "PAID",
+        "access_notes": "WorldView-3: WorldView-3 archive imagery can be ordered commercially from Maxar. I found no evidence that the specific pre-landslide image is included in an open download collection.",
+        "source_url": "https://pro-docs.maxar.com/en-us/Imagery/Imagery_ordering_archive.htm"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s Data collection section and Table 1 identify the imagery sources and broad acquisition windows: WorldView-3 for Milingxian (2018–2022), Pléiades for Milingxian (2018–2022) and Langxian (2019–2021), and GeoEye-1 for Motuoxian (2020–2023). It also gives the counties, RGB use, and resampling to 1.07 m. However, the authors say they acquired the imagery through Google Earth Pro, and the paper does not identify the specific image acquisition dates or scenes used within those multi-year windows. The dataset_access route for WorldView-3 is Maxar’s commercial archive ordering page (https://pro-docs.maxar.com/en-us/Imagery/Imagery_ordering_archive.htm), not the prepared imagery or a record of the exact images used; it also notes no evidence the specific image is in an open download collection. With the particular acquisitions unpinned, a reader cannot reliably obtain the same imagery as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or link assessment is supplied. Researched route: the Maxar archive ordering page (https://pro-docs.maxar.com/en-us/Imagery/Imagery_ordering_archive.htm) offers WorldView-3 imagery commercially, but does not identify or provide the specific prepared imagery used; the exact acquisitions are unpinned, and no equivalent route is given for the Pléiades and GeoEye-1 imagery."
+    },
+    {
+      "name": "Southeast Tibet landslide detection annotations",
+      "description": "Geologists label landslide instances in Southeast Tibet image blocks as ground truth, with a cross-validated annotation mechanism to reduce individual annotation bias. These labels are used to fine-tune Cascade R-CNN and evaluate detection on the test set; the paper does not specify the detection split proportions.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "satellite images of southeastern Tibet"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper says geologists labelled landslide instances and describes a cross-validated annotation mechanism, but the labels are author-created and no dataset link or download route is provided. The paper gives some spatial preparation details (168 grid cells, 20 km × 20 km sub-images, then 512-pixel blocks), but it does not provide the annotations or enough detail to reproduce the geologists’ hand-drawn boundaries. The detection discussion also does not specify the detection train/validation/test split proportions. The later 8:1:1 event-level split concerns the augmented segmentation dataset and does not supply the missing detection annotation artifact or exact detection split. The Data availability statement says no datasets were generated or analysed, despite the paper’s description of its created detection dataset. Since hand-labelled annotations cannot be rebuilt mechanically and no source or artifact is found, they cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no annotation link or link assessment is supplied. Researched route: no dataset access route is identified, and the supplied assessment says the author-created annotations and exact detection split cannot be obtained or reliably rebuilt."
+    }
+  ],
+  "methods": [
+    {
+      "name": "two-stage landslide detection and segmentation framework based on Cascade R-CNN and SAM2",
+      "description": "The first stage applies a Cascade R-CNN with a ResNeXt-152–32 × 8 d backbone and FPN. It is initially trained using the Bijie landslide dataset, then fine-tuned on geologist-annotated Southeast Tibet image blocks to predict landslide bounding boxes. The second stage adaptively extends those boxes to include context and supplies image crops and box prompts to fine-tuned SAM2, which produces pixel-level masks. The authors freeze the first eight Hiera encoder layers, fine-tune the last four layers and mask decoder, and add a lightweight convolutional boundary-refinement layer. Neural-network predictions make the landslide decisions; box extension prepares the prompts and context for segmentation.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Detectron2; Segment Anything Model 2 (SAM2) (Ravi et al. 2024)",
+      "link": "https://github.com/facebookresearch/detectron2",
+      "workflow_assessment": {
+        "reasoning": "The checked Detectron2 repository (https://github.com/facebookresearch/detectron2) provides third-party framework code and configurations, including Cascade R-CNN support, but its link assessment says it is not the authors’ full implementation and does not provide this paper’s settings or weights; therefore the method artifact was not given. The paper describes the overall two-stage sequence, the ResNeXt-152–32 × 8 d/FPN detector, detector fine-tuning optimizer and settings, the SAM2 encoder-layer freezing plan, most SAM2 training values, the broad augmentation strategy, and the bounding-box expansion rules. However, the added convolutional boundary-refinement layer is not structurally specified, and the weighted Dice/Focal loss coefficient is left as an unspecified parameter; the focal-loss settings are also not fixed. Details of the initial Bijie detector training and exact pretrained checkpoints are not fully pinned down, and the SAM2 account is inconsistent about whether the prompt encoder is fine-tuned. These missing method-specific choices mean a reader cannot rebuild an equivalent complete workflow from the description. This is the case of an adapted method with an added component insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Detectron2 repository (https://github.com/facebookresearch/detectron2) provides third-party framework code and configurations, not the authors’ adapted implementation, settings, or weights. No link provides the authors’ own method artifact, and the supplied assessment says the unspecified method components make an equivalent workflow unlikely to be rebuilt."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/facebookresearch/detectron2",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/facebookresearch/detectron2",
+      "note": null,
+      "name": "Detectron2",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "two-stage landslide detection and segmentation framework based on Cascade R-CNN and SAM2"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The public Facebook AI Research repository contains Detectron2 source code and a configs directory, and its README says the library supports Cascade R-CNN. It is a third-party framework used as a basis for the paper’s adapted method, not the authors’ full implementation; the page does not show the paper’s specific settings or provide its datasets or trained weights.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The method artifact and the required Southeast Tibet imagery and annotations are not available, and their supplied likelihood assessments are UNLIKELY. The Bijie landslide dataset is obtainable from the GPCV route and assessed LIKELY, so some required data can be obtained even though no required data or method artifact is directly available."
+}

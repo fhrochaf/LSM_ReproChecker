@@ -1,0 +1,144 @@
+{
+  "datasets": [
+    {
+      "name": "Sichuan dataset (RSLI inputs)",
+      "description": "Remote-sensing image inputs from the Sichuan dataset, described as containing 59 landslide images and 48 debris-flow images. The authors state that all data were resampled to 256 × 256. Labeled and unlabeled images are used across the partition protocols.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "[72] C. Zeng et al., “High-precision aerial imagery and interpretation dataset of landslide and debris flow disaster in Sichuan and surrounding areas”",
+      "derived_from": [
+        "Sichuan dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked data link or dataset-access route is supplied. The paper identifies the source as [72], gives 59 landslide images and 48 debris-flow images, and names the affected earthquake areas and Jinsha and Dadu River regions. It says the data were resampled to 256 × 256, but the paper and checked sources do not provide the individual images, acquisition details, exact spatial/sample extent, or a route to retrieve the source data. The labeled/unlabeled partition membership and sampling procedure are also not specified. The citation identifies a source publication, not a checked data download, so the data as used are not shown to be obtainable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is supplied. Researched route: none is identified; citation [72] is not a checked data download, and the supplied assessment says the inputs as used are not shown to be obtainable."
+    },
+    {
+      "name": "Bijie dataset (optical images)",
+      "description": "Optical image inputs from the Bijie dataset. The authors state that all data were resampled to 256 × 256; labeled and unlabeled images are used across the partition protocols.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "[73] S. Ji, D. Yu, C. Shen, W. Li, and Q. Xu, “Landslide detection from an open satellite imagery and digital elevation model dataset using attention boosted convolutional neural networks”",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked data link or dataset-access route is supplied. The paper names the Bijie dataset and says it covers Bijie, focuses on rainfall-induced landslides, and includes optical images and 2 m DEM data; all data were resampled to 256 × 256. The cited source [73] identifies the dataset publication, but no checked link provides its records. The paper does not pin down the optical acquisition dates or exact images, and the labeled/unlabeled sampling and partition procedure are not given. The citation and general area/product description therefore do not provide a route to retrieve the inputs and labels as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is supplied. Researched route: none is identified; citation [73] does not provide a checked record or download for the inputs as used."
+    },
+    {
+      "name": "Nepal dataset (RSLI inputs)",
+      "description": "Remote-sensing image inputs for the Nepal experiments; the paper says the false-color images are composed of Landsat 8 bands 6-5-4. The authors state that all data were resampled to 256 × 256. Labeled and unlabeled images are used across the partition protocols.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "[4] L. Bragagnolo, L. R. Rezende, R. V. da Silva, and J. M. V. Grzybowski, “Convolutional neural networks applied to semantic segmentation of landslide scars”",
+      "derived_from": [
+        "Nepal dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Nepal dataset: The Nepal landslide semantic-segmentation dataset contains Landsat-derived image patches and masks and is maintained by Bragagnolo and co-authors.",
+        "access": "OPEN",
+        "access_notes": "Nepal dataset: The authors provide the dataset files through its public Zenodo record, which is downloadable without registration.",
+        "source_url": "https://zenodo.org/records/3675410"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://zenodo.org/records/3675410 provides the source Nepal dataset’s Landsat-derived image patches and masks; dataset_access notes that the prepared data itself is not in the catalogue. The paper identifies the false-color inputs as Landsat 8 bands 6-5-4 and says all data were resampled to 256 × 256, a mechanical conversion that can be repeated from the released data. The paper reports labeled-data partition protocols in its experimental results; the exact membership of each split is not necessary to rebuild equivalent splits at the stated proportions. The record, paper’s band specification, conversion, and partition proportions together are sufficient to obtain the inputs as used or reconstruct an equivalent dataset.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is supplied. Researched route: https://zenodo.org/records/3675410 provides the source Nepal dataset, but the dataset access says the prepared RSLI data itself is not in the catalogue; the supplied assessment nevertheless rates obtaining or reconstructing equivalent inputs as likely."
+    },
+    {
+      "name": "Luding dataset (RSLI inputs)",
+      "description": "Remote-sensing image inputs for the Luding earthquake landslide experiments. The paper says the data were artificially resampled to 2 m spatial resolution and that all data were resampled to 256 × 256 for the experiments. Labeled and unlabeled images are used across the partition protocols.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "[74] Y. Fu, W. Li, S. Fan, Y. Jiang, and H. Bai, “CAL-Net: Conditional attention lightweight network for in-orbit landslide detection”",
+      "derived_from": [
+        "Luding dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked data link or dataset-access route is supplied. The paper identifies the event as the September 5, 2022 Luding earthquake and says the data were artificially resampled to 2 m and then to 256 × 256; source [74] is the cited CAL-Net publication. This gives event and processing information, but the paper and checked sources do not provide the individual images and labels, a retrieval route, or exact sample and partition details. The cited publication is not itself a checked data download. Without the source records, the processed inputs used in the experiments cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is supplied. Researched route: none is identified; citation [74] is not a checked data download, and the supplied assessment says the images and labels have no retrieval route here."
+    },
+    {
+      "name": "LRSTTC dataset (RSLI inputs)",
+      "description": "Image inputs from the LRSTTC dataset. The authors select the old landslides for experimentation, excluding the new-landslide group, and state that all data were resampled to 256 × 256. Labeled and unlabeled images are used across the partition protocols.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "[8] W. Jiang et al., “Deep learning for landslide detection and segmentation in high-resolution optical images along the sichuan-tibet transportation corridor”",
+      "derived_from": [
+        "LRSTTC dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked data link or dataset-access route is supplied. The paper cites [8] and specifies that it selects the old-landslide group, excluding new landslides, and resamples data to 256 × 256. That identifies the broad selection rule, but the paper and checked sources do not provide a route to the images and labels or identify the exact selected samples and experimental partitions. The citation to the LRSTTC publication does not provide a checked download of the dataset as used. The source data and selected subset therefore cannot be retrieved from the supplied sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked dataset link is supplied. Researched route: none is identified; citation [8] does not provide a checked download of the selected images and labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Semi-LM",
+      "description": "An end-to-end semi-supervised landslide segmentation framework. A student model learns from labeled images and, on unlabeled images, aligns predictions across input, feature, and teacher–student model perturbations (MCL). Input perturbations use dual-branch anchor CutMix (DACM), which defines a NO-Cut zone using landslide anchors; feature perturbations use F-Drop at the decoder stage selected by the feature perturbation assign (FPA) strategy. The segmentation network makes the landslide/background decision. The paper evaluates the framework with U-Net and also reports results using ResNet50-based DeepLabV3Plus as its base model.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the checked method and landing-page links are empty. The paper gives a substantial outline: student/teacher models, the supervised and four unsupervised loss streams, EMA coefficient, loss weights, named weak/strong augmentations, the DACM anchor-mask concept, F-Drop, and assignment to decoder stage 6 for U-Net. However, important implementation-defining details remain unspecified. DACM’s mask-generation hyperparameters and mask construction settings are not given; F-Drop’s threshold range is only constrained to (0,1), not set; and augmentation settings are not fully specified. Training details also omit the optimizer and learning rate, exact epoch counts (only said to depend on the number of labeled images), and a complete data-splitting/sampling procedure. The architecture is named as U-Net or ResNet50-based DeepLabV3Plus, but the paper does not fully resolve the added-component and configuration details needed to reproduce the framework. Because key method-specific settings and training values are missing, an equivalent workflow cannot be rebuilt reliably from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked link list is empty, and the landing page is NOT_ACCESSIBLE with no links, so no accessible paper link provides the authors’ code, weights, or configuration. No published-implementation route is identified for this NEW_CODE method."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Semi-LM has no available implementation and is assessed as unlikely to be reconstructed; the Sichuan, Bijie, Luding, and LRSTTC inputs are likewise assessed as unlikely to be obtained or rebuilt. The Nepal RSLI inputs are not provided as an artifact, but their assessment rates them as likely to be obtained or reconstructed from the Zenodo source data and the paper’s processing details."
+}

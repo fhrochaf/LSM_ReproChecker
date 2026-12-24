@@ -1,0 +1,178 @@
+{
+  "datasets": [
+    {
+      "name": "void-filled DEM",
+      "description": "The authors used study-area SRTM elevation data at 30 m resolution and applied void filling to create the DEM used to derive slope for SLIP and help exclude flat areas.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; SRTM downloaded from the United States Geological Survey",
+      "derived_from": [
+        "SRTM"
+      ],
+      "link": "https://earthexplorer.usgs.gov//",
+      "link_assessment": [
+        {
+          "url": "https://earthexplorer.usgs.gov//",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://earthexplorer.usgs.gov//",
+          "note": null,
+          "name": "USGS EarthExplorer",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page loaded as the USGS EarthExplorer search portal, with controls for selecting datasets and searching for scenes; it notes that users must log in to download or order scenes. This is a third-party portal, not a specific dataset record or download page, so it does not itself provide the cited void-filled DEM or Landsat 8 satellite images.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): SRTM: The 1-arc-second Shuttle Radar Topography Mission elevation product is maintained and distributed by the USGS EROS archive.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "SRTM: USGS describes the product as openly distributed and directs users to search and download it through EarthExplorer; download access is through the USGS portal.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared DEM. The accessible USGS EarthExplorer link is a search portal, not a specific DEM record or download; the dataset-access information describes an open-registration route to USGS SRTM. The paper identifies SRTM at 30 m, the study area (3930.35 km²), and the void-fill preparation used to make the DEM for slope derivation. It does not specify the void-fill implementation or settings. This is the case of a named global elevation product subset to a stated study area: the source product, resolution, extent, and named preparation step give a reader a route to rebuild the derived data, though not necessarily the exact same filled surface.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible USGS EarthExplorer page (https://earthexplorer.usgs.gov//) is a generic search portal and provides no DEM artifact. Researched route: the USGS EROS SRTM page names the source SRTM product, not the prepared void-filled DEM; the assessment rates rebuilding the derived DEM LIKELY."
+    },
+    {
+      "name": "precipitation data",
+      "description": "The authors combined records from TRMM, TAMSAT, and local meteorology services, including historical data for 1948–2018 and records for 2019. For DRIP, they focused on June–October and organized rainfall and rainy-day information into 50 observations across ten zones. The authors derived the rainfall-frequency and rainy-day-frequency predictors, probability-density values, and the binary 2019 response (Y = 1 when PDF2019 ≤ 0.29, and 0 otherwise) used in logistic regression. The paper also reports local daily rainfall for the October 2019 event.",
+      "roles": [
+        "INPUT",
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors, using TRMM, TAMSAT, and local agro-meteorology services",
+      "derived_from": [
+        "TRMM",
+        "TAMSAT",
+        "local meteorology services"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or dataset-access route provides these records. The paper identifies TRMM, TAMSAT, and local agro-meteorology services; gives broad periods (1948–2018 and 2019), the June–October focus, and 50 observations across ten zones; and includes an Appendix 4 table captioned as rainfall data. But the supplied paper text does not give the table’s underlying values in a usable form or pin down the particular local records, the exact source products and records, or how observations were selected and assigned to zones. The availability statement says to contact the corresponding author for detailed data. This is the case of authors’ derived data whose underlying records and selection cannot be reconstructed from the available description; the broad source names do not identify the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link provides these records. Researched route: no dataset-access route is supplied; the stated request to contact the corresponding author does not provide the artifact."
+    },
+    {
+      "name": "landslide occurrence and verification sites",
+      "description": "The authors used five known landslide occurrence sites and nine verification sites in Koutaba, Foumban, and Bafoussam to assess the SLIP output by matching site locations with LHZ classes. The paper’s site and event information includes the 2018 Foumban and 2019 Bafoussam events and historical records. These are reference locations for assessment, not data used to fit SLIP.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; cited fieldwork reports include IGMR-Penaye et al. (2018) and IGMR-Kankeu & Ntchantcho (2019)",
+      "derived_from": [
+        "landslide occurrence records in Cameroon (1954–2019)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked dataset link or access route provides these site records. The paper identifies five occurrence sites and nine verification sites across Koutaba, Foumban, and Bafoussam, gives event history and site counts, and cites IGMR fieldwork reports for the 2018 Foumban and 2019 Bafoussam events. It does not provide exact coordinates or a complete, retrievable set of the locations, nor explain how the verification sites were selected. The cited reports are not supplied by a checked dataset link, and the availability statement directs readers to request detailed data. This is the case of study-specific reference locations that cannot be rebuilt from broad place names and event descriptions alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link provides these site records. Researched route: none is supplied; cited fieldwork reports and broad event locations do not provide the complete site dataset."
+    },
+    {
+      "name": "Landsat 8 satellite images",
+      "description": "Landsat 8 Level-1 scenes for the study area, listed in Appendix 1 as LC81860562014080LGN01, LC81860562014352LGN01, LC81860562015019LGN01, LC81860562015355LGN01, LC81860562016006LGN02, LC81860562016358LGN03, LC81860562017056LGN00, LC81860562017360LGN00, LC81860562018027LGN00, LC81860562018347LGN00, LC81860562019014LGN00, LC81860562019174LGN00, and LC81860562019350LGN00. The authors corrected and processed the imagery, used bands 2–7 and panchromatic band 8, and derived INDVI, MNMDI and hydrothermal-index inputs. The June 2019 image also supports their rainy-season vegetation-area approximation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "United States Geological Survey (USGS)",
+      "derived_from": [
+        "Landsat 8 Level-1 products"
+      ],
+      "link": "https://earthexplorer.usgs.gov//",
+      "link_assessment": [
+        {
+          "url": "https://earthexplorer.usgs.gov//",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://earthexplorer.usgs.gov//",
+          "note": null,
+          "name": "USGS EarthExplorer",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page loaded as the USGS EarthExplorer search portal, with controls for selecting datasets and searching for scenes; it notes that users must log in to download or order scenes. This is a third-party portal, not a specific dataset record or download page, so it does not itself provide the cited void-filled DEM or Landsat 8 satellite images.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible USGS EarthExplorer link is a search portal, not a specific scene download, so it does not itself provide the imagery. The paper’s Appendix 1 lists the individual Landsat 8 Level-1 scene IDs, however, which pin down the acquisitions; it also gives the study area, bands used (2–7 and panchromatic band 8), and identifies USGS EarthExplorer as the source. The paper describes the main image preparation, including COST radiometric calibration, haze reduction, and topographic correction, though the latter processing steps are not fully parameterised. This fits the case of a named sensor archive with exact acquisition records identified: the scenes can be retrieved as used, despite the portal not being a direct download link.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible USGS EarthExplorer page (https://earthexplorer.usgs.gov//) is a generic search portal and provides no specific scenes. Researched route: no dataset-access route is supplied; although the paper lists scene IDs, the checked links provide no scene downloads. The assessment rates retrieval or reconstruction as LIKELY."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SLIP algorithm",
+      "description": "The authors adapt SLIP to the study area. They process Landsat 8 imagery to derive INDVI for bare-soil exposure and MNMDI plus hydrothermal-index PC3 for moisture, and derive slope from a void-filled SRTM DEM. They threshold and bin the three conditions, then combine them with a simple weighted linear combination to assign LHZ classes and map areas meeting landslide conditions.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "Erdas Imagine 2020 version 16.6.0.1366 and ArcGisPro version 2.5",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration. The paper describes the rule-based workflow and its main decision values: INDVI and the 40% bare-soil threshold; MNMDI and hydrothermal-index inputs with moisture ranges; the 20° slope threshold; binned-layer weights; and the combination into LHZ classes. It identifies the image bands, SRTM-derived slope, vegetation-area expansion, and software versions. Some preprocessing details are not fully specified, including haze and topographic correction settings and the supervised classification details used in the vegetation-area approximation. However, the principal decision rules, thresholds, and layer weights are given. This fits the rule-based case where the main rules and values are stated, with a few omissions that limit exact replication but do not prevent rebuilding an equivalent workflow.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is inaccessible and supplies no links, and the link checks are empty; no accessible publication link provides SLIP code or configuration. The paper identifies Erdas Imagine and ArcGisPro, but their citation is not the authors’ implementation artifact."
+    },
+    {
+      "name": "DRIP algorithm",
+      "description": "The authors adapt DRIP to the available precipitation records. They derive rainfall-frequency and rainy-day-frequency variables, use intersections of PDF curves to set dichotomous ranges, and use logistic regression to estimate the probability of rainfall-triggered landslides. This produces rainfall-trigger probabilities rather than a spatial landslide map.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "XLStats 2020.1.64570",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration. The paper describes the PDF-based rainfall and rainy-day predictors, threshold intersections, binary response definition, logistic-regression form, and a fitted equation. But it does not pin down the precise rainfall records or fully specify how the 50 observations and ten zones were constructed; the availability statement directs readers to request detailed data. This fits the case of an author-adapted analysis whose inputs and sample construction are not sufficiently identified: despite the described model form and thresholds, a reader cannot rebuild the DRIP analysis as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is inaccessible and supplies no links, and the link checks are empty; no accessible publication link provides DRIP code or configuration. XLStats is identified, but no artifact of the authors’ implementation is linked."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method or required dataset artifact is available through the publication links. The SLIP algorithm, void-filled DEM, and Landsat 8 satellite images are assessed as LIKELY to be rebuilt or retrieved, while precipitation data, landslide occurrence and verification sites, and DRIP algorithm are UNLIKELY; thus some required components are likely obtainable or rebuildable."
+}

@@ -1,0 +1,58 @@
+{
+  "datasets": [
+    {
+      "name": "benchmark dataset",
+      "description": "The model input imagery in the authors’ assembled benchmark, comprising 8,555 reported samples from three landslide datasets. The paper says the Bijie data were reordered, GVLM images were cropped to 300 × 300 pixels using ArcGIS, and SCLM images were downsampled to 512 × 512 and 256 × 256 pixels. Training uses a 512 × 512 input size. The paper reports an 8:1:1 train/validation/test division for landslide samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the code and data are available from the corresponding author, Zhihua Zhang, upon reasonable request",
+      "derived_from": [
+        "Bijie Landslide Dataset",
+        "Global Ultra-High-Resolution Landslide Dataset (GVLM)",
+        "Sichuan Landslide Disaster High-Precision Aerial Orthophoto Dataset (SCLM)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ prepared benchmark. The Bijie dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the original Bijie data, not the assembled benchmark; the paper’s Data Availability statement says the code and data can be obtained from the corresponding author upon reasonable request. The paper names the three source datasets and gives some preparation steps: reorder Bijie data, crop GVLM images to 300 × 300 pixels, and downsample SCLM data to 512 × 512 and 256 × 256 pixels. It does not identify the exact source images or selected samples. Spatially, it gives broad source areas (Bijie, GVLM sub-datasets, and Sichuan and surrounding areas for SCLM), but not the exact extents or which records from those sources were used. The paper does not give exact acquisition dates for the images used. Selection and reordering are not described sufficiently to reconstruct the prepared samples and labels. It reports an 8:1:1 split for landslide samples, but not exact membership or how non-landslide samples were partitioned. Also, the stated total of 8,555 samples conflicts with the class counts of 2,974 landslide and 5,640 non-landslide samples, which sum to 8,614. The source page and the citations for GVLM and SCLM do not provide the authors’ derived benchmark as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared benchmark; the landing page is NOT_ACCESSIBLE and the paper says the data are available upon reasonable request. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html provides the original Bijie dataset, not the assembled benchmark, and the cited GVLM and SCLM sources do not provide that prepared dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MED-DeepLabv3 +",
+      "description": "A modified DeepLabv3+ semantic-segmentation network for landslide recognition. It uses MobileNetV3 as the feature-extraction backbone, takes shallow features from its second and third layers, and incorporates the EMA attention mechanism. Its DS-ASPP replaces standard convolutions with depthwise separable convolutions and uses Strip Pooling and Squeeze-and-Excitation modules; the model is trained with a combined Focal and Dice loss. The trained neural network makes the pixel-level landslide/background decision. The full model is the contribution; the component ablations are not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DeepLabv3+ (Chen et al., 2018)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the workflow must be judged from the paper’s description. The paper names DeepLabv3+ as the base and describes replacing its backbone with MobileNetV3, using shallow features from the second and third layers, adding EMA, modifying ASPP with depthwise separable convolutions, Strip Pooling and SE, and using combined Focal and Dice loss. It also gives training settings including batch size 8, 100 epochs, 512 × 512 input, Adam, initial learning rate 0.0005, cosine annealing, and zero weight decay. However, the exact wiring and feature-fusion settings are not fully specified; the dilation rates and other branch settings for DS-ASPP are not stated; and the added learnable EMA branch weights are mentioned without enough detail to reproduce their precise configuration. The Focal-loss alpha and gamma values are also not given. In addition, the benchmark preparation and sample partitioning are insufficiently specified, limiting reconstruction of the data workflow. Thus, despite a substantial description of the model and training setup, key custom-component and data-preparation details are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides the authors’ code, weights, or configuration; the landing page is NOT_ACCESSIBLE and there are no link checks. The cited DeepLabv3+ base does not provide the authors’ adapted implementation, and no published implementation of MED-DeepLabv3 + is identified as a researched route."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required benchmark dataset is UNLIKELY to be reconstructed: its only researched route is to original Bijie data, while the prepared samples and partitions are insufficiently specified. MED-DeepLabv3 + is also UNLIKELY to be reproduced from the description because key custom-component settings are missing; neither artifact is available."
+}

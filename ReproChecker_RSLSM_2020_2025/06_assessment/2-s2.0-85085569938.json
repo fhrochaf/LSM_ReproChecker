@@ -1,0 +1,175 @@
+{
+  "datasets": [
+    {
+      "name": "SRTM 1 sec HGT Digital Elevation Model (DEM)",
+      "description": "The 30 m DEM was automatically downloaded through SNAP and used for SAR-pair co-registration, topographic-phase removal, and terrain correction, with bilinear interpolation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "SNAP (automatic download; the original DEM provider is not named)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The SRTM 1 arc-second HGT elevation tiles are Shuttle Radar Topography Mission data distributed by NASA’s LP DAAC and USGS.",
+        "access": "OPEN",
+        "access_notes": "NASA’s LP DAAC catalogs the 1 arc-second SRTM product in HGT format and provides public product access; USGS also lists the 1 arc-second global product as available at no cost. The paper’s mention of SNAP’s automatic download does not specify a distinct provider.",
+        "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the DEM artifact itself. The dataset_access source, NASA LP DAAC’s SRTMGL1 catalog page (https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003), describes an open route to the 1 arc-second HGT product; dataset_access also notes a no-cost USGS route. The paper names SRTM 1 sec HGT, gives its 30 m resolution and the study area near Pissouri, and describes its use for co-registration, topographic-phase removal, and terrain correction, including bilinear interpolation for resampling. These details identify the named global product and the study-area subset; no specific tile or scene is needed.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the DEM artifact. Researched route: dataset access identifies the open NASA LP DAAC SRTMGL1 catalog page (https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003) and notes a no-cost USGS route, so the product is obtainable but was not directly provided."
+    },
+    {
+      "name": "Sentinel-2 satellite imagery",
+      "description": "A cloud-free, atmospherically corrected Level-2A image dated 3 February 2019. The authors calculated NDVI from it and created a mask; pixels with NDVI ≥ 0.2 were excluded to reduce vegetation-related coherence loss.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Sentinel-2 Level-2A imagery is Copernicus optical satellite data distributed by the European Union’s Copernicus programme.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The Copernicus Data Space Ecosystem provides Sentinel-2 Level-2A products free of charge, including scientific and commercial use; downloading through the portal requires a user account. The paper specifies a Level-2A scene dated 3 February 2019.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the image artifact itself. The Copernicus Data Space Sentinel-2 route in dataset_access offers Level-2A data free with registration. The paper specifies a cloud-free, atmospherically corrected Level-2A image dated 3 February 2019, identifies it as the closest cloud-free image to the landslide, and describes calculating NDVI and excluding pixels with NDVI ≥ 0.2. The Pissouri study location and acquisition date identify the archive imagery to retrieve; a scene identifier is not given, but is not necessary to locate the relevant date and area.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the image artifact. Researched route: dataset access identifies the Copernicus Data Space Sentinel-2 collection (https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2), where Level-2A imagery is available free with registration; the specified date and location identify the imagery to retrieve."
+    },
+    {
+      "name": "Area of Interest (AOI)",
+      "description": "The reference landslide extent for distinguishing landslide from non-landslide pixels in the main Pissouri analysis and ROC evaluation. The authors used a smaller polygon to define the exact landslide extent, following instructions from the Cyprus Geological Survey Department. A 52-point grid covered the rehabilitation area, with 20 points inside the AOI; the ROC analysis reports 115 cases for the evaluated scene.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors (following instructions from the Cyprus Geological Survey Department)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "There is no dataset link or dataset access route for this study-created reference data. In section 4.1 and Figure 11, the paper says a smaller polygon was used to define the exact landslide extent, following instructions from the Cyprus Geological Survey Department. It also describes a 52-point grid over the rehabilitation area, with 20 points inside the AOI, and reports 115 cases for ROC analysis. The paper does not supply the polygon or point coordinates, or a reproducible procedure for drawing them. Because the boundary was defined by the authors, the study location and agency instructions do not allow a reader to reconstruct the exact labels and evaluation samples.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the AOI polygon, point coordinates, or other reference-data artifact. Researched route: none is given; the assessment says the paper provides neither the exact labels nor a reproducible procedure to reconstruct them, and rates reconstruction UNLIKELY."
+    },
+    {
+      "name": "Sentinel-1 Interferometric Wide (IW) swath SLC",
+      "description": "The authors downloaded 32 Sentinel-1 IW SLC acquisitions of VV + VH polarization (16 Sentinel-1A and 16 Sentinel-1B) for 11 January–12 April 2019. They formed 28 interferometric pairs with 12-day temporal baselines, processed them into coherence maps, and compared pre-event and co-event products. The reported main detection results include averaged Sentinel-1B ascending and descending products.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "European Space Agency (ESA) Copernicus Open Access Hub",
+      "derived_from": null,
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel-1 Interferometric Wide (IW) swath SLC",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the check reported a connection timeout, so its content could not be inspected. This does not establish whether the Copernicus Open Access Hub or dataset is unavailable.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Sentinel-1 IW SLC products are Copernicus radar satellite data distributed by the European Union’s Copernicus programme.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The Copernicus Data Space Ecosystem provides Sentinel-1 products, including SLC data, free of charge; portal download requires a user account. This route covers the product type and acquisition period described in the paper.",
+        "source_url": "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s ESA Copernicus Open Access Hub link was not accessible in the check (connection timeout), but the dataset_access route through the Copernicus Data Space offers Sentinel-1 SLC products free with registration. The paper specifies IW SLC, VV + VH polarization, 16 Sentinel-1A and 16 Sentinel-1B acquisitions from 11 January to 12 April 2019. Table 1 lists all 28 interferometric pairs with their master and slave dates and pass directions. Together with the Pissouri study location, these details identify the acquisitions to retrieve. The paper also states the 12-day pair interval and describes the pairing procedure.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the cited Copernicus Open Access Hub link (https://scihub.copernicus.eu/) was UNCHECKED after a connection timeout and provides no verified artifact. Researched route: dataset access identifies the Copernicus Data Space Sentinel-1 collection (https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1), which offers SLC products free with registration; the specified acquisition dates, polarization, and pair table identify the acquisitions."
+    }
+  ],
+  "methods": [
+    {
+      "name": "coherence difference",
+      "description": "A Coherent Change Detection (CCD) indicator. The authors form and co-register Sentinel-1 interferometric pairs, generate coherence maps, and compare pre-event with co-event coherence using ΔC = C2 − C1. They classify the results using classes based on each dataset’s mean and standard deviation and also report averages of products, including Sentinel-1B ascending and descending products. This is the unnormalized indicator variant evaluated in the paper.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "Sentinel Applications Platform (SNAP); ArcGIS",
+      "link": "https://step.esa.int/main/toolboxes/snap/",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation. The accessible SNAP page (https://step.esa.int/main/toolboxes/snap/) is general third-party documentation and does not supply code, configuration, or settings for this method. The paper describes the main workflow: form and co-register Sentinel-1 pairs, produce coherence maps, compare pre-event and co-event coherence using ΔC = C2 − C1, classify using dataset means and standard deviations, and average products, including Sentinel-1B ascending and descending products. It gives many processing details, including IW2/VV selection, precise orbits, SRTM DEM and bilinear resampling, ESD, fifth-degree flat-earth phase removal with 501 estimation points, debursting, and terrain correction to WGS84 at 11.4 m. However, it does not specify how bursts were reduced or give all coherence-map generation settings. These omissions leave parts of the processing workflow underspecified for rebuilding equivalent maps from the paper’s description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper’s SNAP link (https://step.esa.int/main/toolboxes/snap/) is accessible but provides only third-party general documentation, not the authors’ code, configuration, or settings for this method. No cited published implementation or other route to its implementation is identified."
+    },
+    {
+      "name": "normalized coherence difference",
+      "description": "A Coherent Change Detection (CCD) indicator using the same interferometric coherence-map workflow and pre-event/co-event comparison. Its indicator is the normalized coherence difference, (C2 − C1)/(C2 + C1), with results classified using classes based on each dataset’s mean and standard deviation. The authors evaluate product averages, and report the Sentinel-1B ascending/descending average as the best-performing result for the main Pissouri experiment.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "Sentinel Applications Platform (SNAP); ArcGIS",
+      "link": "https://step.esa.int/main/toolboxes/snap/",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation. The accessible SNAP page (https://step.esa.int/main/toolboxes/snap/) is general third-party documentation and does not supply code, configuration, or settings for this method. The paper specifies the indicator, (C2 − C1)/(C2 + C1), and describes the same pair formation, co-registration, coherence-map processing, pre-event/co-event comparison, mean-and-standard-deviation classification, and product averaging as for coherence difference. It also gives many processing details, including IW2/VV selection, precise orbits, SRTM DEM and bilinear resampling, ESD, fifth-degree flat-earth phase removal with 501 estimation points, debursting, and terrain correction to WGS84 at 11.4 m. But the paper does not specify how bursts were reduced or give all coherence-map generation settings. Those omissions leave parts of the workflow underspecified for rebuilding equivalent maps from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper’s SNAP link (https://step.esa.int/main/toolboxes/snap/) is accessible but provides only third-party general documentation, not the authors’ code, configuration, or settings for this method. No cited published implementation or other route to its implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://step.esa.int/main/toolboxes/snap/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://step.esa.int/main/toolboxes/snap/",
+      "note": null,
+      "name": "Sentinel Applications Platform (SNAP)",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible ESA page describes SNAP as an Earth-observation processing platform and lists general features such as graph processing and automatic SRTM DEM download; it does not provide source code, settings, or a specific implementation of either cited coherence-difference method. SNAP is an external tool used by the authors, so the page is third-party documentation rather than an artifact produced for this publication.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required datasets SRTM 1 sec HGT Digital Elevation Model (DEM), Sentinel-2 satellite imagery, and Sentinel-1 Interferometric Wide (IW) swath SLC are likely obtainable, but Area of Interest (AOI) is unlikely to be reconstructed. Neither coherence difference nor normalized coherence difference has an available artifact, and both methods are assessed UNLIKELY; some data are likely obtainable, but the complete data-and-method package is not readily available."
+}

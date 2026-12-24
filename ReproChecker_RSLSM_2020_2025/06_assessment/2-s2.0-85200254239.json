@@ -1,0 +1,66 @@
+{
+  "datasets": [
+    {
+      "name": "HR-GLDD dataset",
+      "description": "Optical remote-sensing imagery used as model input. The authors form regional training data for nine clients from nine of the dataset’s ten physiographical regions, and use the remaining region for testing. A validation dataset is also used to calculate MCA contributions, but the paper does not specify its composition or how it is partitioned.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, prepared from the HR-GLDD dataset released in reference [23]",
+      "derived_from": [
+        "HR-GLDD dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route is provided for this study’s data. The paper identifies the source as HR-GLDD in reference [23] and lists its ten regions in Section III-A. It says nine regions are used to build client training sets and the remaining region for testing, but does not identify which region is held out. Although it gives nine client sample counts, it does not map them to regions or specify the validation dataset’s composition or partition. Thus the cited source identifies the parent dataset, but the paper does not pin down the study’s derived selections and validation data well enough to obtain the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for this dataset. Researched route: dataset_access is null, so no provider page or catalogue entry is identified; the assessment also says the study-specific regional selections and validation data are not sufficiently specified to obtain as used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "FedLD + SegFormer",
+      "description": "Each client trains a local SegFormer landslide detector on its own optical remote-sensing data. A server aggregates the client models using the proposed MC aggregation (MCA), which weights models based on marginal contributions evaluated using landslide-class F1-score on a validation dataset and accumulated across rounds. This is the FedLD variant using SegFormer as the underlying detector.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, weights, or configuration. Sections II-B and III-B describe the client/server sequence and MCA, including weighting by landslide-class F1 on validation data, and name SegFormer as the detector. The paper gives batch size 16, Adam, and learning rate 0.0005, but omits the number of rounds or local training epochs, loss, input size and preprocessing, augmentation, and the validation-data construction. The regional data and its partition are also underspecified. These gaps prevent an equivalent workflow from being rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-link list is empty, and the landing page is NOT_ACCESSIBLE with no links; no author code, weights, or configuration is provided. No published implementation route is identified for this authors' NEW_CODE method."
+    },
+    {
+      "name": "FedLD + U2Net",
+      "description": "Each client trains a local U2Net landslide detector on its own optical remote-sensing data. A server aggregates the client models using the proposed MC aggregation (MCA), which weights models based on marginal contributions evaluated using landslide-class F1-score on a validation dataset and accumulated across rounds. This is the FedLD variant using U2Net as the underlying detector.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, weights, or configuration. Sections II-B and III-B describe the client/server sequence and MCA, including weighting by landslide-class F1 on validation data, and name U2Net as the detector. The paper gives batch size 16, Adam, and learning rate 0.0005, but omits the number of rounds or local training epochs, loss, input size and preprocessing, augmentation, and the validation-data construction. The regional data and its partition are also underspecified. These gaps prevent an equivalent workflow from being rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-link list is empty, and the landing page is NOT_ACCESSIBLE with no links; no author code, weights, or configuration is provided. No published implementation route is identified for this authors' NEW_CODE method."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required HR-GLDD dataset and both methods, FedLD + SegFormer and FedLD + U2Net, have no available artifacts or identified acquisition routes. Their supplied likelihood assessments are all UNLIKELY, so neither the required data nor the methods are likely to be obtained or rebuilt."
+}

@@ -1,0 +1,86 @@
+{
+  "datasets": [
+    {
+      "name": "Optical remote sensing image",
+      "description": "The method input is the RGB imagery of Heyu Township for May 4, 2019 (pre-disaster) and August 10, 2019 (post-disaster), described as 1 m resolution and 16,800 × 11,300 pixels. The text says the images were obtained from Google Earth, while Table 1 lists Google Earth Engine as the source. The authors registered the images in ENVI to a relative location error of no more than ±1 pixel and relatively radiometrically corrected them, then prepared red/green band-ratio images used by the methods.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the paper names Google Earth in the text and Google Earth Engine in Table 1",
+      "derived_from": [
+        "Google Earth optical remote sensing images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access record provides the imagery itself. The Study area and data section gives the study area (Heyu Township), the two image dates (May 4 and August 10, 2019), RGB bands, 1 m resolution, and image dimensions. Table 1 names Google Earth Engine as the source, while the text says Google Earth. The dated imagery and location identify the records sufficiently to obtain the input imagery as used, although the source-name inconsistency and unspecified correction settings leave uncertainty about reproducing the exact prepared images. The paper describes registration and relative radiometric correction, followed by red/green band-ratio processing.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or accessible checked link provides the imagery. Researched route: dataset_access is null, so no provider page or catalogue entry was found; the source names in the description do not provide a route to the image artifact."
+    },
+    {
+      "name": "Heavy rainfall-induced landslide clusters",
+      "description": "The reference inventory comprises 107 landslides in the study area. The authors obtained the landslide boundaries through visual interpretation and manual vectorizing, with field mapping, drone investigation, and in-site verification. The inventory is used to assess the main experiment's detections; the paper dates it July 29–August 6, 2019 in Table 1.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access record supplies the inventory. The Study area and data section and Table 1 say that the authors visually interpreted and manually vectorized the boundaries, with field mapping, drone investigation, and in-site verification; they report 107 landslides dated July 29–August 6, 2019. Figures show the distribution and examples, but not a downloadable set of the boundaries. Because these are author-drawn and field-verified labels, the count, date range, and study area do not let a reader reconstruct the same polygons.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link or accessible checked link provides the inventory. Researched route: dataset_access is null, so no provider page or catalogue entry was found; the described figures do not provide the downloadable boundary inventory."
+    }
+  ],
+  "methods": [
+    {
+      "name": "threshold-based ID",
+      "description": "The authors register and relatively radiometrically correct the pre- and post-disaster RGB images, then calculate a red/green band ratio for each date. They take the absolute pixel-wise difference between the ratio images and classify changes using threshold segmentation based on the Otsu principle, with the reported optimized threshold of 0.578 and aggregation value of 52 pixels. The threshold-based decision identifies landslide changes.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. Sections 3.1–3.2 describe the sequence: register and relatively radiometrically correct the two images, form red/green ratios, take the absolute pixel-wise difference, and apply Otsu threshold segmentation. Section 4.1 reports the selected threshold (0.578) and aggregation value (52 pixels), and explains the aggregation operation. The exact ENVI registration and relative radiometric-correction settings are not specified, but the inputs, decision procedure, threshold, and aggregation setting are given well enough to rebuild an equivalent threshold-based workflow.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The method link is null and the link checks are empty, so no accessible paper link provides the authors’ implementation. No researched published implementation route is identified; the described workflow and settings are not themselves an implementation artifact."
+    },
+    {
+      "name": "PCA-based K-means",
+      "description": "The authors register and relatively radiometrically correct the pre- and post-disaster RGB images, apply a red/green band ratio to each, and form a pixel-wise difference image. They extract features by applying PCA to 5 × 5 blocks, project overlapping blocks into the resulting feature space, and cluster the vectors using K-means; the higher-average cluster is treated as the changed area. The reported final settings are k = 4 and Lit = 1 for erosion-based removal of small spots. K-means clustering makes the change classification.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. Section 3.3 describes forming a difference image, extracting non-overlapping 5 × 5 blocks for PCA, projecting overlapping 5 × 5 blocks into the feature space, and clustering the resulting vectors with K-means. It states that the higher-average cluster is treated as changed area and reports final settings k = 4 and Lit = 1 for erosion-based spot removal. The exact ENVI registration and relative radiometric-correction settings and some routine K-means implementation choices are not specified, but the central feature construction, classifier, cluster-selection rule, and reported settings are sufficiently described to rebuild an equivalent workflow.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The method link is null and the link checks are empty, so no accessible paper link provides the authors’ implementation. No researched published implementation route is identified; the described workflow and settings are not themselves an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither method artifact nor either required dataset artifact is available through the paper links or a researched route. The two methods and Optical remote sensing image are assessed as LIKELY to be rebuilt or obtained, while Heavy rainfall-induced landslide clusters is UNLIKELY, placing the paper at the level for which some components are likely to be reconstructed."
+}

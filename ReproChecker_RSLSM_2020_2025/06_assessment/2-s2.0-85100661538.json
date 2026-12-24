@@ -1,0 +1,59 @@
+{
+  "datasets": [
+    {
+      "name": "Dataset A",
+      "description": "Pre- and post-event RGB aerial orthophotos of Lantau Island, acquired in December 2007 and November 2014, with 0.5 m resolution and a size of 960 × 960 pixels. The authors co-registered and radiometrically corrected the imagery before use. Both dates supply network inputs; post-event imagery is also used for unsupervised WGAN-GP representation learning.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Wenzhong Shi and Zhiyong Lv provided the datasets; the authors preprocessed the imagery.",
+      "derived_from": [
+        "pre- and post-event aerial orthophotos for Dataset A"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides this dataset. Table 1 identifies the pre- and post-event RGB aerial orthophotos as December 2007 and November 2014 acquisitions, at 0.5 m resolution and 960 × 960 pixels, and gives the centre coordinate. The paper also says the datasets were acquired using Zeiss RMK aerial survey camera systems, that Wenzhong Shi and Zhiyong Lv provided them (Acknowledgments), and that they were co-registered and radiometrically corrected in ENVI. These details specify the dates and approximate spatial extent, but no individual acquisition or image record, provider portal, or download route is supplied. The Data Availability Statement says “Data sharing not applicable.” The paper further says ground-truth maps were produced by manual interpretation, and provides no shared labels or route to them; those labels cannot be reconstructed from the description alone. The named contributors and processing description do not provide a way to obtain the imagery or manually interpreted maps as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides Dataset A; the landing-page entry “Experimental datasets (Datasets A–D)” has no URL, and the Data Availability Statement says “Data sharing not applicable.” Researched route: dataset_access is null, and no provider or catalogue route is supplied."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SMDRF-Net",
+      "description": "The method co-segments pre- and post-event orthophotos and uses object-level change intensity, fast fuzzy C-means, and uncertainty analysis to select pseudo-labeled training samples. It trains a WGAN-GP on unlabeled imagery, then transfers the critic’s convolutional features to extract pixel- and object-level representations from both image dates. Channel and spatial attention fuse those representations, and a fully connected layer with Softmax makes the final pixel-wise landslide/non-landslide classification. The paper evaluates SMDRF-Net on Datasets A–D; the reported parameter and sample-size tests are analyses of this method, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The description gives the main sequence and much of the decision workflow: FNEA co-segmentation, object-level change intensity, fast FCM and CUI-based pseudo-label selection, WGAN-GP representation learning and critic transfer, channel and spatial attention fusion, and FC/Softmax pixel classification. It also states many parameter values, including segmentation settings, network input size, critic layer depths and kernels, WGAN-GP batch size and optimizer settings, DRF optimizer settings, loss, DRF batch size, and 50 training epochs. However, it does not give a WGAN-GP training duration or stopping rule, and the generator is described only in general terms (FC, convolution, upsampling, normalization, and activation layers) without enough layer-by-layer settings to reconstruct it. The spatial-attention convolution is also not fully parameterized, and the training/evaluation sample partition is not specified. Those omissions prevent an equivalent workflow from being rebuilt from the paper’s description; the reported implementation is not available through a checked link.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: link checks are empty, and no link provides SMDRF-Net code, weights, or configuration. Researched route: no published implementation route is identified; the workflow assessment says the described omissions prevent an equivalent workflow from being rebuilt."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Experimental datasets (Datasets A–D)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "Data Availability Statement: Data sharing not applicable."
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Dataset A is a required MAIN INPUT, and neither it nor SMDRF-Net has an available artifact or a route that makes it obtainable. Both are assessed as UNLIKELY to be obtained or rebuilt, so neither required data nor the method is likely to be available."
+}

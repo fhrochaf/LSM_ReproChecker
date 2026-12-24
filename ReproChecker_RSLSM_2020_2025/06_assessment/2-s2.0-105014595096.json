@@ -1,0 +1,128 @@
+{
+  "datasets": [
+    {
+      "name": "historical landslide sample images",
+      "description": "The model input is a set of 4,280 author-prepared historical landslide image samples from western Sichuan, using 1 m Google Earth imagery from 2018–2020 sourced from various sensors. The samples are split into 3,424 training and 856 validation instances. The paper reports eight offline augmentation techniques, followed by online mosaic, mix, and copy-paste augmentation during training; inputs are resized to 640 × 640 pixels. The images are not linked for download; the paper says data will be made available on request.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://github.com/syy621/YOLOv10-efficientv2",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/syy621/YOLOv10-efficientv2",
+          "note": null,
+          "name": "YOLO-EfficientNetV2",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "historical landslide sample images",
+            "YOLO-EfficientNetV2"
+          ],
+          "specifies": [
+            "YOLO-EfficientNetV2"
+          ],
+          "found_links": [
+            "https://pan.baidu.com/s/1Pj3FqFZUZPrf8pZM9HeUag?pwd=ckrb"
+          ],
+          "evidence": "The repository README describes a YOLOv10 backbone using EfficientNetV2 FusedMBConv/MBConv and CBAM, and the model YAML specifies those modules with a v10Detect head, matching the named method. The README links the dataset it calls the database; however, train.py points to a COCO configuration rather than the paper’s landslide dataset, and the repository contains no trained weights. The YAML gives method architecture details, but the page does not show the landslide samples’ records or splits.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the samples as used. The GitHub repository is identified as linking a database, but its evidence says the repository does not show the landslide samples or their splits; the Baidu link it points to loads a sign-in prompt and “link invalid appeal,” with no files. The Google Earth historical-imagery source gives a viewing route, not a verified download of the underlying images, and imagery dates vary by location. The paper identifies western Sichuan, 1 m imagery from various sensors, and years 2018–2020, but not the exact acquisitions or image extents. It also does not specify how the 4,280 samples and their hand-prepared labels were selected, or the exact train/validation membership beyond the 3,424/856 counts and 8:2 ratio. The paper’s data-availability statement says data will be made available on request. This is the authors’ derived data from Google Earth imagery, but the underlying imagery route does not pin down the records and the samples and labels cannot be reconstructed from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub link (https://github.com/syy621/YOLOv10-efficientv2) lists this dataset in its provides field as DATA, so it counts as directly available; its linked Baidu page is ACCESSIBLE but UNRELATED and shows no files. Researched route: Google Earth historical imagery is a viewing route to source imagery, not a separate route to the prepared samples."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLO-EfficientNetV2",
+      "description": "The authors adapt YOLOv10-n for landslide object detection using 640 × 640 image samples. FusedMBConv and MBConv modules from EfficientNetV2 replace the original backbone modules, CBAM replaces PSA, and the YOLOv10 neck and v10Detect head are retained. The detector predicts landslide bounding boxes and categories. The authors evaluate alternative backbone, attention, and detection-head configurations as ablations; the final configuration uses EfficientNetV2, CBAM, and v10Detect.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv10 (Wang et al., 2024)",
+      "link": "https://github.com/syy621/YOLOv10-efficientv2",
+      "workflow_assessment": {
+        "reasoning": "The accessible GitHub link (https://github.com/syy621/YOLOv10-efficientv2) provides the authors’ code and configuration; the checked-link evidence says the model YAML specifies the EfficientNetV2 FusedMBConv/MBConv backbone, CBAM, and v10Detect head matching the named method. Because an implementation artifact is given, likelihood is null. The repository evidence notes it contains no trained weights, but the accessible code/configuration is the method artifact for this assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, OWN_ARTIFACT GitHub link (https://github.com/syy621/YOLOv10-efficientv2) provides code and configuration for YOLO-EfficientNetV2; its YAML specifies the matching EfficientNetV2 modules, CBAM, and v10Detect head. The repository notes no trained weights, but code/configuration is the assessed method artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/syy621/YOLOv10-efficientv2",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/syy621/YOLOv10-efficientv2",
+      "note": null,
+      "name": "YOLO-EfficientNetV2",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "historical landslide sample images",
+        "YOLO-EfficientNetV2"
+      ],
+      "specifies": [
+        "YOLO-EfficientNetV2"
+      ],
+      "found_links": [
+        "https://pan.baidu.com/s/1Pj3FqFZUZPrf8pZM9HeUag?pwd=ckrb"
+      ],
+      "evidence": "The repository README describes a YOLOv10 backbone using EfficientNetV2 FusedMBConv/MBConv and CBAM, and the model YAML specifies those modules with a v10Detect head, matching the named method. The README links the dataset it calls the database; however, train.py points to a COCO configuration rather than the paper’s landslide dataset, and the repository contains no trained weights. The YAML gives method architecture details, but the page does not show the landslide samples’ records or splits.",
+      "found_on": null
+    },
+    {
+      "url": "https://pan.baidu.com/s/1Pj3FqFZUZPrf8pZM9HeUag?pwd=ckrb",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pan.baidu.com/s/1Pj3FqFZUZPrf8pZM9HeUag?pwd=ckrb",
+      "note": null,
+      "name": "historical landslide sample images",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The linked Baidu page loaded, but shows a sign-in prompt and “link invalid appeal” (链接失效申诉), with no dataset files or download details. The linked repository README identifies this URL as its database, but the page itself does not currently provide the publication’s dataset.",
+      "found_on": "https://github.com/syy621/YOLOv10-efficientv2"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The accessible GitHub link provides artifacts for both the required historical landslide sample images and YOLO-EfficientNetV2, covering the dataset and method. The Baidu link does not add a route to the data, and the Google Earth route is to source imagery rather than the prepared samples."
+}

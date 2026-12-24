@@ -1,0 +1,100 @@
+{
+  "datasets": [
+    {
+      "name": "new five-band image input dataset",
+      "description": "For the main Pacitan experiment, the authors prepared image inputs from Pleiades-1A imagery acquired on March 4, 2018. They georeferenced, sharpened, and clipped the imagery to the study areas, calculated a brightness-index layer from the imagery, derived slope from an ALOS Palsar DEM, rescaled the bands, and divided the data into 128×128-pixel patches. The paper calls the resulting input five-band, but also describes four Pleiades bands plus brightness and slope, which would total six bands; it does not resolve this discrepancy. The Pleiades image was provided at no cost by LAPAN, and the DEM was obtained from the ASF Alaska search portal. The prepared patches are not linked in the paper.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; Pleiades-1A imagery provided by LAPAN, and ALOS Palsar DEM obtained from the ASF Alaska search portal",
+      "derived_from": [
+        "Pleiades-1A satellite imagery",
+        "ALOS Palsar DEM"
+      ],
+      "link": "https://search.asf.alaska.edu/",
+      "link_assessment": [
+        {
+          "url": "https://search.asf.alaska.edu/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://search.asf.alaska.edu/",
+          "note": null,
+          "name": "ASF Alaska Search portal",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolves to the ASF Alaska Search portal, a third-party portal identified as the source used to obtain the ALOS Palsar DEM. It is not the DEM’s own dataset record or download page, so it does not itself provide the “new five-band image input dataset”; the fetched page returned no readable text or data links.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): ALOS PALSAR DEM: This is elevation information associated with ALOS PALSAR products distributed by NASA’s Alaska Satellite Facility Distributed Active Archive Center (ASF DAAC).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ALOS PALSAR DEM: ASF Data Search is the provider portal for ASF ALOS PALSAR products; ASF Earth science data access uses a free NASA Earthdata Login. The search found ASF product listings and access guidance, but not a separately named DEM-only catalog item matching the paper’s wording.",
+        "source_url": "https://asf.alaska.edu/how-to/data-basics/datasets-available-from-asf-sar-daac"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared image patches. The checked ASF Alaska Search portal (https://search.asf.alaska.edu/) is a third-party portal, not the dataset or a matching DEM record. The accompanying access information describes an open-registration route for ASF products, but does not identify the particular DEM records used. The paper identifies Pleiades-1A imagery acquired on March 4, 2018, provided at no cost by LAPAN, and says it was georeferenced, sharpened, clipped to the study areas, combined with brightness and slope layers, rescaled, and divided into 128×128-pixel patches. But no checked link gives the imagery or prepared patches, and the paper does not specify the exact clipped extents or the georeferencing, sharpening, rescaling, or brightness-index procedure. It also calls the input five-band while describing four Pleiades bands plus brightness and slope, which totals six. This is the derived-data case: naming the sources does not reproduce the authors’ prepared inputs, and the paper does not provide enough detail to rebuild them as used. The date pins down the stated imagery acquisition period, but not the exact records or prepared dataset. UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://search.asf.alaska.edu/ is accessible but provides no dataset artifact and is only the ASF portal. Researched route: https://asf.alaska.edu/how-to/data-basics/datasets-available-from-asf-sar-daac describes ASF products, including a route to the source DEM, not the prepared image patches; no route to the Pleiades imagery or prepared input dataset is identified."
+    },
+    {
+      "name": "landslide masks",
+      "description": "The authors used a pre-existing point-based landslide inventory to locate landslides in the Pacitan imagery, digitized the identified areas as polygons, and rasterized the polygons into binary masks aligned with the 128×128 image patches. Patches without landslide information were excluded. The paper states that 30% of the training data was set aside for validation and reports a test dataset, but does not specify how the test split was formed. Augmentation is described for the training dataset. These masks are the reference labels for fitting, validation, and testing in the main Pacitan experiment.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Disaster Management Agency of Pacitan Regency (BPBD)",
+      "derived_from": [
+        "pre-existing point-based landslide inventory"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the masks or the BPBD inventory. The paper says the Disaster Management Agency of Pacitan Regency (BPBD) supplied a pre-existing point-based inventory; points were used to identify landslide instances, areas were digitized into polygons, and the polygons were rasterized into binary masks aligned to 128×128-pixel patches. However, the source inventory is not linked or identified by a retrievable record, and hand-digitized boundaries cannot be rebuilt from the description alone. The paper also says patches without landslide information were excluded and 30% of the training data was set aside for validation, but does not specify how the test split was formed. This is the authors’ unshared, hand-prepared-labels case: neither the original labels nor the resulting masks can be obtained or reconstructed from the sources found. UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the masks or BPBD inventory. Researched route: none is given; the inventory and resulting masks have no identified retrievable record or access route."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Spatial Attention U-Net",
+      "description": "The authors extend a U-Net with spatial attention modules in both encoder and decoder paths. The modules use transformed input/decoder and skip-connection features to generate spatial weights that guide feature selection and refine skip connections. The model reads prepared Pacitan image patches and corresponding binary landslide masks; a 1×1 convolution with sigmoid produces pixel probabilities, which are thresholded at 0.5. Training uses a combined Tversky and Focal Tversky loss. The standard U-Net, channel-wise attention U-Net, and SE attention U-Net are comparison models, not separate contributions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net architecture [32]; spatial-attention formulation adopted from [34]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes U-Net as the backbone, spatial-attention modules in the encoder and decoder, 128×128 inputs, a sigmoid output thresholded at 0.5, combined Tversky and Focal Tversky loss, Adam, 32 filters, batch size 16, learning rate 0.00005, 150 epochs, early stopping after 30 epochs without validation-loss improvement, and augmentation types. It gives an attention equation and cites U-Net [32] and an attention formulation [34]. But the proposed attention component is not specified well enough to implement equivalently: the text describes dot-product attention in one place, while the equation gives a sum of transformed features, and key architectural and dimensional details are absent. The Tversky weights α and β and focal parameter γ are missing; learning-rate scheduling details and the augmentation combinations actually selected are also unspecified. The training/validation split is described only as a 30% validation split, and test-set construction is unclear. This is the own-method case where a contributed component and required values are not fully described; no accessible implementation link fills the gaps. UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper provides no method link, the landing page lists no links, and the checked-link list is empty; no accessible link provides the authors’ code, weights, or configuration. No researched route to a published implementation of this adapted method is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required main-experiment input dataset and landslide masks are not clearly obtainable and are assessed UNLIKELY to reconstruct; Spatial Attention U-Net is likewise not clearly obtainable and assessed UNLIKELY. No required data or method artifact is available through the paper’s links."
+}

@@ -1,0 +1,474 @@
+{
+  "datasets": [
+    {
+      "name": "Randolph Glacier Inventory v6.0",
+      "description": "The tool uses RGI glacier outlines to clip new-debris outputs to glacier areas. The validation uses RGI v6.0; users may instead supply other outlines.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "RGI Consortium",
+      "derived_from": null,
+      "link": "https://doi.org/10.7265/N5-RGI-60",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.7265/N5-RGI-60",
+          "status": "REDIRECTS_GENERIC",
+          "http_status": 200,
+          "final_url": "https://rgidata.org",
+          "note": null,
+          "name": "Randolph Glacier Inventory, Version 6.0",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The DOI redirected to the generic RGI homepage, which describes the current RGI 7.0 and links to its data access page; it does not provide the named Version 6.0 dataset. Per the redirect result, this is a generic landing page rather than the dataset record.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "RGI v6.0 is a global inventory of glacier outlines produced by the Randolph Glacier Inventory Consortium and distributed by NSIDC.",
+        "access": "OPEN",
+        "access_notes": "NSIDC provides the RGI v6.0 files for download, including a direct public data directory.",
+        "source_url": "https://nsidc.org/data/nsidc-0770/versions/6"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies RGI version 6.0 and explains that its outlines are used to clip the debris output; the repository at https://github.com/willsmith140/GERALDINE/tree/v1.0 also specifies RGI v6.0 and calls the Earth Engine asset `users/willsmith140/rgi60_all`. However, that checked link provides code, not the RGI data artifact. The paper’s DOI link redirects to a generic RGI homepage describing version 7.0, rather than providing v6.0. The dataset_access source, https://nsidc.org/data/nsidc-0770/versions/6, gives an open download route for v6.0. Since the paper pins the version and the outlines are used by glacier area, the data can be obtained as used; the study-area subset is determined by the regions being analyzed.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the DOI https://doi.org/10.7265/N5-RGI-60 redirects to a generic RGI homepage and is UNRELATED; the accessible GERALDINE repository https://github.com/willsmith140/GERALDINE/tree/v1.0 specifies RGI v6.0 but provides code, not the dataset. Researched route: the dataset access names the open NSIDC v6.0 download page, https://nsidc.org/data/nsidc-0770/versions/6."
+    },
+    {
+      "name": "validation dataset",
+      "description": "For validation, the authors selected 48 events from the cited rock-avalanche inventories (out of 325 considered) that occurred after 1984 and deposited debris predominantly onto clean-ice areas of glaciers in the RGI. They manually digitized the event outlines from Landsat imagery; these outlines served as reference labels for detection and area comparisons. The paper says the validation dataset is available with the GERALDINE code.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bessette-Kirton and Coe (2016) inventory of rock avalanches in western Glacier Bay National Park and Preserve, Alaska, 1984–2016",
+        "Deline et al. (2015)",
+        "Uhlmann et al. (2013)",
+        "Exotic Seismic Events Catalog"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.3524414",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.3524414",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/6613046",
+          "note": null,
+          "name": "GERALDINE code and validation dataset",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GERALDINE (Google Earth Engine supRaglAciaL Debris INput dEtector)",
+            "validation dataset"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://zenodo.org/records/6613046/files/Validation%20dataset.xlsx?download=1",
+            "https://zenodo.org/records/6613046/files/GERALDINE_v1.11.zip?download=1",
+            "https://code.earthengine.google.com/12bef823f2e7ae6ddcafc5322d43a5d9?hideCode=true",
+            "https://github.com/willsmith140/GERALDINE/tree/v1.0"
+          ],
+          "evidence": "The DOI resolves to an open Zenodo software record whose citation identifies the GERALDINE paper and whose files include “Validation dataset.xlsx” and “GERALDINE_v1.11.zip”; the record also links to the GERALDINE Earth Engine tool. These contents provide both the named validation dataset and method code, though the page does not show the dataset’s records or detailed method settings.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/6613046/files/GERALDINE_v1.11.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/6613046/files/GERALDINE_v1.11.zip?download=1",
+          "note": null,
+          "name": "GERALDINE_v1.11.zip",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GERALDINE (Google Earth Engine supRaglAciaL Debris INput dEtector)",
+            "validation dataset"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://zenodo.org/records/6613046/files/Validation%20dataset.xlsx?download=1",
+            "https://code.earthengine.google.com/12bef823f2e7ae6ddcafc5322d43a5d9?hideCode=true"
+          ],
+          "evidence": "The ZIP resolves, and its Zenodo preview lists GERALDINE_v1.11.txt; the record identifies it as GERALDINE v1.11, names Will Smith, and cites the publication. The same record lists the authors’ validation dataset as a companion file and links to the GERALDINE Earth Engine tool, so the deposit provides the method and validation dataset; the page does not expose exact dataset records or method settings.",
+          "found_on": "https://doi.org/10.5281/zenodo.3524414"
+        },
+        {
+          "url": "https://zenodo.org/records/6613046/files/Validation%20dataset.xlsx?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/6613046/files/Validation%20dataset.xlsx?download=1",
+          "note": null,
+          "name": "Validation dataset.xlsx",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "validation dataset"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://zenodo.org/records/6613046/files/GERALDINE_v1.11.zip?download=1",
+            "https://code.earthengine.google.com/12bef823f2e7ae6ddcafc5322d43a5d9?hideCode=true",
+            "https://github.com/willsmith140/GERALDINE/tree/v1.0"
+          ],
+          "evidence": "The file resolves as a 17,033-byte download, and its Zenodo record identifies it as “Validation dataset.xlsx.” The record is by Will Smith, describes GERALDINE, and cites the publication; it therefore supports identifying the file as the authors’ validation dataset. The record also links the GERALDINE v1.11 archive, Earth Engine tool, and GitHub repository; the file listing does not expose the dataset’s event selections or other contents.",
+          "found_on": "https://doi.org/10.5281/zenodo.3524414"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo file https://zenodo.org/records/6613046/files/Validation%20dataset.xlsx?download=1 provides the authors’ validation dataset, as identified by its publication-linked record. The dataset artifact is therefore given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo DOI https://doi.org/10.5281/zenodo.3524414 and its file https://zenodo.org/records/6613046/files/Validation%20dataset.xlsx?download=1 provide the validation dataset; the accessible GERALDINE ZIP also identifies it as a companion artifact. Researched route: none needed, because the publication’s Zenodo link directly provides it."
+    },
+    {
+      "name": "Tier 1 Landsat imagery",
+      "description": "The default input is Tier 1 Landsat 4, 5, 7, and 8 imagery converted to top-of-atmosphere spectral reflectance, at 30 m resolution. For validation, imagery from the event year and the preceding year is processed within the region of interest; the paper also describes manually digitizing avalanche outlines from Landsat imagery for comparison.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "USGS; hosted in the Google Earth Engine data catalogue",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Tier 1 Landsat 4, 5, 7, and 8 scenes processed to top-of-atmosphere reflectance are USGS products available through Google Earth Engine.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The Google Earth Engine catalogue lists the USGS Landsat TOA collections; using Earth Engine requires an account. The USGS also provides Landsat scenes through EarthExplorer, where full-resolution downloads require registration.",
+        "source_url": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_TOA"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s method section identifies Tier 1 Landsat 4, 5, 7, and 8 imagery, top-of-atmosphere reflectance, 30 m resolution, and the 1984–present period. For validation it specifies imagery from the event year and preceding year within the region of interest. The checked GERALDINE repository at https://github.com/willsmith140/GERALDINE/tree/v1.0 specifies Tier 1 Landsat imagery and its code calls the Landsat Tier 1 TOA collections. The Google Earth Engine catalogue route at https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_TOA is open with registration. The paper and script identify the collections and the processing period/area sufficiently for the archive records used to be retrieved; individual scene lists are not needed for this standard archive workflow. No checked link provides the study’s Landsat scenes as a packaged data artifact.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset-specific link is provided (the landing page lists the Landsat dataset with a null link); the accessible GERALDINE repository specifies Tier 1 Landsat imagery but provides code, not packaged scenes. Researched route: dataset access names the Google Earth Engine Landsat TOA catalogue, https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_TOA, which is available with registration."
+    }
+  ],
+  "methods": [
+    {
+      "name": "GERALDINE (Google Earth Engine supRaglAciaL Debris INput dEtector)",
+      "description": "GERALDINE processes Landsat imagery in Google Earth Engine: it masks clouds using the simple cloud score with a 20% threshold, applies an NDSI threshold of 0.4 to distinguish debris from snow and ice, and creates maximum debris-extent mosaics for the user-selected period and the preceding year. It differences these mosaics and clips the new-debris output to the Randolph Glacier Inventory (or a user-defined area). The output is a candidate map of new debris additions for user verification; the automated decision uses thresholding and temporal differencing.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://doi.org/10.5281/zenodo.3524414",
+      "workflow_assessment": {
+        "reasoning": "The accessible checked link https://zenodo.org/records/6613046/files/GERALDINE_v1.11.zip?download=1 provides the authors’ GERALDINE implementation. The method artifact is therefore given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible publication-linked Zenodo DOI https://doi.org/10.5281/zenodo.3524414 provides the authors’ GERALDINE implementation in https://zenodo.org/records/6613046/files/GERALDINE_v1.11.zip?download=1. The accessible GitHub repository https://github.com/willsmith140/GERALDINE/tree/v1.0 and the linked Earth Engine script also provide GERALDINE code."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "GERALDINE code and validation dataset",
+        "artifact_kind": [
+          "CODE",
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.3524414"
+      },
+      {
+        "name": "Supplement related to this article",
+        "artifact_kind": [
+          "DOCUMENTATION"
+        ],
+        "link": "https://doi.org/10.5194/esurf-8-1053-2020-supplement"
+      },
+      {
+        "name": "IFSAR DTMs from the Alaska Mapping Initiative",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-interferometric-synthetic-aperture-radar?qt-science_center_objects=0#qt-science_center_objects"
+      },
+      {
+        "name": "Inventory of rock avalanches in western Glacier Bay National Park and Preserve, Alaska, 1984–2016",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5066/F7C827F8"
+      },
+      {
+        "name": "Exotic Seismic Events Catalog",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.17611/DP/ESEC.1"
+      },
+      {
+        "name": "Randolph Glacier Inventory, Version 6.0",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.7265/N5-RGI-60"
+      },
+      {
+        "name": "Landsat datasets provided by the USGS and hosted in the Google Earth Engine data catalogue",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "GERALDINE code and the validation dataset are available at https://doi.org/10.5281/zenodo.3524414 (Smith et al., 2020). All other results can be recreated by running GERALDINE in the respective example areas. A guide on how to use GERALDINE is provided in Sect. S4."
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.5281/zenodo.3524414",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/6613046",
+      "note": null,
+      "name": "GERALDINE code and validation dataset",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GERALDINE (Google Earth Engine supRaglAciaL Debris INput dEtector)",
+        "validation dataset"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://zenodo.org/records/6613046/files/Validation%20dataset.xlsx?download=1",
+        "https://zenodo.org/records/6613046/files/GERALDINE_v1.11.zip?download=1",
+        "https://code.earthengine.google.com/12bef823f2e7ae6ddcafc5322d43a5d9?hideCode=true",
+        "https://github.com/willsmith140/GERALDINE/tree/v1.0"
+      ],
+      "evidence": "The DOI resolves to an open Zenodo software record whose citation identifies the GERALDINE paper and whose files include “Validation dataset.xlsx” and “GERALDINE_v1.11.zip”; the record also links to the GERALDINE Earth Engine tool. These contents provide both the named validation dataset and method code, though the page does not show the dataset’s records or detailed method settings.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5194/esurf-8-1053-2020-supplement",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://esurf.copernicus.org/articles/8/1053/2020/esurf-8-1053-2020-supplement.pdf",
+      "note": null,
+      "name": "Supplement related to this article",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link resolved with HTTP 200 to a supplementary PDF, but the retrieved file was non-text and was not downloaded, so its contents could not be inspected. This is not evidence that the supplement is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5066/P9C064CO",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-interferometric-synthetic-aperture-radar",
+      "note": null,
+      "name": "Alaska Mapping Initiative IFSAR DTMs",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The USGS EROS page describes Alaska IFSAR elevation products, including DTMs, and their specifications, but directs users to EarthExplorer to search and download the data rather than providing the dataset itself. It is a third-party product information page, not the dataset access reference; the page does not provide code, weights, or configuration.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-interferometric-synthetic-aperture-radar?qt-science_center_objects=0#qt-science_center_objects",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-interferometric-synthetic-aperture-radar?qt-science_center_objects=0#qt-science_center_objects",
+      "note": null,
+      "name": "USGS EROS IFSAR Alaska data archive",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "IFSAR DTMs from the Alaska Mapping Initiative"
+      ],
+      "specifies": [
+        "IFSAR DTMs from the Alaska Mapping Initiative"
+      ],
+      "found_links": [
+        "https://doi.org/10.5066/P9C064CO"
+      ],
+      "evidence": "The USGS page describes its Alaska IFSAR elevation products, including Digital Terrain Models, and gives their coverage period, specifications, and a product DOI. It is a USGS data archive rather than an artifact produced by the paper’s authors; the page directs users to EarthExplorer for searching and downloading the data.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5066/F7C827F8",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ReadTimeout",
+      "name": "Bessette-Kirton and Coe rock avalanche inventory",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked: the request timed out (UNCHECKED). Its content could not be inspected, so its relevance and any artifacts it provides could not be determined.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.17611/DP/ESEC.1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://data.earthscope.org/app/products/portal/viewer.html?key=esec",
+      "note": null,
+      "name": "Exotic Seismic Events Catalog",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The DOI resolves to an EarthScope data-products viewer with the specific key `esec`, but the inspectable page text is only a general description of EarthScope’s data-product repository; it shows no catalog files, download, or details about the validation dataset. The link is associated with the externally sourced Exotic Seismic Events Catalog, but the page does not expose the paper’s author-created validation dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5067/6II6VW8LLWJ7",
+      "status": "RESOLVES",
+      "http_status": 202,
+      "final_url": "https://www.earthdata.nasa.gov/data/catalog/nsidc-cprd-nsidc-0776-1",
+      "note": null,
+      "name": "ITS_LIVE Regional Glacier and Ice Sheet Surface Velocities",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The DOI resolved to the NASA Earthdata catalog page for NSIDC-0776-1, but the page returned HTTP 202 with no readable content, so its contents could not be inspected.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.7265/N5-RGI-60",
+      "status": "REDIRECTS_GENERIC",
+      "http_status": 200,
+      "final_url": "https://rgidata.org",
+      "note": null,
+      "name": "Randolph Glacier Inventory, Version 6.0",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The DOI redirected to the generic RGI homepage, which describes the current RGI 7.0 and links to its data access page; it does not provide the named Version 6.0 dataset. Per the redirect result, this is a generic landing page rather than the dataset record.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/6613046/files/GERALDINE_v1.11.zip?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/6613046/files/GERALDINE_v1.11.zip?download=1",
+      "note": null,
+      "name": "GERALDINE_v1.11.zip",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GERALDINE (Google Earth Engine supRaglAciaL Debris INput dEtector)",
+        "validation dataset"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://zenodo.org/records/6613046/files/Validation%20dataset.xlsx?download=1",
+        "https://code.earthengine.google.com/12bef823f2e7ae6ddcafc5322d43a5d9?hideCode=true"
+      ],
+      "evidence": "The ZIP resolves, and its Zenodo preview lists GERALDINE_v1.11.txt; the record identifies it as GERALDINE v1.11, names Will Smith, and cites the publication. The same record lists the authors’ validation dataset as a companion file and links to the GERALDINE Earth Engine tool, so the deposit provides the method and validation dataset; the page does not expose exact dataset records or method settings.",
+      "found_on": "https://doi.org/10.5281/zenodo.3524414"
+    },
+    {
+      "url": "https://code.earthengine.google.com/12bef823f2e7ae6ddcafc5322d43a5d9?hideCode=true",
+      "status": "LOGIN_REQUIRED",
+      "http_status": 200,
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcE5X679ZG7HXxhk5s-EecCV9RcVIrkRVYSrkbBGKNgz5o2xoNKWXqgjSfRusaT1F3as0VXV-TfIiYJbFfzaueLH0ZL4t9cZRdyF7CVMH16sQBQgTpnL_52VqJjPh01lTYwKj9iH1ahKo2JXXyRkNqLnfDOr_sctNKu77G7Et86W_m2XHMOmGi3LahRreIlETAtuxCBxqfl0WlOMsezC0Nh4N6LeT2vsORKuboXmvZmFlDKW0hY&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-450441791:1797855194521044",
+      "note": null,
+      "name": "GERALDINE Google Earth Engine script",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GERALDINE (Google Earth Engine supRaglAciaL Debris INput dEtector)"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL identifies a specific script in the Google Earth Engine Code Editor, and the publication’s linked Zenodo page printed this link. It requires a Google account on the public platform; treating access as available with a free account, the link provides the authors’ GERALDINE code, but the script contents could not be inspected here.",
+      "found_on": "https://doi.org/10.5281/zenodo.3524414"
+    },
+    {
+      "url": "https://github.com/willsmith140/GERALDINE/tree/v1.0",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/willsmith140/GERALDINE/tree/v1.0",
+      "note": null,
+      "name": "GERALDINE v1.0 code repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GERALDINE (Google Earth Engine supRaglAciaL Debris INput dEtector)"
+      ],
+      "specifies": [
+        "Randolph Glacier Inventory v6.0",
+        "Tier 1 Landsat imagery",
+        "GERALDINE (Google Earth Engine supRaglAciaL Debris INput dEtector)"
+      ],
+      "found_links": [
+        "https://code.earthengine.google.com/0c5eacc1b5a20a5d5467008ed4f88d87",
+        "https://code.earthengine.google.com/79a0e5b27c2d7824559314e09f5971a9?hideCode=true",
+        "https://github.com/willsmith140/GERALDINE/releases/download/v1.0/GERALDINE_v1.0.txt"
+      ],
+      "evidence": "The repository is owned by willsmith140 and its README describes GERALDINE; the v1.0 file is a Google Earth Engine JavaScript implementation. Its code calls Landsat Tier 1 TOA collections and the Earth Engine asset users/willsmith140/rgi60_all, and shows processing details. The inspected repository listing contains code but no validation outlines or other validation dataset files, so it does not provide the validation dataset.",
+      "found_on": "https://doi.org/10.5281/zenodo.3524414"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "GERALDINE’s implementation is directly available through the Zenodo link. The required validation dataset is also directly available, but Randolph Glacier Inventory v6.0 and Tier 1 Landsat imagery are only obtainable through separate routes; their supplied assessments rate reconstruction as likely, so the publication does not directly provide all required data artifacts."
+}

@@ -1,0 +1,168 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie dataset satellite images — training split",
+      "description": "TripleSat RGB satellite imagery, ground resolution 0.8 m, acquired between May and August 2018. The authors use the 70% training split; images are input at 640 × 640 pixels.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji et al. (2020) released the Bijie dataset; the authors prepared the split used here.",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these images; the dataset link and dataset_access are null. The paper identifies Ji et al. (2020) as the source and describes TripleSat RGB imagery at 0.8 m, acquired over Bijie between May and August 2018. It states that 70% of the data is used for training and that model inputs are 640 × 640 pixels, but gives neither a route to the source data in the checked sources nor a way to identify the exact images or reconstruct the split membership. The paper’s statement that the Bijie database is publicly available does not itself supply a download route in the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link provides these images. Researched route: dataset_access is null, and no route to the source data or the exact training split is found."
+    },
+    {
+      "name": "Bijie dataset landslide annotations — validation split",
+      "description": "The Bijie database’s original polygon-boundary annotations are converted to YOLO-format bounding-box labels and allocated to the 20% validation split. The database includes 770 landslide samples and 2003 negative samples.",
+      "roles": [
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji et al. (2020) released the Bijie dataset; the authors converted and split the annotations.",
+      "derived_from": [
+        "Bijie dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the annotations; the dataset link and dataset_access are null. The paper identifies Ji et al. (2020) as the source and says the database contains 770 landslide samples and 2003 negative samples. It describes converting the original polygon annotations to YOLO format and splitting the annotated data 70/20/10 into training, validation, and test sets. The conversion is mechanical and the proportions are stated, but the source annotations are not accessible through the checked sources, and the paper does not specify which samples were allocated to validation. As a result, the validation labels as used cannot be obtained from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link provides these annotations. Researched route: dataset_access is null, and no route to the source annotations or the exact validation split is found."
+    },
+    {
+      "name": "COCO dataset",
+      "description": "The YOLOv8 variants are described as pretrained on COCO; the resulting pretrained weights initialize the models used in the main experiment.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The Common Objects in Context (COCO) image and annotation dataset is maintained by the COCO project.",
+        "access": "OPEN",
+        "access_notes": "The COCO download page provides downloadable image and annotation files; downloading is free, subject to the dataset terms of use.",
+        "source_url": "https://cocodataset.org/dataset/download.htm"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset artifact. The dataset_access gives the COCO download page (https://cocodataset.org/dataset/download.htm) as an open route to images and annotations, and the paper says the YOLOv8 variants are pretrained on COCO. However, it does not identify a COCO release or specify which records or split underlie the pretraining. The access page provides a route to COCO data but does not resolve which version the paper used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link provides COCO. Researched route: dataset_access names the open COCO download page (https://cocodataset.org/dataset/download.htm), which provides downloadable images and annotations; the COCO release or split used for pretraining is unspecified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOv8n + ECA",
+      "description": "The authors add ECA after each C2f layer in the neck of the COCO-pretrained nano YOLOv8 model. It reads satellite imagery and the YOLO detection head predicts landslide bounding boxes.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics YOLOv8 source code",
+      "link": "https://github.com/ultralytics/ultralytics",
+      "workflow_assessment": {
+        "reasoning": "The accessible Ultralytics repository (https://github.com/ultralytics/ultralytics) provides the third-party YOLOv8 base only, not the authors’ modified implementation, so the method is assessed from the paper. The paper specifies a nano YOLOv8 base, ECA after each C2f layer in the neck, and describes ECA’s channel-pooling, adaptive-kernel, and reweighting operations; it cites the published ECA-Net method. It also gives the data conversion and 70/20/10 split procedure, 640 × 640 input, batch size 8, 500 epochs, SGD, learning rate 0.01, weight decay 0.0005, momentum 0.937, and patience 100. A practitioner can use the cited ECA module as published and apply the stated placement and training workflow. The missing exact split membership and some implementation defaults are not needed to rebuild an equivalent workflow.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked https://github.com/ultralytics/ultralytics link is ACCESSIBLE but THIRD_PARTY and provides only the YOLOv8 base, not the authors’ ECA modification. No link to the authors’ implementation or a published implementation of this exact adaptation is given."
+    },
+    {
+      "name": "YOLOv8n + CBAM",
+      "description": "The authors add CBAM after each C2f layer in the neck of the COCO-pretrained nano YOLOv8 model. It reads satellite imagery and the YOLO detection head predicts landslide bounding boxes; this variant has no added residual block.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics YOLOv8 source code",
+      "link": "https://github.com/ultralytics/ultralytics",
+      "workflow_assessment": {
+        "reasoning": "The accessible Ultralytics repository (https://github.com/ultralytics/ultralytics) provides the third-party YOLOv8 base, not the authors’ modified implementation. The paper specifies CBAM after each neck C2f layer, describes its channel and spatial attention operations, and cites the published CBAM method. It also gives the data conversion and split proportions, training input and settings, and the evaluation metrics. Using the cited CBAM module as published with the stated placement rebuilds the described adaptation; the paper does not need to restate every standard module default for an equivalent workflow.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked https://github.com/ultralytics/ultralytics link is ACCESSIBLE but THIRD_PARTY and provides only the YOLOv8 base, not the authors’ CBAM modification. No link to the authors’ implementation or a published implementation of this exact adaptation is given."
+    },
+    {
+      "name": "YOLOv8n + ResCBAM",
+      "description": "The authors add CBAM with a residual block after each C2f layer in the neck of the COCO-pretrained nano YOLOv8 model. It reads satellite imagery and the YOLO detection head predicts landslide bounding boxes.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics YOLOv8 source code",
+      "link": "https://github.com/ultralytics/ultralytics",
+      "workflow_assessment": {
+        "reasoning": "The accessible Ultralytics repository (https://github.com/ultralytics/ultralytics) supplies only the third-party YOLOv8 base, not the authors’ modified implementation. The paper specifies CBAM after each neck C2f layer and adds a residual connection, described by the residual-output equation and the architecture figure; it cites the published CBAM module. It also gives the data conversion and split proportions, input size, training settings, and evaluation metrics. A practitioner can rebuild the described combination using published CBAM and the stated residual addition. Although the exact data split membership and implementation defaults are not given, the paper provides enough to rebuild an equivalent workflow.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked https://github.com/ultralytics/ultralytics link is ACCESSIBLE but THIRD_PARTY and provides only the YOLOv8 base, not the authors’ ResCBAM modification. No link to the authors’ implementation or a published implementation of this exact adaptation is given."
+    },
+    {
+      "name": "YOLOv8n + SA",
+      "description": "The authors add shuffle attention (SA) after each C2f layer in the neck of the COCO-pretrained nano YOLOv8 model. It reads satellite imagery and the YOLO detection head predicts landslide bounding boxes; this variant is shown in the qualitative results.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics YOLOv8 source code",
+      "link": "https://github.com/ultralytics/ultralytics",
+      "workflow_assessment": {
+        "reasoning": "The accessible Ultralytics repository (https://github.com/ultralytics/ultralytics) is third-party YOLOv8 code and does not provide the authors’ modified implementation. The paper specifies shuffle attention after each neck C2f layer, describes channel and spatial attention and the shuffle operation, and cites the published SA-Net method. It also provides the data conversion and split proportions, input size, training settings, and evaluation metrics. Using the cited SA module as published with the stated placement allows an equivalent workflow to be rebuilt; exact split membership and some module defaults are not necessary to reconstruct that workflow.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked https://github.com/ultralytics/ultralytics link is ACCESSIBLE but THIRD_PARTY and provides only the YOLOv8 base, not the authors’ SA modification. No link to the authors’ implementation or a published implementation of this exact adaptation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/ultralytics/ultralytics",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ultralytics/ultralytics",
+      "note": null,
+      "name": "Ultralytics YOLOv8 source code",
+      "artifact_kind": [
+        "CODE",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "YOLOv8n + ECA",
+        "YOLOv8n + CBAM",
+        "YOLOv8n + ResCBAM",
+        "YOLOv8n + SA"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible Ultralytics repository README describes and links its YOLO software, installation, usage, and documentation; it is third-party framework code, not the paper authors’ attention-modified implementations. It provides the Ultralytics code base underlying the four cited adaptations, but the page does not show the ECA, CBAM, ResCBAM, or SA modifications or their settings.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required Bijie training images and validation annotations are not clearly obtainable and are assessed UNLIKELY to reconstruct. None of the four authors’ method adaptations is provided by the checked Ultralytics link, but each workflow is assessed LIKELY to rebuild; COCO is PRETRAINING-only and does not determine the required-data status."
+}

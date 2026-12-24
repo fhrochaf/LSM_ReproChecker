@@ -1,0 +1,745 @@
+{
+  "datasets": [
+    {
+      "name": "topographic features",
+      "description": "Input features derived from the 30 m Shuttle Radar Topography Mission (SRTM) DEM: mean and standard deviation of elevation, maximum, mean and standard deviation of slope, circular mean of aspect, mean compound topographic index, and relief. The DEM was resampled to 20 × 22 m, derivatives were calculated, and features were aggregated to 200 × 220 m cells. Used in the same-event models.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the paper cites Farr et al. (2007) for SRTM",
+      "derived_from": [
+        "30 m Shuttle Radar Topography Mission (SRTM) digital elevation model (DEM)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the authors’ prepared feature layers. The dataset-access record points to Copernicus GLO-30, not the DEM used in the paper, so it is not a substitute. However, the paper identifies the actual source as the 30 m SRTM DEM and cites Farr et al. (2007), pinning down the standard global product for the named case-study areas. It also describes resampling to 20 × 22 m, calculating the terrain derivatives, and aggregating them into 200 × 220 m cells. The product citation and the paper’s processing description are sufficient to obtain the source and reconstruct these derived features.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared features. Researched route: the dataset-access entry points to Copernicus GLO-30, not the SRTM DEM identified as the source, so it does not provide this dataset; the supplied assessment rates reconstruction as likely."
+    },
+    {
+      "name": "peak ground velocity (PGV)",
+      "description": "Final-version gridded PGV estimates from the USGS ShakeMap product, resampled by linear interpolation to the models’ 200 × 220 m grid. Used as an input feature in the same-event models.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; PGV estimates are provided as part of the USGS ShakeMap product",
+      "derived_from": [
+        "USGS ShakeMap product"
+      ],
+      "link": "https://www.usgs.gov/natural-hazards/earthquake-hazards/data-tools",
+      "link_assessment": [
+        {
+          "url": "https://www.usgs.gov/natural-hazards/earthquake-hazards/data-tools",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.usgs.gov/programs/earthquake-hazards/data",
+          "note": null,
+          "name": "USGS earthquake data and tools",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to a general USGS earthquake data page listing monitoring collections and data access, rather than a publication-specific dataset record. The page says that its general data collections are not associated with specific publications; it does not identify or provide the cited peak ground velocity (PGV) or resampled USGS Ground Failure product.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked USGS earthquake data and tools page resolves to a general data page and does not itself identify or provide the PGV grids. The paper specifies the source as the USGS ShakeMap product, the final version for each of the three named events, the grid spacing (0.00083°), and linear resampling to 200 × 220 m. Those event and product details identify the records to seek from USGS; the paper also says the estimates were downloaded from the USGS website. The general page is not the artifact, but the paper pins down the event-specific products and processing well enough to retrieve the data as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.usgs.gov/natural-hazards/earthquake-hazards/data-tools is accessible but resolves to a general USGS data page and provides no PGV grids. Researched route: no dataset-access route is given; the event and processing details support likely reconstruction but do not provide the artifact."
+    },
+    {
+      "name": "lithology",
+      "description": "GLiM polygon data were rasterized onto the 20 × 22 m grid. For each 200 × 220 m cell, the dominant basic lithological class was selected and represented using one-hot binary feature maps. Used as input in the same-event models.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; GLiM is from Hartmann and Moosdorf (2012)",
+      "derived_from": [
+        "Global Lithological Map database (GLiM)"
+      ],
+      "link": "https://www.geo.uni-hamburg.de/en/geologie/forschung/aquatische-geochemie/glim.html",
+      "link_assessment": [
+        {
+          "url": "https://www.geo.uni-hamburg.de/en/geologie/forschung/aquatische-geochemie/glim.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.geo.uni-hamburg.de/en/geologie/forschung/aquatische-geochemie/glim.html",
+          "note": null,
+          "name": "Global Lithological Map (GLiM)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "lithology"
+          ],
+          "specifies": [
+            "lithology"
+          ],
+          "found_links": [
+            "https://www.dropbox.com/s/9vuowtebp9f1iud/LiMW_GIS%202015.gdb.zip?dl=0"
+          ],
+          "evidence": "The page describes GLiM v1.0 and links to downloadable original GIS data, identifying it as a map database with about 1.2 million polygons. The paper attributes GLiM to Hartmann and Moosdorf, so this is third-party data; the page specifies the GLiM version and its GIS data.",
+          "found_on": null
+        },
+        {
+          "url": "https://www.dropbox.com/s/9vuowtebp9f1iud/LiMW_GIS%202015.gdb.zip?dl=0",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.dropbox.com/scl/fi/5v00i8op7a9brmn4qeg8b/LiMW_GIS-2015.gdb.zip?rlkey=89q1aj8zfpmiv82y41xe6ttmp&dl=0",
+          "note": null,
+          "name": "LiMW_GIS 2015.gdb.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "lithology"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The Dropbox link resolves to a file named LiMW_GIS-2015.gdb.zip, though its response exposed no readable file contents. The linked GLiM page identifies it as the original GIS data for the Global Lithological Map; this is the third-party GLiM dataset used for the paper’s lithology input.",
+          "found_on": "https://www.geo.uni-hamburg.de/en/geologie/forschung/aquatische-geochemie/glim.html"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GLiM page and linked GIS download provide the external source data (GLiM v1.0), not the authors’ prepared feature maps. The paper specifies rasterizing the polygons to the 20 × 22 m grid, selecting the dominant basic lithological class in each 200 × 220 m cell, and using one-hot feature maps; it also states the number of categories present per event. The GLiM source and preparation are sufficiently identified to rebuild the derived input. The checked GLiM page and its linked Dropbox GIS file decide this assessment.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GLiM page, https://www.geo.uni-hamburg.de/en/geologie/forschung/aquatische-geochemie/glim.html, and its linked GIS file, https://www.dropbox.com/s/9vuowtebp9f1iud/LiMW_GIS%202015.gdb.zip?dl=0, provide the named third-party GLiM data. Researched route: none needed; these links provide the source data, though not the authors’ prepared feature maps."
+    },
+    {
+      "name": "land cover",
+      "description": "The authors used the ESA Climate Change Initiative 2014 land-cover map, the most recent map preceding all three events. For each 200 × 220 m cell, the dominant land-cover category was selected and represented using one-hot binary feature maps. Used as input in the same-event models.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; ESA Climate Change Initiative",
+      "derived_from": [
+        "ESA Climate Change Initiative land cover data (2014)"
+      ],
+      "link": "https://www.esa-landcover-cci.org/",
+      "link_assessment": [
+        {
+          "url": "https://www.esa-landcover-cci.org/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.esa-landcover-cci.org/",
+          "note": null,
+          "name": "ESA Climate Change Initiative land cover data",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the ESA CCI Land Cover project portal, with general project news and links to product descriptions and a downloading page; it does not itself provide the 2014 land-cover dataset or identify a specific dataset record. It is a third-party portal, so the dataset's own access page determines whether the dataset is provided.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked ESA CCI portal is documentation rather than the 2014 map artifact; the checked Product User Guide describes the annual map series, including 2014, but does not provide the map itself. The paper identifies the ESA CCI product, the 2014 year, and its 300 m resolution, and explains selecting the dominant category in each 200 × 220 m cell and encoding categories as one-hot features. The portal identifies a downloading page, and the product, year, and preparation are specified well enough to locate the required map and rebuild the derived features.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.esa-landcover-cci.org/ is an accessible project portal but does not provide the 2014 map; the checked Product User Guide describes the map series but does not provide the data. Researched route: no dataset-access route is specified, and the portal’s mention of a downloading page does not itself provide the product."
+    },
+    {
+      "name": "InSAR coherence features from Sentinel-1",
+      "description": "Author-derived input features from ascending- and descending-track Sentinel-1 SAR imagery: co-event and post-event coherence, co-event coherence loss (CECL), boxcar–sibling coherence (Bx–S), post-event coherence increase (PECI), the sum of CECL and PECI, and the maximum of CECL or PECI. The features were processed and projected to a 20 × 22 m grid, then used in the models at 200 × 220 m. The paper identifies cases where Bx–S was unavailable or only Sentinel-1 data were used.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Sentinel-1 data are available through Copernicus",
+      "derived_from": [
+        "Sentinel-1 SAR imagery"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Copernicus Open Access Hub (Sentinel-1 data)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request timed out, so the page could not be inspected. This does not establish whether the Copernicus Hub provides the Sentinel-1 data.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the authors’ derived coherence features. The paper identifies Sentinel-1 ascending- and descending-track imagery and describes the feature families and projection to a 20 × 22 m grid, but does not identify the individual acquisition dates or scenes in the supplied text. It defers further spatial, temporal, processing, and parameter details to Burrows et al. (2020). The Copernicus Hub link timed out, and the data-availability statement’s open-access route does not by itself identify the records used. The non-open ALOS-2 data mentioned in that statement are not the dataset named in this entry; the unresolved issue here is pinning down the Sentinel-1 acquisitions and feature-processing details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu/ timed out and is NOT_ACCESSIBLE, so the check could not establish whether it provides the source imagery; no checked link provides the derived features. Researched route: none is specified, and the supplied assessment rates reconstruction as unlikely because the acquisitions and processing details are not sufficiently pinned down."
+    },
+    {
+      "name": "resampled USGS Ground Failure product",
+      "description": "The final published USGS Ground Failure product for each event, used as a single input feature in the global models in place of the individual conventional predictors. The authors resampled the product to the 200 × 220 m grid and progressively added InSAR coherence features.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; original product based on Nowicki Jessee et al. (2018) and provided through the USGS",
+      "derived_from": [
+        "USGS Ground Failure product of Nowicki Jessee et al. (2018)"
+      ],
+      "link": "https://www.usgs.gov/natural-hazards/earthquake-hazards/data-tools",
+      "link_assessment": [
+        {
+          "url": "https://www.usgs.gov/natural-hazards/earthquake-hazards/data-tools",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.usgs.gov/programs/earthquake-hazards/data",
+          "note": null,
+          "name": "USGS earthquake data and tools",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to a general USGS earthquake data page listing monitoring collections and data access, rather than a publication-specific dataset record. The page says that its general data collections are not associated with specific publications; it does not identify or provide the cited peak ground velocity (PGV) or resampled USGS Ground Failure product.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Iburi event-based inventory (2018): This is the 2018 Hokkaido Eastern Iburi earthquake landslide inventory associated with Yamagishi and Yamazaki and the Geospatial Information Authority of Japan (GSI).",
+        "access": "UNKNOWN",
+        "access_notes": "Iburi event-based inventory (2018): GSI has a publicly accessible event distribution map, and a separate Iburi inventory is available through Zenodo, but the search did not verify that either is the exact polygon inventory cited here or establish a public download of that exact vector product.",
+        "source_url": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked USGS Ground Failure page describes the product and offers event-map/archive search, but it is not itself a publication-specific download of the resampled inputs. The paper identifies the source as the final published USGS Ground Failure product of Nowicki Jessee et al. (2018), specifies the three events, and says the product was resampled to the 200 × 220 m grid. The dataset-access record supplied for this entry describes an Iburi inventory rather than the Ground Failure product and does not decide access. The paper’s identification of the event-specific product, together with the USGS Ground Failure page’s archive route and the stated resampling, is sufficient to retrieve and prepare the input.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.usgs.gov/natural-hazards/earthquake-hazards/data-tools and https://earthquake.usgs.gov/data/ground-failure/ are accessible general pages, not records or downloads for the resampled product. Researched route: the dataset-access entry describes an Iburi inventory, not this Ground Failure product, so it is not a route to the artifact."
+    },
+    {
+      "name": "inventory of Roback et al. (2017)",
+      "description": "The authors used the polygon inventory of 24,915 landslides triggered by the 2015 Gorkha, Nepal, earthquake. They rasterised the polygons at 20 m × 22 m and aggregated them into LAD cells at 200 m × 220 m. Cells with LAD ≥ 0.01 were landslide samples and cells with LAD < 0.01 were non-landslide samples. In the same-event setup, 250 of each class were sampled for training and the remaining cells were used for testing. In global-model folds, 1,000 cells of each class were sampled when this inventory was one of the two training events, and the event was also used as the held-out test event in its corresponding fold. Four-fold cross-validation was used on training data for hyperparameter selection.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "inventory of Roback et al. (2017)"
+      ],
+      "link": "https://doi.org/10.5066/F7DZ06F9",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5066/F7DZ06F9",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ReadTimeout",
+          "name": "Roback et al. Gorkha landslide inventory",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the check timed out, so the DOI page and its contents could not be inspected.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked DOI link https://doi.org/10.5066/F7DZ06F9 timed out, so it did not provide the data during the check. The paper’s data-availability statement nevertheless gives that specific DOI for the 24,915-polygon Gorkha inventory, pinning down the source and event. It specifies rasterization, LAD aggregation, the 0.01 class cutoff, same-event sample counts and testing procedure, and the global-model sampling and held-out event protocol. The DOI identifies a specific release, and the paper gives enough preparation and sampling information to rebuild the study’s derived data.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://doi.org/10.5066/F7DZ06F9 is named for the inventory but timed out and is NOT_ACCESSIBLE, so it did not provide the artifact in the check. Researched route: none is specified in dataset access; the DOI and processing details support likely reconstruction but do not establish an accessible artifact route."
+    },
+    {
+      "name": "inventory of Ferrario (2019)",
+      "description": "The authors used the polygon inventory of 4,823 landslides triggered by the 5 August 2018 Lombok, Indonesia, earthquake. They rasterised the polygons at 20 m × 22 m and aggregated them into LAD cells at 200 m × 220 m. Cells with LAD ≥ 0.01 were landslide samples and cells with LAD < 0.01 were non-landslide samples. In the same-event setup, 250 of each class were sampled for training and the remaining cells were used for testing. In global-model folds, 1,000 cells of each class were sampled when this inventory was one of the two training events, and the event was also used as the held-out test event in its corresponding fold. Four-fold cross-validation was used on training data for hyperparameter selection. The paper says this inventory is available as a supplement to the cited publication.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "inventory of Ferrario (2019)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this inventory. The paper identifies Ferrario (2019), the 5 August 2018 Lombok earthquake, the 4,823-polygon inventory, and states that the inventory is available as a supplement to the cited publication. It then specifies rasterization, LAD aggregation, the 0.01 class cutoff, same-event sampling and testing, and the global-model sampling and held-out event protocol. The cited publication supplement is identified as the source, and the processing and sampling are described well enough to reconstruct the study’s derived data.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides this inventory; the checked article supplement, https://doi.org/10.5194/nhess-21-2993-2021-supplement, is documentation for this paper and does not provide datasets. Researched route: none is specified in dataset access; although the paper identifies the cited publication’s supplement, no checked link to that supplement is provided here."
+    }
+  ],
+  "methods": [
+    {
+      "name": "same-event models",
+      "description": "Random-forest regression models trained on 250 landslide and 250 non-landslide cells sampled from an event’s mapped inventory, then used to predict landslide areal density (LAD) elsewhere in that event. Inputs include topographic, peak ground velocity, lithology and land-cover features, with InSAR coherence features progressively added as SAR acquisitions become available. The random forest makes the LAD prediction. The paper evaluates different input combinations as variants of this model type, not as separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "The accessible Table 2 XLSX (https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-t02.xlsx) is a checked configuration artifact for this method. It provides the random-forest hyperparameter options used in grid-search optimisation. Because an accessible checked link provides a method configuration, the implementation artifact is given; no workflow-description likelihood is assigned.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible paper link https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-t02.xlsx provides the Table 2 configuration, including random-forest hyperparameter options for this method. The supplied workflow assessment counts this configuration as the method’s implementation artifact."
+    },
+    {
+      "name": "global models",
+      "description": "Random-forest regression models trained on balanced samples from two earthquake inventories and used to predict LAD for the third event, in a leave-one-event-out setup. They use the USGS Ground Failure product as an empirical input, with InSAR coherence features progressively added as SAR data become available. The random forest makes the LAD prediction. The tested input combinations are variants of this model type.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "The accessible Table 2 XLSX (https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-t02.xlsx) is a checked configuration artifact for this method. It provides the random-forest hyperparameter options used in grid-search optimisation. Because an accessible checked link provides a method configuration, the implementation artifact is given; no workflow-description likelihood is assigned.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible paper link https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-t02.xlsx provides the Table 2 configuration, including random-forest hyperparameter options for this method. The supplied workflow assessment counts this configuration as the method’s implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Lombok landslide inventory (Ferrario; available as a supplement to that publication)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "Hokkaido landslide inventory (Zhang et al.)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.2577300"
+      },
+      {
+        "name": "Gorkha, Nepal landslide inventory (Roback et al.)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5066/F7DZ06F9"
+      },
+      {
+        "name": "Sentinel-1 data (Copernicus Open Access Hub)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://scihub.copernicus.eu/"
+      },
+      {
+        "name": "ALOS-2 data",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "Empirical landslide models and peak ground velocity estimates (USGS)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.usgs.gov/natural-hazards/earthquake-hazards/data-tools"
+      },
+      {
+        "name": "Land cover data (ESA Climate Change Initiative)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.esa-landcover-cci.org/"
+      },
+      {
+        "name": "Lithology data (GLiM)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.geo.uni-hamburg.de/en/geologie/forschung/aquatische-geochemie/glim.html"
+      },
+      {
+        "name": "Article supplement",
+        "artifact_kind": [
+          "DOCUMENTATION"
+        ],
+        "link": "https://doi.org/10.5194/nhess-21-2993-2021-supplement"
+      },
+      {
+        "name": "Table 1 XLSX (model input features)",
+        "artifact_kind": [
+          "DOCUMENTATION"
+        ],
+        "link": "https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-t01.xlsx"
+      },
+      {
+        "name": "Table 2 XLSX (random-forest hyperparameter options)",
+        "artifact_kind": [
+          "DOCUMENTATION"
+        ],
+        "link": "https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-t02.xlsx"
+      },
+      {
+        "name": "GAMMA software",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": null
+      },
+      {
+        "name": "LiCSAR software",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": null
+      },
+      {
+        "name": "Python scikit-learn package",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": null
+      },
+      {
+        "name": "GDAL documentation",
+        "artifact_kind": [
+          "DOCUMENTATION"
+        ],
+        "link": "https://gdal.org/"
+      }
+    ],
+    "author_statement": "The authors state: “Three landslide datasets were used in this study: first, the inventory of Ferrario (2019), which is available as a Supplement to that publication; second, the inventory of Zhang et al. (2019) available at https://doi.org/10.5281/zenodo.2577300; and, third, the inventory of Roback et al. (2017) available at https://doi.org/10.5066/F7DZ06F9. Sentinel-1 data are open access and available to download from https://scihub.copernicus.eu/. The ALOS-2 data used in this study were obtained from JAXA but are not open access. Empirical models of landsliding based on Nowicki Jessee et al. (2018) and estimates of peak ground velocity were downloaded from https://www.usgs.gov/natural-hazards/earthquake-hazards/data-tools. Land cover data used in this study are available at https://www.esa-landcover-cci.org/. Lithology data from Hartmann and Moosdorf (2012) are available at https://www.geo.uni-hamburg.de/en/geologie/forschung/aquatische-geochemie/glim.html.” The page also says the article supplement is available at https://doi.org/10.5194/nhess-21-2993-2021-supplement. It describes the software used (GAMMA, LiCSAR, GDAL, and Python scikit-learn), but provides no code repository or explicit code-availability statement."
+  },
+  "links": [
+    {
+      "url": "https://earthquake.usgs.gov/data/ground-failure/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://earthquake.usgs.gov/data/ground-failure/",
+      "note": null,
+      "name": "USGS Ground Failure product",
+      "artifact_kind": [
+        "DATA",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The USGS page describes the Ground Failure product and offers event-map/archive search and scientific-background information. It is a third-party portal, not the dataset’s own record or download page, so it does not itself provide the paper’s resampled USGS Ground Failure product.",
+      "found_on": null
+    },
+    {
+      "url": "https://gdal.org/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://gdal.org/en/stable/",
+      "note": null,
+      "name": "GDAL documentation",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page resolves to the official GDAL documentation and describes GDAL as a raster/vector geospatial data library maintained by the Open Source Geospatial Foundation. It provides general documentation, not code or data for this publication, and does not specify either analysis method.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.2577300",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/2577300",
+      "note": null,
+      "name": "Hokkaido landslide inventory (Zhang et al.)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible Zenodo record is an open dataset by Shuai Zhang and coauthors, titled “Characteristics of landslides triggered by the 2018 Hokkaido Eastern Iburi Earthquake, North Japan.” Its description and file preview identify landslide and old-landslide inventories, ellipses, and nearby AMeDAS stations; it is a third-party dataset, and none of the datasets or methods listed for this publication is provided by this record.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5066/F7DZ06F9",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ReadTimeout",
+      "name": "Roback et al. Gorkha landslide inventory",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible: the check timed out, so the DOI page and its contents could not be inspected.",
+      "found_on": null
+    },
+    {
+      "url": "https://scihub.copernicus.eu/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectTimeout",
+      "name": "Copernicus Open Access Hub (Sentinel-1 data)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked: the request timed out, so the page could not be inspected. This does not establish whether the Copernicus Hub provides the Sentinel-1 data.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.usgs.gov/natural-hazards/earthquake-hazards/data-tools",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.usgs.gov/programs/earthquake-hazards/data",
+      "note": null,
+      "name": "USGS earthquake data and tools",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to a general USGS earthquake data page listing monitoring collections and data access, rather than a publication-specific dataset record. The page says that its general data collections are not associated with specific publications; it does not identify or provide the cited peak ground velocity (PGV) or resampled USGS Ground Failure product.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.esa-landcover-cci.org/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.esa-landcover-cci.org/",
+      "note": null,
+      "name": "ESA Climate Change Initiative land cover data",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page is the ESA CCI Land Cover project portal, with general project news and links to product descriptions and a downloading page; it does not itself provide the 2014 land-cover dataset or identify a specific dataset record. It is a third-party portal, so the dataset's own access page determines whether the dataset is provided.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.geo.uni-hamburg.de/en/geologie/forschung/aquatische-geochemie/glim.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.geo.uni-hamburg.de/en/geologie/forschung/aquatische-geochemie/glim.html",
+      "note": null,
+      "name": "Global Lithological Map (GLiM)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "lithology"
+      ],
+      "specifies": [
+        "lithology"
+      ],
+      "found_links": [
+        "https://www.dropbox.com/s/9vuowtebp9f1iud/LiMW_GIS%202015.gdb.zip?dl=0"
+      ],
+      "evidence": "The page describes GLiM v1.0 and links to downloadable original GIS data, identifying it as a map database with about 1.2 million polygons. The paper attributes GLiM to Hartmann and Moosdorf, so this is third-party data; the page specifies the GLiM version and its GIS data.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5194/nhess-21-2993-2021-supplement",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-supplement.pdf",
+      "note": null,
+      "name": "Supplementary material",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The resolved PDF is titled “Supplement of Integrating empirical models and satellite radar can improve landslide detection for emergency response” and names the paper’s authors. It contains an illustrative explanation of random forest regression, but does not provide the paper’s datasets, code, model weights, or configuration.",
+      "found_on": null
+    },
+    {
+      "url": "http://maps.elie.ucl.ac.be/CCI/viewer/download/ESACCI-LC-Ph2-PUGv2_2.0.pdf",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "http://maps.elie.ucl.ac.be/CCI/viewer/download/ESACCI-LC-Ph2-PUGv2_2.0.pdf",
+      "note": null,
+      "name": "ESA CCI Land Cover Product User Guide",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [
+        "land cover"
+      ],
+      "found_links": null,
+      "evidence": "The link resolves to the ESA CCI Land Cover Product User Guide, version 2.0, a product-description document; it describes the annual land-cover map series, including 2014, but does not provide the map data itself. It is documentation for the externally produced ESA CCI dataset used by the paper, not an artifact produced for this publication.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "GSI Hokkaido earthquake landslide map",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked: the request failed with a connection error. Its content could not be inspected, so whether it provides the cited landslide map or relates to the publication is undetermined.",
+      "found_on": null
+    },
+    {
+      "url": "http://usgs.github.io/shakemap/",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://usgs.github.io/shakemap/",
+      "note": null,
+      "name": "USGS ShakeMap documentation",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link returned a 404 and was not accessible for inspection. This is not evidence that the documentation or artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-t01.xlsx",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-t01.xlsx",
+      "note": null,
+      "name": "Table 1 XLSX (model input features)",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [
+        "topographic features",
+        "peak ground velocity (PGV)",
+        "lithology",
+        "land cover",
+        "InSAR coherence features from Sentinel-1",
+        "resampled USGS Ground Failure product",
+        "same-event models",
+        "global models"
+      ],
+      "found_links": null,
+      "evidence": "The link resolves to an XLSX file, and the article’s Table 1 caption describes it as a summary of model input features and whether they were used in same-event or global models. It is publication-produced documentation about the predictors and their model use, not the underlying datasets, code, or model files.",
+      "found_on": null
+    },
+    {
+      "url": "https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-t02.xlsx",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://nhess.copernicus.org/articles/21/2993/2021/nhess-21-2993-2021-t02.xlsx",
+      "note": null,
+      "name": "Table 2 XLSX (random-forest hyperparameter options)",
+      "artifact_kind": [
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "same-event models",
+        "global models"
+      ],
+      "specifies": [
+        "same-event models",
+        "global models"
+      ],
+      "found_links": [],
+      "evidence": "The XLSX resolves and is the paper’s Table 2, described as the hyperparameter options used in grid-search optimisation of its scikit-learn random forest. It provides parameter choices for both model types, but not their code or trained weights.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The publication provides method configurations for both same-event models and global models, while lithology is the only required dataset directly provided; datasets including InSAR coherence features from Sentinel-1 and the inventories are not directly provided. Thus the methods’ artifacts are available, but the dataset artifacts do not cover the study, so the verdict is determined by method availability rather than complete artifact coverage."
+}

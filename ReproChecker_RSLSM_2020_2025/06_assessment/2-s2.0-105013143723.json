@@ -1,0 +1,94 @@
+{
+  "datasets": [
+    {
+      "name": "Region 1 imagery samples",
+      "description": "Prepared UAV-image samples from the approximately 6 km² Yangwa Village, Liuji Township sampling area. The authors selected 200 images containing about 300 landslides, cropped samples to 1024 × 1024 pixels, and applied mirroring, rotation, flipping and brightness adjustment, reporting 2198 samples in total. The samples were divided into 1868 training and 330 validation images. The paper reports that generated and analyzed datasets are available from the corresponding author on reasonable request.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV imagery covering approximately 6 km² in Yangwa Village, Liuji Township (Region 1)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery samples. The paper identifies Region 1 as approximately 6 km² in Yangwa Village, Liuji Township, and says 200 images containing about 300 landslides were selected, cropped to 1024 × 1024, augmented, and split into 1868 training and 330 validation images. It describes the UAV and general acquisition/processing for the broader study, but does not give the Region 1 acquisition date or the individual source images, nor enough information to reproduce the particular selection and augmentation outputs. The Data Availability Statement says generated and analyzed data are available from the corresponding author on reasonable request, which is not an accessible dataset route. The missing exact imagery and sample selection make this UNLIKELY under the case of unshared authors’ data that cannot be reconstructed from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link provides these samples; the paper says generated and analyzed data are available from the corresponding author on reasonable request. Researched route: no dataset access or provider route is given."
+    },
+    {
+      "name": "Region 1 landslide labels",
+      "description": "The authors polygon-annotated landslide instances in the Region 1 samples using LabelMe, then converted the contours and category labels from JSON to YOLO instance-segmentation format, with coordinate normalization and visual checks. Labels correspond to the 1868 training and 330 validation samples. The paper reports that generated and analyzed datasets are available from the corresponding author on reasonable request.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV imagery covering approximately 6 km² in Yangwa Village, Liuji Township (Region 1)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the labels. Section 3.4 says the selected imagery was polygon-annotated in LabelMe and converted from JSON to YOLO instance-segmentation format with coordinate normalization and visual verification; the labels correspond to the 1868 training and 330 validation samples. The 7:3 partition and counts are given, but the hand-drawn polygon boundaries and category annotations are not recoverable from those conversion details, and no exact split membership or label files are shared. The Data Availability Statement offers the generated data only on reasonable request. Because the labels were manually drawn and no data artifact is accessible, this is UNLIKELY under the case of unshared hand-labelled data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link provides these labels; the paper says generated and analyzed data are available from the corresponding author on reasonable request. Researched route: no dataset access or provider route is given."
+    },
+    {
+      "name": "high-accuracy 3D models and field investigations",
+      "description": "Used by the authors to check the Region 2 detection and segmentation results, including visual verification of false positives and omissions. The paper does not describe these as machine-readable labels provided to the model. The paper reports that generated and analyzed datasets are available from the corresponding author on reasonable request.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these validation materials. The paper says high-accuracy 3D models and field investigations were used to check Region 2 detections, including false positives and omissions, and describes some validation findings in Sections 5.1–5.2. It does not identify a downloadable model or field record, provide a precise acquisition/source record for the models, or specify the observations in a form that would let a reader rebuild the same supporting dataset. The Data Availability Statement makes data available only from the corresponding author on reasonable request. These author-generated validation materials are not rebuildable from the reported findings, so this is UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link provides these validation materials; the paper says generated and analyzed data are available from the corresponding author on reasonable request. Researched route: no dataset access or provider route is given."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOv8 + P2",
+      "description": "The authors adapt the Ultralytics YOLOv8 instance-segmentation architecture by adding a higher-resolution P2 detection head. The modification fuses shallow C2 detail features with upsampled C3 features and uses channel attention. The model is trained with a progressive freeze/unfreeze schedule on annotated UAV-image samples. For large georeferenced DOMs, the workflow tiles imagery (the paper gives 1200 × 1200 pixels as an example), runs batch instance segmentation and coordinate extraction, then mosaics the tile outputs. The learned network makes the landslide detection and boundary decisions; tiling and mosaicking support large-image processing and are part of the workflow, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics framework",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation, weights, or configuration; the checked method links list is empty, and naming the Ultralytics framework does not provide the authors’ adaptation. The paper describes the general workflow, a P2 head, fusion of C2 detail and upsampled C3 features, channel attention, and progressive training phases of 0–150, 151–350, and 351–500 epochs. It also describes tiling, inference, coordinate extraction, and mosaicking. However, it does not specify the P2 architecture sufficiently to implement an equivalent module: the channel-attention structure and settings and concrete layer/configuration details are missing. Training is also underspecified, including the selective layers unfrozen in the middle phase and optimizer, learning rate, batch/input configuration, and precise augmentation settings. Tiling dimensions and overlap are presented partly as examples or recommendations rather than a single fixed run configuration. Thus the described workflow has useful steps but lacks method-defining implementation and training details; this is UNLIKELY under the case of an own network modification described without enough detail to rebuild.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked method links list is empty, and the landing page has no links; neither provides the authors’ adaptation, code, weights, or configuration. No published implementation route for this adapted method is identified; naming the Ultralytics framework does not provide the authors’ own changes."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN data, Region 1 imagery samples and Region 1 landslide labels, are not clearly obtainable and are assessed UNLIKELY; the SUPPORT-only validation materials are not required. The YOLOv8 + P2 implementation is also not clearly obtainable and is assessed UNLIKELY, so neither required data nor the method is available or likely to be rebuilt."
+}

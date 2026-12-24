@@ -1,0 +1,178 @@
+{
+  "datasets": [
+    {
+      "name": "remote sensing features",
+      "description": "Study-prepared pixel-level feature data derived from the GF-2 image captured on 10 September 2022 at 2 m resolution: blue, green, red, and near-infrared bands; eight GLCM texture measures; and NDVI and NDWI. Used alone in one input variant and alongside terrain features in the fused-feature variant. The study reports landslide identification on a 5 m grid.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GF-2 satellite image captured on 10 September 2022"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies these prepared features. The paper identifies the source as a GF-2 image captured on 10 September 2022 at 2 m resolution and defines the study area as a 1200 m-wide strip on each side of the Dadu River within the two townships. It lists the four bands, eight GLCM measures, NDVI and NDWI, but gives no image record or download route and does not specify the GLCM calculation settings or the processing that produces the reported 5 m-grid inputs. The Data Availability Statement says the authors have not obtained permission to publish the data and that it is available from the corresponding author upon reasonable request. The image date and study area help identify the intended input, but do not provide a route to retrieve the image or recreate the prepared feature data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are provided for this dataset. Researched route: none is identified; the assessment notes that the corresponding author offers the data only upon reasonable request and that no image record or download route is given."
+    },
+    {
+      "name": "topographic features",
+      "description": "Study-prepared pixel-level terrain feature data derived from a 12.5 m ALOS DEM: elevation/DEM, slope, aspect, relief, planform curvature, and profile curvature. Used with remote-sensing features in the terrain-feature-fusion runs. The paper says the DEM was downloaded from NASA and provided by Japan’s Advanced Land Observing Satellite (ALOS).",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "ALOS DEM"
+      ],
+      "link": "https://search.asf.alaska.edu",
+      "link_assessment": [
+        {
+          "url": "https://search.asf.alaska.edu",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://search.asf.alaska.edu",
+          "note": null,
+          "name": "Alaska Satellite Facility Search",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolves to the Alaska Satellite Facility Search portal, but the fetched page contained no readable description or dataset record. It is a third-party search portal, not the ALOS DEM dataset’s own access page, so it does not provide or specify the paper’s “topographic features.”",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): ALOS DEM: The paper’s unspecified JAXA ALOS DEM is an elevation product; the JAXA product catalogue identifies AW3D30 as its global 30 m ALOS-derived DSM product.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ALOS DEM: The paper gives no product version or retrieval record, so the exact ALOS DEM cannot be identified definitively. For the standard global 30 m ALOS elevation product, JAXA’s AW3D30 is free but file download requires user registration.",
+        "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the prepared features. The paper says the ALOS DEM was downloaded from NASA, names the Alaska Satellite Facility Search URL, and reports a 12.5 m resolution; the checked ASF link resolves to a search portal, not a dataset record or download. The dataset-access information points to JAXA’s AW3D30 as a free, registration-required global ALOS-derived product, but notes that the paper gives no product version or retrieval record and does not identify the exact DEM; AW3D30 is described there as a 30 m product, not the paper’s reported 12.5 m DEM. The study area is described geographically, and Table 1 lists the derived elevation, slope, aspect, relief and curvature features, but that does not resolve which DEM was used. The paper’s request-only data statement also provides no prepared feature artifact. The source and resolution discrepancy prevents retrieval of the DEM as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Alaska Satellite Facility Search portal (https://search.asf.alaska.edu) is a third-party search portal and provides no dataset record or download. Researched route: JAXA’s AW3D30 catalogue page (https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30) identifies a free, registration-required 30 m product, but the paper’s 12.5 m ALOS DEM is unspecified, so this does not identify the DEM used or provide the prepared features."
+    },
+    {
+      "name": "pixel-level landslide inventory",
+      "description": "The authors’ manually interpreted pixel-level landslide labels are divided by area: the Dadu River Basin in Tianwan Yi Township (80.84 km²) provides training labels, and the Dadu River Basin in Detuo Township (73.87 km²) provides the held-out evaluation labels. The training area is reported to contain 375,882 landslide pixels and 2,884,279 non-landslide pixels; the held-out area contains 193,124 landslide pixels and 2,755,725 non-landslide pixels. Training uses positive/negative sample ratios of 1:1, 1:2, 1:3, 1:4, or 1:5, with negative samples randomly selected. The paper says the data can be obtained from the corresponding author upon reasonable request.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the inventory. The paper identifies manually interpreted labels and gives the training area (Tianwan Yi Township, 80.84 km²) and held-out validation area (Detuo Township, 73.87 km²), along with their positive and negative pixel counts. It also states that negative samples were selected randomly and tests positive-to-negative ratios from 1:1 to 1:5. These details describe the geographic split and sampling approach, but the hand-interpreted labels themselves cannot be mechanically recreated from the counts or locations. The Data Availability Statement says the data were not permitted to be published and are available from the corresponding author upon reasonable request; no checked link supplies them. This is the case of authors’ hand-labelled data that are not shared through an accessible artifact.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are provided for the inventory; the assessment says the authors make it available only upon reasonable request. Researched route: none is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "XGBoost",
+      "description": "Pixel-level landslide classification using spectral, texture, and thematic remote-sensing features, with terrain features included in the fused-feature runs. The study evaluates remote-sensing-only and fused-feature inputs and several positive/negative training-sample ratios; these are variants of the method, not separate methods. The final decision is made by an ensemble of CART trees.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies code, weights or configuration. The paper describes a CART-based boosted-tree classifier, the feature variants, the 1:1 through 1:5 sample ratios and a separate geographic validation area. Table 2 reports 400 estimators, learning rate 0.1 and maximum depth 4. However, the paper does not give the full processing details for the inputs (including GLCM settings), the full training configuration or grid-search ranges, or the exact sampling/repetition procedure beyond random negative selection and ten independent verifications. Thus the named classifier and some values are provided, but the described workflow is not specified sufficiently to reproduce it as used. This is the case where required method details remain missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides code, weights, or configuration for XGBoost; the method has no link in the input. No published implementation route for this authors’ NEW_CODE implementation is identified."
+    },
+    {
+      "name": "AdaBoost",
+      "description": "Pixel-level landslide classification using remote-sensing features, with terrain features included in the fused-feature runs. The study varies the input feature set and positive/negative training-sample ratio. The final decision combines weak classifiers trained iteratively with adjusted sample weights.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies code, weights or configuration. The paper describes iterative weak-classifier training with sample-weight updates, the feature variants, sample ratios and the geographic training/validation setup. Table 2 gives 2,000 estimators and learning rate 1, but does not identify the weak learner or its settings, nor provide the full grid-search configuration. Input preparation is also incomplete, including the GLCM calculation settings; the random negative-sample procedure and ten independent verifications are not specified in enough detail to recreate the exact workflow. A general description of AdaBoost and two parameter values do not specify the authors’ complete implementation. This is the case where method settings and steps are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides code, weights, or configuration for AdaBoost; the method has no link in the input. No published implementation route for this authors’ NEW_CODE implementation is identified."
+    },
+    {
+      "name": "LightGBM",
+      "description": "Pixel-level landslide classification using remote-sensing features and, in the fused-feature runs, terrain features. The study tests remote-sensing-only and fused-feature inputs across several positive/negative training-sample ratios; LightGBM_20_3 is reported as the best-performing model. The final decision is made by the LightGBM ensemble of CART trees.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies code, weights or configuration. The paper describes a CART-based LightGBM ensemble, its feature variants, training sample ratios and the separate geographic validation area. Table 2 reports 700 boosting rounds, 50 leaves and learning rate 0.1. However, the full training configuration and grid-search ranges are not reported, and the feature-preparation details are incomplete, including GLCM settings. The paper describes random negative selection and ten independent verifications but does not fully specify their execution. The listed model values and public algorithm name are not enough to rebuild the complete workflow as used. This is the case where necessary method details are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides code, weights, or configuration for LightGBM; the method has no link in the input. No published implementation route for this authors’ NEW_CODE implementation is identified."
+    },
+    {
+      "name": "RF",
+      "description": "Pixel-level landslide classification using remote-sensing features, with terrain features included in the fused-feature runs. The study varies the input feature set and positive/negative training-sample ratio. The final decision is the collective vote of the random-forest decision trees.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies code, weights or configuration. The paper describes random-forest classification, voting, the feature variants, sample ratios and geographic training/validation areas. Table 2 reports only the number of decision trees (120); it does not specify other model settings or the grid-search configuration. The input preparation is also incomplete, including GLCM settings, and the paper does not fully specify how the random negative samples and ten independent verifications were carried out. The named public algorithm and tree count do not define the authors’ full workflow. This is the case where required model and processing details are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides code, weights, or configuration for RF; the method has no link in the input. No published implementation route for this authors’ NEW_CODE implementation is identified."
+    },
+    {
+      "name": "CNN",
+      "description": "Pixel-level landslide classification using the study’s feature data, with terrain features included in the fused-feature runs. The study varies the input feature set and positive/negative training-sample ratio. The paper describes the CNN structure it constructed, citing reference [18] as its main reference; the learned neural network makes the final decision.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies code, weights or configuration. The paper says its constructed CNN is shown in Figure 8 and cites reference [18] as its main construction reference, but the supplied paper text does not specify the network’s layer-by-layer architecture or its settings. Table 2 gives Adam, 10 epochs, learning rate 0.001 and batch size 6000, while the loss, input size, augmentation and other training details are not stated. The paper describes the feature variants, sample ratios and geographic validation area, but input-preparation details such as GLCM settings are also missing. The cited reference and generic CNN components do not define this paper’s constructed network. This is the case of an own architecture and workflow that are not described sufficiently to rebuild.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides code, weights, or configuration for CNN; the method has no link in the input, and the cited reference [18] is not accompanied by a checked implementation link. No route to this authors’ NEW_CODE implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "All five methods are NOT_CLEARLY_OBTAINABLE and assessed UNLIKELY to be reconstructed. The required MAIN datasets—remote sensing features, topographic features, and pixel-level landslide inventory—are also NOT_CLEARLY_OBTAINABLE and assessed UNLIKELY; the topographic-feature link reaches only a portal, and the researched AW3D30 product does not match the specified DEM."
+}

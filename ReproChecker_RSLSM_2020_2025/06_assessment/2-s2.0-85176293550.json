@@ -1,0 +1,146 @@
+{
+  "datasets": [
+    {
+      "name": "ALOS PALSAR DEM",
+      "description": "Elevation data used to derive slope information for the study areas. The slope layer supports the 15° Boolean filtering step applied to remove false-positive landslide candidates; the paper also reports using the DEM for terrain characteristics.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ASF",
+      "derived_from": null,
+      "link": "https://asf.alaska.edu/",
+      "link_assessment": [
+        {
+          "url": "https://asf.alaska.edu/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://asf.alaska.edu/",
+          "note": null,
+          "name": "Alaska Satellite Facility (ASF)",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is ASF’s general homepage, describing its remote-sensing data services and discovery tools such as Vertex; it is a provider portal, not the ALOS PALSAR DEM’s own dataset record or download page. It therefore does not provide the dataset or show its specific records or selection.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is elevation information associated with ALOS PALSAR products distributed by NASA’s Alaska Satellite Facility Distributed Active Archive Center (ASF DAAC).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ASF Data Search is the provider portal for ASF ALOS PALSAR products; ASF Earth science data access uses a free NASA Earthdata Login. The search found ASF product listings and access guidance, but not a separately named DEM-only catalog item matching the paper’s wording.",
+        "source_url": "https://asf.alaska.edu/how-to/data-basics/datasets-available-from-asf-sar-daac"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the DEM itself. The checked ASF homepage is a provider portal, not a dataset record or download page; the dataset_access information points to ASF search and access guidance but reports that no separately named DEM-only catalog item matching the paper’s wording was found. The paper identifies an ALOS PALSAR DEM downloaded from ASF on April 9, 2023, and names the study areas; Table 2 reports area characteristics and Figure 1 shows their locations. But the paper does not identify a specific DEM product level, version or resolution, or the records and extraction used. The ASF source and paper therefore do not pin down the exact elevation data used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible ASF homepage (https://asf.alaska.edu/) is a provider portal and provides no ALOS PALSAR DEM artifact. Researched route: ASF search and access guidance are identified, but no separately named DEM-only catalog item matching the paper’s wording was found, so the exact dataset is not clearly obtainable."
+    },
+    {
+      "name": "landslide inventory of Darjeeling Himalaya",
+      "description": "The authors manually digitized vector polygons by interpreting Sentinel-2 imagery, considering color, tone, texture, association, and slope. The inventory is described as geomorphic. Polygons in the left-bank Teesta River area were used for training; polygons in the right-bank area were used for testing and accuracy assessment. The paper reports 234 training-area and 112 testing-area landslides. The inventories are available from the corresponding author upon reasonable request.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 images (Level 1-C)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2 images: Sentinel-2 multispectral satellite imagery is produced for the Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2 images: Copernicus Sentinel data are free and open, with access through the Copernicus Data Space Ecosystem using a registered account. The paper does not specify a product level or retrieval record, so this judgement is for Sentinel-2 imagery as normally distributed.",
+        "source_url": "https://sentinels.copernicus.eu/sentinel-data-access/registration"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the inventory itself. The paper’s Data availability statement says the generated datasets are available from the corresponding author upon reasonable request, which is not an accessible artifact. It identifies the source imagery as Sentinel-2 Level 1-C, gives the two acquisition tiles’ date as December 20, 2021, and specifies cloud cover below 5%. It also identifies the left-bank Teesta training area and right-bank testing area and reports 234 training-area and 112 testing-area landslides. The Copernicus registration source gives a route to imagery, not to the inventory. Since the polygons were manually digitized by cognitive interpretation, the stated interpretation criteria and source imagery do not permit reconstruction of the exact labels and boundaries.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the inventory, and the paper says it is available from the corresponding author upon reasonable request. Researched route: the Copernicus registration route is for Sentinel-2 imagery, not the manually digitized inventory, whose exact labels and boundaries are not reconstructible from the stated information."
+    },
+    {
+      "name": "landslide inventory of Malappuram district of Kerala",
+      "description": "The authors manually digitized vector polygons by interpreting Sentinel-2 imagery, considering color, tone, texture, association, and slope. The inventory is described as an event inventory for landslides triggered during the 2018 and 2019 rainfall periods. Polygons in the selected river catchments were partitioned into training and testing areas; the paper reports 35 training-area and 103 testing-area landslides. The inventories are available from the corresponding author upon reasonable request.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 images (Level 1-C)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2 images: Sentinel-2 multispectral satellite imagery is produced for the Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2 images: Copernicus Sentinel data are free and open, with access through the Copernicus Data Space Ecosystem using a registered account. The paper does not specify a product level or retrieval record, so this judgement is for Sentinel-2 imagery as normally distributed.",
+        "source_url": "https://sentinels.copernicus.eu/sentinel-data-access/registration"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the inventory itself. The paper’s Data availability statement says the generated datasets are available from the corresponding author upon reasonable request, which is not an accessible artifact. It identifies the source imagery as Sentinel-2 Level 1-C and gives the image date as January 1, 2020. It also specifies the selected river catchments and training/testing partition and reports 35 training-area and 103 testing-area landslides. The Copernicus registration source gives a route to imagery, not to the inventory. The polygons were manually digitized, so the exact labels and boundaries cannot be rebuilt from the imagery and the stated interpretation criteria alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the inventory, and the paper says it is available from the corresponding author upon reasonable request. Researched route: the Copernicus registration route is for Sentinel-2 imagery, not the manually digitized inventory, whose exact labels and boundaries are not reconstructible from the stated information."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The authors use a modified, pretrained U-Net with a Keras implementation for pixel-based landslide segmentation from 10 m Sentinel-2 RGB composites (Bands 4, 3, and 2). They train separate site-specific configurations using 128 × 128 patches; the Darjeeling configuration uses 32 filters and the Kerala configuration uses 16. The U-Net produces the landslide/non-landslide prediction, after which a 15° slope threshold is applied to remove false-positive candidates. The paper states that the Python executable code is provided in the supplementary file.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Keras implementation of U-Net; Ronneberger et al. (2015)",
+      "link": "https://doi.org/10.1007/s12145-023-01141-1",
+      "workflow_assessment": {
+        "reasoning": "The paper says the Python executable code is provided in supplementary material, but the only checked method link is the Springer DOI page, which was NOT_ACCESSIBLE for inspecting its content or supplementary files. Thus, no accessible checked link provides the authors’ code, weights or configuration. From the description, the reader gets the RGB Sentinel-2 input, 128 × 128 patches, binary-mask generation, the site-specific filter counts and layer layout in Table 4, ReLU, Adam, binary cross-entropy, and the 15° slope filter. It also gives the selected batch size (4) and learning rate (0.0001), along with the training and testing areas. But the paper does not specify how patches were selected (including how non-landslide patches were chosen), a training/validation split or validation protocol, augmentation, the number of epochs or the early-stopping criterion, or the source and details of the pretrained weights. Consequently, the training and preprocessing workflow is not specified sufficiently to rebuild an equivalent method from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only checked method link, the Springer DOI page (https://doi.org/10.1007/s12145-023-01141-1), is NOT_ACCESSIBLE for inspecting its content or supplementary files, so it does not provide the authors’ adapted code, weights, or configuration. The paper says code is in the supplement, but no accessible checked link or researched route to that implementation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.1007/s12145-023-01141-1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://link.springer.com/10.1007/s12145-023-01141-1",
+      "note": null,
+      "name": "Deep learning based landslide detection using open-source resources: Opportunities and challenges",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The DOI resolves to the Springer page for this publication, but the page response said a required part of the site could not load, so its content and any supplementary files could not be inspected.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN data—the ALOS PALSAR DEM and both landslide inventories—and the U-Net implementation are not clearly obtainable; their supplied likelihood assessments are all UNLIKELY. The ASF homepage and Copernicus route do not provide the required artifacts, while the Springer DOI page was inaccessible for checking the claimed supplementary code."
+}

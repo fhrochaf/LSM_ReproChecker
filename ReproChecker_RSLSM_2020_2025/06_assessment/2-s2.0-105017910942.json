@@ -1,0 +1,787 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 MSI pre/post-event composites and indices",
+      "description": "The authors prepared masked pre-event and post-event mosaics from Sentinel-2 MSI L2A bottom-of-atmosphere reflectance at 10 m. The pre-event acquisition was 28/04/2023 (four scenes), and the post-event acquisition was 23/05/2023 (four scenes). Green, red and near-infrared bands were used to calculate NDVI; post-event NDWI was also calculated. The resulting layers were used by the mapping procedure.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 MSI (L2A)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2, Bottom-of-Atmosphere reflectance in cartographic geometry (L2A). B4, NIR (10 m): Sentinel-2 L2A bottom-of-atmosphere imagery is produced by the European Union’s Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2, Bottom-of-Atmosphere reflectance in cartographic geometry (L2A). B4, NIR (10 m): The Copernicus Data Space Ecosystem provides free access to Sentinel-2 L2A products; downloading through the Copernicus Data Space services requires a free account.",
+        "source_url": "https://sentinels.copernicus.eu/-/collection-1-level-2a"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the authors’ prepared composites or indices. The paper identifies Sentinel-2 MSI L2A bottom-of-atmosphere reflectance at 10 m, gives the pre-event date (28/04/2023) and post-event date (23/05/2023), and specifies four scenes on each date. The study area is described in Section 2 and shown in Fig. 1. It explains the cloud and other invalid-pixel masks, mosaicking, and NDVI/NDWI calculations. The Copernicus Data Space Ecosystem route named in dataset_access provides free L2A access with registration; these dates and the study area make the source acquisitions identifiable, though the paper does not list individual scene IDs or every mosaic implementation detail. The preparation is sufficiently described to rebuild the used layers.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared composites or indices; the accessible repository https://github.com/ffilipponi/LandslidesRapidMapping specifies inputs but does not provide the imagery. Researched route: https://sentinels.copernicus.eu/-/collection-1-level-2a provides source Sentinel-2 L2A acquisitions, not the prepared composites; the supplied assessment says the layers are likely to be rebuilt."
+    },
+    {
+      "name": "TIN Italy",
+      "description": "The TIN Italy digital elevation model was used to derive slope for masking and elevation statistics for the polygon-confidence calculation. The paper identifies the TINItaly 10 m product.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Istituto Nazionale di Geofisica e Vulcanologia (INGV)",
+      "derived_from": null,
+      "link": "https://doi.org/10.13127/tinitaly/1.1",
+      "link_assessment": [
+        {
+          "url": "https://tinitaly.pi.ingv.it/Download_Area1_1.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://tinitaly.pi.ingv.it/Download_Area1_1.html",
+          "note": null,
+          "name": "TINItaly 10 m DEM download",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "TIN Italy"
+          ],
+          "specifies": [
+            "TIN Italy"
+          ],
+          "found_links": [],
+          "evidence": "The page is INGV’s download area for the TINITALY DEM and says the product is TINITALY 1.1, available as downloadable tiles under a CC BY 4.0 licence. Its citation identifies the external product used by the paper as TIN Italy; the page does not expose a direct tile-download URL in the inspected text.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.13127/tinitaly/1.1",
+          "status": "REDIRECTS_GENERIC",
+          "http_status": 200,
+          "final_url": "https://tinitaly.pi.ingv.it/",
+          "note": null,
+          "name": "TINITALY DEM, Version 1.1",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNRELATED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The DOI redirected to the INGV TINITALY website’s home page, rather than to a specific dataset record or download page. Although the home page describes TINITALY/1.1, this generic landing page does not provide the linked dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "TINITALY/1.1 is a 10 m digital elevation model of Italy maintained and distributed by the Istituto Nazionale di Geofisica e Vulcanologia (INGV).",
+        "access": "OPEN",
+        "access_notes": "INGV provides downloadable DEM tiles and describes the 10 m product as freely available under CC BY 4.0.",
+        "source_url": "https://tinitaly.pi.ingv.it/Download_Area1_1.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible INGV download-area link, https://tinitaly.pi.ingv.it/Download_Area1_1.html, provides downloadable TINITALY 1.1 tiles under CC BY 4.0. The paper identifies the TINItaly 10 m product and defines the AOI in Section 2, so the DEM subset used for slope and elevation calculations can be retrieved. The DOI redirects to a generic home page, but the accessible download-area link supplies the data.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible INGV download page, https://tinitaly.pi.ingv.it/Download_Area1_1.html, provides downloadable TINITALY 1.1 tiles matching TIN Italy; https://doi.org/10.13127/tinitaly/1.1 redirects to a generic home page and provides nothing. Researched route: the same INGV download page is named in dataset_access."
+    },
+    {
+      "name": "IFFI Inventory over the AOI",
+      "description": "The authors used the pre-event IFFI inventory over the area of interest to calculate distributions of landslide slope and area. Those distributions informed the slope- and area-weight functions used in the confidence calculation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Italian Landslide Inventory—IFFI"
+      ],
+      "link": "https://idrogeo.isprambiente.it/app/iffi",
+      "link_assessment": [
+        {
+          "url": "https://idrogeo.isprambiente.it/app/iffi",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://idrogeo.isprambiente.it/app/iffi",
+          "note": null,
+          "name": "Italian Landslide Inventory (IFFI) / IdroGEO",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page identifies itself only through the IdroGEO IFFI app URL; its readable content says, “Please enable JavaScript to continue using this application.” This is an ISPRA inventory portal, not the IFFI dataset’s own record or download page, so it does not count as providing “IFFI Inventory over the AOI”; that inventory is third-party data used by the paper.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked IdroGEO link, https://idrogeo.isprambiente.it/app/iffi, resolves to an application that only displays a JavaScript prompt; it does not provide the inventory data as checked. The paper says the IFFI data can be viewed and downloaded from IdroGEO and reports 58,825 pre-event landslides over the AOI, but the AOI is defined through several criteria—an orographic model, watershed boundaries and rainfall—and is not supplied as a downloadable boundary or a fully specified selection. Thus, the exact AOI subset used to calculate slope and area distributions cannot be pinned down from the checked route and paper description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://idrogeo.isprambiente.it/app/iffi resolves to an application showing a JavaScript prompt and is assessed as not providing the named AOI inventory. Researched route: none is identified in dataset_access; the supplied assessment says the exact AOI subset cannot be pinned down and is unlikely to be reconstructed."
+    },
+    {
+      "name": "Ferrario event inventory (expanded AOI version)",
+      "description": "Reference labels for evaluating mapping performance. The authors expanded the earlier Ferrario event inventory to cover the approximately 8,981 km² AOI and checked polygons on slopes below 5°, removing false positives generally associated with river erosion. The resulting inventory contains 49,103 landslides and is used as test reference data.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Ferrario event inventory"
+      ],
+      "link": "https://zenodo.org/records/13234762",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/records/13234762",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13234762",
+          "note": null,
+          "name": "Ferrario event inventory (2024)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Ferrario event inventory (expanded AOI version)"
+          ],
+          "specifies": [
+            "Ferrario event inventory (expanded AOI version)"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.dbf?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.dbf?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp.xml?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.cpg?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.sbn?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.sbx?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.shp?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.CPG?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.sbn?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.prj?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.sbx?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.prj?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.shx?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shx?download=1"
+          ],
+          "evidence": "The accessible Zenodo record is a 2024 open dataset by Maria Francesca Ferrario and lists 49,103 mapped landslides across 8,981 km², matching the paper’s expanded-AOI reference inventory. Its description notes the wider mapping area and removal of polygons on slopes below 5°, and its listed shapefile files provide the data.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.13234762",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13234762",
+          "note": null,
+          "name": "Ferrario event inventory (2024)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Ferrario event inventory (expanded AOI version)"
+          ],
+          "specifies": [
+            "Ferrario event inventory (expanded AOI version)"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.dbf?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.dbf?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp.xml?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.cpg?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.sbn?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.sbx?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.shp?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.CPG?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.sbn?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.prj?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.sbx?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.prj?download=1",
+            "https://zenodo.org/records/13234762/files/Area_rev.shx?download=1",
+            "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shx?download=1"
+          ],
+          "evidence": "The accessible Zenodo dataset record, created by Ferrario, describes 49,103 manually mapped landslides over 8,981 km² and says the updated version expands coverage and removes polygons on slopes below 5°, matching the paper’s expanded-AOI reference inventory. The record lists shapefile data files, including the landslide inventory and investigated-area files.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.1007/s11069-025-07705-2",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://link.springer.com/10.1007/s11069-025-07705-2",
+          "note": null,
+          "name": "Supplementary Information",
+          "artifact_kind": [
+            "DOCUMENTATION",
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Ferrario event inventory (expanded AOI version)",
+            "Landslides_rapid_mapping"
+          ],
+          "specifies": [
+            "TIN Italy",
+            "IFFI Inventory over the AOI",
+            "Ferrario event inventory (expanded AOI version)",
+            "Italian national land consumption map 2022",
+            "Landslides_rapid_mapping"
+          ],
+          "found_links": [
+            "https://doi.org/10.5281/zenodo.14199336",
+            "https://zenodo.org/records/13234762",
+            "https://github.com/ffilipponi/LandslidesRapidMapping",
+            "https://doi.org/10.13127/tinitaly/1.1",
+            "https://datacatalog.regione.emilia-romagna.it/catalogCTA/dataset/r_emiro_2024-03-26t095445"
+          ],
+          "evidence": "The DOI opens the authors’ Springer article page, which includes a Supplementary Information section and references supplementary figures and tables; the DOI itself does not land directly on a separately inspectable supplement file. The page gives method settings, identifies the TIN Italy product and land-consumption classes, and links the authors’ code repository, the expanded Ferrario inventory, and the rapid-mapping output data; the repository and data links are printed in the Code availability and Data availability sections.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp?download=1",
+          "note": null,
+          "name": "Emilia_landslides_v2.shp",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Ferrario event inventory (expanded AOI version)"
+          ],
+          "specifies": [
+            "Ferrario event inventory (expanded AOI version)"
+          ],
+          "found_links": [],
+          "evidence": "The direct link resolves to a shapefile; its Zenodo record identifies the inventory as 49,103 landslides across 8,981 km² and describes the wider-area update and removal of polygons on flat slopes, matching the paper’s expanded-AOI reference inventory. The record is Ferrario’s open dataset, published before this study, so it is treated as reused third-party data.",
+          "found_on": "https://zenodo.org/records/13234762"
+        },
+        {
+          "url": "https://zenodo.org/records/13234762/files/Area_rev.dbf?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13234762/files/Area_rev.dbf?download=1",
+          "note": null,
+          "name": "Ferrario event inventory (expanded AOI version)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Ferrario event inventory (expanded AOI version)"
+          ],
+          "specifies": [
+            "Ferrario event inventory (expanded AOI version)"
+          ],
+          "found_links": [],
+          "evidence": "The link resolves to the 122-byte Area_rev.dbf file, an attribute-table component of the area shapefile. Its Zenodo record identifies the dataset as 49,103 manually mapped landslides over an 8,981 km² area and says the separate “area” shapefile represents the investigated area; creator Ferrario is a coauthor of the publication.",
+          "found_on": "https://zenodo.org/records/13234762"
+        },
+        {
+          "url": "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.dbf?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.dbf?download=1",
+          "note": null,
+          "name": "Emilia_landslides_v2.dbf",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Ferrario event inventory (expanded AOI version)"
+          ],
+          "specifies": [
+            "Ferrario event inventory (expanded AOI version)"
+          ],
+          "found_links": [],
+          "evidence": "The file resolved as a 1.57 MB binary DBF attribute-table component of the Emilia_landslides_v2 shapefile. Its Zenodo record identifies the dataset as 49,103 manually mapped landslides across 8,981 km² and describes the expanded area and checks against flat-slope polygons, matching the paper’s expanded reference inventory; the record’s file list shows the corresponding shapefile components.",
+          "found_on": "https://zenodo.org/records/13234762"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record, https://zenodo.org/records/13234762, provides the expanded inventory and its shapefile files. Its 49,103 landslides over 8,981 km² and description of the expanded area and removal of polygons on slopes below 5° match the paper’s reference inventory. This link provides the dataset artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://zenodo.org/records/13234762 and its DOI https://doi.org/10.5281/zenodo.13234762 provide the matching expanded-AOI inventory and shapefile files; the checked Springer article page, https://doi.org/10.1007/s11069-025-07705-2, also provides it. Researched route: not needed because paper links provide the artifact."
+    },
+    {
+      "name": "PlanetScope",
+      "description": "SuperDOVE L3B imagery at 3 m resolution: pre-event scenes from 26–28/04/2023 (32, 46 and 18 scenes, respectively) and post-event scenes from 17–18/06/2023 (39 and 33 scenes, respectively). The authors applied cloud masks, mosaicked the scenes and derived pre-event NDVI and post-event NDVI and NDWI for the analysis.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Planet Labs PBC",
+      "derived_from": [
+        "PlanetScope SuperDOVE L3B"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the input imagery used by the authors. The paper identifies PlanetScope SuperDOVE L3B at 3 m and gives the pre-event acquisition dates (26–28/04/2023) and scene counts (32, 46 and 18) and post-event dates (17–18/06/2023) and counts (39 and 33). The study area is described in Section 2. It also describes cloud masking, mosaicking and the derived NDVI/NDWI layers. The acknowledgement says PlanetScope imagery was used under license and accessed on 24 May 2023; the checked regional imagery-services page does not identify these exact acquisitions or provide this dataset. The named provider/product, exact dates, study area and scene counts identify the acquisitions sufficiently to seek the licensed imagery and rebuild the derived layers, although the paper does not list scene IDs.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the input imagery; the regional imagery-services page https://geoportale.regione.emilia-romagna.it/approfondimenti/emergenza-maggio-23/emergenza-rer-maggio-2023-servizi does not identify these acquisitions, and https://doi.org/10.5281/zenodo.14199336 provides output inventories, not source imagery. Researched route: none is identified in dataset_access; the supplied assessment says the specified provider, dates, study area, and scene counts make the imagery likely to be sought and the layers rebuilt."
+    },
+    {
+      "name": "Italian national land consumption map 2022",
+      "description": "Used to prepare the sealed-surfaces mask. Classes coded 1, 11, 111, 114, 115, 116, 117 and 126 were masked; a 10 m buffer was applied around sealed surfaces.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ISPRA",
+      "derived_from": null,
+      "link": "https://groupware.sinanet.isprambiente.it/uso-copertura-e-consumo-di-suolo/library/consumo-di-suolo",
+      "link_assessment": [
+        {
+          "url": "https://groupware.sinanet.isprambiente.it/uso-copertura-e-consumo-di-suolo/library/consumo-di-suolo",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "https://groupware.sinanet.isprambiente.it/uso-copertura-e-consumo-di-suolo/library/consumo-di-suolo",
+          "note": null,
+          "name": "Italian national land consumption map 2022",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link returned HTTP 404 and was not accessible, so its content could not be inspected. This does not establish whether the dataset is available elsewhere.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "The Italian national land-consumption map is produced by ISPRA with the National System for Environmental Protection (SNPA).",
+        "access": "OPEN",
+        "access_notes": "ISPRA’s data page links to a repository for downloading the official land-consumption cartography and associated data; the 2022 map is part of the national map series.",
+        "source_url": "https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/suolo/il-consumo-di-suolo/i-dati-sul-consumo-di-suolo"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s cited map link returned 404, but dataset_access identifies an open ISPRA route to the official national land-consumption cartography and associated data. The paper pins down the 2022 map, its 10 m resolution, the masked classes (1, 11, 111, 114, 115, 116, 117 and 126), and the 10 m buffer applied to sealed surfaces. With the AOI described in Section 2, this is enough to retrieve and prepare the mask. The supplementary material page also specifies the land-consumption classes, though it is not itself the map download.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the cited map URL, https://groupware.sinanet.isprambiente.it/uso-copertura-e-consumo-di-suolo/library/consumo-di-suolo, returned 404; the Springer article page specifies classes but does not provide the map. Researched route: dataset_access identifies the open ISPRA route https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/suolo/il-consumo-di-suolo to the official land-consumption cartography, including the 2022 map."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Landslides_rapid_mapping",
+      "description": "The authors’ fully automated Potential Landslides (PL) procedure calculates pre- and post-event NDVI and post-event NDWI from optical imagery, derives RdNDVI, and masks areas using slope, water, sealed surfaces and the area of interest. It thresholds RdNDVI, groups connected pixels into polygons, applies a small-area filter that accounts for patchy pre-event vegetation, and computes polygon confidence from slope, area, elevation range and RdNDVI using object-based statistics. The same procedure is applied to Sentinel-2 and PlanetScope imagery; sensor choice, filtering settings and confidence thresholds are evaluated as variants of one method. Its final mapping decisions are rule-based.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/ffilipponi/LandslidesRapidMapping",
+      "workflow_assessment": {
+        "reasoning": "The accessible authors’ GitHub repository, https://github.com/ffilipponi/LandslidesRapidMapping, supplies the method implementation, including the detector and R scripts, configuration/settings and Dockerfile. Under the artifact rule, the implementation is given by this link, so the method’s likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible authors’ repository, https://github.com/ffilipponi/LandslidesRapidMapping, is an OWN_ARTIFACT link providing the method’s code and configuration, including detector and R scripts and a Dockerfile. The Zenodo rapid-mapping inventories at https://doi.org/10.5281/zenodo.14199336 are result data, not the implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/ffilipponi/LandslidesRapidMapping",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ffilipponi/LandslidesRapidMapping",
+      "note": null,
+      "name": "Landslides_rapid_mapping tool",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Landslides_rapid_mapping"
+      ],
+      "specifies": [
+        "Landslides_rapid_mapping",
+        "Sentinel-2 MSI pre/post-event composites and indices"
+      ],
+      "found_links": [],
+      "evidence": "The repository is owned by ffilipponi and describes a command-line landslide rapid-mapping tool; its file list includes the Landslides_detector script, R scripts for focal filtering and confidence calculation, and a Dockerfile. The scripts expose method settings such as the RdNDVI threshold (default 0.2), slope threshold (3°), water threshold (0.1), and confidence calculation; the usage example gives the 20230428_20230523 date prefix and NDVI/NDWI inputs, but the repository does not provide imagery or other named datasets.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.14199336",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/14199336",
+      "note": null,
+      "name": "Rapid mapping inventories of landslides (Filipponi et al. 2024)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [
+        "https://zenodo.org/records/14199336/files/Rapid_mapping_Landslides_inventory_ER_May2023_PlanetScope.gpkg?download=1",
+        "https://zenodo.org/records/14199336/files/Rapid_mapping_Landslides_inventory_ER_May2023_Sentinel2.gpkg?download=1"
+      ],
+      "evidence": "The Zenodo record is an open dataset by the publication’s authors, titled “Rapid mapping inventories of landslides triggered by heavy rainfall in the Emilia-Romagna region (Italy) during May 2023.” It contains the Sentinel-2 and PlanetScope rapid-mapping GeoPackages, matching the cited finding; these are result inventories, not the reference-label dataset or the method’s code/configuration.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/13234762",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/13234762",
+      "note": null,
+      "name": "Ferrario event inventory (2024)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Ferrario event inventory (expanded AOI version)"
+      ],
+      "specifies": [
+        "Ferrario event inventory (expanded AOI version)"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.dbf?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.dbf?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp.xml?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.cpg?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.sbn?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.sbx?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.shp?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.CPG?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.sbn?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.prj?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.sbx?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.prj?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.shx?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shx?download=1"
+      ],
+      "evidence": "The accessible Zenodo record is a 2024 open dataset by Maria Francesca Ferrario and lists 49,103 mapped landslides across 8,981 km², matching the paper’s expanded-AOI reference inventory. Its description notes the wider mapping area and removal of polygons on slopes below 5°, and its listed shapefile files provide the data.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.13234762",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/13234762",
+      "note": null,
+      "name": "Ferrario event inventory (2024)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Ferrario event inventory (expanded AOI version)"
+      ],
+      "specifies": [
+        "Ferrario event inventory (expanded AOI version)"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.dbf?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.dbf?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp.xml?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.cpg?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.sbn?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.sbx?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.shp?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.CPG?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.sbn?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.prj?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.sbx?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.prj?download=1",
+        "https://zenodo.org/records/13234762/files/Area_rev.shx?download=1",
+        "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shx?download=1"
+      ],
+      "evidence": "The accessible Zenodo dataset record, created by Ferrario, describes 49,103 manually mapped landslides over 8,981 km² and says the updated version expands coverage and removes polygons on slopes below 5°, matching the paper’s expanded-AOI reference inventory. The record lists shapefile data files, including the landslide inventory and investigated-area files.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/8102429",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/8102429",
+      "note": null,
+      "name": "Ferrario 2023 landslide inventory",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [
+        "https://zenodo.org/records/8102429/files/Emilia_riverbank%26agric_fields.kml?download=1",
+        "https://zenodo.org/records/8102429/files/Emilia_landslides_May2023.kml?download=1",
+        "https://zenodo.org/records/8102429/files/Emilia%20landslides%20May2023.zip?download=1"
+      ],
+      "evidence": "The accessible Zenodo record is an open dataset by Maria Francesca Ferrario, containing 47,523 manually mapped landslides across 5,764 km², with KML and shapefile data. It is the earlier inventory, not the paper’s expanded 49,103-landslide “Ferrario event inventory (expanded AOI version),” so the record does not provide that expanded dataset; it provides the precursor inventory.",
+      "found_on": null
+    },
+    {
+      "url": "https://datacatalog.regione.emilia-romagna.it/catalogCTA/dataset/r_emiro_2024-03-26t095445",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://datacatalog.regione.emilia-romagna.it/catalogCTA/dataset/r_emiro_2024-03-26t095445",
+      "note": null,
+      "name": "ER region May 2023 event inventory",
+      "artifact_kind": [
+        "DATA",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [
+        "https://mappegis.regione.emilia-romagna.it/moka/ckan/dissesto_idrogeologico/Frane_maggio_2023.zip"
+      ],
+      "evidence": "The page describes an Emilia-Romagna regional inventory of landslides following the May 2023 weather events, and says the downloadable ZIP contains shapefiles and a methodology/legend document. It is published by Regione Emilia-Romagna, so it is third-party; the page does not show that it is the paper’s separately named “Ferrario event inventory (expanded AOI version),” so no listed dataset or method is matched in provides or specifies.",
+      "found_on": null
+    },
+    {
+      "url": "https://idrogeo.isprambiente.it/app/iffi",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://idrogeo.isprambiente.it/app/iffi",
+      "note": null,
+      "name": "Italian Landslide Inventory (IFFI) / IdroGEO",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page identifies itself only through the IdroGEO IFFI app URL; its readable content says, “Please enable JavaScript to continue using this application.” This is an ISPRA inventory portal, not the IFFI dataset’s own record or download page, so it does not count as providing “IFFI Inventory over the AOI”; that inventory is third-party data used by the paper.",
+      "found_on": null
+    },
+    {
+      "url": "https://tinitaly.pi.ingv.it/Download_Area1_1.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://tinitaly.pi.ingv.it/Download_Area1_1.html",
+      "note": null,
+      "name": "TINItaly 10 m DEM download",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "TIN Italy"
+      ],
+      "specifies": [
+        "TIN Italy"
+      ],
+      "found_links": [],
+      "evidence": "The page is INGV’s download area for the TINITALY DEM and says the product is TINITALY 1.1, available as downloadable tiles under a CC BY 4.0 licence. Its citation identifies the external product used by the paper as TIN Italy; the page does not expose a direct tile-download URL in the inspected text.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.13127/tinitaly/1.1",
+      "status": "REDIRECTS_GENERIC",
+      "http_status": 200,
+      "final_url": "https://tinitaly.pi.ingv.it/",
+      "note": null,
+      "name": "TINITALY DEM, Version 1.1",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The DOI redirected to the INGV TINITALY website’s home page, rather than to a specific dataset record or download page. Although the home page describes TINITALY/1.1, this generic landing page does not provide the linked dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://groupware.sinanet.isprambiente.it/uso-copertura-e-consumo-di-suolo/library/consumo-di-suolo",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://groupware.sinanet.isprambiente.it/uso-copertura-e-consumo-di-suolo/library/consumo-di-suolo",
+      "note": null,
+      "name": "Italian national land consumption map 2022",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link returned HTTP 404 and was not accessible, so its content could not be inspected. This does not establish whether the dataset is available elsewhere.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.openstreetmap.org",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.openstreetmap.org",
+      "note": null,
+      "name": "OpenStreetMap",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible OpenStreetMap homepage describes a free, openly licensed map of the world. It is a third-party map service, not a dataset page or record for a specific dataset used in the paper; it does not provide any of the listed datasets or methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://geoportale.regione.emilia-romagna.it/approfondimenti/emergenza-maggio-23/emergenza-rer-maggio-2023-servizi",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://geoportale.regione.emilia-romagna.it/approfondimenti/emergenza-maggio-23/emergenza-rer-maggio-2023-servizi",
+      "note": null,
+      "name": "Emilia-Romagna May 2023 post-event orthophoto services",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible Regione Emilia-Romagna Geoportale page is a regional portal listing map services, including post-event aerial orthophoto WMS services and Planet imagery services; it is not an author-produced artifact. The page describes aerial orthophotos from May–July 2023 and Planet imagery from May–June, but does not identify the paper’s listed dataset acquisitions or provide a dataset record for them, so none of the paper’s named datasets or methods are counted as provided.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.1007/s11069-025-07705-2",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://link.springer.com/10.1007/s11069-025-07705-2",
+      "note": null,
+      "name": "Supplementary Information",
+      "artifact_kind": [
+        "DOCUMENTATION",
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Ferrario event inventory (expanded AOI version)",
+        "Landslides_rapid_mapping"
+      ],
+      "specifies": [
+        "TIN Italy",
+        "IFFI Inventory over the AOI",
+        "Ferrario event inventory (expanded AOI version)",
+        "Italian national land consumption map 2022",
+        "Landslides_rapid_mapping"
+      ],
+      "found_links": [
+        "https://doi.org/10.5281/zenodo.14199336",
+        "https://zenodo.org/records/13234762",
+        "https://github.com/ffilipponi/LandslidesRapidMapping",
+        "https://doi.org/10.13127/tinitaly/1.1",
+        "https://datacatalog.regione.emilia-romagna.it/catalogCTA/dataset/r_emiro_2024-03-26t095445"
+      ],
+      "evidence": "The DOI opens the authors’ Springer article page, which includes a Supplementary Information section and references supplementary figures and tables; the DOI itself does not land directly on a separately inspectable supplement file. The page gives method settings, identifies the TIN Italy product and land-consumption classes, and links the authors’ code repository, the expanded Ferrario inventory, and the rapid-mapping output data; the repository and data links are printed in the Code availability and Data availability sections.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/14199336/files/Rapid_mapping_Landslides_inventory_ER_May2023_PlanetScope.gpkg?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/14199336/files/Rapid_mapping_Landslides_inventory_ER_May2023_PlanetScope.gpkg?download=1",
+      "note": null,
+      "name": "Rapid_mapping_Landslides_inventory_ER_May2023_PlanetScope.gpkg",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to a 186 MB GeoPackage named “Rapid_mapping_Landslides_inventory_ER_May2023_PlanetScope.gpkg,” indicating an author-produced PlanetScope rapid-mapping inventory. It is a result product, not the reference-label dataset, and the file endpoint does not expose records, method settings, or links to other artifacts; it therefore does not provide any of the listed datasets or the method implementation.",
+      "found_on": "https://doi.org/10.5281/zenodo.14199336"
+    },
+    {
+      "url": "https://zenodo.org/records/14199336/files/Rapid_mapping_Landslides_inventory_ER_May2023_Sentinel2.gpkg?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/14199336/files/Rapid_mapping_Landslides_inventory_ER_May2023_Sentinel2.gpkg?download=1",
+      "note": null,
+      "name": "Rapid_mapping_Landslides_inventory_ER_May2023_Sentinel2.gpkg",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The file URL resolved and returned a 35,811,328-byte GeoPackage. Its Zenodo record identifies it as the authors’ Sentinel-2 rapid-mapping inventory of potential landslide polygons, with confidence measures; this is a result map, not a reference-label dataset or the method implementation.",
+      "found_on": "https://doi.org/10.5281/zenodo.14199336"
+    },
+    {
+      "url": "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp.xml?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/13234762/files/Emilia_landslides_v2.shp.xml?download=1",
+      "note": null,
+      "name": "Emilia_landslides_v2.shp.xml",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible XML is an Esri metadata sidecar, not the shapefile or its landslide records. Its internal file paths refer to a folder named for the Filipponi et al. paper and the Emilia landslides, linking it to the publication’s inventory, but this file alone does not provide the Ferrario event inventory (expanded AOI version).",
+      "found_on": "https://zenodo.org/records/13234762"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "Landslides_rapid_mapping is directly provided, but required data coverage is incomplete: IFFI Inventory over the AOI is assessed UNLIKELY, while Sentinel-2 MSI pre/post-event composites and indices, PlanetScope, and Italian national land consumption map 2022 are not directly provided. TIN Italy and Ferrario event inventory (expanded AOI version) are available."
+}

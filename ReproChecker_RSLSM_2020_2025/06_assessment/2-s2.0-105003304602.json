@@ -1,0 +1,157 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide disaster dataset",
+      "description": "Input images for the main experiment: 770 landslide sample images derived from TripleSat satellite imagery acquired from May to August 2018. The authors cropped and preprocessed the images, resized them to 256 × 256 pixels, and randomly split them 80:20 into training and test sets. They report random flips and random cropping for augmentation during training.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide disaster dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide disaster dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie landslide disaster dataset",
+            "770 Mask images"
+          ],
+          "specifies": [
+            "Bijie landslide disaster dataset",
+            "770 Mask images"
+          ],
+          "found_links": [],
+          "evidence": "The page describes the Bijie dataset as 770 landslide images and 2,003 non-landslide images cropped from TripleSat imagery acquired May–August 2018, and says it provides landslide images and corresponding mask files. It is a third-party dataset page that cites the 2020 study by Ji et al.; it does not show the paper’s 80:20 split or 256 × 256 resizing details.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked link, http://gpcv.whu.edu.cn/data/Bijie_pages.html, is accessible and provides the Bijie landslide dataset, including its 770 landslide images. The paper’s Data availability statement also points to this record.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible http://gpcv.whu.edu.cn/data/Bijie_pages.html link has relevance THIRD_PARTY and provides the Bijie landslide disaster dataset. Researched route: dataset_access is null, so no separate researched route is identified."
+    },
+    {
+      "name": "770 Mask images",
+      "description": "The corresponding masks label landslide areas against the background. They were adjusted to 256 × 256 pixels and used as reference labels for the same random 80:20 training and test split.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide disaster dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide disaster dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie landslide disaster dataset",
+            "770 Mask images"
+          ],
+          "specifies": [
+            "Bijie landslide disaster dataset",
+            "770 Mask images"
+          ],
+          "found_links": [],
+          "evidence": "The page describes the Bijie dataset as 770 landslide images and 2,003 non-landslide images cropped from TripleSat imagery acquired May–August 2018, and says it provides landslide images and corresponding mask files. It is a third-party dataset page that cites the 2020 study by Ji et al.; it does not show the paper’s 80:20 split or 256 × 256 resizing details.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked link, http://gpcv.whu.edu.cn/data/Bijie_pages.html, is accessible and says it provides the landslide images and corresponding mask files, including the 770 masks used with the samples. The paper’s Data availability statement points to this same record.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible http://gpcv.whu.edu.cn/data/Bijie_pages.html link has relevance THIRD_PARTY and provides the 770 Mask images. Researched route: dataset_access is null, so no separate researched route is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DEP-UNet",
+      "description": "The authors propose a redesigned U-Net encoder–decoder for landslide segmentation. Its DCE feature-extraction structure combines dilated convolutions, using dilation rates 1, 2, and 5, with EMA attention. The Pag module replaces the traditional skip connections and adaptively fuses detail and contextual features at pixel level. The network predicts landslide masks from the prepared images.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the checked Bijie page provides dataset files only. The paper describes the main additions: DCE combines dilated convolutions at rates 1, 2, and 5 with EMA attention, and Pag replaces skip connections using 1×1 mappings, sigmoid similarity, and pixel-level weighted fusion. It also gives 256 × 256 input images, an 80:20 random train/test split, random horizontal or vertical flips and random cropping, 200 epochs, batch size 16, and initial learning rate 0.001. However, it does not specify the full encoder–decoder layer and channel configuration or exact placement and settings of the modules, and it gives neither the training loss nor the optimizer. Those missing architecture and training details prevent an equivalent workflow from being rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The only checked link, http://gpcv.whu.edu.cn/data/Bijie_pages.html, is ACCESSIBLE but provides dataset files, not DEP-UNet code, weights, or configuration. No published implementation or other route for the authors’ implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Bijie landslide disaster dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      }
+    ],
+    "author_statement": "The datasets analysed during the current study are available in http://gpcv.whu.edu.cn/data/Bijie_pages.html."
+  },
+  "links": [
+    {
+      "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "note": null,
+      "name": "Bijie landslide disaster dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Bijie landslide disaster dataset",
+        "770 Mask images"
+      ],
+      "specifies": [
+        "Bijie landslide disaster dataset",
+        "770 Mask images"
+      ],
+      "found_links": [],
+      "evidence": "The page describes the Bijie dataset as 770 landslide images and 2,003 non-landslide images cropped from TripleSat imagery acquired May–August 2018, and says it provides landslide images and corresponding mask files. It is a third-party dataset page that cites the 2020 study by Ji et al.; it does not show the paper’s 80:20 split or 256 × 256 resizing details.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required 770 Mask images are available through the checked Bijie page; Bijie landslide disaster dataset is excluded as their listed source dataset. DEP-UNet’s implementation is not provided, and its assessed likelihood is UNLIKELY."
+}

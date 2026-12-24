@@ -1,0 +1,224 @@
+{
+  "datasets": [
+    {
+      "name": "Hong Kong dataset image patches",
+      "description": "Aerial imagery captured in 2014 at 0.5 m spatial resolution. The images used by the method are cropped to 256 × 256 patches with 40% overlap between adjacent patches. Image patches are used as input in the main experiment.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors prepared the patches from the Hong Kong dataset cited in [2]",
+      "derived_from": [
+        "Hong Kong dataset"
+      ],
+      "link": "https://github.com/zxk688",
+      "link_assessment": [
+        {
+          "url": "https://github.com/zxk688",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/zxk688",
+          "note": null,
+          "name": "APSAM source codes and datasets",
+          "artifact_kind": [
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "APSAM"
+          ],
+          "specifies": [
+            "APSAM",
+            "Hong Kong dataset image patches",
+            "APSAM pseudo-labels for Hong Kong"
+          ],
+          "found_links": [
+            "https://github.com/zxk688/GVLM"
+          ],
+          "evidence": "The accessible profile lists a public APSAM repository; its README identifies the repository as the PyTorch implementation of this paper, and its scripts implement APSAM, use HongKong image paths, and write pseudo-labels to a HongKong output path. The repository file listing contains code but no Hong Kong patches, TurKey labels, pseudo-label files, or model weights; its README links GVLM and says the dataset is derived from it.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub link, https://github.com/zxk688, provides APSAM code but its checked file listing contains no Hong Kong patches. Its README points to the GVLM repository, but the checked GVLM link does not provide these patches and is assessed as unrelated to this publication. The paper identifies aerial imagery from 2014 at 0.5 m resolution and says the authors cropped 256 × 256 patches with 40% overlap, but it does not pin down the image records or exact study extent. Citation [2] is named as the source, but no checked data route for it is provided. Thus the source imagery and the specific patches used cannot be reliably retrieved as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://github.com/zxk688 is ACCESSIBLE and provides APSAM, but only specifies the patches; its checked listing has no Hong Kong patches. The accessible https://github.com/zxk688/GVLM link is UNRELATED and does not provide them. Researched route: dataset_access is null, and no route to the source imagery or patches is identified."
+    },
+    {
+      "name": "TurKey dataset labels",
+      "description": "The paper reports 1590 training images with image-level labels for training the localization network and testing with pixel-level labels for evaluating extraction. These labels accompany the TurKey image patches in the main experiment.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the TurKey dataset is cited in [2]",
+      "derived_from": [
+        "TurKey dataset"
+      ],
+      "link": "https://github.com/zxk688",
+      "link_assessment": [
+        {
+          "url": "https://github.com/zxk688",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/zxk688",
+          "note": null,
+          "name": "APSAM source codes and datasets",
+          "artifact_kind": [
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "APSAM"
+          ],
+          "specifies": [
+            "APSAM",
+            "Hong Kong dataset image patches",
+            "APSAM pseudo-labels for Hong Kong"
+          ],
+          "found_links": [
+            "https://github.com/zxk688/GVLM"
+          ],
+          "evidence": "The accessible profile lists a public APSAM repository; its README identifies the repository as the PyTorch implementation of this paper, and its scripts implement APSAM, use HongKong image paths, and write pseudo-labels to a HongKong output path. The repository file listing contains code but no Hong Kong patches, TurKey labels, pseudo-label files, or model weights; its README links GVLM and says the dataset is derived from it.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub link, https://github.com/zxk688, contains no TurKey labels; the checked GVLM link does not provide them and is assessed as unrelated to this publication. The paper says the TurKey dataset uses Google Earth imagery from 2017 at 0.59 m resolution, cropped into 256 × 256 patches with 40% overlap, with 1590 images bearing image-level training labels and pixel-level test labels. It does not give exact imagery dates or patch records, the label files, or enough information to recreate the labels. Citation [2] is named as the dataset source, but no checked access route to those data is given. The records and labels used therefore cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://github.com/zxk688 is ACCESSIBLE and provides APSAM, but does not provide TurKey labels; its checked listing has none. The accessible https://github.com/zxk688/GVLM link is UNRELATED and does not provide them. Researched route: dataset_access is null, and no route to the TurKey labels is identified."
+    },
+    {
+      "name": "APSAM pseudo-labels for Hong Kong",
+      "description": "Pseudo-masks generated from the Hong Kong images by APSAM's CAM-derived prompts and SAM. The paper says pseudo-labels generated by the evaluated methods are used to train ResUNet for final extraction.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Hong Kong images",
+        "Hong Kong image-level labels"
+      ],
+      "link": "https://github.com/zxk688",
+      "link_assessment": [
+        {
+          "url": "https://github.com/zxk688",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/zxk688",
+          "note": null,
+          "name": "APSAM source codes and datasets",
+          "artifact_kind": [
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "APSAM"
+          ],
+          "specifies": [
+            "APSAM",
+            "Hong Kong dataset image patches",
+            "APSAM pseudo-labels for Hong Kong"
+          ],
+          "found_links": [
+            "https://github.com/zxk688/GVLM"
+          ],
+          "evidence": "The accessible profile lists a public APSAM repository; its README identifies the repository as the PyTorch implementation of this paper, and its scripts implement APSAM, use HongKong image paths, and write pseudo-labels to a HongKong output path. The repository file listing contains code but no Hong Kong patches, TurKey labels, pseudo-label files, or model weights; its README links GVLM and says the dataset is derived from it.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub link, https://github.com/zxk688, provides APSAM code and scripts that write pseudo-labels to a Hong Kong output path, but the checked repository listing contains no pseudo-label files. The GVLM link does not provide these APSAM outputs and is assessed as unrelated. The paper describes generating masks from CAM-derived prompts using SAM, but the source Hong Kong images and image-level labels are not provided, and the resulting pseudo-label artifact itself is absent. The masks generated for this study therefore cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://github.com/zxk688 is ACCESSIBLE and provides APSAM, and specifies the pseudo-labels, but the checked repository listing contains no pseudo-label files. The accessible https://github.com/zxk688/GVLM link is UNRELATED and does not provide them. Researched route: dataset_access is null, and no separate route to the pseudo-labels is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "APSAM",
+      "description": "APSAM trains an image-localization network with a ResNet50 backbone using image-level labels, then obtains CAMs from that network. Its adaptive prompt generation (APG) binarizes the CAMs, detects contours, and generates a box and centroid point prompt for each contour (the reported threshold is 120). The huge version of pretrained SAM uses the image and hybrid prompts to generate pseudo-labels; the pseudo-labels are then used to train ResUNet for the reported extraction results. Prompt-type and threshold ablations are variants of APSAM, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/zxk688",
+      "workflow_assessment": {
+        "reasoning": "The accessible checked link, https://github.com/zxk688, identifies a public APSAM repository whose README calls it the PyTorch implementation of this paper and whose scripts implement APSAM. This provides the method implementation, so the artifact determines the assessment; no description-based likelihood judgment is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The ACCESSIBLE https://github.com/zxk688 link has OWN_ARTIFACT relevance, provides APSAM, and its README identifies the repository as the paper's PyTorch implementation. The accessible https://github.com/zxk688/GVLM link is UNRELATED and is not needed to establish availability."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/zxk688",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/zxk688",
+      "note": null,
+      "name": "APSAM source codes and datasets",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "APSAM"
+      ],
+      "specifies": [
+        "APSAM",
+        "Hong Kong dataset image patches",
+        "APSAM pseudo-labels for Hong Kong"
+      ],
+      "found_links": [
+        "https://github.com/zxk688/GVLM"
+      ],
+      "evidence": "The accessible profile lists a public APSAM repository; its README identifies the repository as the PyTorch implementation of this paper, and its scripts implement APSAM, use HongKong image paths, and write pseudo-labels to a HongKong output path. The repository file listing contains code but no Hong Kong patches, TurKey labels, pseudo-label files, or model weights; its README links GVLM and says the dataset is derived from it.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/zxk688/GVLM",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/zxk688/GVLM",
+      "note": null,
+      "name": "GVLM repository",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The repository README describes the GVLM landslide-mapping benchmark, provides dataset download links, and cites a different 2023 paper; its file list also includes data-preparation scripts and a mapping demo. It does not identify APSAM or provide the Hong Kong dataset image patches, TurKey dataset labels, or APSAM pseudo-labels listed for this publication.",
+      "found_on": "https://github.com/zxk688"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "APSAM's implementation is available through https://github.com/zxk688, but the required Hong Kong dataset image patches, TurKey dataset labels, and APSAM pseudo-labels are not provided by the checked links or a researched route; each is assessed UNLIKELY to be obtained as used. The available method artifact therefore determines the level."
+}

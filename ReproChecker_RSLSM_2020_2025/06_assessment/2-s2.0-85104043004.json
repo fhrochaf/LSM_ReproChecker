@@ -1,0 +1,124 @@
+{
+  "datasets": [
+    {
+      "name": "UAV imagery after the earthquake",
+      "description": "Optical imagery collected by the research team’s Huaao X-UAV flight on 12 August 2017, four days after the earthquake. It covers 4.03 × 10^7 m² at 1 m spatial resolution and is used for post-earthquake landslide classification and for selecting landslide training samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access provides the imagery. The paper identifies the source as the research team’s Huaao X-UAV flight on 12 August 2017, and gives the study area, 4.03 × 10^7 m² coverage, and 1 m resolution. That pins down the stated acquisition but does not provide a route to obtain the flight imagery or its records; it is not described as publicly archived or shared. The paper’s acquisition details cannot substitute for the imagery itself.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible landing page has no links, and no checked paper link provides the imagery. Researched route: no dataset-access route is given; the acquisition details do not provide a way to obtain the flight imagery."
+    },
+    {
+      "name": "SPOT5 remote-sensing imagery",
+      "description": "Pre-earthquake imagery acquired on 21 October 2015 at 2.5 m resolution. It is used to identify roads and villages; the resulting classification is applied as a mask to the post-earthquake imagery. It also provides the basis for selecting road and village training samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "SPOT-5 imagery is part of the SPOT archive maintained by CNES through its SPOT World Heritage programme.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "CNES makes SPOT 1–5 archive products available as open data through GEODES and the DINAMIS catalogue, with portal/API access. Important date caveat: SPOT-5 ceased operations in March 2015, so an image actually acquired on 21 October 2015 cannot be a SPOT-5 acquisition; the reported date/product combination could not be confirmed as obtainable.",
+        "source_url": "https://dinamis.data-terra.org/en/spot-world-heritage-swh-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked GEODES/DINAMIS SPOT World Heritage portal (https://dinamis.data-terra.org/en/spot-world-heritage-swh-2) describes an open-registration route to SPOT archive products, but does not provide this specific image. The paper identifies the claimed acquisition date as 21 October 2015 and resolution as 2.5 m; the access notes state that SPOT-5 ceased operations in March 2015, so the reported product/date combination cannot be confirmed as obtainable. Thus, despite the archive route, the paper does not identify a retrievable image matching the one it says it used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible landing page has no links, and no checked paper link provides this image. Researched route: the SPOT World Heritage portal (https://dinamis.data-terra.org/en/spot-world-heritage-swh-2) offers access to archive products but does not identify a matching image; the stated 21 October 2015 SPOT-5 acquisition postdates SPOT-5’s March 2015 cessation."
+    },
+    {
+      "name": "visual interpretation results",
+      "description": "The authors’ visual interpretation of landslides, used as the comparison reference for the automatic-identification accuracy assessment and for comparisons in four test areas.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV imagery after the earthquake"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access provides these results. In the accuracy-assessment discussion, the paper says visual interpretation was used to identify earthquake-triggered landslides as the comparison reference, and it also compares results in four test areas. The underlying UAV imagery is not provided, and the paper does not share the interpreted labels or give a reproducible procedure for recreating these manual interpretations. The paper’s description therefore does not allow the reference dataset to be reconstructed.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible landing page has no links, and no checked paper link provides the interpreted labels or results. Researched route: no dataset-access route is given, and the paper does not provide a procedure sufficient to recreate these interpretations."
+    },
+    {
+      "name": "training samples",
+      "description": "Author-selected samples for roads and villages from the pre-earthquake imagery and for landslides from the post-earthquake imagery. These samples train the SVM classification stages. The paper does not report sample counts or a separate training/validation split.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "SPOT5 remote-sensing imagery",
+        "UAV imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): SPOT5 remote-sensing imagery: SPOT-5 imagery is part of the SPOT archive maintained by CNES through its SPOT World Heritage programme.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "SPOT5 remote-sensing imagery: CNES makes SPOT 1–5 archive products available as open data through GEODES and the DINAMIS catalogue, with portal/API access. Important date caveat: SPOT-5 ceased operations in March 2015, so an image actually acquired on 21 October 2015 cannot be a SPOT-5 acquisition; the reported date/product combination could not be confirmed as obtainable.",
+        "source_url": "https://dinamis.data-terra.org/en/spot-world-heritage-swh-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the prepared samples. The paper says roads and villages were selected from the pre-earthquake imagery and landslides from the post-earthquake imagery, but gives no sample counts, locations, selection rules, or training/validation split. The SPOT archive portal (https://dinamis.data-terra.org/en/spot-world-heritage-swh-2) is a route to source imagery, not the prepared samples; moreover, the paper’s stated SPOT-5 acquisition date of 21 October 2015 conflicts with the access notes that SPOT-5 ceased operations in March 2015. The UAV imagery is also not provided. The sample set as used cannot be reconstructed from the paper and sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible landing page has no links, and no checked paper link provides the prepared samples. Researched route: the SPOT World Heritage portal (https://dinamis.data-terra.org/en/spot-world-heritage-swh-2) is a route to source imagery, not the samples; sample-selection details are absent, and the UAV imagery is not provided."
+    }
+  ],
+  "methods": [
+    {
+      "name": "support vector machine/UAV imagery method",
+      "description": "The method identifies roads and villages from pre-seismic imagery and uses those results as a mask on the post-earthquake UAV imagery. The authors select training samples and classify imagery features including spectrum, tone, and texture with an SVM; the SVM makes the landslide/non-landslide decision on the masked post-earthquake imagery. The mask is part of the workflow, not a separate decision approach.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the description alone determines the assessment. The paper gives the broad sequence—classify roads and villages in pre-earthquake imagery, mask those results on post-earthquake UAV imagery, classify landslides, assess errors, and convert results to vectors—and gives generic SVM equations. It does not specify the actual kernel, SVM settings such as C, feature definitions or extraction settings, the error criterion and reclassification procedure, or the training-sample counts and selection details. The stated SPOT-5 acquisition date is also not confirmed as obtainable, and the UAV imagery is not shared. These omissions prevent rebuilding the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible landing page has no links, and the link checks list none; thus no checked ACCESSIBLE OWN_ARTIFACT link provides the authors’ code, weights, or configuration. No researched route to a published implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required datasets—UAV imagery after the earthquake, SPOT5 remote-sensing imagery, visual interpretation results, and training samples—and the support vector machine/UAV imagery method have no available artifacts; each is assessed UNLIKELY to obtain or reconstruct. The SPOT World Heritage route (https://dinamis.data-terra.org/en/spot-world-heritage-swh-2) does not confirm the reported image."
+}

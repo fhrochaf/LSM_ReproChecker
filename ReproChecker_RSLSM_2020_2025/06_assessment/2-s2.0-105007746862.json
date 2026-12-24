@@ -1,0 +1,119 @@
+{
+  "datasets": [
+    {
+      "name": "digital orthophoto map (DOM)",
+      "description": "The main imagery input for boundary recognition and crack detection in the Heifangtai study area. The authors acquired 9400 aerial photographs during a UAV photogrammetry survey on 23 November 2018, covering 37 km², and generated DOM imagery at 4.4 cm/pixel. The reported survey GSD was 3.9 cm/pixel.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV photographs acquired on 23 November 2018"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the DOM or the source UAV photographs. Section 3.1 specifies the acquisition date (23 November 2018), survey area (37 km²), UAV and camera, flight height, overlap, ground-control/check-point setup, photogrammetric software and version, and resulting 4.4 cm/pixel resolution. These details describe the acquisition and processing, but not a route to retrieve the authors’ photographs or DOM. The Data Availability Statement says the original contributions are included in the article, but no dataset record or download is given; the DOM as used cannot be obtained from the available sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the DOM or its source UAV photographs; the accessible landing page has no links. Researched route: none is identified, and the stated acquisition and processing details do not provide a retrieval route."
+    },
+    {
+      "name": "Database A",
+      "description": "A collection of 4544 sample images from a landslide site in Guizhou, China: 3426 ground-surface-crack samples and 1118 non-crack samples. It is used to pretrain the RetinaNet crack-recognition model. The paper refers to Cheng et al. [11] for details of its establishment; the paper says the databases use an 8:2 training-to-testing image ratio.",
+      "roles": [
+        "INPUT",
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Cheng, Z.; Gong, W.; Tang, H.; Juang, C.H.; Deng, Q.; Chen, J.; Ye, X. UAV photogrammetry-based remote sensing and preliminary assessment of the behavior of a landslide in Guizhou, China. Engineering Geology 2021, 289, 106172.",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is the 4,544-image Guizhou landslide crack and non-crack collection described in the paper citing Cheng et al. (2021).",
+        "access": "UNKNOWN",
+        "access_notes": "The live search found the cited Cheng et al. article but no definitive public catalogue or provider for this specific 4,544-image collection; the article citation alone does not establish a way to obtain it.",
+        "source_url": "https://www.sciencedirect.com/science/article/pii/S0013795221002511"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The dataset_access source is the cited Cheng et al. (2021) ScienceDirect article (https://www.sciencedirect.com/science/article/pii/S0013795221002511). The checked information found no definitive public catalogue or provider for this specific 4,544-image collection, so the article citation is not itself a dataset download. Section 3.3 gives the class counts (3,426 crack and 1,118 non-crack images) and identifies the Guizhou landslide site, while referring readers to Cheng et al. for establishment details. The current paper says the databases use an 8:2 train/test ratio, but does not identify the individual samples or partition membership. With no accessible dataset artifact or other route found, the collection cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides Database A; the accessible landing page has no links. Researched route: the cited Cheng et al. (2021) ScienceDirect article (https://www.sciencedirect.com/science/article/pii/S0013795221002511) was found, but no definitive public catalogue or provider for this collection was identified."
+    },
+    {
+      "name": "20 landslide object areas and 40 non-landslide object areas",
+      "description": "Randomly selected object areas from the study area used to analyze SEaTH features and determine classification thresholds. The landslide objects were visually interpreted from the DOM and confirmed by field surveys; non-landslide objects (including buildings, roads, vegetation, ground, and bedrock) were visually interpreted.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "digital orthophoto map (DOM)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these samples. Section 3.2 and Figure 9 state that 20 landslide and 40 non-landslide object areas were randomly selected from the study area. The landslide objects were visually interpreted from the DOM and confirmed by field surveys; non-landslide objects were visually interpreted. The paper describes the samples’ categories and their use in SEaTH feature analysis, but gives neither the sampled object locations nor a selection procedure that identifies the same objects. Since the samples are author-selected, hand-interpreted, and derived from the unavailable DOM, they cannot be reconstructed as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these samples; the accessible landing page has no links. Researched route: none is identified, and the described visual interpretation and selection do not identify the same sampled objects."
+    },
+    {
+      "name": "field survey results",
+      "description": "Field-survey reference landslide regions used to assess the mapped results, including surveys conducted in November 2018 and August 2021. The paper compares framework results with surveyed landslides in a test area and reports a quantitative comparison for Dangchuan.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the survey records or mapped reference regions. Sections 3.2 and 3.4 identify surveys in November 2018 and August 2021 and describe the Dangchuan test area and comparisons, including surveyed regions and aggregate areas. They do not provide survey observations, exact mapped boundaries, or a dataset record. The dates and reported summaries do not suffice to recreate the author-collected reference labels as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the survey records or mapped reference regions; the accessible landing page has no links. Researched route: none is identified; the reported survey dates and summary comparisons do not provide the observations or exact boundaries."
+    }
+  ],
+  "methods": [
+    {
+      "name": "image-analysis-based landslide identification framework",
+      "description": "The framework uses object-oriented image analysis on the UAV-derived DOM to identify potential landslide boundaries: ESP selects the segmentation scale, and SEaTH selects discriminative features and thresholds for object classification in eCognition. Separately, RetinaNet is pretrained with Database A and fine-tuned with local Database B to detect ground-surface cracks. Boolean intersection and union operations fuse the boundary and crack results into high- and lower-confidence landslide zones. The object classification and crack detector make their respective feature decisions, and Boolean rules combine them into the final identification.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": true,
+      "source": "RetinaNet [51] (Lin et al.); eCognition (Trial Version 9.0), Trimble Geospatial Imaging; GPU-based TensorFlow-Keras",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the paper’s description alone decides. It outlines ESP segmentation, SEaTH feature selection and thresholds, RetinaNet crack detection, and Boolean intersection/union fusion. It specifies the selected segmentation scale (182), shape (0.2) and compactness (0.5), the 14 selected features and their thresholds (Table 3), and some training details: Database A pretraining for 20 epochs with weight decay and momentum, and Database B fine-tuning with early stopping settings. However, important steps and values remain unspecified. For object classification, the paper does not give a complete rule for combining the feature thresholds or the other eCognition settings. For RetinaNet, it does not specify the particular ResNet/backbone configuration or several detector settings, or give the focal-loss α and γ values. Training details are also incomplete: optimizer, learning rate, batch size, input size and augmentation are not stated. Although an 8:2 train/test ratio is given, the paper invokes validation loss for early stopping without explaining how the validation data are selected or separated. Database B is manually labeled and not available from a checked artifact. These gaps prevent a reader from rebuilding an equivalent full workflow from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides this method’s code, weights, or configuration; the accessible landing page has no links and the link checks are empty. The cited RetinaNet and eCognition are underlying methods/tools, not the authors’ framework implementation, and no published implementation of this framework is identified as a researched route."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The framework artifact is not clearly obtainable and its supplied likelihood is UNLIKELY. All required MAIN-experiment datasets—the DOM, Database A, the selected object areas, and field survey results—are also not clearly obtainable and assessed UNLIKELY; the object areas are not excluded because their source DOM is not available or likely."
+}

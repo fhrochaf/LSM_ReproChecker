@@ -1,0 +1,99 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide detection database",
+      "description": "The main experiment uses high-resolution TripleSat imagery covering Bijie, Guizhou, China, acquired between May and August 2018, with a stated ground resolution of 0.8 m. The models receive imagery at a training image size of 640 × 640. The paper reports 770 annotated landslide samples and 2003 negative instances. The database also includes DEMs, but the described YOLOv10 model uses input imagery; the paper does not state that DEMs are model inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ji et al. (2020)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The Bijie landslide detection database is the Wuhan University GPCV collection of TripleSat imagery samples, landslide boundaries, and DEMs for landslide detection.",
+        "access": "OPEN",
+        "access_notes": "The Wuhan University GPCV page identifies the Bijie collection as open and provides its dataset access/download section.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The dataset-access source is the Wuhan University GPCV page (https://gpcv.whu.edu.cn/data/Bijie_pages.html), which is described as open and as having a dataset access/download section. However, the input provides no checked link or link assessment confirming an accessible data download, so the artifact is not given by an accessible checked link. The paper names the Bijie database (Ji et al. 2020), describes TripleSat imagery from May–August 2018, the 0.8 m resolution, the coverage and the sample counts. The dataset name and GPCV route point to the collection, but the paper does not give a train/validation/test split or how samples were assigned to those partitions. Without a fixed split specified by the source or a split procedure in the paper, the data as used in the experiments cannot be fully pinned down. This is the case of an open route that is not enough to identify the study’s precise dataset use.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links, and the landing page is NOT_ACCESSIBLE with no links, so no publication link provides this dataset. Researched route: the dataset access names the open Wuhan University GPCV Bijie page (https://gpcv.whu.edu.cn/data/Bijie_pages.html), which identifies the collection and provides a dataset access/download section; no checked download link is supplied."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOv10n+CBAM",
+      "description": "The authors add CBAM at four locations in the YOLOv10 neck and use the YOLOv10 detection head to predict landslide bounding boxes and classes. This is the nano-size CBAM variant.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv10 (Wang et al. 2024)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The paper identifies YOLOv10n as the base, describes inserting CBAM at four neck locations, gives general CBAM channel/spatial operations, and reports training settings including 640 × 640 images, batch size 16, up to 500 epochs, SGD, learning rate 0.01 and patience 100. It does not specify the training/validation/test split, preprocessing and augmentation sufficiently, or all CBAM settings needed to implement the module equivalently. The loss description is generic and does not fully specify the YOLOv10 loss used. These missing architecture details and protocol values make the workflow insufficiently specified; this is the case of an adapted network whose implementation details are not given.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides code, weights, or configuration for this adaptation; the landing page is NOT_ACCESSIBLE and contains no links. YOLOv10 (Wang et al. 2024) is cited as the base, but no published implementation of the authors’ CBAM adaptation is identified as a researched route."
+    },
+    {
+      "name": "YOLOv10n+ECA",
+      "description": "The authors add ECA at four locations in the YOLOv10 neck and use the YOLOv10 detection head to predict landslide bounding boxes and classes. This is the nano-size ECA variant.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv10 (Wang et al. 2024)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The paper identifies YOLOv10n as the base, specifies four neck insertion locations, describes ECA’s pooling and 1D-convolution operations, and gives general training settings. It does not state the ECA kernel size, the training/validation/test split, or sufficient preprocessing and augmentation details. Its generic loss description does not fully specify the YOLOv10 loss implementation. The missing component settings and training protocol make an equivalent rebuild from the paper alone unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides code, weights, or configuration for this adaptation; the landing page is NOT_ACCESSIBLE and contains no links. YOLOv10 (Wang et al. 2024) is cited as the base, but no published implementation of the authors’ ECA adaptation is identified as a researched route."
+    },
+    {
+      "name": "YOLOv10n+GAM",
+      "description": "The authors add GAM at four locations in the YOLOv10 neck and use the YOLOv10 detection head to predict landslide bounding boxes and classes. This is the nano-size GAM variant.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv10 (Wang et al. 2024)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The paper identifies YOLOv10n as the base, gives four neck insertion locations and general training settings, but does not fully describe the GAM module: it refers to channel and spatial attention while the stated operations describe global average pooling, a fully connected layer and channel rescaling. The training/validation/test split and sufficient preprocessing and augmentation details are also missing, and the loss description does not fully specify the YOLOv10 loss implementation. These omissions prevent an equivalent rebuild; this is the case of an added component and workflow that are not specified in enough detail.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides code, weights, or configuration for this adaptation; the landing page is NOT_ACCESSIBLE and contains no links. YOLOv10 (Wang et al. 2024) is cited as the base, but no published implementation of the authors’ GAM adaptation is identified as a researched route."
+    },
+    {
+      "name": "YOLOv10n+SA",
+      "description": "The authors add SA at four locations in the YOLOv10 neck and use the YOLOv10 detection head to predict landslide bounding boxes and classes. This is the nano-size SA variant.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv10 (Wang et al. 2024)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The paper identifies YOLOv10n as the base, gives four neck insertion locations, describes SA’s spatial and channel attention and shuffle steps, and reports general training settings. It does not specify the shuffle grouping configuration, the training/validation/test split, or sufficient preprocessing and augmentation details. The generic loss description does not fully establish the YOLOv10 loss implementation. These missing component settings and protocol details make an equivalent rebuild from the paper alone unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides code, weights, or configuration for this adaptation; the landing page is NOT_ACCESSIBLE and contains no links. YOLOv10 (Wang et al. 2024) is cited as the base, but no published implementation of the authors’ SA adaptation is identified as a researched route."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN input, Bijie landslide detection database, has an open researched route but is not directly provided, and its supplied likelihood is UNLIKELY because the exact experimental data use and split cannot be pinned down. None of the four method adaptations is provided or clearly obtainable, and each is assessed UNLIKELY to rebuild equivalently."
+}

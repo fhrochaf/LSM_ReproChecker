@@ -1,0 +1,584 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2",
+      "description": "Sentinel-2 imagery, described as having 13 spectral bands, is obtained from Google’s cloud platform using Google Earth Engine. The authors compare all selected pre-event and post-event images for each case, compute NDVI and DNDVI, and use the imagery in cloud filtering, including as input to the spectral-ratio features. Table 4 reports image counts and acquisition periods for the cases. The paper does not state a product level or exact scene identifiers.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "European Space Agency (ESA) Copernicus program; Google Earth Engine",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN",
+        "access_notes": "The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the imagery itself. The Copernicus Sentinel-2 page is an open access route, and the paper identifies Sentinel-2, its 13 bands, Google Earth Engine, the case areas and event dates, and Table 4 gives image counts and first/last acquisition dates for each case. However, it does not identify the Sentinel-2 product level or collection, nor all selected scene dates/IDs; the tabulated date bounds and counts do not pin down the exact acquisitions and filtering used. The paper also describes cloud filtering and derived indices but does not provide a checked data-loading script that specifies the imagery collection and filters. The open route alone therefore does not establish the same imagery as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the Sentinel-2 imagery itself. Researched route: the open Copernicus Sentinel-2 collection page (https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2) is a route to the product; however, the paper does not specify the product level or exact scenes, and its obtainability assessment rates reconstruction as UNLIKELY."
+    },
+    {
+      "name": "ground truth feature points",
+      "description": "The authors selected points for five land-cover classes from Sentinel-2 images dated July 14, August 18, and May 25, 2021: Cloud-Free Bare Land (1,000), Thin Cloud Bare Land (980), Thin Cloud Vegetated Area (200), Thick Cloud (140), and Cloud Edge (1,360). They divided these samples 80/20 for training and validation of the second-round cloud classifier. These points support the cloud-filtering stage of the main MBTIs workflow.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2"
+      ],
+      "link": "https://drive.google.com/open?id=1xOn1uG8pcsnv5m_YeMy_jaJIdft8bvzk&usp=drive_fs",
+      "link_assessment": [
+        {
+          "url": "https://drive.google.com/open?id=1xOn1uG8pcsnv5m_YeMy_jaJIdft8bvzk&usp=drive_fs",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/drive/folders/1xOn1uG8pcsnv5m_YeMy_jaJIdft8bvzk?usp=drive_fs",
+          "note": null,
+          "name": "ground truth feature points",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "ground truth feature points",
+            "multi-bitemporal images (MBTIs)"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The accessible Google Drive folder lists two GEE_RandomSampling text files, two multi-bitemporal analysis notebooks, and a Kyushu.rar archive. The sampling files and notebooks match the study’s ground-truth sampling and MBTIs work, supporting the cited points and method; the folder listing does not expose file contents or specific sampling records.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN",
+        "access_notes": "Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Google Drive folder link (https://drive.google.com/open?id=1xOn1uG8pcsnv5m_YeMy_jaJIdft8bvzk&usp=drive_fs) is assessed as providing the ground truth feature points. It lists the GEE_RandomSampling files associated with the study’s sampling; under the instruction to treat an accessible link providing the dataset artifact as decisive, the artifact is given, so no further obtainability judgment is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Google Drive folder (https://drive.google.com/open?id=1xOn1uG8pcsnv5m_YeMy_jaJIdft8bvzk&usp=drive_fs) provides the ground truth feature points. Researched route: none needed."
+    },
+    {
+      "name": "Hualien-2019",
+      "description": "The Hualien 2019 earthquake-landslide catalogue is used as reference data to evaluate mapped landslide areas.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Agency of Rural Development & Soil and Water Conservation, MOA",
+      "derived_from": null,
+      "link": "https://data.gov.tw/dataset/152084",
+      "link_assessment": [
+        {
+          "url": "https://data.gov.tw/dataset/152084",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://data.gov.tw/dataset/152084",
+          "note": null,
+          "name": "Hualien-2019",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Hualien-2019"
+          ],
+          "specifies": [
+            "Hualien-2019"
+          ],
+          "found_links": null,
+          "evidence": "The page is the dataset’s own record for “108年事件型崩塌目錄” (2019 event-based landslide catalogue), with a downloadable shapefile and fields including event name, dates, image names, and landslide area. It is provided by Taiwan’s Ministry of Agriculture, so it is third-party reference data used as Hualien-2019; the page does not expose a direct download URL in the inspected text.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "The paper identifies this as a Hualien 2019 earthquake-landslide reference catalogue from Taiwan’s Agency of Rural Development and Soil and Water Conservation, MOA.",
+        "access": "UNKNOWN",
+        "access_notes": "I found the agency’s event-based landslide inventory information and its BigGIS portal, but no definitive catalogue or download matching the specific Hualien-2019 product. The agency says some core landslide datasets are available for public download or application, but the exact route for this catalogue could not be confirmed.",
+        "source_url": "https://tech.ardswc.gov.tw/Results/EventBasedLandslideInventory"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible data.gov.tw dataset record (https://data.gov.tw/dataset/152084) is assessed as providing Hualien-2019 and describes the 2019 event-based landslide catalogue with a downloadable shapefile. This is the checked record for the reference data; its lack of a direct download URL in the inspected text does not negate the accessible dataset record. The artifact is given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible third-party dataset record https://data.gov.tw/dataset/152084 provides Hualien-2019. Researched route: none needed."
+    },
+    {
+      "name": "Taitung-2022",
+      "description": "The Taitung 2022 earthquake-landslide catalogue is used as reference data to evaluate mapped landslide areas.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Agency of Rural Development & Soil and Water Conservation, MOA",
+      "derived_from": null,
+      "link": "https://data.gov.tw/dataset/160497",
+      "link_assessment": [
+        {
+          "url": "https://data.gov.tw/dataset/160497",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://data.gov.tw/dataset/160497",
+          "note": null,
+          "name": "Taitung-2022",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Taitung-2022"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the record for the Taiwanese government dataset “111年事件型崩塌目錄” (2022 event-based landslide inventory), offered as a downloadable shapefile, and describes fields including event name and before/after image dates. It is a third-party reference catalogue, consistent with the paper’s Taitung-2022 dataset, though the page text inspected does not identify the Taitung event specifically or expose the download URL.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "The paper identifies this as a Taitung 2022 earthquake-landslide reference catalogue from Taiwan’s Agency of Rural Development and Soil and Water Conservation, MOA.",
+        "access": "UNKNOWN",
+        "access_notes": "The agency’s BigGIS portal has a Taitung earthquake event page, and the agency describes event-based landslide inventories, but I found no definitive downloadable catalogue matching the specific Taitung-2022 product. The exact product’s access route could not be confirmed.",
+        "source_url": "https://gis.ardswc.gov.tw/news/system/100"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible data.gov.tw dataset record (https://data.gov.tw/dataset/160497) is assessed as providing the 2022 event-based landslide inventory as a downloadable shapefile and is linked to Taitung-2022 in the dataset assessment. Although the inspected page text does not name the Taitung event specifically, the checked record is assessed as the corresponding dataset artifact, so its artifact decides the entry.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible third-party dataset record https://data.gov.tw/dataset/160497 provides Taitung-2022. Researched route: none needed."
+    },
+    {
+      "name": "Ehime-2018",
+      "description": "The Ehime 2018 rainfall-landslide catalogue is used as reference data to evaluate mapped landslide areas.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Sartsin Phakdimk",
+      "derived_from": null,
+      "link": "https://doi.org/10.5281/zenodo.10369021",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10369021",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10369021",
+          "note": null,
+          "name": "Landslide rainfall-induced Inventory at Japan case study (2017-2020)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Ehime-2018",
+            "Kumamoto-2020",
+            "Kyushu-2017",
+            "Hiroshima-2018",
+            "Hokkaido-2018"
+          ],
+          "specifies": [
+            "Ehime-2018",
+            "Kumamoto-2020",
+            "Kyushu-2017",
+            "Hiroshima-2018",
+            "Hokkaido-2018"
+          ],
+          "found_links": [
+            "/records/10369021/files/Deep-seated%20South%20Kumamoto-2020.kml?download=1",
+            "/records/10369021/files/Ehime.kmz?download=1",
+            "/records/10369021/files/Hiroshima%20landslide%20scars.kml?download=1",
+            "/records/10369021/files/Hokkiado-EQ.kmz?download=1",
+            "/records/10369021/files/Kyushu%20landslide.kmz?download=1"
+          ],
+          "evidence": "The Zenodo record lists downloadable KML/KMZ inventory files for Ehime, South Kumamoto-2020, Hiroshima, Hokkaido and Kyushu, matching the paper's named test datasets; it also contains rdNDVI GeoTIFFs, which are result data rather than reference inventories. The record says the dataset was used in a different article and describes historical inventories conducted by Japan's GSI and digitized by the depositor, so it is relevant third-party data, not an implementation of the paper's method.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is a Japan rainfall-landslide inventory associated with Sartsin Phakdimek’s Japan case-study inventories, which include historical inventories from Japan’s Geospatial Information Authority (GSI) and material digitized by the author.",
+        "access": "OPEN",
+        "access_notes": "The 2017–2020 Japan rainfall-induced inventory is archived on Zenodo with downloadable files; the record describes its contents as GSI inventories and author-digitized data.",
+        "source_url": "https://zenodo.org/records/10369020"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record (https://doi.org/10.5281/zenodo.10369021; https://zenodo.org/records/10369021) lists downloadable inventory files including Ehime.kmz and is assessed as providing and specifying Ehime-2018. This is the third-party catalogue used for evaluation, so the accessible record supplies the dataset artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://doi.org/10.5281/zenodo.10369021 provides Ehime-2018. Researched route: none needed."
+    },
+    {
+      "name": "Hiroshima-2018",
+      "description": "The Hiroshima 2018 rainfall-landslide catalogue is used as reference data to evaluate mapped landslide areas.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Sartsin Phakdimk",
+      "derived_from": null,
+      "link": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10369021",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10369021",
+          "note": null,
+          "name": "Landslide rainfall-induced Inventory at Japan case study (2017-2020)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Ehime-2018",
+            "Kumamoto-2020",
+            "Kyushu-2017",
+            "Hiroshima-2018",
+            "Hokkaido-2018"
+          ],
+          "specifies": [
+            "Ehime-2018",
+            "Kumamoto-2020",
+            "Kyushu-2017",
+            "Hiroshima-2018",
+            "Hokkaido-2018"
+          ],
+          "found_links": [
+            "/records/10369021/files/Deep-seated%20South%20Kumamoto-2020.kml?download=1",
+            "/records/10369021/files/Ehime.kmz?download=1",
+            "/records/10369021/files/Hiroshima%20landslide%20scars.kml?download=1",
+            "/records/10369021/files/Hokkiado-EQ.kmz?download=1",
+            "/records/10369021/files/Kyushu%20landslide.kmz?download=1"
+          ],
+          "evidence": "The Zenodo record lists downloadable KML/KMZ inventory files for Ehime, South Kumamoto-2020, Hiroshima, Hokkaido and Kyushu, matching the paper's named test datasets; it also contains rdNDVI GeoTIFFs, which are result data rather than reference inventories. The record says the dataset was used in a different article and describes historical inventories conducted by Japan's GSI and digitized by the depositor, so it is relevant third-party data, not an implementation of the paper's method.",
+          "found_on": null
+        },
+        {
+          "url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip",
+          "note": null,
+          "name": "Hiroshima-2018",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Hiroshima-2018"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to a 4.2 MB ZIP archive named `201807Hiroshima_shp1906.zip`, indicating Hiroshima shapefile data. This matches the paper’s cited Hiroshima-2018 landslide catalogue used for testing; it is external data, not an author-produced artifact. The archive was reachable, but its internal files could not be inspected as text.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is a Japan rainfall-landslide inventory associated with Sartsin Phakdimek’s Japan case-study inventories, which include historical inventories from Japan’s Geospatial Information Authority (GSI) and material digitized by the author.",
+        "access": "OPEN",
+        "access_notes": "The 2017–2020 Japan rainfall-induced inventory is archived on Zenodo with downloadable files; the record describes its contents as GSI inventories and author-digitized data.",
+        "source_url": "https://zenodo.org/records/10369020"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Hiroshima ZIP link (http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip) resolves to a downloadable archive assessed as Hiroshima shapefile data. In addition, the accessible Zenodo record (https://doi.org/10.5281/zenodo.10369021) lists a downloadable Hiroshima landslide inventory file. Either accessible source provides the catalogue artifact; the inaccessible-to-text inspection of the ZIP’s internals does not override the checked accessible download.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Hiroshima ZIP (http://www.ajg.or.jp/disaster/files/201807Hiroshima_shp1906.zip) provides Hiroshima-2018; the accessible Zenodo record (https://doi.org/10.5281/zenodo.10369021) also lists its inventory. Researched route: none needed."
+    },
+    {
+      "name": "Hokkaido-2018",
+      "description": "The Hokkaido 2018 earthquake and rainfall-landslide catalogue is used as reference data to evaluate mapped landslide areas. The paper reports two image acquisition windows for this case, comprising 42 and 105 bi-temporal image sets.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Sartsin Phakdimk",
+      "derived_from": null,
+      "link": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html#10; https://www.gsi.go.jp/common/000204728.zip",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10369021",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10369021",
+          "note": null,
+          "name": "Landslide rainfall-induced Inventory at Japan case study (2017-2020)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Ehime-2018",
+            "Kumamoto-2020",
+            "Kyushu-2017",
+            "Hiroshima-2018",
+            "Hokkaido-2018"
+          ],
+          "specifies": [
+            "Ehime-2018",
+            "Kumamoto-2020",
+            "Kyushu-2017",
+            "Hiroshima-2018",
+            "Hokkaido-2018"
+          ],
+          "found_links": [
+            "/records/10369021/files/Deep-seated%20South%20Kumamoto-2020.kml?download=1",
+            "/records/10369021/files/Ehime.kmz?download=1",
+            "/records/10369021/files/Hiroshima%20landslide%20scars.kml?download=1",
+            "/records/10369021/files/Hokkiado-EQ.kmz?download=1",
+            "/records/10369021/files/Kyushu%20landslide.kmz?download=1"
+          ],
+          "evidence": "The Zenodo record lists downloadable KML/KMZ inventory files for Ehime, South Kumamoto-2020, Hiroshima, Hokkaido and Kyushu, matching the paper's named test datasets; it also contains rdNDVI GeoTIFFs, which are result data rather than reference inventories. The record says the dataset was used in a different article and describes historical inventories conducted by Japan's GSI and digitized by the depositor, so it is relevant third-party data, not an implementation of the paper's method.",
+          "found_on": null
+        },
+        {
+          "url": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html#10",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Hokkaido-2018 catalogue page",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a connection error. Its content could not be inspected, which is not evidence that the artifact is gone.",
+          "found_on": null
+        },
+        {
+          "url": "https://www.gsi.go.jp/common/000204728.zip",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Hokkaido-2018",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The request failed with a connection error, so the link was not accessible and its contents could not be inspected. The finding identifies it as a source for Hokkaido-2018, but its contents and relationship to the publication could not be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is a Japan earthquake- and rainfall-landslide inventory associated with Sartsin Phakdimek’s Japan case-study inventories, which include historical inventories from Japan’s Geospatial Information Authority (GSI) and material digitized by the author.",
+        "access": "OPEN",
+        "access_notes": "The 2017–2020 Japan landslide inventory associated with Phakdimek is archived on Zenodo with downloadable files. The record describes Japan historical inventories, though its public description does not individually enumerate every event listed in the paper.",
+        "source_url": "https://zenodo.org/records/10369020"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The GSI page and ZIP links were not accessible when checked, but the accessible Zenodo record (https://doi.org/10.5281/zenodo.10369021; https://zenodo.org/records/10369021) lists a downloadable Hokkaido inventory file and is assessed as providing and specifying Hokkaido-2018. The dataset artifact is therefore given through Zenodo despite the failed GSI checks.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the GSI page and ZIP (https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html#10 and https://www.gsi.go.jp/common/000204728.zip) were unchecked, but the accessible Zenodo record https://doi.org/10.5281/zenodo.10369021 provides Hokkaido-2018. Researched route: none needed."
+    },
+    {
+      "name": "Kumamoto-2020",
+      "description": "The Kumamoto 2020 rainfall-landslide catalogue is used as reference data to evaluate mapped landslide areas.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Sartsin Phakdimk",
+      "derived_from": null,
+      "link": "https://doi.org/10.5281/zenodo.10369021",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10369021",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10369021",
+          "note": null,
+          "name": "Landslide rainfall-induced Inventory at Japan case study (2017-2020)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Ehime-2018",
+            "Kumamoto-2020",
+            "Kyushu-2017",
+            "Hiroshima-2018",
+            "Hokkaido-2018"
+          ],
+          "specifies": [
+            "Ehime-2018",
+            "Kumamoto-2020",
+            "Kyushu-2017",
+            "Hiroshima-2018",
+            "Hokkaido-2018"
+          ],
+          "found_links": [
+            "/records/10369021/files/Deep-seated%20South%20Kumamoto-2020.kml?download=1",
+            "/records/10369021/files/Ehime.kmz?download=1",
+            "/records/10369021/files/Hiroshima%20landslide%20scars.kml?download=1",
+            "/records/10369021/files/Hokkiado-EQ.kmz?download=1",
+            "/records/10369021/files/Kyushu%20landslide.kmz?download=1"
+          ],
+          "evidence": "The Zenodo record lists downloadable KML/KMZ inventory files for Ehime, South Kumamoto-2020, Hiroshima, Hokkaido and Kyushu, matching the paper's named test datasets; it also contains rdNDVI GeoTIFFs, which are result data rather than reference inventories. The record says the dataset was used in a different article and describes historical inventories conducted by Japan's GSI and digitized by the depositor, so it is relevant third-party data, not an implementation of the paper's method.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is a Japan rainfall-landslide inventory associated with Sartsin Phakdimek’s Japan case-study inventories, which include historical inventories from Japan’s Geospatial Information Authority (GSI) and material digitized by the author.",
+        "access": "OPEN",
+        "access_notes": "The 2017–2020 Japan rainfall-induced inventory is archived on Zenodo with downloadable files; the record describes its contents as GSI inventories and author-digitized data.",
+        "source_url": "https://zenodo.org/records/10369020"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record (https://doi.org/10.5281/zenodo.10369021; https://zenodo.org/records/10369021) lists a downloadable South Kumamoto-2020 inventory file and is assessed as providing and specifying Kumamoto-2020. It supplies the reference catalogue artifact used in the study.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://doi.org/10.5281/zenodo.10369021 provides Kumamoto-2020. Researched route: none needed."
+    },
+    {
+      "name": "Kyushu-2017",
+      "description": "The Kyushu 2017 rainfall-landslide catalogue is used as reference data to evaluate mapped landslide areas. The paper reports image acquisition windows comprising 28 and 290 bi-temporal image sets.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Sartsin Phakdimk",
+      "derived_from": null,
+      "link": "https://doi.org/10.5281/zenodo.10369021",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10369021",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10369021",
+          "note": null,
+          "name": "Landslide rainfall-induced Inventory at Japan case study (2017-2020)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Ehime-2018",
+            "Kumamoto-2020",
+            "Kyushu-2017",
+            "Hiroshima-2018",
+            "Hokkaido-2018"
+          ],
+          "specifies": [
+            "Ehime-2018",
+            "Kumamoto-2020",
+            "Kyushu-2017",
+            "Hiroshima-2018",
+            "Hokkaido-2018"
+          ],
+          "found_links": [
+            "/records/10369021/files/Deep-seated%20South%20Kumamoto-2020.kml?download=1",
+            "/records/10369021/files/Ehime.kmz?download=1",
+            "/records/10369021/files/Hiroshima%20landslide%20scars.kml?download=1",
+            "/records/10369021/files/Hokkiado-EQ.kmz?download=1",
+            "/records/10369021/files/Kyushu%20landslide.kmz?download=1"
+          ],
+          "evidence": "The Zenodo record lists downloadable KML/KMZ inventory files for Ehime, South Kumamoto-2020, Hiroshima, Hokkaido and Kyushu, matching the paper's named test datasets; it also contains rdNDVI GeoTIFFs, which are result data rather than reference inventories. The record says the dataset was used in a different article and describes historical inventories conducted by Japan's GSI and digitized by the depositor, so it is relevant third-party data, not an implementation of the paper's method.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is a Japan rainfall-landslide inventory associated with Sartsin Phakdimek’s Japan case-study inventories, which include historical inventories from Japan’s Geospatial Information Authority (GSI) and material digitized by the author.",
+        "access": "OPEN",
+        "access_notes": "The 2017–2020 Japan rainfall-induced inventory is archived on Zenodo with downloadable files; the record describes its contents as GSI inventories and author-digitized data.",
+        "source_url": "https://zenodo.org/records/10369020"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record (https://doi.org/10.5281/zenodo.10369021; https://zenodo.org/records/10369021) lists a downloadable Kyushu landslide inventory file and is assessed as providing and specifying Kyushu-2017. The reference catalogue artifact is given by that record.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record https://doi.org/10.5281/zen1/zenodo.10369021 provides Kyushu-2017. Researched route: none needed."
+    }
+  ],
+  "methods": [
+    {
+      "name": "multi-bitemporal images (MBTIs)",
+      "description": "The authors retrieve Sentinel-2 imagery before and after each event, apply S2cloudless followed by a machine-learning cloud filter, and compare all pre-event images with all post-event images using DNDVI. They accumulate detections across the bi-temporal pairs and apply knowledge-based thresholds, including reproducibility requirements, to identify landslide impact areas and reduce false positives. The cloud classifier filters imagery; the landslide decision is made by accumulated change and thresholds. The paper states that Yu-En Yang wrote the programming code, but provides no implementation link.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "The accessible Google Drive folder (https://drive.google.com/open?id=1xOn1uG8pcsnv5m_YeMy_jaJIdft8bvzk&usp=drive_fs) is assessed as providing the MBTIs method artifact: it lists two multi-bitemporal analysis notebooks matching the study’s work. Because the checked link provides the implementation artifact, the method likelihood is null; the paper-description-only workflow is not separately judged.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible Google Drive link (https://drive.google.com/open?id=1xOn1uG8pcsnv5m_YeMy_jaJIdft8bvzk&usp=drive_fs), assessed as OWN_ARTIFACT, lists multi-bitemporal analysis notebooks and provides the multi-bitemporal images (MBTIs) method artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://drive.google.com/open?id=1xOn1uG8pcsnv5m_YeMy_jaJIdft8bvzk&usp=drive_fs",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/drive/folders/1xOn1uG8pcsnv5m_YeMy_jaJIdft8bvzk?usp=drive_fs",
+      "note": null,
+      "name": "ground truth feature points",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "ground truth feature points",
+        "multi-bitemporal images (MBTIs)"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible Google Drive folder lists two GEE_RandomSampling text files, two multi-bitemporal analysis notebooks, and a Kyushu.rar archive. The sampling files and notebooks match the study’s ground-truth sampling and MBTIs work, supporting the cited points and method; the folder listing does not expose file contents or specific sampling records.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The top level is supported by the available multi-bitemporal images (MBTIs) method artifact and required data: ground truth feature points, Hualien-2019, Taitung-2022, Ehime-2018, Hiroshima-2018, Hokkaido-2018, Kumamoto-2020, and Kyushu-2017. Sentinel-2 is excluded as the source of the available derived ground truth feature points."
+}

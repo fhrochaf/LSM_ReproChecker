@@ -1,0 +1,207 @@
+{
+  "datasets": [
+    {
+      "name": "21 features",
+      "description": "The prepared feature data for 137,570 samples: slope aspect, general curvature, distance from drainage, distance from the fault line, land cover, geology, plan curvature, distance from the road, profile curvature, rain perception, slope angle, elevation, vegetation cover, soil texture, tangent curvature, surface area, roughness, diagonal length, longitude curvature, rogusity and cross curvature. The paper says the parameters were collected from the Penang DEM map and reports evaluation using 10-fold cross-validation. Although the abstract and conclusion mention Sikkim, the study-area and results sections identify Penang Island. The paper does not specify a separate imagery product or provide enough information to reproduce the feature preparation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Penang DEM map"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides this derived feature data. The paper’s “DataSet” section lists the 21 variables, and “Result” says parameters were collected from the Penang DEM map; the study-area section gives Penang Island and approximate coordinates and area. But the paper does not identify the DEM product or version, specify the sources and dates for the non-DEM variables (such as land cover, geology and rainfall), or describe how the variables were generated, selected, aligned or sampled into the 137,570 records. The listed factors and approximate study extent are not enough to reconstruct the prepared feature data from the stated source.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the link checks are empty; the accessible landing page has no links, so none provides this dataset. Researched route: dataset_access is null and no provider page or catalogue entry for the prepared features is identified."
+    },
+    {
+      "name": "137 570 cases",
+      "description": "The study’s reference classes comprise 68,786 landslide samples and 68,786 non-landslide samples. The samples are evaluated using 10-fold cross-validation. The paper does not specify the inventory source or explain how the reference labels were produced.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the cases or labels. The paper’s “DataSet” section gives the total and equal class counts, and “Result” reports 10-fold cross-validation, but it does not identify the inventory or other source of the landslide labels, say how the non-landslide samples were selected, or give the sample locations or label-production procedure. The study area is described as Penang Island, but that does not pin down the individual records. The fold count alone does not reconstruct the samples or their partitioning.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the link checks are empty; the accessible landing page has no links, so none provides these cases or labels. Researched route: dataset_access is null and no provider page or catalogue entry for the cases is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Random Forest",
+      "description": "Uses the study’s 21-feature sample data to classify samples as landslide or non-landslide using an ensemble of decision trees. It is one of the evaluated models and is identified in the conclusion as the strongest overall model.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration. The “Model” section gives a general account of Random Forest, while “DataSet” lists features and “Result” reports 10-fold cross-validation. The paper does not specify the actual forest settings, such as tree count and feature-subsampling settings, or the precise training and fold protocol. Its general explanation does not suffice to rebuild the evaluated workflow with equivalent settings.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no accessible link provides code, weights, or configuration for Random Forest. No published implementation route is identified."
+    },
+    {
+      "name": "Logistic Regression",
+      "description": "Uses the study’s 21-feature sample data to classify landslide versus non-landslide samples by estimating class probabilities with logistic regression.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides an implementation or configuration. The “Model” section describes logistic regression generally, and the paper reports the 21 features and 10-fold cross-validation, but it does not give the fitted model’s settings, such as regularization and solver choices, or details of the folds and preprocessing. Thus the workflow used for the reported evaluation cannot be rebuilt as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no accessible link provides code, weights, or configuration for Logistic Regression. No published implementation route is identified."
+    },
+    {
+      "name": "SGD",
+      "description": "Uses the study’s 21-feature sample data in a classifier trained by stochastic gradient descent to distinguish landslide from non-landslide samples.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation or configuration. The “Model” section explains stochastic gradient descent in general terms, but does not identify the actual classifier/loss, learning rate or schedule, regularization, stopping settings, or other training choices. The paper gives the features and mentions 10-fold cross-validation, but not the sample-fold protocol or preprocessing. These omissions prevent rebuilding the reported workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no accessible link provides code, weights, or configuration for SGD. No published implementation route is identified."
+    },
+    {
+      "name": "Naïve Bayes",
+      "description": "Uses the study’s 21-feature sample data to classify landslide versus non-landslide samples using class likelihoods under the Naïve Bayes independence assumption.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides an implementation or configuration. The “Model” section gives the general independence assumption and class-likelihood idea, but does not specify which Naïve Bayes variant or its settings. The paper lists features and reports 10-fold cross-validation without giving the data preprocessing or fold construction. A reader therefore cannot determine the particular evaluated workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no accessible link provides code, weights, or configuration for Naïve Bayes. No published implementation route is identified."
+    },
+    {
+      "name": "Gradient Boosting",
+      "description": "Uses the study’s 21-feature sample data and sequentially combines weak prediction models, described as often decision trees, to classify landslide versus non-landslide samples.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code or configuration. The “Model” section describes sequentially combining weak learners in general terms, but the paper does not specify the actual learner and boosting settings, such as number and depth of trees, learning rate or loss. It reports the features and 10-fold cross-validation but not preprocessing or fold construction. Those missing choices prevent rebuilding the reported method equivalently.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no accessible link provides code, weights, or configuration for Gradient Boosting. No published implementation route is identified."
+    },
+    {
+      "name": "kNN",
+      "description": "Uses the study’s 21-feature sample data to classify each sample from the labels of its k nearest training samples.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides an implementation or configuration. The “Model” section says the method uses the k nearest training samples and notes that k is a hyperparameter, but does not report k, the distance metric, or any scaling or preprocessing. The paper gives the 21 features and 10-fold cross-validation but not how the folds were formed. These missing details prevent reproducing the evaluated workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no accessible link provides code, weights, or configuration for kNN. No published implementation route is identified."
+    },
+    {
+      "name": "Neural Network",
+      "description": "Uses the study’s 21-feature sample data and a neural network to classify samples as landslide or non-landslide. The paper does not specify the network architecture.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, weights or configuration. The “Model” section describes neural networks in broad terms, and the method description itself notes that the architecture is unspecified. The paper does not report the layer structure, activations, loss, optimizer or training settings; it also gives no fold construction or feature preprocessing. The mention of 10-fold cross-validation is insufficient to rebuild the reported network.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no accessible link provides code, weights, or configuration for Neural Network. No published implementation route is identified."
+    },
+    {
+      "name": "Tree",
+      "description": "Uses the study’s 21-feature sample data and recursively partitions it by feature values to classify samples as landslide or non-landslide.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides an implementation or configuration. The “Model” section describes recursive partitioning generally but does not state the actual split criterion, stopping rules, pruning or other tree settings. Although the paper lists the features and reports 10-fold cross-validation, it does not specify preprocessing or the folds. A reader could implement a generic decision tree, but not determine the workflow used for these results.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no accessible link provides code, weights, or configuration for Tree. No published implementation route is identified."
+    },
+    {
+      "name": "AdaBoost",
+      "description": "Uses the study’s 21-feature sample data and sequentially combines weak prediction models, increasing the weight given to samples misclassified by earlier models, to classify landslide versus non-landslide samples.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code or configuration. The “Model” section describes the general idea of reweighting misclassified samples, but does not specify the weak learner or the boosting settings, such as the number of estimators and learning rate. The paper reports the features and 10-fold cross-validation without giving preprocessing or fold construction. The missing method-specific settings prevent rebuilding the evaluated workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no accessible link provides code, weights, or configuration for AdaBoost. No published implementation route is identified."
+    },
+    {
+      "name": "SVM",
+      "description": "A support-vector-machine classifier evaluated on the same 21-feature samples. It finds a separating hyperplane and assigns the landslide or non-landslide class. The paper does not report the kernel or tuning settings.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation or configuration. The “Model” section gives a general hyperplane description, and the method description explicitly says the kernel and tuning settings are not reported. The paper also omits related training details and fold construction; reporting 10-fold cross-validation and the feature list is not enough to identify the evaluated SVM workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no accessible link provides code, weights, or configuration for SVM. No published implementation route is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required datasets, 21 features and 137 570 cases, are not clearly obtainable and are assessed UNLIKELY to be reconstructed. Random Forest, Logistic Regression, SGD, Naïve Bayes, Gradient Boosting, kNN, Neural Network, Tree, AdaBoost, and SVM likewise have no provided implementation and are assessed UNLIKELY to be rebuilt; the paper's accessible landing page has no links."
+}

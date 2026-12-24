@@ -1,0 +1,4 @@
+{
+  "reviewer_reproducibility_status": "LEVEL_4",
+  "reviewer_reproducibility_assessment": "Implementation code provided (https://github.com/Geohazard-Research/Trans-Unet-pytorch), with training weights available through Google Drive link in the repository (https://drive.google.com/file/d/1bvKRlljkYc_Tyl52f1Lkn8TTKmY3TWJu/view). The Luding Landslide Dataset is provided through (https://drive.google.com/file/d/1P24cPyJCFPvMqEG2 Goe8oFuTcFl4LP_B/view?usp=sharing), which is not accessible anymore. The link \"https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/edit\" works."
+}

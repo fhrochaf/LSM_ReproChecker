@@ -1,0 +1,75 @@
+{
+  "datasets": [
+    {
+      "name": "ROI images",
+      "description": "The authors divided the northern Kyushu ALOS-2 SAR image acquired on July 7, 2017 (6648 × 4360 pixels, approximately 3 m² per pixel) into 128 × 128-pixel ROIs. These ROI images are the model inputs. Normal ROIs are used for training, and normal and abnormal ROIs are used for testing in each condition.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "ALOS-2 SAR image of northern Kyushu, July 7, 2017"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the image or the derived ROIs. Section 3.1 identifies an ALOS-2 SAR image of northern Kyushu acquired July 7, 2017, gives its dimensions and approximate pixel resolution, and says it was divided into 128 × 128-pixel ROIs. This pins down an approximate area and date, but not a product level or a specific retrievable image record; the paper also does not specify the exact ROI selection or train/test membership. Reference [17] names JAXA and ALOS-2 but is not a checked dataset record or download. This falls under the case where a named sensor and general area/date do not provide a route and enough precision to obtain the authors’ data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is present; reference [17] is not a checked dataset record or download. Researched route: dataset access is null, and no provider page or catalogue entry is identified; the supplied assessment says the sensor, area, and date do not identify a retrievable image record."
+    },
+    {
+      "name": "class labels of ROIs",
+      "description": "The authors assigned ROI labels based on landslide locations annotated from information provided by the Geospatial Information Authority of Japan. In Condition 1, an ROI is abnormal if at least 60% of its central 32 × 32-pixel target area contains abnormal area; otherwise it is normal. In Condition 2, the abnormal rule is unchanged, while a normal ROI must contain no abnormal area. Normal ROIs are selected for training (13,542 in Condition 1 and 7,967 in Condition 2); each condition tests on 164 normal and 164 abnormal ROIs.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, based on information provided by the Geospatial Information Authority of Japan [18]",
+      "derived_from": [
+        "ALOS-2 SAR image of northern Kyushu, July 7, 2017",
+        "landslide information provided by the Geospatial Information Authority of Japan"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the labels or the landslide annotations. Section 3.1 says the landslide locations were annotated based on information from the Geospatial Information Authority of Japan (GSI); Sections 4.1–4.2 give the ROI labeling rules and the training and test counts for each condition. Those rules describe how to classify ROIs if the underlying image and GSI annotations are available, but the paper does not identify a specific annotation record, provide the labels or ROI membership, or give a checked route to the annotations. Reference [18] is a GSI citation, not a checked data link. This falls under the case of authors’ derived labels that depend on unavailable or insufficiently identified source annotations; the mechanical rules alone cannot rebuild them.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is present; reference [18] is a GSI citation, not a checked data link. Researched route: dataset access is null, and no annotation record or provider page is identified; the supplied assessment says the labels and ROI membership cannot be rebuilt from the stated rules alone."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CAAE + PCA + OCSVM",
+      "description": "The method divides the SAR image into 128 × 128-pixel ROIs, using each ROI’s central 32 × 32 pixels as the detection target and the surrounding pixels as context. A Convolutional Adversarial Autoencoder (CAAE) encodes each ROI as a 128-dimensional feature vector, PCA reduces it to 40 dimensions, and an OCSVM trained on normal examples classifies the feature vectors as normal or abnormal. The paper evaluates this method under two conditions with different rules for assigning normal ROI labels; these are experimental conditions, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration. Sections 3.2–3.3 describe the sequence—CAAE encoding, PCA from 128 to 40 dimensions, then OCSVM—and give the reconstruction MSE, adversarial softmax cross-entropy, Adam, and tested ν values. But the CAAE architecture is not specified sufficiently: the number and arrangement of Block1/Block2 layers and their convolution, pooling, and deconvolution settings are absent. The paper also omits training settings such as epochs and batch size, the OCSVM kernel and other settings, and exact sample membership in the train/test sets. This falls under the case of a method with an own component whose structure and settings are not given; the named components and broad workflow are not enough to rebuild an equivalent method.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link is present, and the method link is null; the accessible landing page has no links. No published implementation route is identified, and the supplied assessment says the authors’ own method structure and settings are insufficiently specified to rebuild it."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets, ROI images and class labels of ROIs, and the method CAAE + PCA + OCSVM have no available artifacts or identified routes. Their supplied likelihood assessments are all UNLIKELY, so none is likely to be obtained or rebuilt."
+}

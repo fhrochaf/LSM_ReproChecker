@@ -1,0 +1,170 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset images",
+      "description": "The input image samples are the Bijie dataset’s PNG images of landslide and non-landslide areas, collected from TripleSat imagery captured between May and August 2018, with 0.8 m spatial resolution. The authors split the data into 70% training, 20% testing, and 10% confirmation/validation data; these images are used by the CNN classification and CAM-K-SEG workflow.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors (prepared from the Bijie landslide dataset released by Ji et al. (2020))",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "link_assessment": [
+        {
+          "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "note": null,
+          "name": "Bijie landslide dataset download page",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The reported URL returned HTTP 404 and was not accessible, so its contents could not be inspected. It is therefore not possible to determine whether it provides the Bijie landslide dataset images, actual masks, or any method.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s download URL, http://study.rsgis.whu.edu.cn/pages/download/, returned 404 and does not provide the prepared images. The open source route identified in dataset_access is the Bijie landslide dataset page at https://gpcv.whu.edu.cn/data/Bijie_pages.html, which describes the released image samples and related data. The paper identifies the source dataset, study area, TripleSat imagery captured between May and August 2018, 0.8 m resolution, PNG format, and 770 landslide plus 2,003 non-landslide samples. It gives a random split procedure, but the wording is ambiguous: it says 70% training and 20% testing, then says 10% of the training data was assigned for confirmation. The source and described sampling are sufficient to obtain the images and create an equivalent split, though the exact partition proportions are not completely clear.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: “Bijie landslide dataset download page” at http://study.rsgis.whu.edu.cn/pages/download/ returned 404 and provides no accessible artifact. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html is the open source page for the Bijie dataset and describes image samples; it provides a route to the source images, though not the authors’ exact prepared split."
+    },
+    {
+      "name": "actual mask",
+      "description": "Pixel-level reference masks are shown for five sample images and used to calculate IoU in the main segmentation comparison. The paper does not state how the masks were created or whether they are part of the released Bijie dataset.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": null,
+      "derived_from": null,
+      "link": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "link_assessment": [
+        {
+          "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "note": null,
+          "name": "Bijie landslide dataset download page",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The reported URL returned HTTP 404 and was not accessible, so its contents could not be inspected. It is therefore not possible to determine whether it provides the Bijie landslide dataset images, actual masks, or any method.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper’s download URL, http://study.rsgis.whu.edu.cn/pages/download/, returned 404. The open Bijie source page at https://gpcv.whu.edu.cn/data/Bijie_pages.html describes image samples and related vector and DEM data, but the paper does not establish that the actual masks used for IoU are included in that release or explain how they were made. Figures 14–18 show masks for five samples, but do not identify those samples in a way that links them to released boundary records or provide the masks as data. The masks therefore cannot be reliably retrieved or reconstructed from the available source and paper description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: “Bijie landslide dataset download page” at http://study.rsgis.whu.edu.cn/pages/download/ returned 404 and does not provide accessible masks. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html describes source images and related data but does not establish that it provides the actual masks used for IoU; the paper does not explain how those masks were made."
+    },
+    {
+      "name": "ImageNet",
+      "description": "ImageNet weights initialize the ResNet-50 model used for classification and Grad-CAM localization in CAM-K-SEG.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ImageNet",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides ImageNet as an artifact. The paper says the pretrained CNN models, including ResNet-50, were initialized using ImageNet weights. The ImageNet download page, https://image-net.org/download.php, offers access after login or an access request and acceptance of its terms. The named dataset has a retrieval route, although the paper does not specify a particular release or checkpoint.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked publication link provides ImageNet. Researched route: https://image-net.org/download.php provides access to ImageNet after login or an access request and acceptance of its terms; the paper does not specify a particular release or checkpoint."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CAM-K-SEG",
+      "description": "The proposed workflow uses ResNet-50 initialized with ImageNet weights to classify landslide and non-landslide images, then applies Grad-CAM to the last convolutional feature layer to localize landslide regions. It overlays the heatmap on the original image, applies K-Mean clustering with the cluster count selected using the elbow method, and processes the result into a binary segmented mask using grayscale conversion, mean-kernel filtering, and small-object removal. The clustering assigns the final segmentation regions, while the learned network and Grad-CAM provide the localization that guides it. K-Mean clustering alone and U-Net are comparison methods, not separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": true,
+      "source": "The authors’ developed code, using ResNet-50 with ImageNet weights and the Keras API with TensorFlow backend.",
+      "link": "https://www.kaggle.com/code/databeru/fish-classifier-grad-cam-viz-acc-99-89; https://www.kaggle.com/code/masatomurakawamm/uwmgi-pspnet-u-net-deeplabv3-swin-unet",
+      "workflow_assessment": {
+        "reasoning": "Neither checked Kaggle link provides the authors’ implementation: the first is identified as an unrelated fish-classifier Grad-CAM notebook, while the second notebook’s contents could not be inspected and is not established as CAM-K-SEG. The paper gives the broad order of operations: ResNet-50 classification, Grad-CAM at the last convolutional layer, heatmap overlay, K-means clustering, grayscale conversion, mean-kernel filtering, and small-object removal. It also reports some training values, including 30 epochs, batch size 32, Adam, and learning rate 1e-4 for pretrained models, and describes a random training/test/confirmation split, although the split wording is ambiguous. But it does not give enough detail to rebuild the workflow equivalently: the exact modified ResNet-50 classification head and preprocessing are not fully specified; the K-means inputs and selected cluster count are not reproducibly fixed; and the mean-kernel settings, small-object removal threshold, and conversion to the final binary mask are missing. Training and evaluation details, including augmentation and how the five IoU examples were selected, are also incomplete. These missing components prevent an equivalent reconstruction from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible “Fish Classifier Grad-CAM notebook” link, https://www.kaggle.com/code/databeru/fish-classifier-grad-cam-viz-acc-99-89, is unrelated, and the “UWMGI PSPNet/U-Net/DeepLabV3/Swin-UNet Kaggle notebook” link, https://www.kaggle.com/code/masatomurakawamm/uwmgi-pspnet-u-net-deeplabv3-swin-unet, was not accessible for inspection. Neither checked link provides CAM-K-SEG, and no researched published implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://www.kaggle.com/code/databeru/fish-classifier-grad-cam-viz-acc-99-89",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.kaggle.com/code/databeru/fish-classifier-grad-cam-viz-acc-99-89",
+      "note": null,
+      "name": "Fish Classifier Grad-CAM notebook",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Kaggle URL resolves as a notebook under /code, but the page returned no readable content. Its URL title identifies it as a fish-classifier Grad-CAM notebook; there is no page evidence that it contains the landslide workflow CAM-K-SEG or the Bijie data.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.kaggle.com/code/masatomurakawamm/uwmgi-pspnet-u-net-deeplabv3-swin-unet",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.kaggle.com/code/masatomurakawamm/uwmgi-pspnet-u-net-deeplabv3-swin-unet",
+      "note": null,
+      "name": "UWMGI PSPNet/U-Net/DeepLabV3/Swin-UNet Kaggle notebook",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The URL resolved with HTTP 200, but the page returned no readable content, so its notebook contents and any linked artifacts could not be inspected. The URL title alone does not establish whether it provides the paper’s CAM-K-SEG method.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "CAM-K-SEG is not clearly obtainable and its workflow assessment rates reconstruction as unlikely. The required “actual mask” is not clearly obtainable and is unlikely to be reconstructed, but “Bijie landslide dataset images” have a researched source route and are assessed as likely obtainable; ImageNet is pretraining-only and not required."
+}

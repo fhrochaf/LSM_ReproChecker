@@ -1,0 +1,596 @@
+{
+  "datasets": [
+    {
+      "name": "Landsat surface reflectance data",
+      "description": "Model inputs are all available atmospherically corrected Collection 2, Tier 1 Landsat surface-reflectance data and the Quality Assessment band. The authors use February–July observations in a three-year window (target year and the years before and after) to calculate the 40th percentile per pixel, producing annual pre-monsoon composites for 1992–2021 at 30 m. They mask high-confidence clouds, cloud shadows, and SLC-off gaps, then standardize the imagery using the study-wide 98th percentile.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors, using USGS Landsat data obtained from Google Earth Engine",
+      "derived_from": [
+        "Landsat surface reflectance data, Collection 2, Tier 1"
+      ],
+      "link": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+      "link_assessment": [
+        {
+          "url": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+          "note": null,
+          "name": "GitHub repository (Persistent-recurrent-landslide-Himalaya)",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "manually mapped landslide data"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://code.earthengine.google.com/dcd945bb4786168794161fcd597d6803",
+            "https://drive.google.com/file/d/1Bwno54NI9m7TVNp6LGx1YNHrKt34knI0/view?usp=sharing",
+            "https://code.earthengine.google.com/8e2ff4c6fbfb19f827ecf3a800b78325",
+            "https://code.earthengine.google.com/52a1f6ce45567023640afc6f50395f50",
+            "https://doi.org/10.5281/zenodo.4274486",
+            "https://drive.google.com/drive/folders/1u2Q-2-Pqa53DPH-FihtdWBKp1ydKgTwg?usp=sharing",
+            "https://drive.google.com/drive/folders/1571NiOFgVRY75q_x_qZZWKsN2s4EHMo8?usp=sharing"
+          ],
+          "evidence": "The accessible README cites the paper and links Earth Engine scripts, a Zenodo record explicitly labeled “Training data,” and Drive folders of result maps. The Zenodo record describes landslide area-density grids, so it does not clearly establish access to the paper’s exact 2016–2019 reference-label data; the repository also contains no U-Net training or model source, only a README and linked scripts.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.1016/j.scitotenv.2024.171161",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://linkinghub.elsevier.com/retrieve/pii/S0048969724013007",
+          "note": null,
+          "name": "Supplementary data / article page",
+          "artifact_kind": [
+            "DATA",
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Landsat surface reflectance data",
+            "nighttime light imagery from the DMSP and VIIRS",
+            "manually mapped landslide data"
+          ],
+          "specifies": [
+            "Landsat surface reflectance data",
+            "nighttime light imagery from the DMSP and VIIRS",
+            "NASA's digital elevation model (DEM)",
+            "manually mapped landslide data",
+            "U-Net"
+          ],
+          "found_links": [
+            "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+          ],
+          "evidence": "The accessible Elsevier article page identifies supplementary material and links to the authors’ GitHub repository in its data-availability statement. The repository README cites this paper and links Earth Engine scripts for imagery processing and a Zenodo record for the training data; it provides access to the named input and reference data, but does not show U-Net implementation code or trained weights. The article itself specifies the dataset periods and processing, the manually mapped data splits, and the U-Net architecture and parameterization.",
+          "found_on": null
+        },
+        {
+          "url": "https://code.earthengine.google.com/dcd945bb4786168794161fcd597d6803",
+          "status": "LOGIN_REQUIRED",
+          "http_status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcHEtLqHIauUHi-3tBNK5HggLAI8QKdlDfm8H70JoVtFq9F0Gz2paUdOT89qjv_4ysO5st-A-cQZFrT7ZQX0w0EixZG_hRXLEj8vQCYSo17UH3iB7T7IAQokAuw0nBdd3U4qA1w_xO4flBwiPqh2KdI-I4Ws57G5u8uax-PA6HrFFP3X86KHeqcC2mUEQvRlacdByttvPshDFML6ejSvO5xS-8613DhFT1n_CE2-fK6Uee10R3g&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-64061382:1797854338941874",
+          "note": null,
+          "name": "Multispectral image time series (Google Earth Engine script)",
+          "artifact_kind": [
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Landsat surface reflectance data"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "This is a link to a specific Google Earth Engine script, which the paper-linked repository README labels “Multispectral image time series”; the repository cites the paper and identifies the script as part of its data collection. The script requires a free Google account on the public Google Earth Engine platform, so it is treated as accessible, but its contents could not be inspected to verify exact data selections or settings.",
+          "found_on": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the study’s processed composites as a data download. The GitHub repository links a Google Earth Engine script, and the Elsevier article page points to the repository, but these are not the composite data themselves. The paper identifies Collection 2, Tier 1 surface reflectance and QA data, the study region, February–July observations, the target/previous/following-year window, 40th-percentile compositing, 30 m resolution, masking, and standardization. This pins down the archive records and processing sufficiently to retrieve and rebuild the composites. The linked Earth Engine script’s contents were not inspectable, but the paper describes the key selection and processing steps.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Elsevier article page at https://doi.org/10.1016/j.scitotenv.2024.171161 lists this dataset in its provides field; the GitHub repository provides manually mapped landslide data, not this imagery. Its linked Earth Engine script is code, not the imagery artifact. Researched route: no separate dataset route is identified; the assessment says the source records and processing are sufficiently specified to rebuild the composites."
+    },
+    {
+      "name": "nighttime light imagery from the DMSP and VIIRS",
+      "description": "The model receives annual nighttime-light inputs for 1992–2021: processed DMSP data for 1992–2013 and VIIRS monthly average radiance composites converted to annual medians for 2014–2021. The authors resample both to 30 m and use a linear regression to generate VIIRS-like DMSP values to account for differences in luminosity units.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; the DMSP data are from Zhao et al. (2022), and the data were obtained from Google Earth Engine",
+      "derived_from": [
+        "Consistent And Corrected Nighttime Light Dataset",
+        "VIIRS monthly average radiance composites"
+      ],
+      "link": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+      "link_assessment": [
+        {
+          "url": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+          "note": null,
+          "name": "GitHub repository (Persistent-recurrent-landslide-Himalaya)",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "manually mapped landslide data"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://code.earthengine.google.com/dcd945bb4786168794161fcd597d6803",
+            "https://drive.google.com/file/d/1Bwno54NI9m7TVNp6LGx1YNHrKt34knI0/view?usp=sharing",
+            "https://code.earthengine.google.com/8e2ff4c6fbfb19f827ecf3a800b78325",
+            "https://code.earthengine.google.com/52a1f6ce45567023640afc6f50395f50",
+            "https://doi.org/10.5281/zenodo.4274486",
+            "https://drive.google.com/drive/folders/1u2Q-2-Pqa53DPH-FihtdWBKp1ydKgTwg?usp=sharing",
+            "https://drive.google.com/drive/folders/1571NiOFgVRY75q_x_qZZWKsN2s4EHMo8?usp=sharing"
+          ],
+          "evidence": "The accessible README cites the paper and links Earth Engine scripts, a Zenodo record explicitly labeled “Training data,” and Drive folders of result maps. The Zenodo record describes landslide area-density grids, so it does not clearly establish access to the paper’s exact 2016–2019 reference-label data; the repository also contains no U-Net training or model source, only a README and linked scripts.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.1016/j.scitotenv.2024.171161",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://linkinghub.elsevier.com/retrieve/pii/S0048969724013007",
+          "note": null,
+          "name": "Supplementary data / article page",
+          "artifact_kind": [
+            "DATA",
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Landsat surface reflectance data",
+            "nighttime light imagery from the DMSP and VIIRS",
+            "manually mapped landslide data"
+          ],
+          "specifies": [
+            "Landsat surface reflectance data",
+            "nighttime light imagery from the DMSP and VIIRS",
+            "NASA's digital elevation model (DEM)",
+            "manually mapped landslide data",
+            "U-Net"
+          ],
+          "found_links": [
+            "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+          ],
+          "evidence": "The accessible Elsevier article page identifies supplementary material and links to the authors’ GitHub repository in its data-availability statement. The repository README cites this paper and links Earth Engine scripts for imagery processing and a Zenodo record for the training data; it provides access to the named input and reference data, but does not show U-Net implementation code or trained weights. The article itself specifies the dataset periods and processing, the manually mapped data splits, and the U-Net architecture and parameterization.",
+          "found_on": null
+        },
+        {
+          "url": "https://code.earthengine.google.com/52a1f6ce45567023640afc6f50395f50",
+          "status": "LOGIN_REQUIRED",
+          "http_status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcEeFXp5QYLx4e8IjkiicXI_YzzILJ3H4L4ICruUKULAbqcIjyjy31IcW_8wTJCS5L6QOPxlskTxsDTLczUZ-Aky1PQqDY9x_DAxwv-Kdmd0GHMW3upJJgFozSMA0HDEmRk2OuKOiYFRa0zg321Ql1asPtb30w4Y7Xowak5XeiHqLh4uOjALz17PJw7Y8A_YmC1f1yB2-OdndHNQBnAj7wIPncgTcFeQr6dD5mcb-dCH_6VoHB0&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-150973340:1797854370936298",
+          "note": null,
+          "name": "Nighlight data",
+          "artifact_kind": [
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "nighttime light imagery from the DMSP and VIIRS"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The publication’s GitHub README cites this specific Google Earth Engine script under “Nighlight data” and links it as part of the cited study. The script requires a Google account on the public platform; under the stated access rule, a free account can open a specific item. The script contents were not inspected, so no processing settings or further links can be confirmed.",
+          "found_on": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the imagery itself. The repository’s “Nighlight data” Earth Engine link is a script, not a data download, and its contents were not inspectable; the Elsevier page links to the repository. The paper specifies CCNL DMSP data for 1992–2013, VIIRS monthly average radiance composites for 2014–2021, annual median conversion, resampling to 30 m, and the linear conversion equation. But it does not identify the specific VIIRS collection or version, and the checked script could not be inspected to resolve that. Thus the exact VIIRS records used cannot be pinned down from the accessible sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Elsevier article page at https://doi.org/10.1016/j.scitotenv.2024.171161 lists this dataset in its provides field; the GitHub repository does not list it in its provides field. The linked “Nighlight data” Earth Engine item is a script, not the imagery artifact. Researched route: no separate route to the imagery itself is identified, and the assessment says the precise VIIRS records cannot be pinned down."
+    },
+    {
+      "name": "NASA's digital elevation model (DEM)",
+      "description": "The model uses NASA's DEM, described as the 2000 reprocessing of Shuttle Radar Topography Mission data at 1 arc-second resolution, as an elevation input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "NASA/JPL (Jpl, 2020)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://code.earthengine.google.com/8e2ff4c6fbfb19f827ecf3a800b78325",
+          "status": "LOGIN_REQUIRED",
+          "http_status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcEPvMPO_O8pYx__WNSrGwjXn6SWptSwVRL0As6tfLRFnc2ta6Zn4m4JVDkw4HRLZMks802D569MMd4MO6IjmjpOzLuAUiO8o-Sf5jDhfarii4HiEEGdnSt_br6vGUXsyg258y6sCqGVvubwLxEirp5hNtUfsrCy2ipZPCNSD_14lbqfjiQvWcTm6yuHxuVUiO3vBZ7nO-7rG8W-kRj8CBzoLg6S_0_xc77qhmIMdcJEzL4ZF4o&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-150973340:1797854359608745",
+          "note": null,
+          "name": "Topography data",
+          "artifact_kind": [
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "NASA's digital elevation model (DEM)",
+            "slope"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The publication’s GitHub README cites this specific Google Earth Engine Code Editor item under “Topography data,” linking it to the authors’ study. It requires Google sign-in; under the public-platform free-account rule, treat it as accessible with a free Google account. The script itself was not inspectable here, so its exact settings and any further links could not be verified.",
+          "found_on": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+        }
+      ],
+      "dataset_access": {
+        "summary": "NASADEM is a global 1 arc-second elevation product reprocessed from SRTM data and distributed by NASA’s Land Processes Distributed Active Archive Center (LP DAAC).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "NASA’s Earthdata catalog provides the NASADEM product through LP DAAC; downloading granules requires a free Earthdata Login account.",
+        "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the DEM artifact itself. The checked Earth Engine “Topography data” link is a code item; dataset_access identifies NASA’s Earthdata catalog as the download route. The paper names NASADEM as the 2000 reprocessing of SRTM, gives its 1 arc-second resolution, and specifies the Himalaya study region and elevation limit. These details identify the global product and allow a reader to retrieve and subset it. The paper’s citation to JPL (2020) further identifies the product; the checked script is not needed to pin down the named DEM.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the Elsevier article page specifies the DEM but does not provide it; the accessible “Topography data” Earth Engine link is a code item, not the DEM data. Researched route: the NASA Earthdata catalog entry at https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001 provides the NASADEM product with free-account registration."
+    },
+    {
+      "name": "slope",
+      "description": "The authors derive slope from the elevation data in Google Earth Engine and use it as a model input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "NASA's digital elevation model (DEM)"
+      ],
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://code.earthengine.google.com/8e2ff4c6fbfb19f827ecf3a800b78325",
+          "status": "LOGIN_REQUIRED",
+          "http_status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcEPvMPO_O8pYx__WNSrGwjXn6SWptSwVRL0As6tfLRFnc2ta6Zn4m4JVDkw4HRLZMks802D569MMd4MO6IjmjpOzLuAUiO8o-Sf5jDhfarii4HiEEGdnSt_br6vGUXsyg258y6sCqGVvubwLxEirp5hNtUfsrCy2ipZPCNSD_14lbqfjiQvWcTm6yuHxuVUiO3vBZ7nO-7rG8W-kRj8CBzoLg6S_0_xc77qhmIMdcJEzL4ZF4o&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-150973340:1797854359608745",
+          "note": null,
+          "name": "Topography data",
+          "artifact_kind": [
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "NASA's digital elevation model (DEM)",
+            "slope"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The publication’s GitHub README cites this specific Google Earth Engine Code Editor item under “Topography data,” linking it to the authors’ study. It requires Google sign-in; under the public-platform free-account rule, treat it as accessible with a free Google account. The script itself was not inspectable here, so its exact settings and any further links could not be verified.",
+          "found_on": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): NASA's digital elevation model (DEM): NASADEM is a global 1 arc-second elevation product reprocessed from SRTM data and distributed by NASA’s Land Processes Distributed Active Archive Center (LP DAAC).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "NASA's digital elevation model (DEM): NASA’s Earthdata catalog provides the NASADEM product through LP DAAC; downloading granules requires a free Earthdata Login account.",
+        "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the derived slope raster as data. The Earth Engine “Topography data” link provides a script, while dataset_access points to NASADEM as its source. The paper says slope is derived in Google Earth Engine by taking the highest-magnitude first derivative across each elevation cell. With the named NASADEM product and study extent, this mechanical derivation can be rebuilt; the checked script’s contents could not be verified.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible “Topography data” Earth Engine link is code, not the derived slope raster; the Elsevier article page specifies the dataset but does not provide the raster. Researched route: the NASADEM catalog entry is for the source elevation product, not slope; the assessment says slope is likely to be rebuilt from that source and the described derivation."
+    },
+    {
+      "name": "HydroSHEDS",
+      "description": "The model uses hydrological networks to help distinguish landslides from spectrally similar river gravels. The paper states that HydroSHEDS is based on NASA's digital elevation model.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Lehner et al. (2008)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "HydroSHEDS is a global hydrography data suite developed and maintained by WWF and partner organizations.",
+        "access": "OPEN",
+        "access_notes": "The HydroSHEDS website provides direct downloads of its core products and river-network data; its HydroRIVERS product is available for scientific, educational and commercial use under the stated licence.",
+        "source_url": "https://www.hydrosheds.org/products/hydrorivers"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides a study-specific HydroSHEDS layer. Dataset_access points to the HydroSHEDS site’s HydroRIVERS download route, but the paper only says it used HydroSHEDS to represent hydrological networks and does not identify a particular product, resolution, or layer. The study region and source citation (Lehner et al., 2008) are given, but the paper does not establish which network data were used. The checked portal therefore does not pin down the layer as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides HydroSHEDS. Researched route: dataset access points to the HydroSHEDS HydroRIVERS download page at https://www.hydrosheds.org/products/hydrorivers, but the paper does not identify which network product or layer it used, so this route does not clearly establish the artifact used."
+    },
+    {
+      "name": "manually mapped landslide data",
+      "description": "Visually interpreted landslide data from Central and Western Nepal for 2016–2019 are used as reference labels. The authors rasterize the vector data at 30 m, divide it into training and independent testing data with similar high-, mid-, and low-elevation coverage, and further split the training portion 80/20 into fitting and validation sets. The test data are also aggregated by Nepalese wards for ward-level comparisons.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors, based on Kincey et al. (2021)",
+      "derived_from": [
+        "visually interpreted landslide data in Central and Western Nepal, 2016–2019"
+      ],
+      "link": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+      "link_assessment": [
+        {
+          "url": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+          "note": null,
+          "name": "GitHub repository (Persistent-recurrent-landslide-Himalaya)",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "manually mapped landslide data"
+          ],
+          "specifies": [],
+          "found_links": [
+            "https://code.earthengine.google.com/dcd945bb4786168794161fcd597d6803",
+            "https://drive.google.com/file/d/1Bwno54NI9m7TVNp6LGx1YNHrKt34knI0/view?usp=sharing",
+            "https://code.earthengine.google.com/8e2ff4c6fbfb19f827ecf3a800b78325",
+            "https://code.earthengine.google.com/52a1f6ce45567023640afc6f50395f50",
+            "https://doi.org/10.5281/zenodo.4274486",
+            "https://drive.google.com/drive/folders/1u2Q-2-Pqa53DPH-FihtdWBKp1ydKgTwg?usp=sharing",
+            "https://drive.google.com/drive/folders/1571NiOFgVRY75q_x_qZZWKsN2s4EHMo8?usp=sharing"
+          ],
+          "evidence": "The accessible README cites the paper and links Earth Engine scripts, a Zenodo record explicitly labeled “Training data,” and Drive folders of result maps. The Zenodo record describes landslide area-density grids, so it does not clearly establish access to the paper’s exact 2016–2019 reference-label data; the repository also contains no U-Net training or model source, only a README and linked scripts.",
+          "found_on": null
+        },
+        {
+          "url": "https://doi.org/10.1016/j.scitotenv.2024.171161",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://linkinghub.elsevier.com/retrieve/pii/S0048969724013007",
+          "note": null,
+          "name": "Supplementary data / article page",
+          "artifact_kind": [
+            "DATA",
+            "CODE"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Landsat surface reflectance data",
+            "nighttime light imagery from the DMSP and VIIRS",
+            "manually mapped landslide data"
+          ],
+          "specifies": [
+            "Landsat surface reflectance data",
+            "nighttime light imagery from the DMSP and VIIRS",
+            "NASA's digital elevation model (DEM)",
+            "manually mapped landslide data",
+            "U-Net"
+          ],
+          "found_links": [
+            "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+          ],
+          "evidence": "The accessible Elsevier article page identifies supplementary material and links to the authors’ GitHub repository in its data-availability statement. The repository README cites this paper and links Earth Engine scripts for imagery processing and a Zenodo record for the training data; it provides access to the named input and reference data, but does not show U-Net implementation code or trained weights. The article itself specifies the dataset periods and processing, the manually mapped data splits, and the U-Net architecture and parameterization.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link establishes access to the exact 2016–2019 reference labels used in the study. The GitHub repository and Elsevier article page are accessible, but the repository’s linked Zenodo record describes area-density grids for the 2015 Gorkha earthquake, not these reference labels; the checked Drive file is not accessible, and the Drive folders provide mapped outputs rather than reference labels. The paper says the labels are based on visually interpreted Kincey et al. (2021) data for Central and Western Nepal, 2016–2019, and describes rasterization and elevation-balanced training/testing plus an 80/20 training/validation split. But the hand-mapped labels themselves are not recoverable from that description, and the exact split membership is not given.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository and accessible Elsevier article page at https://doi.org/10.1016/j.scitotenv.2024.171161 both list this dataset in their provides fields. Researched route: the linked Zenodo record concerns different landslide area-density grids, the accessible Drive folders contain mapped outputs, and the specific Drive file is not accessible; none establishes a separate route to the exact reference labels."
+    },
+    {
+      "name": "Global Landslide Catalog (GLC)",
+      "description": "Reported precipitation-triggered landslide events are used to assess detection across the Himalaya. The authors organize reports by year and season and count an event as detected if the model identifies a landslide within a 5-km buffer of its reported coordinates.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Kirschbaum et al. (2010)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The Global Landslide Catalog is a NASA Goddard catalog of reported rainfall-triggered landslide events.",
+        "access": "OPEN",
+        "access_notes": "A public CSV export is available through the NASA Open Data Portal and Data.gov; the catalog listing notes that this export is a one-time snapshot current as of March 7, 2016.",
+        "source_url": "https://catalog.data.gov/dataset/global-landslide-catalog-export"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the catalog data. Dataset_access gives a public CSV export through NASA Open Data/Data.gov, but says it is a one-time snapshot current as of March 7, 2016. The paper uses GLC events through 2017 and organizes them by year and season. Although the catalog and the 5-km buffer test are identified, the checked snapshot does not include all records used, and no checked source provides the missing later records.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the catalog. Researched route: the NASA Open Data/Data.gov listing at https://catalog.data.gov/dataset/global-landslide-catalog-export offers a public snapshot current only through March 7, 2016, while the study uses events through 2017; the assessment finds no checked source for the missing later records."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The method uses a U-Net segmentation model with a ResNet-18 encoder to estimate landslide probability from patches of annual pre-monsoon Landsat composites, nighttime-light data, elevation, slope, and hydrological-network information. The authors train it with rasterized visually interpreted landslide labels. A probability threshold of 0.14 converts the output to a binary landslide map; the annual maps are then analyzed for first occurrence, persistence, and recurrence.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "TensorFlow and segmentation_models",
+      "link": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ U-Net training implementation, model weights, or configuration: the GitHub repository contains a README and links to Earth Engine scripts, and the linked Drive folder contains mapped-output GeoTIFFs rather than model artifacts. The paper specifies a U-Net with a ResNet-18 encoder, TensorFlow and segmentation_models, Adam, initial learning rate 0.001, decay rate 0.8, batch size 8, 40 epochs, 64×64 patches, a Dice/Focal loss ratio of 1:100, and a 0.14 probability threshold. It also describes the inputs, label rasterization, and testing. However, it does not give the train/test split procedure in enough detail to reproduce the partition (including proportions or membership), patch-sampling details, augmentation settings, or the decay schedule and loss implementation details. The workflow cannot be rebuilt equivalently from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible GitHub repository does not provide the authors’ U-Net training code, weights, or configuration; the accessible Elsevier article page specifies U-Net but does not provide its implementation. The linked Drive folder contains mapped outputs, and the Earth Engine links are for data preparation rather than the U-Net implementation; no researched route to the authors’ adapted implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Supplementary material",
+        "artifact_kind": [
+          "OTHER"
+        ],
+        "link": null
+      },
+      {
+        "name": "GitHub repository (Persistent-recurrent-landslide-Himalaya)",
+        "artifact_kind": [
+          "DATA",
+          "CODE"
+        ],
+        "link": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+      }
+    ],
+    "author_statement": "Data availability statement: https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+  },
+  "links": [
+    {
+      "url": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya",
+      "note": null,
+      "name": "GitHub repository (Persistent-recurrent-landslide-Himalaya)",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "manually mapped landslide data"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://code.earthengine.google.com/dcd945bb4786168794161fcd597d6803",
+        "https://drive.google.com/file/d/1Bwno54NI9m7TVNp6LGx1YNHrKt34knI0/view?usp=sharing",
+        "https://code.earthengine.google.com/8e2ff4c6fbfb19f827ecf3a800b78325",
+        "https://code.earthengine.google.com/52a1f6ce45567023640afc6f50395f50",
+        "https://doi.org/10.5281/zenodo.4274486",
+        "https://drive.google.com/drive/folders/1u2Q-2-Pqa53DPH-FihtdWBKp1ydKgTwg?usp=sharing",
+        "https://drive.google.com/drive/folders/1571NiOFgVRY75q_x_qZZWKsN2s4EHMo8?usp=sharing"
+      ],
+      "evidence": "The accessible README cites the paper and links Earth Engine scripts, a Zenodo record explicitly labeled “Training data,” and Drive folders of result maps. The Zenodo record describes landslide area-density grids, so it does not clearly establish access to the paper’s exact 2016–2019 reference-label data; the repository also contains no U-Net training or model source, only a README and linked scripts.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.1016/j.scitotenv.2024.171161",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://linkinghub.elsevier.com/retrieve/pii/S0048969724013007",
+      "note": null,
+      "name": "Supplementary data / article page",
+      "artifact_kind": [
+        "DATA",
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Landsat surface reflectance data",
+        "nighttime light imagery from the DMSP and VIIRS",
+        "manually mapped landslide data"
+      ],
+      "specifies": [
+        "Landsat surface reflectance data",
+        "nighttime light imagery from the DMSP and VIIRS",
+        "NASA's digital elevation model (DEM)",
+        "manually mapped landslide data",
+        "U-Net"
+      ],
+      "found_links": [
+        "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+      ],
+      "evidence": "The accessible Elsevier article page identifies supplementary material and links to the authors’ GitHub repository in its data-availability statement. The repository README cites this paper and links Earth Engine scripts for imagery processing and a Zenodo record for the training data; it provides access to the named input and reference data, but does not show U-Net implementation code or trained weights. The article itself specifies the dataset periods and processing, the manually mapped data splits, and the U-Net architecture and parameterization.",
+      "found_on": null
+    },
+    {
+      "url": "https://drive.google.com/file/d/1Bwno54NI9m7TVNp6LGx1YNHrKt34knI0/view?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/1Bwno54NI9m7TVNp6LGx1YNHrKt34knI0/view?usp=sharing",
+      "note": null,
+      "name": "Google Drive file",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to a specific Google Drive file page, but the inspected page only shows a Google sign-in prompt; the file contents could not be inspected. Its relationship to the publication and what it contains are therefore undetermined.",
+      "found_on": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.4274486",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/4274486",
+      "note": null,
+      "name": "Evolution of coseismic and post-seismic landsliding after the 2015 Mw 7.8 Gorkha earthquake, Nepal",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible Zenodo record describes an open dataset of landslide area-density grids for the 2015 Gorkha earthquake, with 11 assessments spanning 2014–2018. It concerns a separate post-earthquake analysis and does not match the datasets or U-Net method listed for the publication.",
+      "found_on": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+    },
+    {
+      "url": "https://drive.google.com/drive/folders/1u2Q-2-Pqa53DPH-FihtdWBKp1ydKgTwg?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/drive/folders/1u2Q-2-Pqa53DPH-FihtdWBKp1ydKgTwg?usp=sharing",
+      "note": null,
+      "name": "Annual Himalaya landslide map GeoTIFFs",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible Drive folder lists annual GeoTIFF files named for HKH years from 1992 through 2021 (with some years absent), which appear to be mapped outputs rather than reference labels, source imagery, code, weights, or configuration. The folder is linked from the publication’s project repository, supporting that these are the authors’ outputs; the page does not expose links to other artifacts.",
+      "found_on": "https://github.com/karenthchen/Persistent-recurrent-landslide-Himalaya"
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "U-Net is not clearly obtainable, and its workflow assessment says equivalent reconstruction is UNLIKELY. Required data are not all available: HydroSHEDS and the Global Landslide Catalog have UNLIKELY assessments, although Landsat surface reflectance data, nighttime light imagery, and manually mapped landslide data are available and some other inputs are likely to be rebuilt."
+}

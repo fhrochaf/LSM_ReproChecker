@@ -1,0 +1,169 @@
+{
+  "datasets": [
+    {
+      "name": "LRSTTC Dataset",
+      "description": "Author-prepared optical image samples used as model inputs. The dataset contains 924 landslide samples (740 new and 184 old), generated from Google Earth imagery. Images were sliced to 512 × 512 and divided into training, validation, and test sets at an 8:1:1 ratio. The new-landslide samples are used for Mask R-CNN; the old-landslide samples are used to fine-tune TL-Mask R-CNN.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth images"
+      ],
+      "link": "https://github.com/Jiang-CHD-YunNan/LRSTTC",
+      "link_assessment": [
+        {
+          "url": "https://github.com/Jiang-CHD-YunNan/LRSTTC",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/Jiang-CHD-YunNan/LRSTTC",
+          "note": null,
+          "name": "LRSTTC Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "LRSTTC Dataset"
+          ],
+          "specifies": [
+            "LRSTTC Dataset"
+          ],
+          "found_links": [
+            "https://drive.google.com/drive/folders/1rHdkWwyG6hcthKcHvNF8DNIpDouEeWO4?usp=sharing",
+            "https://pan.baidu.com/s/1uuWvnS3wErSFTfbcuL-YWQ"
+          ],
+          "evidence": "The repository README describes the LRSTTC optical landslide dataset, distinguishes new and old landslides, and links to dataset downloads on Google Drive and Baidu Cloud. It cites the publication and identifies the dataset as constructed by its authors; the README shows example locations and image sources but does not provide the paper’s full sample inventory or train/validation/test splits.",
+          "found_on": null
+        },
+        {
+          "url": "https://drive.google.com/drive/folders/1rHdkWwyG6hcthKcHvNF8DNIpDouEeWO4?usp=sharing",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/drive/folders/1rHdkWwyG6hcthKcHvNF8DNIpDouEeWO4?usp=sharing",
+          "note": null,
+          "name": "LRSTTC dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "LRSTTC Dataset"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The accessible Google Drive folder contains a shared 1.06 GB archive named “LRSTTC_dataset.zip.” The linked repository identifies this folder as the LRSTTC dataset download and cites the publication; the folder itself does not show sample records, splits, or other dataset details.",
+          "found_on": "https://github.com/Jiang-CHD-YunNan/LRSTTC"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Google Drive folder linked from the LRSTTC GitHub repository contains the author-prepared “LRSTTC_dataset.zip,” so an accessible checked link gives the dataset artifact and determines this assessment. The Baidu Cloud link resolves but requires uploader verification and shows no downloadable data; that does not negate the Google Drive route. As instructed, I do not assess whether the paper’s description is sufficient to reconstruct the shared dataset.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub link (https://github.com/Jiang-CHD-YunNan/LRSTTC) provides the LRSTTC Dataset, and its checked Google Drive link (https://drive.google.com/drive/folders/1rHdkWwyG6hcthKcHvNF8DNIpDouEeWO4?usp=sharing) contains the dataset archive; the checked Baidu link (https://pan.baidu.com/s/1uuWvnS3wErSFTfbcuL-YWQ) shows no downloadable data. Researched route: Google Earth historical imagery is named as a source, but is not a route to the prepared LRSTTC Dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Mask R-CNN",
+      "description": "For new-landslide detection and segmentation, the method processes optical image patches using a Mask R-CNN with a ResNet backbone, feature pyramid network, region proposal network, ROI alignment, and heads for classification, bounding-box regression, and mask prediction. The paper tests ResNet-50 and ResNet-101 backbones and selects ResNet-101 for its reported new-landslide result; the backbone comparison is a variant comparison, not a separate method entry.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Mask R-CNN [59]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, weights, or configuration; the checked GitHub repository and its download link provide dataset data, not method artifacts. The paper describes the Mask R-CNN components (ResNet, FPN, RPN, ROI alignment, and classification, box-regression, and mask heads), compares ResNet-50 and ResNet-101, and selects ResNet-101 for the reported new-landslide result. It also gives a loss description, image size, 8:1:1 data split, 10 epochs, 1000 iterations per epoch, learning rate, weight decay, and momentum. However, it does not specify the optimizer, batch size, augmentation settings, or the initial weights for this Mask R-CNN training. The paper also does not give a full implementation/configuration of the adapted network. These omissions leave important training and implementation choices unresolved, so a reader could not rebuild an equivalent workflow with confidence.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible GitHub link (https://github.com/Jiang-CHD-YunNan/LRSTTC) and checked Google Drive link (https://drive.google.com/drive/folders/1rHdkWwyG6hcthKcHvNF8DNIpDouEeWO4?usp=sharing) provide the dataset, not this method’s code, weights, or configuration; the checked Baidu link (https://pan.baidu.com/s/1uuWvnS3wErSFTfbcuL-YWQ) shows no downloadable files. No route to the authors’ adapted implementation is identified."
+    },
+    {
+      "name": "TL-Mask R-CNN",
+      "description": "For old-landslide detection and segmentation, the method initializes from the Mask R-CNN weights trained on new landslides, freezes all parameters except those of the functional network, and fine-tunes that network using old-landslide samples. It also uses data augmentation, including flips, rotations, scaling, cropping, translation, and brightness and contrast changes. Learned classification, bounding-box regression, and mask prediction make the landslide decision.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "The authors’ Mask R-CNN, based on Mask R-CNN [59]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, weights, or configuration; the checked GitHub repository and its download link provide dataset data, not method artifacts. The paper describes initializing from the new-landslide Mask R-CNN weights, freezing parameters except those of the functional network, fine-tuning on old-landslide samples, and applying flips, rotations, scaling, cropping, translation, and brightness/contrast changes. It gives the general Mask R-CNN architecture and loss. Training details are not pinned down consistently: the general experiment section specifies 10 epochs, 1000 iterations per epoch, learning rate 0.001, weight decay 0.005, and momentum 0.9, while the old-landslide comparison passage specifies 100 epochs, batch size 4, learning rate 0.0001, and Adam, without clearly resolving which configuration applies to TL-Mask R-CNN. The augmentation operations are listed without their parameter values. Thus, despite the transfer procedure being outlined, the training workflow cannot be rebuilt reliably from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible GitHub link (https://github.com/Jiang-CHD-YunNan/LRSTTC) and checked Google Drive link (https://drive.google.com/drive/folders/1rHdkWwyG6hcthKcHvNF8DNIpDouEeWO4?usp=sharing) provide the dataset, not this method’s code, weights, or configuration; the checked Baidu link (https://pan.baidu.com/s/1uuWvnS3wErSFTfbcuL-YWQ) shows no downloadable files. No route to the authors’ adapted implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "LRSTTC Dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://github.com/Jiang-CHD-YunNan/LRSTTC"
+      }
+    ],
+    "author_statement": "Data Availability Statement: “The LRSTTC Dataset will be submitted at https://github.com/Jiang-CHD-YunNan/LRSTTC.” The page also states in the Discussion that “the LRSTTC dataset generated in this study has been made freely available for the public.” No code availability statement is shown."
+  },
+  "links": [
+    {
+      "url": "https://github.com/Jiang-CHD-YunNan/LRSTTC",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/Jiang-CHD-YunNan/LRSTTC",
+      "note": null,
+      "name": "LRSTTC Dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "LRSTTC Dataset"
+      ],
+      "specifies": [
+        "LRSTTC Dataset"
+      ],
+      "found_links": [
+        "https://drive.google.com/drive/folders/1rHdkWwyG6hcthKcHvNF8DNIpDouEeWO4?usp=sharing",
+        "https://pan.baidu.com/s/1uuWvnS3wErSFTfbcuL-YWQ"
+      ],
+      "evidence": "The repository README describes the LRSTTC optical landslide dataset, distinguishes new and old landslides, and links to dataset downloads on Google Drive and Baidu Cloud. It cites the publication and identifies the dataset as constructed by its authors; the README shows example locations and image sources but does not provide the paper’s full sample inventory or train/validation/test splits.",
+      "found_on": null
+    },
+    {
+      "url": "https://pan.baidu.com/s/1uuWvnS3wErSFTfbcuL-YWQ",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pan.baidu.com/share/init?surl=uuWvnS3wErSFTfbcuL-YWQ",
+      "note": null,
+      "name": "LRSTTC Dataset (Baidu Cloud share)",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The Baidu page loaded but showed an add-friend prompt requiring verification from the uploader, with no dataset files or download visible. The LRSTTC repository README identifies this exact URL as its Baidu Cloud download for the author-created LRSTTC Dataset, but the inspected page does not itself provide access to the data.",
+      "found_on": "https://github.com/Jiang-CHD-YunNan/LRSTTC"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "LEVEL_3B applies because the required LRSTTC Dataset is available through the GitHub link and its checked Google Drive archive. Mask R-CNN and TL-Mask R-CNN have no available implementation artifacts and are both assessed as unlikely to be rebuilt reliably."
+}

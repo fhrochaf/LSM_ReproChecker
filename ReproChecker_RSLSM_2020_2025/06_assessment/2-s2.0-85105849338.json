@@ -1,0 +1,116 @@
+{
+  "datasets": [
+    {
+      "name": "ZY-3 satellite image",
+      "description": "Four-band, 5.8 m imagery acquired in April 2013 for the study area. The authors preprocess the imagery, including outlier correction, normalization, and resampling, combine it with environmental factors, and form pixel-centered 23 × 23 model-input patches.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "ZY-3 satellite image acquired in April 2013"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route supplies this image. The paper's Data section identifies four-band ZY-3 imagery at 5.8 m, acquired in April 2013, and the Study Area section gives approximate bounds (110.30°–110.87°E, 30.02°–30.93°N). Those details narrow the search, but the exact acquisition or image record is not identified, and no product level or source record is given. The paper says the imagery was outlier-corrected, normalized, resampled, and used to make 23 × 23 pixel-centered patches, but does not provide enough processing settings to reconstruct those prepared inputs. The source and records used therefore cannot be pinned down sufficiently; this is the case where a general route or partial identification does not identify the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for this dataset. Researched route: no dataset-access route is given, and the assessment says the exact acquisition or image record cannot be identified."
+    },
+    {
+      "name": "12 environmental factors",
+      "description": "Author-prepared input layers: aspect, slope, elevation, terrain relief, profile curvature, plan curvature, lithology, bedding structure, NDVI, MNDWI, distance to fault, and distance to rivers. The factors were preprocessed, including outlier correction, normalization and resampling, and concatenated with the image for the combined input; they were also tested as a factors-only input. NDVI and MNDWI are derived from remote-sensing imagery.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "geological maps",
+        "geographic information databases",
+        "ZY-3 satellite image"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route supplies these author-prepared layers. Section II-C and the Data section name the factors and say they were generated from geological maps, geographic information databases, and remote-sensing imagery. The paper refers to Table II for factor sources, but the supplied text contains only the table heading, not its source entries. The area is approximately identified, but the specific source records or product versions and the factor-generation procedures are not. Outlier correction, normalization, resampling, and concatenation are mentioned without settings. Consequently, neither the source layers nor the processing needed to obtain the factors as used are sufficiently pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for these layers. Researched route: no dataset-access route is given; the source records and product versions are not identified, and the assessment says the layers as used cannot be sufficiently pinned down."
+    },
+    {
+      "name": "landslide label",
+      "description": "Reference labels constructed from historical landslide records, satellite-image interpretation and field-survey data for the study area. The paper states that pixels were randomly split into 146,242 training samples (30%) and 341,232 test samples, from 487,474 total samples. Training samples were augmented, giving 584,968 training samples; the test count remained unchanged. The paper also presents training and validation convergence curves, but does not specify the validation split or reconcile it with the stated train/test split.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; field-survey data provided by the Headquarters for the prevention and control of geo-hazards in the Three Gorges Reservoir area",
+      "derived_from": [
+        "historical landslide record",
+        "satellite images",
+        "field survey data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route supplies the labels. In the Data section, the paper says they were constructed from historical landslide records, satellite-image interpretation, and field-survey data provided by the Headquarters for the prevention and control of geo-hazards in the Three Gorges Reservoir area. It does not identify the particular records or imagery, provide the labels, or explain how the reference labels were assembled. It reports 487,474 total pixel samples, with 146,242 training samples (30%) and 341,232 test samples, and says augmentation raised the training count to 584,968. But the random split membership is not available, and the validation split shown in convergence curves is not specified or reconciled with the stated train/test split. Because the labels include interpretation and are not shared, they cannot be reconstructed from the description; this is the case of author-created, unshared labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for the labels. Researched route: no dataset-access route is given, and the assessment says the labels and split membership are not shared or reconstructible from the description."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DenseNet",
+      "description": "The authors implement a modified DenseNet-BC with three dense blocks, six layers per block, growth rate 12, drop rate 0.2, and dilation rates 5, 2, and 1 from shallow to deep. It classifies 23 × 23 pixel patches. The paper evaluates image-only, environmental-factors-only, and combined image-plus-factors inputs. It also reports an optimized DenseNet configuration using horizontal flipping, Gaussian-noise addition and rotation for data augmentation, followed by fine-tuning. These input and optimization configurations are variants of the same method, not separate decision methods; the learned network makes the landslide/non-landslide decision.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors' code, weights, or configuration. Section II describes a modified DenseNet-BC with three dense blocks, six layers per block, growth rate 12, drop rate 0.2, and dilation rates 5, 2, and 1. It also describes 23 × 23 patches and image-only, factors-only, and combined-input variants. The Data section gives some preprocessing and the sample counts and split proportions. However, key workflow details are missing: the transition compression setting is not given, the classification head is not specified, and the paper does not give the loss, optimizer, learning rate, epochs or stopping rule, batch size, or a defined validation protocol. Some training values could be chosen by a practitioner, but the missing implementation details and protocol prevent rebuilding an equivalent workflow as described. The case is a described public architecture with an incompletely specified implementation and training procedure.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The link checks are empty, so no accessible paper link provides the authors' code, weights, or configuration for DenseNet; the landing page is not accessible and has no links. No route to a published implementation of this new-code method is reported, and the workflow assessment rates reconstruction as unlikely."
+    },
+    {
+      "name": "DenseNet with data augment and fine-tuning",
+      "description": "This optimized variant uses the same modified DenseNet-BC landslide classifier and image-plus-environmental-factor inputs as DenseNet. The authors augment training samples by horizontal flipping, adding Gaussian noise, and rotation, then apply fine-tuning. The network makes the landslide/non-landslide decision.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors' code, weights, or configuration. Section IV-C identifies horizontal flipping, Gaussian-noise addition, and rotation, followed by fine-tuning, and says this variant uses the DenseNet model. It does not specify the augmentation settings, what fine-tuning changes or how it is performed, or the training details missing for DenseNet, including the loss, optimizer, learning rate, epochs or stopping rule, batch size, and validation protocol. Naming the operations and saying to fine-tune does not define an equivalent workflow; the added variant-specific steps and training procedure are insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The link checks are empty, so no accessible paper link provides the authors' code, weights, or configuration for this variant; the landing page is not accessible and has no links. No route to a published implementation of this new-code method is reported, and the workflow assessment rates reconstruction as unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets—ZY-3 satellite image, 12 environmental factors, and landslide label—and both methods have no provided artifacts and are each assessed as unlikely to be reconstructed. No checked links are available; thus neither the methods nor required data are available or likely to be obtained or rebuilt."
+}

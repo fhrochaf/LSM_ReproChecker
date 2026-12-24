@@ -1,0 +1,160 @@
+{
+  "datasets": [
+    {
+      "name": "128 × 128-pixel tiles",
+      "description": "The model inputs were prepared from high-resolution aerial imagery sourced from the Aerial Survey and Remote Sensing Branch of the Forestry and Nature Conservation Agency, Ministry of Agriculture. The authors applied RGB and LAB color correction, cut the imagery into 128 × 128-pixel tiles, and augmented tiles by rotations of 90, 180, and 270 degrees. They assembled normal tiles into training and test sets with three alternative tree-tile proportions, and used abnormal tiles in testing. The paper reports about 505,000 normal tiles and 17,112 abnormal tiles overall; it describes initial test sets of 40,000 normal and 12,500 abnormal tiles, with additional abnormal samples used in refined testing. The paper links example tiles, not an explicitly complete release of the prepared dataset.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the tiles from imagery sourced from the Aerial Survey and Remote Sensing Branch of the Forestry and Nature Conservation Agency, Ministry of Agriculture.",
+      "derived_from": [
+        "high-resolution aerial images"
+      ],
+      "link": "https://github.com/marchgeo/Landslide-AI-Example-Datasets",
+      "link_assessment": [
+        {
+          "url": "https://github.com/marchgeo/Landslide-AI-Example-Datasets",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/marchgeo/Landslide-AI-Example-Datasets",
+          "note": null,
+          "name": "Landslide-AI-Example-Datasets",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The accessible GitHub repository is titled “Landslide-AI-Example-Datasets,” matching the paper’s linked example-dataset resource. However, the inspected page lists no files or README and shows only an MIT license, so it does not give access to the “128 × 128-pixel tiles” or “tile content classifications,” nor does it specify their records or selection.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub link, Landslide-AI-Example-Datasets (https://github.com/marchgeo/Landslide-AI-Example-Datasets), is accessible but contains no files or README, so it does not provide the tiles. The paper says the source was 28 high-altitude aerial images from the Aerial Survey and Remote Sensing Branch, including 10 from Fuxing District and 18 from unspecified regions across Taiwan, at 25 cm resolution. It gives a month-by-month count but not the acquisition years or individual image records; the exact spatial coverage of the 18 additional images is also not identified. The paper describes color correction, 128 × 128 tiling, and rotations, and reports approximate totals and pool proportions, but does not provide the imagery, exact tile selection, or exact prepared dataset. The described sampling and splits do not make the underlying image records retrievable. The example-tiles link is not a complete dataset release.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Landslide-AI-Example-Datasets GitHub link has no files or README and provides no tiles. Researched route: no dataset access or other route to the complete prepared tiles is given; the source imagery and exact tile selection are not sufficiently identified to obtain or reconstruct them."
+    },
+    {
+      "name": "tile content classifications",
+      "description": "The authors manually categorized tiles as trees, buildings, roads, rivers, riverbanks, agricultural land, or landslide anomaly. These categories were used to construct the normal training and test sets with the stated tree-tile proportions and to provide normal/abnormal reference classes for the initial and refined testing and threshold evaluation. GANomaly is trained on normal image tiles; the paper does not describe these categories as labels supplied to the model during fitting.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "high-resolution aerial images"
+      ],
+      "link": "https://github.com/marchgeo/Landslide-AI-Example-Datasets",
+      "link_assessment": [
+        {
+          "url": "https://github.com/marchgeo/Landslide-AI-Example-Datasets",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/marchgeo/Landslide-AI-Example-Datasets",
+          "note": null,
+          "name": "Landslide-AI-Example-Datasets",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The accessible GitHub repository is titled “Landslide-AI-Example-Datasets,” matching the paper’s linked example-dataset resource. However, the inspected page lists no files or README and shows only an MIT license, so it does not give access to the “128 × 128-pixel tiles” or “tile content classifications,” nor does it specify their records or selection.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Landslide-AI-Example-Datasets GitHub link provides no data files or README and does not provide the classifications. The paper says tiles were manually categorized by prominent terrain feature and gives category names, pool counts, and tree-tile proportions for the training and test sets. However, the underlying tiles are not available from that link, and the paper does not provide the individual tile records or their assigned classes. Because these are manual classifications, they cannot be reconstructed by a mechanical conversion from the paper’s aggregate counts. The paper’s description does not identify the full source image records or the exact classified samples.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Landslide-AI-Example-Datasets GitHub link has no files or README and provides no classifications or individual tile records. Researched route: no dataset access or other route is given; the paper’s category descriptions and aggregate counts do not provide the manual classifications."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Train 1",
+      "description": "The GANomaly variant trained on normal aerial-image tiles with 60% tree tiles and the remaining 40% divided evenly among buildings, roads, rivers, riverbanks and agricultural land. The authors applied RGB and LAB color correction, sliced 25 cm imagery into 128 × 128-pixel tiles and augmented tiles by rotation. GANomaly learns normal patterns from the normal tiles; its encoder-loss anomaly score is thresholded to identify abnormal tiles. The paper reports this variant alongside Train 2 and Train 3.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "GANomaly GitHub repository (Akcay 2024); the authors modified the original scripts and wrote custom Python scripts.",
+      "link": "https://github.com/samet-akcay/ganomaly",
+      "workflow_assessment": {
+        "reasoning": "The checked GANomaly GitHub link (https://github.com/samet-akcay/ganomaly) is accessible but is a third-party base implementation, not the authors’ adapted implementation, code, weights, or configuration; it does not specify this variant’s preprocessing or 60% tree-tile selection. The paper identifies the GANomaly architecture and losses, gives loss weights (1, 50, 1), batch size 16, input size 128, latent size 1000, 200 epochs, and describes rotation augmentation. It also gives the Train 1 class ratio, randomized selection, threshold evaluation using Youden’s and Closest methods, and the weighted ranking formula. However, the aerial-image records and prepared tiles are not obtainable as described, and the RGB/LAB correction is not specified operationally: the base image and exact adjustments are not identified. The paper also does not state the optimizer or learning rate, and describes the custom script modifications only broadly. Thus the workflow cannot be rebuilt as described from the paper and checked sources. This is the case of an adapted model whose inputs and method-specific implementation details are not sufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible https://github.com/samet-akcay/ganomaly link is a THIRD_PARTY base implementation, not the authors’ adapted code, weights, or configuration for Train 1. No route to the authors’ own implementation is given."
+    },
+    {
+      "name": "Train 2",
+      "description": "The GANomaly variant trained on normal aerial-image tiles with 50% tree tiles and the remaining 50% divided evenly among buildings, roads, rivers, riverbanks and agricultural land. The authors applied RGB and LAB color correction, sliced 25 cm imagery into 128 × 128-pixel tiles and augmented tiles by rotation. GANomaly learns normal patterns from the normal tiles; its encoder-loss anomaly score is thresholded to identify abnormal tiles. The paper identifies this as the best-performing trained model.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "GANomaly GitHub repository (Akcay 2024); the authors modified the original scripts and wrote custom Python scripts.",
+      "link": "https://github.com/samet-akcay/ganomaly",
+      "workflow_assessment": {
+        "reasoning": "The checked GANomaly GitHub link (https://github.com/samet-akcay/ganomaly) supplies only the third-party base code, not the authors’ adapted implementation, weights, or configuration, and it does not specify Train 2’s 50% tree-tile selection. The paper gives the GANomaly architecture and loss weights (1, 50, 1), batch size 16, input size 128, latent size 1000, 200 epochs, and rotation augmentation. It describes the 50% tree ratio, random sampling, threshold procedures, weighted ranking, and the refined-test threshold averaging. Still, the source aerial-image records and prepared tiles cannot be obtained from the checked example-data link. The RGB/LAB correction lacks an operationally reproducible specification, including the selected base image and exact adjustments; optimizer and learning rate are also unstated, and the authors describe their code changes only in general terms. These gaps prevent an equivalent rebuild. This is the case of a described public base with study-specific adaptations and data-preparation steps that are not sufficiently specified or supplied.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible https://github.com/samet-akcay/ganomaly link is a THIRD_PARTY base implementation, not the authors’ adapted code, weights, or configuration for Train 2. No route to the authors’ own implementation is given."
+    },
+    {
+      "name": "Train 3",
+      "description": "The GANomaly variant trained on normal aerial-image tiles with 40% tree tiles and the remaining 60% divided evenly among buildings, roads, rivers, riverbanks and agricultural land. The authors applied RGB and LAB color correction, sliced 25 cm imagery into 128 × 128-pixel tiles and augmented tiles by rotation. GANomaly learns normal patterns from the normal tiles; its encoder-loss anomaly score is thresholded to identify abnormal tiles. The paper reports this variant alongside Train 1 and Train 2.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "GANomaly GitHub repository (Akcay 2024); the authors modified the original scripts and wrote custom Python scripts.",
+      "link": "https://github.com/samet-akcay/ganomaly",
+      "workflow_assessment": {
+        "reasoning": "The checked GANomaly GitHub link (https://github.com/samet-akcay/ganomaly) is an accessible third-party base implementation, not the authors’ adapted code, weights, or configuration, and it does not specify Train 3’s 40% tree-tile selection. The paper identifies GANomaly, gives loss weights (1, 50, 1), batch size 16, input size 128, latent size 1000, 200 epochs, and rotation augmentation. It also reports the variant’s tile proportions and describes random sampling, threshold evaluation, and the weighted ranking procedure. However, the checked example-dataset repository provides no tiles, while the source aerial image records and their precise dates and coverage are not identified. The RGB/LAB correction does not specify the base image or exact adjustment procedure; optimizer and learning rate are not stated, and the custom code modifications are only broadly described. The method therefore cannot be rebuilt equivalently from the paper and checked sources. This is the case of a public base with study-specific preprocessing and adaptations whose inputs and operational details are incomplete.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible https://github.com/samet-akcay/ganomaly link is a THIRD_PARTY base implementation, not the authors’ adapted code, weights, or configuration for Train 3. No route to the authors’ own implementation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/samet-akcay/ganomaly",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/samet-akcay/ganomaly",
+      "note": null,
+      "name": "GANomaly GitHub repository",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Train 1",
+        "Train 2",
+        "Train 3"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The repository is accessible and its README describes a PyTorch implementation of Akcay et al.’s GANomaly, with training instructions and a generic custom-dataset layout. It is the third-party base implementation cited for the three adapted training methods, but the repository does not show the study’s aerial-image preprocessing, tile selection, or Train 1/2/3 tree ratios; those adaptations are not provided here.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Both required MAIN datasets lack obtainable artifacts and are assessed UNLIKELY to be reconstructed; the example-dataset link is empty. Train 1, Train 2, and Train 3 lack their authors’ adapted implementations, and their workflows are assessed UNLIKELY to be rebuilt from the accessible third-party GANomaly base and paper descriptions."
+}

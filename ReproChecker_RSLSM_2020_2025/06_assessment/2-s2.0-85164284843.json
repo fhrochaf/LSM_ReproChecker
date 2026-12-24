@@ -1,0 +1,98 @@
+{
+  "datasets": [
+    {
+      "name": "novel loess landslide dataset",
+      "description": "The authors combine the Bijie landslide disaster dataset with their self-made loess landslide data. The self-made image samples are cropped from Google Earth imagery into 512 × 512-pixel patches. The combined dataset is standardized following the COCO format and split into training, validation, and test sets at an 8:1:1 ratio. These image data are the model inputs; the paper reports no retrieval link for the prepared combined dataset.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide disaster dataset",
+        "Google Earth images"
+      ],
+      "link": "https://earth.google.com/",
+      "link_assessment": [
+        {
+          "url": "https://earth.google.com/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://earth.google.com/web/",
+          "note": null,
+          "name": "Google Earth",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to Google Earth’s web app, which describes a general globe and geospatial-data service. It is a third-party provider page, not a page giving access to the authors’ “novel loess landslide dataset”; it also shows no specific imagery records or selection used in the study.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link gives the prepared dataset. The Google Earth link resolves to the general web app, not the authors’ images or samples, and dataset_access describes free viewing rather than a download of the used imagery. The paper identifies the public Bijie landslide disaster dataset as one source and describes the other part as self-made: Google Earth imagery at 0.8 m, supplemented by Landsat 8 for interpretation. But it does not provide exact imagery dates or records, image coordinates, or a retrieval route for the combined dataset. The labels were manually checked, corrected, removed, and supplemented with potential landslides, then annotated by hand; those exact decisions and labels cannot be recovered from the descriptions. Cropping to 512 × 512, COCO formatting, and an 8:1:1 split are described, but the split membership is not provided. The paper’s Sections 2.2–2.3 and its data-availability statement (“Data will be made available on request”) decide this; the Google Earth link does not supply the artifact.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Google Earth link (https://earth.google.com/) is a general third-party web app and provides no artifact for the prepared dataset. Researched route: the Google Earth historical-imagery information named in dataset access describes source imagery and viewing, not a route to the combined dataset, its exact imagery, or its annotations."
+    },
+    {
+      "name": "Landsat 8 images",
+      "description": "Used to help distinguish background objects and interpret landslide boundaries in Google Earth imagery; the paper does not describe Landsat 8 as an input to the model. It reports applying Brovey fusion to panchromatic and multispectral bands to produce a 15 m fused image.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landsat 8 images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route supplies the images. Section 2.2 says Landsat 8 imagery from the same area was used to help interpret Google Earth imagery and that Brovey fusion combined panchromatic and multispectral bands into a 15 m image. However, it gives no acquisition dates, product level, exact scenes, or precise extents for the sampling areas. Naming Landsat 8 and describing the fusion is not enough to identify the records used; the paper’s reference to “the same area” does not pin down the imagery or period. Section 2.2 is the deciding passage, and no checked link provides the dataset.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the Landsat 8 images. Researched route: no dataset-access route is given, and the description of Landsat 8 imagery does not identify or provide the scenes used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Mask R-CNN + weight transfer function + Mask IoU",
+      "description": "The authors adapt Mask R-CNN for loess landslide instance detection and segmentation with mostly bounding-box annotations and a smaller set of mask annotations. They train the detector using bounding-box labels, then train the mask branch on samples with segmentation masks while keeping the convolutional features and bounding-box head fixed; a weight transfer function transfers detection weights to the mask branch. A mask IoU head estimates mask quality and calibrates the classification score. The neural network makes the detection and segmentation decisions. The reported model without the mask IoU head is a component variant, not a separate method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Mask R-CNN",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ code, weights, or configuration, so the paper’s description decides reproducibility. It gives a substantial outline: ResNet-101-FPN backbone; detection training on bounding boxes followed by mask-head training with convolutional features and the box head fixed; a Mask IoU head with four 3×3 convolutional layers and three fully connected layers; and score calibration at inference. It also reports batch size 8, input size 512×512, SGD, momentum 0.9, weight decay 0.0001, and initial learning rate 0.001. But the paper’s own weight-transfer component is not specified well enough to rebuild: it defines ωseg = T(ωdet; θ) and calls T a lightweight fully convolutional network, without giving its structure, settings, or a complete parameterization. The training description also omits the total number of epochs or stopping rule and augmentation settings, and the loss description for the mask-IoU head is not fully consistent (L2 regression is stated in one passage, while the later loss description gives classification, box, and mask losses). These omissions in Sections 3.2–3.3 make an equivalent implementation of the contributed method uncertain.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides the authors’ code, weights, or configuration; the method’s link is null and the link checks are empty. No researched route to the authors’ adapted implementation is provided, and the workflow assessment identifies underspecified components that make an equivalent implementation uncertain."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "This is LEVEL_1 because the required MAIN input, novel loess landslide dataset, is not clearly obtainable and assessed UNLIKELY, and the Mask R-CNN + weight transfer function + Mask IoU implementation is not clearly obtainable and assessed UNLIKELY. Landsat 8 images are SUPPORT-only and do not affect the status."
+}

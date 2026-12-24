@@ -1,0 +1,213 @@
+{
+  "datasets": [
+    {
+      "name": "PlanetScope",
+      "description": "Four-band multispectral imagery (blue, green, red, and NIR) is used as optical input. The paper does not give the acquisition dates or specific records for the imagery supplied to the CNN. It separately reports using cloud-free PlanetScope imagery from November 2019 to manually delineate the landslide inventory, and Fig. 1 depicts imagery acquired on 28 November 2015; the paper does not establish that either is the CNN input acquisition.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Planet Labs, Inc.",
+      "derived_from": null,
+      "link": "https://api.planet.com",
+      "link_assessment": [
+        {
+          "url": "https://api.planet.com",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://docs.planet.com/",
+          "note": null,
+          "name": "PlanetScope",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolved to Planet's documentation site, which describes its platform and APIs. This is a third-party provider documentation portal, not a PlanetScope dataset record or download page, so it does not itself provide the PlanetScope imagery used in the paper.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the imagery: https://api.planet.com resolves to Planet’s documentation, not a dataset record or download. The paper specifies four-band PlanetScope imagery at 3 m resolution, but does not identify the acquisition dates or scenes supplied to the CNN. It separately specifies cloud-free November 2019 imagery for manual inventory delineation, while Fig. 1 shows imagery acquired on 28 November 2015; neither is established as the CNN input. The access information gives a limited route through Planet’s Education and Research Program, but that route does not identify the records used. The input imagery therefore cannot be pinned down as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://api.planet.com resolves to Planet documentation and provides no PlanetScope imagery. Researched route: Planet’s Education and Research Program page offers limited PlanetScope access, but does not identify the scenes used as CNN inputs."
+    },
+    {
+      "name": "NDVI",
+      "description": "An NDVI layer calculated by the authors from the PlanetScope NIR and red bands and used with the four spectral bands as optical input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides this study-prepared layer. The paper gives the NDVI formula and says it is calculated from PlanetScope NIR and red bands, enough to reproduce the mechanical calculation if the same imagery were available. However, the CNN input PlanetScope acquisition is not identified, and the checked Planet API link is only documentation; the access route does not specify the scenes. The source records needed to recreate the NDVI as used therefore cannot be obtained from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked link providing the study-prepared NDVI layer. Researched route: the Planet Education and Research Program page provides a limited route to source PlanetScope imagery, not the NDVI layer or the unspecified scenes needed to recreate it as used."
+    },
+    {
+      "name": "topographical factors",
+      "description": "Study-prepared slope, aspect, plan curvature, and altitude layers used in the topography-augmented CNN configurations. The paper describes the source DEM as a 12.5 m DEM from the ALOS PALSAR sensor in the materials section, but elsewhere calls it a 5 m DEM; it does not resolve this discrepancy.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "DEM from the ALOS PALSAR sensor"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link provides these derived layers or their source DEM. The paper describes altitude, slope, aspect, and plan curvature, but gives conflicting DEM resolutions: Section III.C says 12.5 m from the ALOS PALSAR sensor, while the earlier description says 5 m. It does not resolve which DEM was used or specify the processing that produced the layers. The exact source and resolution cannot be pinned down well enough to recreate the inputs as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked link providing these layers or their source DEM. Researched route: none is identified; the paper’s conflicting 5 m and 12.5 m DEM descriptions do not establish which source to obtain."
+    },
+    {
+      "name": "six training datasets",
+      "description": "Six input configurations were used to train the CNN: optical data alone; optical data with slope, aspect, plan curvature, or altitude individually; and optical data with all four topographic factors. The paper says the training data were from outside the study site and that random original-window shifting approximately doubled the training-data size. It does not identify the training locations or clearly describe the training reference labels.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope",
+        "NDVI",
+        "topographical factors"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides these author-prepared datasets. The paper identifies six input configurations (optical alone; optical plus each of slope, aspect, plan curvature, or altitude; and optical plus all four factors) and says they were drawn from outside the study site and enlarged about twofold by random original-window shifting. It does not identify the training locations, the reference labels, or how samples were selected and partitioned. The underlying PlanetScope acquisitions are also unspecified, and the topographic source has a 5 m versus 12.5 m discrepancy. The configurations alone are insufficient to reconstruct the training datasets as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked link providing the author-prepared training datasets. Researched route: the Planet Education and Research Program page offers limited access to source imagery, not the training samples, locations, or reference labels."
+    },
+    {
+      "name": "inventory dataset of the polygons of the landslides for the study area",
+      "description": "The authors manually delineated 168 landslide polygons (326.59 ha) from cloud-free PlanetScope imagery from November 2019 and visually verified them using available GPS field points. This study-area inventory was held out from CNN training and used to assess the resulting maps. The paper describes it as reserved for result validation.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides the inventory. Section III.A says the authors manually delineated 168 polygons covering 326.59 ha from cloud-free PlanetScope imagery from November 2019 and visually verified them using available GPS points. This identifies the general period and study area, but not the exact imagery records or a precise spatial boundary; more importantly, the manually drawn polygons are not shared and cannot be rebuilt from the description. The Planet API link is only documentation, and the access route does not identify the imagery scenes. The inventory’s held-out role for result validation does not make its labels obtainable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked link providing the manually delineated inventory. Researched route: the Planet Education and Research Program page offers limited access to source imagery, not the polygons or the exact imagery records used to delineate them."
+    },
+    {
+      "name": "field data of GPS points of the landslide",
+      "description": "Available field GPS points were used to visually verify the manually delineated landslide inventory. The paper does not say that the points were supplied to the CNN or used as training or test labels.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides the points. The paper only says that available field GPS points were used to visually verify the manually delineated inventory; it gives no point locations, collection details, or source from which the records could be retrieved. They are not described as CNN inputs or labels, but the support data itself cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked link providing the GPS points. Researched route: none is identified; the paper gives no point locations or retrieval source."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CNN O",
+      "description": "The optical-only stream uses the four PlanetScope spectral bands and NDVI as inputs to the authors’ CNN. It produces a landslide map that is evaluated individually; the paper also includes CNN-result fusion using the D–S model as part of its overall workflow. The CNN architecture is described as having a first convolution layer with a kernel size of five, three further convolution layers with a kernel size of three, and three 2 × 2 max-pooling layers.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Trimble’s eCognition software, based on the Google TensorFlow software library; D–S processing in QGIS",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper identifies the optical inputs (PlanetScope bands and NDVI) and gives a partial architecture: a first convolution layer with a 5-pixel kernel, three further convolution layers with 3-pixel kernels, and three 2 × 2 max-pooling layers. It does not give sufficient architecture details such as layer widths or the full output/decision structure, nor the loss, optimizer, learning rate, epochs or stopping rule, batch and input sizes, or a reconstructible training-sample and split protocol. Training locations and reference labels are unclear, and the CNN input acquisitions are unspecified. The paper also mentions thresholds above 90% chosen through cross-validation and a 350 m² polygon cutoff, but does not fully specify threshold selection or the postprocessing workflow. Its D–S fusion is described with general equations and a high-level account, but the conversion of CNN results and evidence into masses for the fusion is not fully operationalized. These omissions prevent rebuilding the described stream and overall workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is inaccessible and the checked link list is empty, so no paper link provides code, weights, or configuration for CNN O. The cited eCognition, TensorFlow, and QGIS tools do not provide the authors’ implementation settings, and no researched implementation route is identified."
+    },
+    {
+      "name": "CNN OT",
+      "description": "This optical-plus-topography stream uses the PlanetScope bands and NDVI with topographic layers. The paper evaluates configurations adding slope, aspect, plan curvature, altitude, or all four factors; these are input configurations of the stream, not separate methods. The CNN produces the landslide maps, and the overall workflow also combines maps from different CNN scenarios using the D–S model.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Trimble’s eCognition software, based on the Google TensorFlow software library; D–S processing in QGIS",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives the same partial CNN architecture as for CNN O and identifies the added topographic inputs (slope, aspect, plan curvature, altitude), including the tested input configurations. However, it omits sufficient architecture details, the loss and training settings, and a reconstructible sample/label and split protocol. The training locations and CNN imagery acquisitions are not identified, and the source DEM is inconsistent between 5 m and 12.5 m. The paper’s threshold and polygon-removal statements do not fully specify postprocessing. Its D–S fusion is described with general equations and a high-level account, but the conversion of CNN results and evidence into masses for the fusion is not fully operationalized. These missing and ambiguous elements prevent rebuilding the workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is inaccessible and the checked link list is empty, so no paper link provides code, weights, or configuration for CNN OT. The cited eCognition, TensorFlow, and QGIS tools do not provide the authors’ implementation settings, and no researched implementation route is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither CNN O nor CNN OT is made available, and both have UNLIKELY reconstruction assessments. The required inputs—PlanetScope, NDVI, topographical factors, six training datasets, and the inventory dataset of the polygons of the landslides for the study area—also have UNLIKELY assessments; the limited PlanetScope access route does not identify the scenes used."
+}

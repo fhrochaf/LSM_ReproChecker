@@ -1,0 +1,68 @@
+{
+  "datasets": [
+    {
+      "name": "slope failure and landslide bounding-box labels",
+      "description": "Bounding-box annotations for slope failures and landslides accompany the samples used for target detection. The paper illustrates the annotated ranges and says the resulting samples were split into training, validation, and test sets in a 6:2:2 ratio. The data are available from the corresponding authors upon request; no retrieval URL is given.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "orthographic remote sensing images of Huangdao District, 1 m resolution"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access record provides the labels. The Data Availability Statement says the data are available from the corresponding authors upon request, which is not an accessible route. The paper identifies orthographic remote sensing images of Huangdao District at 1 m resolution, and describes cropping to 300 × 300 pixels with 100 × 100 overlap, augmentations, 1500 resulting samples, and a 6:2:2 train/validation/test ratio. This gives the general area, resolution, sample preparation, and proportions, but not the imagery acquisition dates or source, the exact imagery records, or enough detail to recover the hand-marked bounding boxes shown illustratively in Figure 5. The split proportions are stated, but membership and the procedure for assigning samples are not. As the labels are authors' annotations and neither the labels nor source imagery are provided by a checked link, the dataset cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the labels. Researched route: the data availability statement says the labels are available from the corresponding authors upon request, but gives no retrieval route; the supplied assessment says the labels cannot be obtained as used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Improved Faster R-CNN",
+      "description": "This evaluated variant uses VGG16 as the backbone and adds the proposed multi-scale feature enhancement module to Faster R-CNN. The module fuses high-resolution weak-semantic and low-resolution strong-semantic features using three parallel residual-based convolution blocks with 3 × 3, 5 × 5, and 7 × 7 kernels. RPN proposes regions, ROI pooling produces fixed-size features, and classification and regression heads make the target-class and bounding-box predictions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks; PyTorch",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors' code, weights, or configuration. For the ResNet50 variant, the paper describes the Faster R-CNN pipeline and ResNet50 backbone, and gives the added module's broad design: three parallel residual-based convolution blocks with 3 × 3, 5 × 5, and 7 × 7 kernels that fuse high-resolution weak-semantic and low-resolution strong-semantic features. It also reports 300 × 300 input crops, augmentations, a 6:2:2 split, batch size 2, 200 epochs with 50 frozen-backbone epochs, learning rate 0.0001, Adam, and confidence threshold 0.5. However, it does not specify the module's exact connections and operations sufficiently to implement the feature fusion, nor provide the loss or key training and detection settings such as augmentation parameters and relevant proposal/NMS values. The paper also says parameter selection used trial and error without giving the tested configurations. The named Faster R-CNN base does not resolve these omissions in the authors' added module and configuration, so an equivalent workflow is not sufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links provide the authors’ code, weights, or configuration for the ResNet50 variant. The cited Faster R-CNN and PyTorch are the base method and framework, not an implementation of the authors’ adaptation; no route to that adaptation is given."
+    },
+    {
+      "name": "Improved Faster R-CNN",
+      "description": "This evaluated variant uses ResNet50 as the backbone and adds the same multi-scale feature enhancement module as the VGG16 variant. The module fuses high-resolution weak-semantic and low-resolution strong-semantic features using three parallel residual-based convolution blocks with 3 × 3, 5 × 5, and 7 × 7 kernels. RPN proposes regions, ROI pooling produces fixed-size features, and classification and regression heads make the target-class and bounding-box predictions.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks; PyTorch",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors' code, weights, or configuration. For the ResNet50 variant, the paper describes the Faster R-CNN pipeline and ResNet50 backbone, and gives the added module's broad design: three parallel residual-based convolution blocks with 3 × 3, 5 × 5, and 7 × 7 kernels that fuse high-resolution weak-semantic and low-resolution strong-semantic features. It also reports 300 × 300 input crops, augmentations, a 6:2:2 split, batch size 2, 200 epochs with 50 frozen-backbone epochs, learning rate 0.0001, Adam, and confidence threshold 0.5. However, it does not specify the module's exact connections and operations sufficiently to implement the feature fusion, nor provide the loss or key training and detection settings such as augmentation parameters and relevant proposal/NMS values. The paper also says parameter selection used trial and error without giving the tested configurations. The named Faster R-CNN base does not resolve these omissions in the authors' added module and configuration, so an equivalent workflow is not sufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links provide the authors’ code, weights, or configuration for the ResNet50 variant. The cited Faster R-CNN and PyTorch are the base method and framework, not an implementation of the authors’ adaptation; no route to that adaptation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required slope failure and landslide bounding-box labels are not clearly obtainable and are assessed as unlikely to be recovered as used. Neither Improved Faster R-CNN variant has an available implementation, and both are assessed as unlikely to be reproduced from the workflow description."
+}

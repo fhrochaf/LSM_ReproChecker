@@ -1,0 +1,74 @@
+{
+  "datasets": [
+    {
+      "name": "Google Earth images in the Linzhi area",
+      "description": "The authors extracted 612 landslide photos from Google Earth for 2010–2019 and applied geometric transformation, color disturbance, and Gaussian-blur augmentation, resulting in 3060 samples. The method takes RGB images as input; the model description specifies a 416 × 416 input. The paper does not report the train/test split details.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery, Linzhi area, 2010–2019"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the authors’ image set. In the Dataset section, the paper identifies Google Earth, the Linzhi area, and 2010–2019, and reports extracting 612 landslide photos. That pins down the broad area and period, but not the acquisition dates or individual imagery records/views, image extents, or a reproducible procedure for selecting the photos. The paper says the photos were augmented with random combinations of geometric transformation, color disturbance, and Gaussian blur (sigma X = sigma Y = 10), but does not specify the transformations or sampling procedure sufficiently to reconstruct the exact derived samples. It also does not give train/test split details. Thus, the named source and broad temporal and spatial description do not identify the data as used; this is the case of the authors’ own image set with insufficiently specified source records and preparation.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the dataset link field is null, and no checked link provides the authors’ image set. Researched route: dataset_access is null and no route to the set is identified; the supplied assessment says the broad source, area, and period do not identify the imagery used."
+    },
+    {
+      "name": "Landslide labels in PASCAL VOC format",
+      "description": "The authors annotated the collected landslide samples using Labelimg in PASCAL VOC format. These labels were used to train and test the model; the paper does not specify the split details.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth images in the Linzhi area"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the labels. The Dataset section says the authors annotated the collected images with Labelimg in PASCAL VOC format, but provides neither the annotation files nor the hand-drawn labeling decisions needed to recreate them. PASCAL VOC identifies a format, not the actual labels. The train/test split is also unspecified, and the labels derive from the Google Earth images in the Linzhi area, whose individual records are not pinned down. This is the case of the authors’ own hand-labeled data that is not shared and cannot be reconstructed from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the dataset link field is null, and no checked link provides the labels. Researched route: dataset_access is null and no route to the annotation files is identified; the supplied assessment says the format description does not provide the authors’ labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOv4-lite",
+      "description": "The method detects landslide objects in 416 × 416 RGB images. It uses YOLOv4 as its base, replaces the CSPdarknet53 backbone with MobileNetv3, uses depth-separable convolutions in the PANet structure, and adds coordinate attention in the bottleneck. The trained neural network makes the detection decision. The paper evaluates alternative convolution and attention configurations as comparisons/ablations, not as separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv4 (Bochkovskiy et al. 2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration. The paper describes the main changes to the YOLOv4 base: replacing CSPdarknet53 with MobileNetv3, using depth-separable convolutions in PANet, and adding coordinate attention in the bottleneck. It also gives some workflow and training details, including 416 × 416 RGB input, two 75-step training phases with different batch sizes and learning rates, momentum, weight decay, and backbone freezing in the first phase. However, key details needed to rebuild an equivalent workflow are missing or ambiguous: the MobileNetv3 variant and exact modified network configuration are not stated in the text; the coordinate-attention reduction ratio is defined symbolically but no value is given; the loss is not specified; and “SGD optimized by Adam” leaves the optimizer unclear. The paper also does not specify the train/test split or how the samples were assigned, and its augmentation description is general rather than a full configuration. This is the case of an adapted deep-learning method whose own implementation details are not specified sufficiently; there is no accessible implementation link to fill the gaps.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the method link is null and no checked link provides the authors’ code, weights, or configuration. The cited source, YOLOv4 (Bochkovskiy et al. 2020), is the base, not the authors’ adaptations; no published implementation route for YOLOv4-lite is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither YOLOv4-lite nor either required MAIN-experiment dataset has an available artifact or a stated route to obtain one. The supplied assessments rate reconstruction of the method, the Google Earth images, and the derived labels as UNLIKELY."
+}

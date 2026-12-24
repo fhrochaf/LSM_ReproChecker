@@ -1,0 +1,206 @@
+{
+  "datasets": [
+    {
+      "name": "ALOS-2 A122",
+      "description": "Hokkaido SAR acquisitions: pre-event images from 2018-08-25, 2017-08-26 and 2016-08-27, and a post-event image from 2018-09-08. The authors process the full-polarimetric stack into high-resolution L-band backscattering, dual-polarimetric mDP and full-polarimetric scattering-power Z-score inputs for GSBA.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "JAXA via the EO-RA2 research program (PI number: ER2A2N006)",
+      "derived_from": [
+        "ALOS-2 data between 2016 and 2018"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible dataset link or dataset-access route is listed. The paper’s Table 1 identifies track A122 and the pre-event dates (2018-08-25, 2017-08-26, 2016-08-27) and post-event date (2018-09-08); the data-availability statement says the data were provided by JAXA through the EO-RA2 research program and gives PI number ER2A2N006. Those details identify the acquisitions, but the inputs give no route to obtain program-provided data. The paper describes processing steps, but this does not resolve access to the underlying acquisitions.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page lists no links, and no checked link provides the acquisitions. Researched route: no dataset-access route is supplied; the assessment identifies the JAXA EO-RA2 program and PI number ER2A2N006 but gives no route to obtain the data."
+    },
+    {
+      "name": "S-1 A68",
+      "description": "Hokkaido Sentinel-1 acquisitions: pre-event images from 2018-09-01, 2018-08-20 and 2018-08-08, and a post-event image from 2018-09-13. The authors process the stack into medium-resolution C-band VV backscattering and dual-polarimetric mDP Z-score inputs for GSBA.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "ESA; retrieved from ASF DAAC",
+      "derived_from": [
+        "Copernicus Sentinel data between 2016 and 2018"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the scenes. The paper’s Table 1 pins down track A68 and the pre- and post-event dates, and Sections 2.1–2.3 identify the SLC stack and describe calibration, thermal-noise removal, speckle attenuation, multilooking, geocoding and Z-score generation. The data-availability statement identifies Copernicus Sentinel data retrieved from ASF DAAC, which supplies a retrieval route; the acquisition dates, track, study area and product context identify the records to retrieve. The paper does not give every processing setting, but the acquisitions and overall conversion to the described inputs are sufficiently specified to obtain an equivalent data stack.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page lists no links, and no checked link provides the scenes. Researched route: the assessment identifies ASF DAAC as the retrieval source, but no dataset-access page or catalogue entry is supplied."
+    },
+    {
+      "name": "CSK A",
+      "description": "Hokkaido COSMO-SkyMed acquisitions: pre-event images from 2018-06-04 and 2017-07-16, and a post-event image from 2018-09-08. The authors process the stack into ultra-high-resolution X-band HH backscattering Z-score inputs for GSBA.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "e-GEOS",
+      "derived_from": [
+        "COSMO-SkyMed data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the data. Table 1 gives the Hokkaido CSK acquisitions’ dates, track A, StripMap mode, 3 m resolution and HH polarization; the paper also defines the Hokkaido area of interest and describes the Z-score processing. The data-availability statement says the COSMO-SkyMed data were purchased from e-GEOS. The exact scenes and area can therefore be identified for a paid acquisition route, although the paper does not provide scene identifiers or every processing setting.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page lists no links, and no checked link provides the scenes. Researched route: the assessment identifies e-GEOS as the paid source, but no dataset-access page or catalogue entry is supplied."
+    },
+    {
+      "name": "S-1 D105",
+      "description": "Putanpunas Sentinel-1 acquisitions: pre-event images from 2017-05-29, 2017-05-17, 2017-05-05, 2017-04-23 and 2017-04-11, and a post-event image from 2017-06-10. The authors process the stack into medium-resolution C-band VV backscattering Z-score inputs for GSBA.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "ESA; retrieved from ASF DAAC",
+      "derived_from": [
+        "Copernicus Sentinel data between 2016 and 2018"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the scenes. Table 1 specifies track D105 and the five pre-event dates (2017-05-29, 2017-05-17, 2017-05-05, 2017-04-23, 2017-04-11) and post-event date (2017-06-10); the paper identifies Sentinel-1 IW data and describes its processing in Sections 2.1–2.3. The data-availability statement identifies Copernicus Sentinel data retrieved from ASF DAAC. With the dates, track and Putanpunas study area, the acquisition records are identifiable from that archive. Some processing settings are not specified, but the source scenes can be retrieved as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page lists no links, and no checked link provides the scenes. Researched route: the assessment identifies ASF DAAC as the retrieval source, but no dataset-access page or catalogue entry is supplied."
+    },
+    {
+      "name": "Hokkaido landslide patches",
+      "description": "Reference inventory of more than 3,300 landslide patches manually identified by GSI from aerial photographs after the 2018 Hokkaido Eastern Iburi earthquake. The polygons are used to assess GSBA outputs; the validation data are resampled to match each SAR datatype’s spatial resolution.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Geospatial Information Authority of Japan (GSI)",
+      "derived_from": null,
+      "link": "https://www.gsi.go.jp/common/000204728.zip",
+      "link_assessment": [
+        {
+          "url": "https://www.gsi.go.jp/common/000204728.zip",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "Hokkaido landslide patches",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a ConnectError. Its contents could not be inspected, which does not establish that the artifact is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is GSI’s mapped inventory of landslide and deposit areas interpreted from post-earthquake aerial photographs after the 2018 Hokkaido Eastern Iburi earthquake.",
+        "access": "OPEN",
+        "access_notes": "GSI publicly provides the landslide-distribution map and states that it is available in GIS-usable form as well as PDF; the GSI map catalogue lists the layer. The source located confirms public provision, though not the exact paper’s resampled validation files.",
+        "source_url": "https://maps.gsi.go.jp/development/ichiran.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The GSI ZIP link (https://www.gsi.go.jp/common/000204728.zip) was not accessible when checked, so it does not provide the artifact. The dataset-access information points to GSI’s map catalogue, which confirms public provision of the mapped inventory in GIS-usable form, though not the paper’s resampled files. The paper identifies the GSI inventory as more than 3,300 manually mapped patches from aerial photographs acquired on 6 and 11 September 2018, and Figure 3 gives the source ZIP link. This identifies the external inventory; resampling its mapped areas to match the SAR resolutions is a mechanical operation described in the paper. The accessible GSI catalogue route and the paper’s source and event details are sufficient to obtain the inventory as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.gsi.go.jp/common/000204728.zip was UNCHECKED and NOT_ACCESSIBLE, so it does not provide the inventory. Researched route: the GSI map catalogue at https://maps.gsi.go.jp/development/ichiran.html confirms public provision of the mapped inventory in GIS-usable form, though not the paper’s resampled files."
+    },
+    {
+      "name": "Putanpunas landslide patch",
+      "description": "Reference polygon for the 7 June 2017 rainfall-triggered landslide. The authors manually mapped it by comparing SPOT-6/7 images acquired on 18 April 2017 and 5 July 2017. The polygon is used to assess GSBA outputs; validation data are resampled to match each SAR datatype’s spatial resolution.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "SPOT-6/7 images acquired on 18 April 2017 and 5 July 2017"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible link or dataset-access route provides this author-created polygon. Section 4.2 says the authors manually mapped the patch by comparing SPOT-6/7 images from 18 April and 5 July 2017, and Figure 8 shows the resulting polygon. The dates and image type identify the imagery on which it was based, but the paper does not provide the polygon or enough information to reconstruct its hand-drawn boundary. The mechanical resampling to SAR resolutions cannot recover the original manually interpreted label.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link provides the author-created polygon. Researched route: none is supplied; the cited SPOT-6/7 image dates identify the imagery but not the manually interpreted boundary, which the assessment says cannot be reconstructed from the paper."
+    },
+    {
+      "name": "global 30-m DEM",
+      "description": "The paper uses a pre-event global 30-m DEM to calculate local incidence angles and layover-shadow masks for the SAR processing. These derived products are auxiliary to the SAR inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Farr et al. (2007), The Shuttle Radar Topography Mission",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is the approximately 30 m, 1-arc-second Shuttle Radar Topography Mission elevation product, produced by NASA and its SRTM partner agencies.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "NASA Earthdata/LP DAAC provides the SRTM global 1-arc-second product. NASA says Earth science data are free and openly available, but an Earthdata Login is required to download them.",
+        "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link directly provides the DEM artifact, but the dataset-access source is NASA Earthdata/LP DAAC’s SRTM global 1-arc-second product catalogue, which offers a free download with an Earthdata Login. The paper calls this the pre-event global 30-m DEM and cites Farr et al. (2007), which identifies SRTM; it uses the DEM to derive local incidence angles and layover-shadow masks over the study areas. For this global product, the citation and stated resolution identify the product, while the study areas identify the subsets. The data can be retrieved and subset to those areas.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no link directly provides the DEM. Researched route: NASA Earthdata/LP DAAC’s SRTM global 1-arc-second product catalogue, https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003, identifies the product and offers access with a free Earthdata Login."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Growing Split-Based Approach (GSBA)",
+      "description": "GSBA takes SAR-derived Z-score maps, calculated from post-event values and statistics over pre-event time series, as inputs. It splits images into tiles, fits tri-modal Gaussian histograms, selects tiles using proxy thresholds, and grows patches with consistent distributions. It estimates Bayesian change probabilities from the fitted distributions, repeats the procedure at multiple tile sizes, and selects a final binary map using Ripley’s K. The paper evaluates it with several SAR-derived input types, including backscattering coefficients and polarimetric products; these are input variants of GSBA, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights or configuration, so the paper description decides. Sections 2–3 and Appendix A describe the inputs and processing order: derive pre-event time-series Z-scores, split the image, fit tri-modal Gaussians, select and grow tiles, estimate Bayesian probabilities, form binary maps, and select among tile sizes using Ripley’s K. The appendix gives the Gaussian model, proxy definitions and thresholds (AD > 1.9, BC > 0.98, SR > 0.05, NR > 0.4), equal prior probabilities, default probability cutoff 0.5, and the K calculation settings. However, key choices remain underspecified: tile sizes are only constrained to 10–500 pixels and said to depend on image dimensions and a preferred number of test sets; the default is a range of 4–8 rather than a fixed value. The number of repeated random seed starts is only described as “a few,” and choosing the “intermediate” Ripley’s K result is not operationally defined. These gaps leave the multiscale selection and patch-growing workflow insufficiently determined to rebuild an equivalent method that behaves as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page lists no links, and the checked-link list is empty, so no accessible paper link provides GSBA code, weights, or configuration. Researched route: no published implementation or other route is supplied; the workflow is described in the paper but its assessment rates reconstruction as unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method artifact is directly available: Growing Split-Based Approach (GSBA) is not clearly obtainable and its workflow likelihood is UNLIKELY. No required dataset is ARTIFACT_AVAILABLE; ALOS-2 A122 and Putanpunas landslide patch are UNLIKELY, while S-1 A68, CSK A, S-1 D105, Hokkaido landslide patches, and global 30-m DEM are LIKELY."
+}

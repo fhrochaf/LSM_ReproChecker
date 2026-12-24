@@ -1,0 +1,290 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 Level 1C imagery (Kodagu)",
+      "description": "Input imagery for the Kodagu case study. The user selected pre- and post-event images around the 17 August 2018 event (image selectors -5 and 4 after visual inspection); the paper does not state the exact acquisition dates for these selected images. The method uses bands B2, B3, B4, B8, B11, and B12 from each image and derives vegetation and bare-soil features, including pre- and post-event NDVI and change features. The app filters images by location and event date, with cloud-pixel percentage below 30% and GEE cloud masking; the user selects images after visual inspection.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, using Sentinel-2 data provided by ESA",
+      "derived_from": [
+        "Sentinel-2 Level 1C data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the imagery. The paper identifies Sentinel-2 Level 1C, the 17 August 2018 event, the AOI (longitude 75.61°–75.80°, latitude 12.40°–12.51°), the cloud-percentage filter, and cloud masking. It also says the selected images were selectors -5 and 4 after visual inspection, but does not give their acquisition dates or scene identifiers. The app link is not accessible as a data or code artifact, so the exact pre- and post-event records selected cannot be pinned down from that link or the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for this dataset. Researched route: none is provided; the assessment says the selected scenes' acquisition dates and identifiers cannot be pinned down."
+    },
+    {
+      "name": "NASA DEM",
+      "description": "The one-arc-second NASA DEM is used as the elevation input for the Kodagu and Kotrupi case studies. The authors derive slope and aspect from this DEM for use as additional terrain features.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "NASA JPL",
+      "derived_from": null,
+      "link": "https://doi.org/10.5067/MEASURES/NASADEM/NASADEM_HGT.001",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5067/MEASURES/NASADEM/NASADEM_HGT.001",
+          "status": "RESOLVES",
+          "http_status": 202,
+          "final_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001",
+          "note": null,
+          "name": "NASA DEM",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The DOI redirected to the NASA Earthdata catalog page for NASADEM_HGT.001, but the page returned HTTP 202 with no readable content when checked. Because its contents could not be inspected, the artifact and its relationship to the publication could not be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "NASADEM is a global elevation model produced by NASA’s Jet Propulsion Laboratory and distributed through NASA’s Land Processes Distributed Active Archive Center.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "NASA Earthdata lists NASADEM 1-arc-second data as openly shared without restriction; downloading from NASA Earthdata requires a free Earthdata account.",
+        "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The DOI https://doi.org/10.5067/MEASURES/NASADEM/NASADEM_HGT.001 did not provide an accessible artifact when checked; it redirected to a NASA Earthdata catalog page that returned no readable content. However, the paper names NASA DEM at one-arc-second resolution, and the dataset access information identifies NASADEM_HGT.001 as openly available through NASA Earthdata with free registration. The paper identifies the study areas, so a reader can retrieve the named product for them; slope and aspect are separate derived entries.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the DOI https://doi.org/10.5067/MEASURES/NASADEM/NASADEM_HGT.001 redirected to a NASA Earthdata catalog page that was NOT_ACCESSIBLE, so it did not provide the artifact directly. Researched route: https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001 identifies NASADEM_HGT.001 as openly shared with free registration."
+    },
+    {
+      "name": "Slope and aspect",
+      "description": "Terrain features derived from the NASA DEM and supplied to the classifier for both case studies.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "NASA DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): NASA DEM: NASADEM is a global elevation model produced by NASA’s Jet Propulsion Laboratory and distributed through NASA’s Land Processes Distributed Active Archive Center.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "NASA DEM: NASA Earthdata lists NASADEM 1-arc-second data as openly shared without restriction; downloading from NASA Earthdata requires a free Earthdata account.",
+        "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides the prepared slope and aspect layers. The dataset access route points to NASA DEM, and the paper identifies the source as the one-arc-second NASA DEM and states that slope and aspect are derived from it for both case studies. These are standard terrain derivatives that can be mechanically generated from the named DEM over the study areas; the paper does not specify the derivation settings, but the source and transformations are enough to rebuild equivalent layers.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the prepared slope and aspect layers. Researched route: https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001 is a route to the source NASA DEM, not to the prepared layers; the assessment says equivalent terrain derivatives are likely to be rebuilt from that source."
+    },
+    {
+      "name": "Kodagu NRSC landslide data",
+      "description": "NRSC landslide mapping used as a comparison reference in the Kodagu case study. The authors state that this data was acquired from Bhuvan.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "National Remote Sensing Centre (NRSC)",
+      "derived_from": null,
+      "link": "https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php#",
+      "link_assessment": [
+        {
+          "url": "https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php#",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php#",
+          "note": null,
+          "name": "Kodagu NRSC landslide data",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is accessible and shows an NDEM user manual/support page with general disaster information and examples of disaster layers. It is a Bhuvan/NRSC portal, but the page does not provide or identify the specific Kodagu landslide inventory cited in the paper.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is NRSC landslide mapping for Kodagu, listed through the Indian Space Research Organisation’s Bhuvan geoportal.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Bhuvan’s landslide service publicly lists landslide inventories, including Karnataka mapping, and Bhuvan describes data downloads through its services as available with login credentials. The search found the portal and inventory listing, but did not definitively confirm a downloadable file for this exact Kodagu product.",
+        "source_url": "https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/landslide/landslide.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Bhuvan link (https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php#) is accessible but provides general portal documentation, not the specific Kodagu inventory. Dataset access notes that Bhuvan lists landslide inventories, including Karnataka mapping, and describes downloads via login, but does not confirm a downloadable file for this exact product. The paper says the NRSC mapping followed the August 2018 Kodagu landslides and was acquired from Bhuvan, but does not identify the exact inventory record or its data file. The portal route therefore does not establish that the specific comparison data can be retrieved.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php# is ACCESSIBLE but provides general portal documentation, not the specific Kodagu inventory. Researched route: https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/landslide/landslide.php identifies a portal with landslide inventories, but the assessment does not confirm a downloadable file for this exact product."
+    },
+    {
+      "name": "Kotrupi NRSC landslide extent",
+      "description": "The NRSC-annotated Kotrupi landslide extent was treated as ground truth for comparison with the ML-CASCADE result.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Roy et al. (2018), reporting NRSC mapping",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is the NRSC-annotated Kotrupi landslide extent referenced in Roy et al. (2018), rather than a separately identified public data release.",
+        "access": "UNKNOWN",
+        "access_notes": "Search found the cited Kotrupi study and NRSC-related mapping context, but no definitive public catalogue or download provider for the specific extent used as ground truth.",
+        "source_url": "https://www.isro.gov.in/media_isro/pdf/LandslideAtlas_2023.pdf"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the extent. Dataset access identifies Roy et al. (2018) as the source but reports no definitive public catalogue or download for the specific NRSC annotation. The paper pins down the event (13 August 2017), location, and source imagery described by Roy et al. (Resourcesat-2 LISS-IV and Cartosat-2S acquired on 15 and 16 August), and reports approximate dimensions and area. It does not provide the annotated boundary, and the hand-drawn reference extent cannot be reconstructed from those descriptions alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the extent. Researched route: the cited source https://www.isro.gov.in/media_isro/pdf/LandslideAtlas_2023.pdf does not establish a public catalogue or download for the specific annotation."
+    },
+    {
+      "name": "Google Earth Pro imagery",
+      "description": "Imagery viewed by the authors using the time-lapse feature to manually delineate more than 100 landslides in Kodagu. The paper says some locations lacked post-landslide high-resolution imagery, so the resulting manual reference inventory is incomplete. This imagery supports label creation; it is not described as a model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth Pro",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth Pro provides Google Earth satellite and aerial imagery, including historical imagery where available.",
+        "access": "OPEN",
+        "access_notes": "Google Earth Pro imagery can be viewed through the free desktop application without an account. This is viewing access; the imagery is not an open archive of downloadable source scenes, and use is subject to Google’s terms.",
+        "source_url": "https://www.google.com/help/terms_maps"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the imagery records used. The access information describes free viewing in Google Earth Pro, not an open download of source scenes. The paper says the authors used the time-lapse feature to delineate more than 100 Kodagu landslides and notes that post-landslide high-resolution imagery was unavailable in some places. Although the paper gives the event and study area and shows example imagery dates (January and October 2018), it does not identify the dates or records used for all the manual interpretations. The exact imagery and resulting hand-drawn reference inventory therefore cannot be retrieved or rebuilt from the cited source and description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the imagery records used. Researched route: https://www.google.com/help/terms_maps describes viewing access, not an archive or download of the imagery records used for the manual interpretations."
+    },
+    {
+      "name": "NRSC landslide data for Kodagu",
+      "description": "NRSC landslide extent data used as a comparison reference for the Kodagu mapping. The paper says it was acquired from Bhuvan.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "National Remote Sensing Centre (NRSC); Bhuvan",
+      "derived_from": null,
+      "link": "https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php#",
+      "link_assessment": [
+        {
+          "url": "https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php#",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php#",
+          "note": null,
+          "name": "Kodagu NRSC landslide data",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is accessible and shows an NDEM user manual/support page with general disaster information and examples of disaster layers. It is a Bhuvan/NRSC portal, but the page does not provide or identify the specific Kodagu landslide inventory cited in the paper.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is NRSC landslide extent mapping for Kodagu, accessed through Bhuvan, the Indian Space Research Organisation’s geoportal.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Bhuvan lists landslide inventories and describes data downloads through its services as available with login credentials. The search found the portal listing, but did not definitively confirm a downloadable file for this exact Kodagu product.",
+        "source_url": "https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/landslide/landslide.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Bhuvan link (https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php#) provides general portal documentation, not the Kodagu landslide extent. Dataset access notes that Bhuvan lists landslide inventories and describes downloads via login, but does not confirm a downloadable file for this specific product. The paper says the Kodagu NRSC data was acquired from Bhuvan and identifies the August 2018 event, but gives no exact inventory record or file. Thus the portal route and paper do not pin down the specific comparison data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php# is ACCESSIBLE but provides general portal documentation, not the specific Kodagu extent. Researched route: https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/landslide/landslide.php describes a portal listing, but does not confirm a downloadable file for this exact product."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ML-CASCADE (pixel-based)",
+      "description": "The user selects pre- and post-event Sentinel-2 imagery, delineates an area of interest, and supplies landslide and non-landslide sample points. The method uses Sentinel-2 bands, vegetation and bare-soil indices, and terrain information to train a Random Forest classifier on pixels; the resulting landslide probabilities are thresholded to create a binary landslide extent. This pixel-based variant may produce salt-and-pepper noise.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://hydrosense.users.earthengine.app/view/ml-cascade",
+      "workflow_assessment": {
+        "reasoning": "The checked app link, https://hydrosense.users.earthengine.app/view/ml-cascade, loads only a generic Earth Engine Apps Home page; it provides no authors’ code, weights, or configuration. The paper describes the workflow—select pre/post Sentinel-2 imagery and an AOI, draw landslide and non-landslide points, construct spectral/vegetation/soil/terrain features, train a Random Forest, and threshold its probability output. It gives a default probability threshold of 0.5 and example sample counts, but not the Random Forest hyperparameters or a complete feature specification and calculation settings. The BSI equation as printed also has the same expression in its numerator and denominator. The paper does not specify the exact selected Kodagu imagery records. These omissions prevent an equivalent workflow from being rebuilt reliably.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper's link, https://hydrosense.users.earthengine.app/view/ml-cascade, is ACCESSIBLE but UNRELATED: it shows a generic Earth Engine Apps Home page and provides no code, weights, or configuration. No researched published implementation is identified."
+    },
+    {
+      "name": "ML-CASCADE (object-based)",
+      "description": "This variant follows the same user-selected imagery, sample creation, feature inputs, Random Forest classification, and probability-thresholding workflow as the pixel-based variant, but first segments the image into objects using Simple Non-Iterative Clustering (SNIC). The Random Forest makes the landslide decision for the objects. The paper reports this as the object-based option and notes that larger objects may overestimate landslide extent.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://hydrosense.users.earthengine.app/view/ml-cascade",
+      "workflow_assessment": {
+        "reasoning": "The checked app link, https://hydrosense.users.earthengine.app/view/ml-cascade, provides only a generic Earth Engine Apps Home page, not authors’ code, weights, or configuration. The paper describes the pixel-based workflow preceded by SNIC segmentation, and names SNIC’s compactness, connectivity, and neighborhood-size parameters. It does not provide their values, the Random Forest hyperparameters, or complete feature calculation settings; the printed BSI equation is also internally ambiguous. Although the paper explains the sequence and reports that larger objects can overestimate extent, the missing SNIC settings and classifier details are central to rebuilding this variant.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper's link, https://hydrosense.users.earthengine.app/view/ml-cascade, is ACCESSIBLE but UNRELATED: it shows a generic Earth Engine Apps Home page and provides no code, weights, or configuration. No researched published implementation is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://hydrosense.users.earthengine.app/view/ml-cascade",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://hydrosense.users.earthengine.app/view/ml-cascade",
+      "note": null,
+      "name": "ML-CASCADE",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL loaded, but the page shows only the generic “Earth Engine Apps Home” and links to general Earth Engine pages; it does not show the ML-CASCADE app or any related code, data, or configuration.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither ML-CASCADE method has an available implementation, and the required Sentinel-2 imagery and NRSC comparison datasets are not clearly obtainable and are assessed unlikely to be reconstructed. Slope and aspect are assessed likely to be rebuilt from the named NASA DEM, so some required data can likely be reconstructed."
+}

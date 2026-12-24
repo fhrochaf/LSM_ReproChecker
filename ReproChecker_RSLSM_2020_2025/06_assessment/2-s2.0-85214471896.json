@@ -1,0 +1,182 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset",
+      "description": "Paired image and DEM inputs from TripleSat (0.8 m; 2018.5–2018.8). The paper reports 514 training, 44 validation, and 212 test samples, and a model input size of 256 × 256. Labeled training examples are used alongside unlabeled training images; the reported label ratios select 2%, 6%, 30%, or 100% of the training set.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie landslide dataset"
+          ],
+          "specifies": [
+            "Bijie landslide dataset"
+          ],
+          "found_links": [],
+          "evidence": "The page describes the Bijie landslide dataset and its downloadable optical images, landslide masks and boundaries, and DEMs; it says the imagery was cropped from TripleSat scenes captured May–August 2018 and cites the earlier Ji et al. (2020) dataset paper. This is the dataset page itself, so it provides the dataset, which the publication reuses. No data or code links were visible in the inspected page text.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Wuhan University GPCV page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) is marked accessible and provides the Bijie dataset’s images, landslide masks and boundaries, and DEMs. The paper’s Data Availability Statement links to the same page. Because the dataset artifact is provided by this checked link, its likelihood is null; the dataset’s preparation and split details are not judged here.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible http://gpcv.whu.edu.cn/data/Bijie_pages.html link is THIRD_PARTY and provides the Bijie landslide dataset, including images, landslide masks and boundaries, and DEMs. Researched route: dataset_access names the open Wuhan University GPCV page at https://gpcv.whu.edu.cn/data/Bijie_pages.html, which provides the same dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "HPM-Match",
+      "description": "A semi-supervised segmentation framework evaluated with U-Net, using a student model and an exponential-moving-average teacher. It trains on labeled image-mask pairs and unlabeled images. Its independent triple-stream perturbation (ITP) combines input, feature, and model consistency losses; its dual-branch input perturbation (DIP) applies weak and strong augmentations and CutMix to form input consistency targets. The U-Net produces pixel-level landslide predictions. DIP and ITP are components of HPM-Match, not separately reported methods; the perturbation ablations are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides HPM-Match code, weights, or configuration. The GPCV link provides data, not a method implementation. The paper describes the student and EMA teacher, the input-, feature-, and model-consistency streams, loss equations and weights, and augmentation types and probabilities (Sections 2.2–2.4 and Table 1). It also gives several training settings, including U-Net, optimizer, learning rate, batch size, weight decay, and input size (Section 4 and Table 3). However, it does not state the epoch count, and it does not explain how the labeled examples at each reported label ratio are selected. Further reproduction details are missing for the custom setup: the auxiliary decoder G is only identified as using PixelShuffle, without enough architectural detail to specify it, and augmentation strengths and CutMix mask-generation details are not fully parameterized. The paper names the standard U-Net base, but the added components and training protocol are not fully pinned down. This is the case where a new method is described but important component and training details remain unspecified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible GPCV page provides the Bijie landslide dataset, while the accessible Zenodo record and archive link provide the Nepal dataset, not HPM-Match; the SciDB link was NOT_ACCESSIBLE and provides no checked artifact. No paper link or researched published-implementation route provides HPM-Match code, weights, or configuration."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Bijie landslide dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      {
+        "name": "Nepal landslide dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://zenodo.org/records/3675410#.XygLJChKiUk"
+      },
+      {
+        "name": "Sichuan landslide and debris flow disaster dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.scidb.cn/en/detail?dataSetId=803952485596135424#p2"
+      }
+    ],
+    "author_statement": "Data Availability Statement: “The download link for the Bijie landslide dataset is http://gpcv.whu.edu.cn/data/Bijie_pages.html, accessed on 2 January 2025; the download link for the Nepal landslide dataset is https://zenodo.org/records/3675410#.XygLJChKiUk, accessed on 2 January 2025; and the download link for the Sichuan landslide and debris flow disaster dataset is https://www.scidb.cn/en/detail?dataSetId=803952485596135424#p2, accessed on 2 January 2025.” No code availability statement is shown."
+  },
+  "links": [
+    {
+      "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "note": null,
+      "name": "Bijie landslide dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Bijie landslide dataset"
+      ],
+      "specifies": [
+        "Bijie landslide dataset"
+      ],
+      "found_links": [],
+      "evidence": "The page describes the Bijie landslide dataset and its downloadable optical images, landslide masks and boundaries, and DEMs; it says the imagery was cropped from TripleSat scenes captured May–August 2018 and cites the earlier Ji et al. (2020) dataset paper. This is the dataset page itself, so it provides the dataset, which the publication reuses. No data or code links were visible in the inspected page text.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/3675410#.XygLJChKiUk",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/3675410#.XygLJChKiUk",
+      "note": null,
+      "name": "Nepal landslide dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Nepal landslide dataset"
+      ],
+      "specifies": [
+        "Nepal landslide dataset"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1"
+      ],
+      "evidence": "The Zenodo record is an open dataset by Bragagnolo and coauthors, titled “Nepal landslide dataset for semantic segmentation”; it describes 230 training, 35 validation, and 10 test GeoTIFF images with associated PNG masks. The record provides the dataset itself, so it matches the cited Nepal dataset, but it is third-party data rather than an artifact created by the HPM-Match authors.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.scidb.cn/en/detail?dataSetId=803952485596135424#p2",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.scidb.cn/en/detail?dataSetId=803952485596135424#p2",
+      "note": null,
+      "name": "Sichuan landslide and debris flow disaster dataset",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL returned HTTP 200, but the page yielded no readable content when fetched, so its dataset description or files could not be inspected. The artifact and its relationship to the publication therefore remain undetermined.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1",
+      "note": null,
+      "name": "Nepal landslide dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The archive download resolved, and its Zenodo record identifies it as the open “Nepal landslide dataset for semantic segmentation,” created by researchers other than the publication’s authors. The record describes 230 training, 35 validation, and 10 test GeoTIFF images with corresponding masks; this does not match the supplied analysis dataset name, “Bijie landslide dataset,” or provide HPM-Match code or files.",
+      "found_on": "https://zenodo.org/records/3675410#.XygLJChKiUk"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required Bijie landslide dataset is available through the paper-linked GPCV dataset page, but HPM-Match has no available implementation artifact and its given likelihood is UNLIKELY. The data is therefore available while the method is not."
+}

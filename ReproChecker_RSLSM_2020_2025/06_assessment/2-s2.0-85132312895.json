@@ -1,0 +1,164 @@
+{
+  "datasets": [
+    {
+      "name": "Planetscope (PS) Visual Basemaps",
+      "description": "The authors used monthly October mosaics from 2016–2020 at 4.77 m resolution, with red, green, and blue bands, to form bitemporal pairs with a 12-month time gap. Images were sliced into 256 × 256 patches and landslide-scene patches selected. Site A supplied 227 training and 90 validation image pairs; Site B supplied 52 test pairs. The training samples were augmented with rotations and horizontal/vertical flips; the paper reports 1,812 augmented training samples.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors prepared the image patches from imagery obtained from Planet Labs Inc.",
+      "derived_from": [
+        "Planetscope (PS) Visual Basemaps"
+      ],
+      "link": "https://www.planet.com/explorer",
+      "link_assessment": [
+        {
+          "url": "https://www.planet.com/explorer",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.planet.com/explorer/",
+          "note": null,
+          "name": "Planetscope (PS) Visual Basemaps",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The URL resolved with HTTP 200, but the page returned no readable content when inspected, so its contents could not be assessed. This is not evidence that the artifact is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery: the Planet Explorer link resolves, but its contents could not be assessed and it is marked NOT_ACCESSIBLE. The paper identifies monthly October PS Visual Basemaps from 2016–2020, 4.77 m resolution, RGB bands, and 12-month image-pair gaps. It also gives broad site descriptions, patch size, pair counts and train/validation/test allocation. However, the patches were prepared by the authors, and the paper does not pin down the exact image footprints or individual mosaic records, nor the selection and patch membership sufficiently to retrieve the same prepared dataset. dataset_access is null, so no alternate download route was found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.planet.com/explorer resolves but is marked NOT_ACCESSIBLE, with UNDETERMINED relevance and no provided artifact. Researched route: dataset_access is null, so no alternate route was found."
+    },
+    {
+      "name": "manually annotated ground truth",
+      "description": "The authors visually compared bitemporal PS images using relative brightness, texture, shape, and spatial context, and manually annotated landslide polygons. Google Earth imagery was used to reduce interpretation errors, and PS imagery was overlaid on a 30-m SRTM DEM for 3D visual interpretation. Labels were organized to match the image-patch split: training and validation at Site A and testing at Site B. The paper reports 608 mapped polygons overall and 369, 155, and 84 change instances for training, validation, and testing, respectively.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Planetscope (PS) Visual Basemaps",
+        "Google Earth images",
+        "SRTM DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google. | SRTM DEM: The Shuttle Radar Topography Mission DEM is a near-global elevation dataset produced through a NASA-led collaboration and distributed by USGS EROS and NASA Earthdata.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location. | SRTM DEM: The 1-arc-second global product is available at no cost through USGS EarthExplorer; NASA Earthdata Search also catalogs SRTM products. The identified download routes require an account.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these labels. The paper’s Data preprocessing passage describes manually interpreting bitemporal PS imagery and drawing polygons, with Google Earth imagery and a 30-m SRTM overlay as aids; Table 1 gives aggregate counts and the site-based split. The source imagery and broad split are described, but the individual hand-drawn polygons and exact label locations are not shared or mechanically recoverable from the counts and annotation criteria. The dataset_access routes only to the source imagery and DEM, not the prepared labels. Since the annotations were manually created, the ground truth as used cannot be rebuilt from those sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the labels. Researched route: dataset_access identifies Google Earth imagery and SRTM DEM as annotation aids, not a route to the prepared polygons or labels; the assessment says the labels cannot be recovered from the supplied counts and criteria."
+    },
+    {
+      "name": "Google Earth images",
+      "description": "Very-high-resolution imagery was consulted by the authors to reduce errors while visually preparing the landslide annotations. Image dates and a retrieval link are not stated. These images were not inputs to the trained networks.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the imagery used. The paper says very-high-resolution Google Earth imagery was consulted to reduce interpretation errors but gives no image dates or specific records. The dataset_access source, Google’s historical-imagery documentation, describes free viewing where available, not a verified route to download the underlying images as files; dates and coverage vary by location. The study locations are described, but without the imagery dates the images consulted cannot be identified as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for these images. Researched route: the cited Google historical-imagery documentation describes viewing imagery where available, but does not identify or provide the specific images used; dates and records are not stated."
+    },
+    {
+      "name": "30-m resolution SRTM DEM",
+      "description": "The authors overlaid Planetscope imagery on this DEM for 3D visualizations to aid interpretation of terrain and mapped landslides. It was used as visual support, not as a model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Farr et al. (2007)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The 30-m SRTM DEM is a global elevation product produced by the Shuttle Radar Topography Mission and distributed by the USGS EROS Center.",
+        "access": "OPEN",
+        "access_notes": "The USGS describes SRTM 1 Arc-Second Global (about 30 m) as open distribution and available at no cost, including through EarthExplorer.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link directly provides the DEM artifact, but dataset_access identifies an open, no-cost route through USGS EarthExplorer (with account registration). The paper specifies a 30-m resolution SRTM DEM, cites Farr et al. (2007), and describes the study sites; this identifies the standard global elevation product and the area to subset for the stated visual overlays. The paper does not give exact overlay extents, but exact tile or scene identifiers are not needed to retrieve this standard product for the study area.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the DEM. Researched route: dataset_access identifies the open, no-cost SRTM 1 Arc-Second Global product through USGS EarthExplorer; the assessment says this standard product and the study area suffice to retrieve the DEM for the overlays."
+    }
+  ],
+  "methods": [
+    {
+      "name": "STANet",
+      "description": "The authors apply STANet to bitemporal RGB Planetscope image pairs. A feature extractor processes the pre- and post-event images, the spatial–temporal attention module updates their feature maps, and the metric module computes a pixelwise Euclidean-distance map for the change prediction. The reported STANet configurations are BASE, BAM, and PAM; these are configurations of the same method, with PAM using the pyramid spatial–temporal attention module.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Chen and Shi (2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link supplies code, weights or configuration (the checked method links list is empty). The paper describes the feature extractor, spatial–temporal attention, Euclidean-distance metric, BAM and PAM variants, and batch-balanced contrastive loss; it also gives the input patch size, augmentation, learning rate schedule, 200 epochs and batch size 4. But it explicitly says the PAM’s pyramid partition scale is a crucial hyperparameter and that determining an appropriate scale is beyond the study’s scope. The paper also mentions color balancing and illumination adjustments without specifying how they are performed. Those omissions leave parts of the reported workflow, especially PAM, underdetermined, so the named prior method and citation do not make the paper’s applied configuration fully rebuildable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked method links list is empty, so no paper link provides STANet code, weights, or configuration. No researched route to a published implementation is identified; the cited source is Chen and Shi (2020)."
+    },
+    {
+      "name": "SNUNet",
+      "description": "The paper applies SNUNet to bitemporal Planetscope imagery. Its shared-weight Siamese encoder processes the two dates; nested skip connections pass features to the decoder, and the Ensemble Channel Attention Module fuses feature maps before a 1 × 1 convolution produces the change map. The network was trained from scratch.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Fang et al. (2021b)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link supplies code, weights or configuration (the checked method links list is empty). The paper describes the Siamese encoder, nested skip connections, ECAM and final 1 × 1 convolution, and names the hybrid Dice plus weighted-cross-entropy loss. It gives the 256 × 256 inputs, stated rotations and flips, learning-rate schedule, 200 epochs, batch size 4, and training from scratch. However, it does not specify the weighted-cross-entropy weighting, the optimizer, or the procedure and settings for the stated color-balancing and illumination adjustments to the imagery. These omissions leave loss and input preprocessing choices that can affect the workflow, so the description and citation to the prior SNUNet paper are not enough to rebuild the applied training setup as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked method links list is empty, so no paper link provides SNUNet code, weights, or configuration. No researched route to a published implementation is identified; the cited source is Fang et al. (2021b)."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required Planetscope (PS) Visual Basemaps and manually annotated ground truth are not clearly obtainable, and both are assessed UNLIKELY to be reconstructed. STANet and SNUNet artifacts are not clearly obtainable and their workflows are assessed UNLIKELY; the obtainable SRTM DEM and other support-only data do not change the required-data assessment."
+}

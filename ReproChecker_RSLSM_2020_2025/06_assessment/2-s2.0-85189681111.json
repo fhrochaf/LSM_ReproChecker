@@ -1,0 +1,187 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2, Bottom-of-Atmosphere reflectance in cartographic geometry (L2A). B4, NIR (10 m)",
+      "description": "Optical input used to calculate NDVIvar. PANDA-E compares 13/05/2022 with 23/05/2023. PANDA-PE compares 22/07/2022 with 17/07/2023; its land-use-change filter additionally compares 17/02/2022 with 22/02/2023, over only part of the study area. The LUC pre-event image has partial snow cover. PANDA-E uses a cloud-probability mask and manual refinement of cloud shadows; the PANDA-PE post-event image is cloud-free.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Copernicus Dataspace Service",
+      "derived_from": null,
+      "link": "https://dataspace.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://dataspace.copernicus.eu/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://dataspace.copernicus.eu/",
+          "note": null,
+          "name": "Copernicus Data Space Service",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the Copernicus Data Space Ecosystem’s general portal, describing tools and services for exploring and downloading Earth-observation data; it is not a specific Sentinel-2 L2A dataset record or download page. It is a third-party provider portal, so it does not itself provide “Sentinel-2, Bottom-of-Atmosphere reflectance in cartographic geometry (L2A). B4, NIR (10 m)”; the dataset’s own access reference would determine that.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Sentinel-2 L2A bottom-of-atmosphere imagery is produced by the European Union’s Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The Copernicus Data Space Ecosystem provides free access to Sentinel-2 L2A products; downloading through the Copernicus Data Space services requires a free account.",
+        "source_url": "https://sentinels.copernicus.eu/-/collection-1-level-2a"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Copernicus Data Space Service link (https://dataspace.copernicus.eu/) is an accessible general portal, not a dataset record or download page, so it does not give the artifact. Dataset access describes free L2A downloads with registration. Table 1 pins down the PANDA-E scenes (13/05/2022 and 23/05/2023), the PANDA-PE scenes (22/07/2022 and 17/07/2023), and the LUC scenes (17/02/2022 and 22/02/2023); the study-area section identifies the AOI. The paper also describes the cloud-probability mask and manual cloud-shadow refinement for PANDA-E, and says the PANDA-PE post-event image is cloud-free. The band wording in the dataset name is ambiguous, but the dated L2A acquisitions and study area identify the scenes to retrieve from the stated archive.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://dataspace.copernicus.eu/ is accessible but is a general portal, not a specific Sentinel-2 L2A record or download page. Researched route: dataset access names https://sentinels.copernicus.eu/-/collection-1-level-2a for the L2A product and describes free downloads with registration."
+    },
+    {
+      "name": "slope derived from 10 m DTM TIN Italy",
+      "description": "Slope derived from the 10 m DTM TIN Italy and used for the PANDA-E geomorphological filter, with a threshold of > 15°.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "10 m DTM TIN Italy"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "There is no checked link or dataset-access route for this study-derived slope layer. The paper says it was derived from “10 m DTM TIN Italy” and used with a >15° threshold, but does not supply a source record or route for that DTM. Slope derivation is mechanical, yet the source elevation data cannot be retrieved from the sources supplied, so the layer as used cannot be rebuilt from the available information.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for this dataset. Researched route: no dataset-access route or source record is supplied for the 10 m DTM TIN Italy; the assessment says the source elevation data cannot be retrieved from the supplied sources."
+    },
+    {
+      "name": "5 m DTM Emila-Region",
+      "description": "Higher-resolution terrain input used for the PANDA-PE slope filter. The paper says it became available over the whole study area a few months after the events.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Emilia-Romagna Region",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This 5 m digital terrain model is maintained and distributed by the Emilia-Romagna Region Geoportale.",
+        "access": "OPEN",
+        "access_notes": "The Emilia-Romagna Geoportale offers the 5 m DTM for free download by map sheet; it identifies the product as not for sale and publishes a CC BY 4.0 licence.",
+        "source_url": "https://geoportale.regione.emilia-romagna.it/download/dati-e-prodotti-cartografici-preconfezionati/altimetria/dtm-5m-x-5m-ultima-edizione"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link directly provides the DTM artifact. Dataset access identifies the Emilia-Romagna Geoportale download page (https://geoportale.regione.emilia-romagna.it/download/dati-e-prodotti-cartografici-preconfezionati/altimetria/dtm-5m-x-5m-ultima-edizione) and says the 5 m product is freely downloadable by map sheet. Table 1 and the methods identify this regional DTM as the PANDA-PE terrain input; the paper says it became available over the whole study area a few months after the events. Given the AOI described in the paper, the relevant map sheets can be selected, and deriving slope is a standard operation. The paper does not identify a dated edition, but the named product and access source are sufficient to obtain the input as described.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for this dataset. Researched route: dataset access names the Emilia-Romagna Geoportale download page, https://geoportale.regione.emilia-romagna.it/download/dati-e-prodotti-cartografici-preconfezionati/altimetria/dtm-5m-x-5m-ultima-edizione, and describes free downloads by map sheet."
+    },
+    {
+      "name": "Hydrographic network",
+      "description": "Shapefile from the Emilia-Romagna Region Geoportale, used to exclude or classify polygons associated with bank erosion or sediment deposition along the river system.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Emilia-Romagna Region Geoportale",
+      "derived_from": null,
+      "link": "https://geoportale.regione.emilia-romagna.it/download",
+      "link_assessment": [
+        {
+          "url": "https://geoportale.regione.emilia-romagna.it/download",
+          "status": "BROKEN",
+          "http_status": 500,
+          "final_url": "https://geoportale.regione.emilia-romagna.it/download",
+          "note": null,
+          "name": "Hydrographic network",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked; it returned HTTP 500, so its contents could not be inspected.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "The regional hydrographic network data are maintained by the Emilia-Romagna Region and catalogued through its Geoportale.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The Geoportale provides downloadable vector data, including shapefile formats, through its data-download workflow; the workflow requires entering an email address to receive the download link. The paper does not identify a specific hydrographic-network layer, so the exact layer cannot be confirmed from the supplied description.",
+        "source_url": "https://geoportale.regione.emilia-romagna.it/supporto/domande-frequenti-faq/download"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Geoportale download link (https://geoportale.regione.emilia-romagna.it/download) was broken (HTTP 500) and does not provide the artifact. Dataset access describes a regional download workflow requiring an email address, but says the specific hydrographic-network layer cannot be confirmed. Table 1 identifies only a shapefile from the Geoportale; the methods say it was intersected with candidate polygons to exclude river-related processes. Because neither the paper nor the available portal information pins down the exact layer, the input used cannot be reliably reobtained.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://geoportale.regione.emilia-romagna.it/download was checked but was broken (HTTP 500), so it did not provide the dataset. Researched route: dataset access points to https://geoportale.regione.emilia-romagna.it/supporto/domande-frequenti-faq/download and describes a download workflow, but the exact hydrographic-network layer cannot be confirmed."
+    },
+    {
+      "name": "manual landslide (ML) inventory",
+      "description": "Independent manual inventory used as reference labels to validate PANDA-E and PANDA-PE. It was mapped from Planet Scope satellite imagery and overlaps most of the study area; the paper compares the PL inventories against it.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ferrario, 2023",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This manually mapped Emilia-Romagna landslide inventory was created by Maria Francesca Ferrario and is distributed through Zenodo.",
+        "access": "OPEN",
+        "access_notes": "The inventory’s Zenodo record offers the mapped files for direct download; its description identifies the 49,103 landslides and PlanetScope imagery used to map them.",
+        "source_url": "https://zenodo.org/records/13234762"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link is listed for this dataset, so its artifact was not given by a checked link. The paper identifies Ferrario (2023), describes a manual inventory mapped from PlanetScope imagery for the May 2023 event, and cites DOI 10.5281/ZENODO.8102429. Dataset access instead gives the Zenodo URL https://zenodo.org/records/13234762 and says that its downloadable inventory identifies 49,103 landslides and the PlanetScope imagery used. These Zenodo identifiers differ, so their equivalence should be verified; however, the paper’s DOI pins down the cited inventory, and the dataset-access description supplies a direct download route for an inventory matching the paper’s stated source and description. The paper also identifies the event and the inventory’s overlap with the AOI. On the available evidence, the inventory can likely be obtained as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is listed for this dataset; the paper cites DOI 10.5281/ZENODO.8102429. Researched route: dataset access names the downloadable Zenodo record https://zenodo.org/records/13234762 for a matching inventory, although its identifier differs from the paper’s cited DOI, so equivalence should be verified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "PANDA-E",
+      "description": "The emergency-phase workflow calculates pre/post-event NDVI variation (NDVIvar) from Sentinel-2 L2A imagery, masks clouds and manually refines cloud-shadow areas, then applies Boolean NDVIvar and slope filters to identify potential landslides (PLs). For the study, the thresholds were NDVIvar <= -0.3 and slope > 15°, with slope derived from the 10 m DTM TIN Italy. Candidate polygons are intersected with the hydrographic network to filter river-related processes. This is the rapid, less-refined phase of PANDA.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the main rule-based sequence: calculate pre/post-event NDVI variation from Sentinel-2 L2A, mask clouds and manually refine cloud shadows, apply NDVIvar <= -0.3 and slope > 15° using the 10 m DTM TIN Italy, convert qualifying pixels to polygons, and intersect those polygons with the hydrographic network. It gives the image dates and identifies the Sentinel-2 cloud-probability mask layer. However, it does not give a reproducible procedure for the manual cloud-shadow refinement, and leaves details of the hydrographic-network geometry (polygon or buffered layer) unspecified. The source DTM and exact hydrographic layer are also not pinned down by the supplied sources. These omissions leave important inputs and processing decisions unresolved, so the described workflow cannot be rebuilt with confidence.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none of the checked links provides PANDA-E code, weights, or configuration; the landing page was NOT_ACCESSIBLE and had no links, and the link checks are empty. Researched route: no published implementation route is identified; the workflow assessment says unresolved input and processing details prevent confident reconstruction."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method or required dataset artifact is directly available, ruling out levels that require available artifacts. PANDA-E, slope derived from 10 m DTM TIN Italy, and Hydrographic network are assessed UNLIKELY, but Sentinel-2 L2A, 5 m DTM Emila-Region, and manual landslide (ML) inventory are likely obtainable, supporting this level."
+}

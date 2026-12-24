@@ -1,0 +1,299 @@
+{
+  "datasets": [
+    {
+      "name": "Longxi River Dataset",
+      "description": "Image inputs and corresponding landslide labels for this CAS regional subset. The paper reports 1769 images from GF-1 satellite data at 0.5 m resolution, collected between March and December 2015. Images in the CAS dataset are standardized as 512 × 512 pixel TIFFs with corresponding labels. The authors randomly split the subset into training, validation, and test portions at 8:1:1.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "CAS landslide dataset"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.10294997",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10294997",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10294997",
+          "note": null,
+          "name": "CAS Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Longxi River Dataset",
+            "Moxi Town Dataset",
+            "Jiuzhaigou Dataset",
+            "Hokkaido Iburi-Tobu Dataset"
+          ],
+          "specifies": [
+            "Longxi River Dataset",
+            "Moxi Town Dataset",
+            "Jiuzhaigou Dataset",
+            "Hokkaido Iburi-Tobu Dataset"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10294997/files/Longxi%20River(SAT).zip?download=1",
+            "https://zenodo.org/records/10294997/files/Moxi%20town%EF%BC%88UAV-0.2m%EF%BC%89.zip?download=1",
+            "https://zenodo.org/records/10294997/files/Jiuzhai%20valley%20(UAV-0.5m).zip?download=1",
+            "https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1"
+          ],
+          "evidence": "The Zenodo record describes the CAS Landslide Dataset and lists downloadable regional archives, including Longxi River (SAT), Moxi town (UAV-0.2m), Jiuzhai valley (UAV-0.5m), and Hokkaido Iburi-Tobu, matching the four datasets named in the paper. The record credits different creators and cites their CAS dataset publication, so this is third-party data reused by the paper; its listed files specify the relevant regional dataset variants.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record, https://zenodo.org/records/10294997, identifies the CAS Landslide Dataset and lists a downloadable Longxi River (SAT) archive matching this subset. The record provides the dataset artifact, so the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record at https://doi.org/10.5281/zenodo.10294997 provides the Longxi River Dataset and lists its downloadable regional archive. Researched route: none supplied separately."
+    },
+    {
+      "name": "Moxi Town Dataset",
+      "description": "Image inputs and corresponding landslide labels for this CAS regional subset. The paper reports 1635 UAV images acquired by the Sichuan Geographic Information Center between September and October 2022, at 0.2 m spatial resolution. Images in the CAS dataset are standardized as 512 × 512 pixel TIFFs with corresponding labels. The authors randomly split the subset into training, validation, and test portions at 8:1:1.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "CAS landslide dataset"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.10294997",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10294997",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10294997",
+          "note": null,
+          "name": "CAS Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Longxi River Dataset",
+            "Moxi Town Dataset",
+            "Jiuzhaigou Dataset",
+            "Hokkaido Iburi-Tobu Dataset"
+          ],
+          "specifies": [
+            "Longxi River Dataset",
+            "Moxi Town Dataset",
+            "Jiuzhaigou Dataset",
+            "Hokkaido Iburi-Tobu Dataset"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10294997/files/Longxi%20River(SAT).zip?download=1",
+            "https://zenodo.org/records/10294997/files/Moxi%20town%EF%BC%88UAV-0.2m%EF%BC%89.zip?download=1",
+            "https://zenodo.org/records/10294997/files/Jiuzhai%20valley%20(UAV-0.5m).zip?download=1",
+            "https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1"
+          ],
+          "evidence": "The Zenodo record describes the CAS Landslide Dataset and lists downloadable regional archives, including Longxi River (SAT), Moxi town (UAV-0.2m), Jiuzhai valley (UAV-0.5m), and Hokkaido Iburi-Tobu, matching the four datasets named in the paper. The record credits different creators and cites their CAS dataset publication, so this is third-party data reused by the paper; its listed files specify the relevant regional dataset variants.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/10294997/files/Moxi%20town%EF%BC%88UAV-0.2m%EF%BC%89.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10294997/files/Moxi%20town%EF%BC%88UAV-0.2m%EF%BC%89.zip?download=1",
+          "note": null,
+          "name": "Moxi Town Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Moxi Town Dataset"
+          ],
+          "specifies": [
+            "Moxi Town Dataset"
+          ],
+          "found_links": null,
+          "evidence": "The link resolves to a downloadable 1.0 GB ZIP; the Zenodo record lists it as “Moxi town（UAV-0.2m）.zip” within the CAS Landslide Dataset, a dataset credited to other authors. The file name identifies the Moxi UAV 0.2 m subset matching the publication’s Moxi Town Dataset; the archive contents were not inspectable as text.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible direct download, https://zenodo.org/records/10294997/files/Moxi%20town%EF%BC%88UAV-0.2m%EF%BC%89.zip?download=1, provides the Moxi town UAV 0.2 m archive; the accessible Zenodo CAS dataset record also lists it. The dataset artifact is given, so the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record at https://doi.org/10.5281/zenodo.10294997 and the accessible download at https://zenodo.org/records/10294997/files/Moxi%20town%EF%BC%88UAV-0.2m%EF%BC%89.zip?download=1 provide the Moxi Town Dataset. Researched route: none supplied separately."
+    },
+    {
+      "name": "Jiuzhaigou Dataset",
+      "description": "Image inputs and corresponding landslide labels for this CAS regional subset. The paper reports 1752 UAV images acquired by the Sichuan Provincial Geoinformation Center between August and September 2017, at 0.5 m spatial resolution. Images in the CAS dataset are standardized as 512 × 512 pixel TIFFs with corresponding labels. The authors randomly split the subset into training, validation, and test portions at 8:1:1.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "CAS landslide dataset"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.10294997",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10294997",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10294997",
+          "note": null,
+          "name": "CAS Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Longxi River Dataset",
+            "Moxi Town Dataset",
+            "Jiuzhaigou Dataset",
+            "Hokkaido Iburi-Tobu Dataset"
+          ],
+          "specifies": [
+            "Longxi River Dataset",
+            "Moxi Town Dataset",
+            "Jiuzhaigou Dataset",
+            "Hokkaido Iburi-Tobu Dataset"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10294997/files/Longxi%20River(SAT).zip?download=1",
+            "https://zenodo.org/records/10294997/files/Moxi%20town%EF%BC%88UAV-0.2m%EF%BC%89.zip?download=1",
+            "https://zenodo.org/records/10294997/files/Jiuzhai%20valley%20(UAV-0.5m).zip?download=1",
+            "https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1"
+          ],
+          "evidence": "The Zenodo record describes the CAS Landslide Dataset and lists downloadable regional archives, including Longxi River (SAT), Moxi town (UAV-0.2m), Jiuzhai valley (UAV-0.5m), and Hokkaido Iburi-Tobu, matching the four datasets named in the paper. The record credits different creators and cites their CAS dataset publication, so this is third-party data reused by the paper; its listed files specify the relevant regional dataset variants.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record, https://zenodo.org/records/10294997, identifies the CAS Landslide Dataset and lists the downloadable Jiuzhai valley (UAV-0.5m) archive matching this subset. The record provides the dataset artifact, so the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record at https://doi.org/10.5281/zenodo.10294997 provides the Jiuzhaigou Dataset and lists its downloadable regional archive. Researched route: none supplied separately."
+    },
+    {
+      "name": "Hokkaido Iburi-Tobu Dataset",
+      "description": "Image inputs and corresponding landslide labels for this CAS regional subset. The paper reports 1484 images acquired by the Geospatial Information Authority of Japan between September and October 2018, at 3 m spatial resolution. Images in the CAS dataset are standardized as 512 × 512 pixel TIFFs with corresponding labels. The authors randomly split the subset into training, validation, and test portions at 8:1:1.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "CAS landslide dataset"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.10294997",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10294997",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10294997",
+          "note": null,
+          "name": "CAS Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Longxi River Dataset",
+            "Moxi Town Dataset",
+            "Jiuzhaigou Dataset",
+            "Hokkaido Iburi-Tobu Dataset"
+          ],
+          "specifies": [
+            "Longxi River Dataset",
+            "Moxi Town Dataset",
+            "Jiuzhaigou Dataset",
+            "Hokkaido Iburi-Tobu Dataset"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10294997/files/Longxi%20River(SAT).zip?download=1",
+            "https://zenodo.org/records/10294997/files/Moxi%20town%EF%BC%88UAV-0.2m%EF%BC%89.zip?download=1",
+            "https://zenodo.org/records/10294997/files/Jiuzhai%20valley%20(UAV-0.5m).zip?download=1",
+            "https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1"
+          ],
+          "evidence": "The Zenodo record describes the CAS Landslide Dataset and lists downloadable regional archives, including Longxi River (SAT), Moxi town (UAV-0.2m), Jiuzhai valley (UAV-0.5m), and Hokkaido Iburi-Tobu, matching the four datasets named in the paper. The record credits different creators and cites their CAS dataset publication, so this is third-party data reused by the paper; its listed files specify the relevant regional dataset variants.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1",
+          "note": null,
+          "name": "Hokkaido Iburi-Tobu Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Hokkaido Iburi-Tobu Dataset"
+          ],
+          "specifies": [
+            "Hokkaido Iburi-Tobu Dataset"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1"
+          ],
+          "evidence": "The direct link resolves to a downloadable ZIP, and the Zenodo record lists “Hokkaido Iburi-Tobu.zip” (745.7 MB) as a file in the CAS Landslide Dataset. The record describes that dataset as authored by Xu et al. and cites their earlier Scientific Data publication, so this is a third-party dataset file used for the paper’s Hokkaido Iburi-Tobu Dataset; the record identifies the region but does not show the paper’s split details.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible direct download, https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1, provides the Hokkaido Iburi-Tobu archive, also listed in the accessible Zenodo CAS dataset record. The dataset artifact is given, so the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record at https://doi.org/10.5281/zenodo.10294997 and the accessible download at https://zenodo.org/records/10294997/files/Hokkaido%20Iburi-Tobu.zip?download=1 provide the Hokkaido Iburi-Tobu Dataset. Researched route: none supplied separately."
+    }
+  ],
+  "methods": [
+    {
+      "name": "E-MSLDNet",
+      "description": "The authors extend the DeepLabV3+ architecture with an improved ResNet50 backbone, the multiscale feature aggregation attention (MSFAA) module, the edge-aware attention module (EAAM), and the edge-enhanced fusion module (EEFM). The network processes high- and low-level features from remote-sensing images, enhances multiscale and edge information, fuses and refines the features, then classifies them to produce a landslide segmentation mask. Ablations of its modules are experiments on the proposed method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DeepLabV3+ [43]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration (the checked-method-links list is empty), so this is judged from the paper’s description alone. The paper describes the DeepLabV3+ basis, modified ResNet50, and the MSFAA, EAAM, and EEFM modules in detail, and specifies the optimizer (SGD), batch size (10), initial learning rate (0.01), momentum (0.9), 165 epochs, combined Dice and Focal loss, and an 8:1:1 random split. But it gives no augmentation procedure, and does not specify the exact Dice/Focal loss formulation or how the losses are combined. These omissions leave the training workflow insufficiently specified for a dependable equivalent rebuild. This is the case where deep-learning training settings or method details are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-method-links list is empty, so no accessible paper link provides E-MSLDNet code, weights, or configuration; the landing page also lists no links. No published implementation route for the authors’ adapted implementation is given, and the cited DeepLabV3+ basis is not that implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": "No new data were created or analysed in this study."
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "All four required MAIN input datasets are available through the accessible Zenodo links. E-MSLDNet has no provided implementation and its assessed likelihood of being rebuilt is UNLIKELY, so the data artifacts are available but the method artifact is not."
+}

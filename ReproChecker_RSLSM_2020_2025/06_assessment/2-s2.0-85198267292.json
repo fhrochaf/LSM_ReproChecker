@@ -1,0 +1,211 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie Landslide Dataset images",
+      "description": "TripleSat-series satellite images of the Bijie area collected from May to August 2018, with 0.8 m ground resolution. The authors prepared the inputs by slicing images into 256 × 256 patches, applying rotation, flipping, brightness and contrast enhancement, and adding Poisson, Gaussian, and salt-and-pepper noise. They split the prepared samples into training, validation, and test sets in an 8:1:1 ratio.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, prepared from the Bijie Landslide Dataset released by Ji et al. [19]",
+      "derived_from": [
+        "Bijie Landslide Dataset"
+      ],
+      "link": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "link_assessment": [
+        {
+          "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "note": null,
+          "name": "Study download page",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected. This does not establish whether it provides either dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper identifies the source as the Bijie Landslide Dataset [19], gives the TripleSat collection period (May–August 2018), 0.8 m resolution, and 770 positive and 2003 negative samples. The GPCV Bijie dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) provides an open route to the source images and related data, but not the authors’ prepared inputs; the study download page returned 404. The paper describes 256 × 256 slicing, rotation, flipping, brightness and contrast enhancement, Poisson, Gaussian and salt-and-pepper noise, and an 8:1:1 split. It does not give all augmentation settings or exact split membership, but the source records and preparation steps are sufficiently identified to rebuild an equivalent dataset.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: “Study download page” (http://study.rsgis.whu.edu.cn/pages/download/) returned 404, and the landing-page “Bijie Landslide Dataset” link (https://study.rsgis.whu.edu/) was unchecked after a connection error; neither provides a verified artifact. Researched route: the open GPCV Bijie page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the source images and related data, but not the authors’ prepared inputs; the assessment rates reconstruction as LIKELY."
+    },
+    {
+      "name": "research dataset",
+      "description": "Prepared input imagery for the main experiments, derived from the Bijie Landslide Dataset. The source data comprises 770 landslide-positive and 2003 landslide-negative samples collected by TripleSat satellites from May to August 2018, with 0.8 m ground resolution. The authors report slicing images to 256 × 256 pixels, applying rotation, flipping, brightness and contrast enhancement, and adding Poisson, Gaussian, and salt-and-pepper noise, and splitting the research data into training, validation, and test sets at an 8:1:1 ratio.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie Landslide Dataset"
+      ],
+      "link": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "link_assessment": [
+        {
+          "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "note": null,
+          "name": "Study download page",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link returned HTTP 404 and was not accessible, so its contents could not be inspected. This does not establish whether it provides either dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper says this study-prepared input dataset derives from the Bijie Landslide Dataset [19] and specifies the source period, TripleSat imagery, 0.8 m resolution, and 770 positive and 2003 negative samples. The GPCV Bijie dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) is an open route to that source, not the prepared research dataset; the study download page returned 404. The paper gives the preparation procedure—256 × 256 slicing, the listed image augmentations, and an 8:1:1 training/validation/test split. Although augmentation settings and exact split membership are not reported, the source and main preparation steps are identifiable, so an equivalent prepared dataset can be reconstructed.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: “Study download page” (http://study.rsgis.whu.edu.cn/pages/download/) returned 404, and the landing-page “Bijie Landslide Dataset” link (https://study.rsgis.whu.edu/) was unchecked after a connection error; neither provides a verified artifact. Researched route: the open GPCV Bijie page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the source data, not this prepared research dataset; the assessment rates reconstruction as LIKELY."
+    }
+  ],
+  "methods": [
+    {
+      "name": "LSI-YOLOv8",
+      "description": "The authors adapt YOLOv8 for landslide detection in remote-sensing image patches. They replace CIoU with EIoU for bounding-box regression and modify C2f modules using DWRSeg (C2f-DWR); the neural network predicts landslide bounding boxes. The reported size versions and ablation configurations use the same proposed method, not distinct methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv8; DWRSeg [36]",
+      "link": "https://gitee.com/",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation. The listed https://gitee.com/ link resolves to Gitee’s general homepage, not an LSI-YOLOv8 repository. The paper identifies YOLOv8s as the baseline and gives the EIoU loss formulation, but does not specify exactly which C2f modules are replaced or provide enough detail to implement the C2f-DWR integration. DWRSeg is described generally and cited to [36], but the paper does not fully specify its changes to the baseline. It refers to Table 2 for training hyperparameters, but the supplied paper text does not provide the table’s values. These missing architectural and training details prevent a reader from rebuilding an equivalent workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper’s “YOLOv8 practice code” link (https://gitee.com/) is accessible but resolves to a general homepage and provides no LSI-YOLOv8 implementation. The accessible Southwest landslide repository (https://github.com/YhQIAO/LandSlide_Detection_Faster-RCNN) is unrelated; no checked link provides the authors’ adapted code, and the supplied assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "YOLOv8 practice code",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": "https://gitee.com/"
+      },
+      {
+        "name": "Bijie Landslide Dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://study.rsgis.whu.edu/"
+      },
+      {
+        "name": "Southwest landslide dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://github.com/YhQIAO/LandSlide_Detection_Faster-RCNN"
+      }
+    ],
+    "author_statement": "“The practice code for YOLOv8 can be found at https://gitee.com/.” The Bijie Landslide Dataset “is open-source into research community, and now has been freely accessed and downloaded” at the linked address."
+  },
+  "links": [
+    {
+      "url": "https://gitee.com/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://gitee.com/",
+      "note": null,
+      "name": "YOLOv8 practice code",
+      "artifact_kind": [],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible page is Gitee’s general DevOps and code-hosting homepage, not a repository or project page. It contains no YOLOv8 practice code and does not identify a repository for LSI-YOLOv8.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/YhQIAO/LandSlide_Detection_Faster-RCNN",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/YhQIAO/LandSlide_Detection_Faster-RCNN",
+      "note": null,
+      "name": "Southwest landslide dataset",
+      "artifact_kind": [
+        "CODE",
+        "DATA",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible repository contains Faster R-CNN code, sample landslide annotations and split files; its README links to a dataset download and trained/pretrained weights. It describes a Faster-RCNN project, not the publication’s LSI-YOLOv8 method or its Bijie/research datasets, and the page shows no connection to this publication.",
+      "found_on": null
+    },
+    {
+      "url": "http://dx.doi.org/10.1038/s41597-023-02847-z",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.nature.com/articles/s41597-023-02847-z",
+      "note": null,
+      "name": "CAS Landslide Dataset",
+      "artifact_kind": [
+        "DATA",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Nature page describes the CAS Landslide Dataset and links to its Zenodo data record (https://doi.org/10.5281/zenodo.10294997), which contains the dataset files. However, the publication’s listed experimental datasets are the Bijie Landslide Dataset images and the derived research dataset; the page does not provide those data or the LSI-YOLOv8 method.",
+      "found_on": null
+    },
+    {
+      "url": "https://study.rsgis.whu.edu/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "Bijie Landslide Dataset",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked (UNCHECKED; the request failed with a connection error), so its contents could not be inspected. This does not establish whether it provides the Bijie Landslide Dataset.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither LSI-YOLOv8 nor either required MAIN input dataset is available through the checked publication links. The datasets are assessed as LIKELY to be reconstructed from the open source route and described preparation steps, whereas the method is assessed as UNLIKELY to be rebuilt; this supports the level where some artifacts are likely to be obtained or reconstructed."
+}

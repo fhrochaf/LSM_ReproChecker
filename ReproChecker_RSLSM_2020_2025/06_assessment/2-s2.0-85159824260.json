@@ -1,0 +1,129 @@
+{
+  "datasets": [
+    {
+      "name": "Sichuan Province landslide dataset images",
+      "description": "Input imagery from landslide samples associated with major disasters in and around Sichuan Province since 2008. The authors combine samples from this dataset with Bijie samples and augment the combined data; the paper reports sixfold expansion from 829 original images to 5803 images, including image flips and 20% linear stretching of contrast, brightness, and sharpness. The resulting imagery is an input to the main experiment. The paper does not specify the exact train/test split.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sichuan Province landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these study-prepared images. The paper’s Dataset Description identifies the source only as samples from major landslide disasters in and around Sichuan since 2008, produced in reference [38], whose cited title covers Sichuan and nearby areas during 2008–2020. The paper does not specify the individual image records, exact acquisition dates, study extents, or which Sichuan samples were selected. It says the Sichuan and Bijie samples were combined and augmented, expanding 829 originals to 5803, but does not give the number from each source, a complete augmentation recipe, or the train/test split. The cited source publication does not itself provide an accessible checked data link here. Thus neither the records nor the prepared image set can be pinned down from the paper and sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are provided or checked for this dataset. Researched route: none is identified; reference [38] is cited, but the assessment gives no accessible route to its records or to the study-selected and prepared images."
+    },
+    {
+      "name": "Sichuan Province landslide dataset masks",
+      "description": "Landslide-region reference masks associated with the Sichuan image samples, used for fitting and test evaluation in the main experiment. The authors combine and augment the samples with Bijie data; the paper does not report the exact train/test split. The source dataset is identified as produced in reference [38], “High-precision aerial imagery and interpretation dataset of landslide mudslide disasters in and around Sichuan (2008–2020).”",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sichuan Province landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these masks. The paper identifies their underlying source as reference [38], “High-precision aerial imagery and interpretation dataset of landslide mudslide disasters in and around Sichuan (2008–2020),” but gives no accessible dataset record or download route for that source in the checked materials. It also does not identify the exact selected image-label pairs or report the train/test split. Since these are reference masks associated with the study’s chosen samples, a reader cannot recover the exact labels and partitions from the citation and general description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are provided or checked for these masks. Researched route: none is identified; reference [38] is cited, but no accessible dataset record or download route for the exact masks and selected image-label pairs is given."
+    },
+    {
+      "name": "Bijie landslide dataset images",
+      "description": "Cropped TripleSat satellite-image samples from May to August 2018. The authors combine them with Sichuan samples and augment the combined data; the paper reports sixfold expansion from 829 original images to 5803 images, including image flips and 20% linear stretching of contrast, brightness, and sharpness. Figure 7 notes that a 50-m extension is preserved as background for each landslide instance. The resulting imagery is an input to the main experiment. The paper does not specify the exact train/test split.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked dataset-access source, https://gpcv.whu.edu.cn/data/Bijie_pages.html, is an open route to the underlying Bijie collection and its image samples; it does not provide the study’s combined and augmented image artifact. The paper identifies the source as cropped TripleSat imagery from May to August 2018 and Figure 7 notes a 50-m background extension for each landslide instance. It says the Bijie and Sichuan samples were combined and expanded sixfold, with flips and 20% linear stretching of contrast, brightness, and sharpness, but does not specify which samples came from Bijie, the exact flips/augmentation assignments, or the train/test split. The source page makes the raw collection retrievable, but the preparation and membership of the images used in this experiment are not sufficiently pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are provided or checked for the study-prepared images. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html is an open route to the underlying Bijie collection, not the exact selected, combined, and augmented image artifact used in the study."
+    },
+    {
+      "name": "Bijie landslide dataset masks",
+      "description": "Landslide-region reference masks associated with the Bijie image samples, used for fitting and test evaluation in the main experiment. The authors combine and augment the samples with Sichuan data; the paper does not report the exact train/test split. The Bijie dataset is identified as created by Wuhan University’s Photogrammetry and Computer Vision (GPCV) Group and described in reference [39], “Landslide detection from an open satellite imagery and digital elevation model dataset using attention boosted convolutional neural networks.”",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked open source page, https://gpcv.whu.edu.cn/data/Bijie_pages.html, describes access to the Bijie collection, including related vector boundary data, but does not provide the study-prepared masks as used in the experiment. The paper identifies the source in reference [39] and states that the Bijie imagery is from May–August 2018; Figure 7 notes the 50-m background extension. However, it does not specify the exact Bijie samples selected, how the boundaries were converted into the masks used alongside the combined augmented data, or the train/test split. The accessible source route gives the underlying collection, not enough information to recover the exact masks and partitions used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are provided or checked for the study-prepared masks. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html describes access to the underlying Bijie collection and boundary data, but does not provide the exact study masks, selected samples, or partitions."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DCI-PGCN",
+      "description": "The network takes three-channel remote-sensing images, extracts features with a CNN encoder, and converts high-order feature pixels into graph nodes. Its P-GCN uses globally maximized node connections with positive and negative connectivity; residual connections form DRP-GCN, and DBGIM learns and fuses graph and channel features. A decoder combines the learned features and uses SoftMax to classify pixels as landslide or background. The evaluated DCI-PGCN is the method; the separately tested blocks and ablation settings are components or variants, not separate mapping methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the method must be judged from the paper’s description. The paper gives the broad workflow and substantial detail: three-channel inputs, a CNN encoder and decoder, P-GCN with three nearest neighbors and positive/negative connectivity, residual DRP-GCN, DBGIM channel interaction, SoftMax output, and pseudocode/equations for several operations. It also reports the Dice plus binary cross-entropy loss, Adam, cosine learning-rate reduction, batch size 2, and up to 100 epochs. But important defining details of the authors’ own implementation remain underspecified: the encoder/decoder’s complete layer and channel configuration, the precise P-GCN connectivity/weight-selection implementation, and DBGIM settings such as K and the channel-convolution kernel size k. The loss weights are not specified, input size is not stated, and the exact training/test partition is missing. The training description also leaves the learning-rate change ambiguous (“after 50 epochs or loss curve convergence”). These omissions prevent an equivalent workflow from being rebuilt reliably.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is NOT_ACCESSIBLE and has no links, and no checked link provides the authors’ code, weights, or configuration. No researched published implementation is identified; the paper’s method description is not itself an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "DCI-PGCN is not clearly obtainable and is assessed UNLIKELY to be reconstructed. All four required MAIN-experiment datasets are also not clearly obtainable and assessed UNLIKELY; the Bijie source route does not provide the exact study-prepared artifacts."
+}

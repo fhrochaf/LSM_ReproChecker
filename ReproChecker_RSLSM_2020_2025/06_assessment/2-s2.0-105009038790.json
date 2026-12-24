@@ -1,0 +1,71 @@
+{
+  "datasets": [
+    {
+      "name": "VhrAILM image patches",
+      "description": "Input imagery for the main evaluation comes from the authors’ collated VhrAILM dataset, which covers 11 study areas. Source images are mainly from publicly available data provided by organizations and internet platforms, with some images from other datasets; most were collected by UAV and a small minority by manned aircraft. The authors cut source images into 384×384-pixel patches using a sliding window, uniformly scaled the samples, and resized experiment images to 256×256. The 6,023 slices were split into training, validation, and test sets in a 5:2:3 ratio. The paper says the data will be made available on request but prints no retrieval URL.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset record provides these patches. The paper’s Data availability statement says only “Data will be made available on request.” Section 4.2 and Table 2 provide broad spatial and temporal information: 11 study areas, locations, acquisition dates, resolutions, sample counts, and triggers. Section 4.2 also says source images came from various public organizations and internet platforms and partly from other datasets, with most collected by UAV and a small minority by manned aircraft. It describes the preparation as sliding-window 384×384 patching, uniform scaling, and resizing experimental images to 256×256. But it does not identify the specific providers, flights, image records, or which samples came from other datasets. The specific inputs and selection of source images therefore cannot be pinned down. The paper gives a 5:2:3 train/validation/test ratio, but not the split procedure or membership; this is an additional limitation, not the main obstacle.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the patches; the landing page is NOT_ACCESSIBLE and has no links. Researched route: none is identified, and the paper says the data are available only on request."
+    },
+    {
+      "name": "VhrAILM pixel-level labels",
+      "description": "Reference masks were created by the authors through fine-grained pixel-level labeling of source images for the VhrAILM study areas and organized with the image patches. The 6,023 slices were split into training, validation, and test sets in a 5:2:3 ratio. The paper says the data will be made available on request but prints no retrieval URL.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset record provides the masks. The paper’s Data availability statement says only “Data will be made available on request.” Section 4.2 says that the authors performed fine-grained pixel-level labeling of source images from the study areas, but gives no labels or reproducible annotation procedure. The paper reports 6,023 slices and a 5:2:3 train/validation/test ratio, but does not specify split assignment. Because the labels were drawn by the authors and are not shared, and the underlying image samples are not pinned down by the sources described in Section 4.2 and Table 2, the masks cannot be obtained or rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the labels; the landing page is NOT_ACCESSIBLE and has no links. Researched route: none is identified, and the paper says the data are available only on request."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CSLMamba-LM",
+      "description": "The method uses a Mamba-based encoder–decoder for pixel-level landslide segmentation of aerial-image patches. It builds on the encoder–decoder structure of RS3Mamba and adds CSCIM for cross-level feature interaction and MLSSC for multi-scale saliency supervision. Its ACSL paradigm includes SCD-CL and SD-CCL losses to reduce style and semantic representation biases; the decoder produces the landslide segmentation. The reported module ablations are variants of this method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "RS3Mamba (Ma et al., 2024)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. Sections 3.1–3.3 describe the RS3Mamba encoder–decoder basis, CSCIM and MLSSC, the SCD-CL and SD-CCL losses, and give equations and training/inference pseudocode. Section 5.1.4 reports Adam, momentum 0.9, weight decay 1e-4, learning rate 1e-4 with 0.9 decay every three epochs, batch size 8, 50 epochs, 256×256 inputs, and the loss weights. However, the description leaves implementation-defining details unresolved: the InfoNCE temperature τ in Equation (23) has no value, and the shared projection head and contrastive feature sampling are not specified sufficiently to implement them equivalently. Some operational details of the added modules are also not fully fixed. In addition, the pseudocode in Algorithm 1 sums the losses without the weighting factors that Equation (25) specifies. These gaps leave the authors’ added components and training objective insufficiently determined for an equivalent rebuild. This is the case of an own module or setting not specified well enough, so the described method is unlikely to be rebuilt as stated.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides CSLMamba-LM code, weights, or configuration; the landing page is NOT_ACCESSIBLE and has no links. No researched route to a published implementation of CSLMamba-LM is identified; RS3Mamba is the cited base, not the authors’ adapted implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither required main-experiment dataset, VhrAILM image patches or VhrAILM pixel-level labels, nor the CSLMamba-LM implementation is available or clearly obtainable. Their supplied assessments rate reconstruction as UNLIKELY, so neither the data nor the method is likely to be recovered."
+}

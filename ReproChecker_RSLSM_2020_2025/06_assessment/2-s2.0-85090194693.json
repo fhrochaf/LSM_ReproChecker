@@ -1,0 +1,72 @@
+{
+  "datasets": [
+    {
+      "name": "bitemporal aerial-image blocks",
+      "description": "Authors' 128×128-pixel, three-channel input blocks prepared from pre- and post-event aerial photos of 13 Lantau Island landslide sites. The photos were acquired using a Zeiss RMK TOP 15 Aerial Survey Camera at approximately 2400 m flying height in December 2007 and November 2014, with 0.5 m/pixel spatial resolution. The Civil Engineering and Development Department of Hong Kong conducted coregistration and radiometric correction. Image pairs A–E were used for training and F–M for testing; training blocks were augmented by rotation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "bitemporal aerial photos acquired using a Zeiss RMK TOP 15 Aerial Survey Camera"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route is listed for these blocks. The paper’s Data Description section identifies the camera, approximate flying height, December 2007 and November 2014 acquisition dates, 0.5 m/pixel resolution, and 13 Lantau Island sites; it also names the Civil Engineering and Development Department of Hong Kong as having performed coregistration and radiometric correction. It specifies 128×128-pixel blocks, three channels, training pairs A–E, test pairs F–M, and rotation augmentation. However, it gives no retrieval source for the aerial photos, exact site extents or image records, nor enough detail to reproduce the block preparation and augmentation. Thus the records used cannot be pinned down from the paper or sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and lists no links; no checked paper link provides these blocks. Researched route: dataset_access is null, and the supplied assessment says no retrieval source or exact image records could be pinned down."
+    },
+    {
+      "name": "ground reference maps",
+      "description": "Reference landslide maps for the 13 Lantau Island sites, used as labels for the training sites A–E and test sites F–M. The paper does not state who produced the maps or provide a retrieval link.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route is listed. The paper’s Fig. 2 and Data Description identify reference maps for the 13 Lantau sites and indicate that A–E are used for training and F–M for testing, but the paper does not identify who produced the maps, how they were prepared, or where to retrieve them. Because the labels’ provenance and records are not specified, they cannot be rebuilt or obtained as used from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and lists no links; no checked paper link provides these maps. Researched route: dataset_access is null, and the supplied assessment says the maps’ provenance and retrieval location are unspecified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DP-FCN",
+      "description": "The proposed Dual-Path Fully Convolutional Network processes co-registered pre- and post-event, three-channel aerial-image blocks of 128×128 pixels. Parallel U-Net-based deep feature extraction networks produce feature maps for the two dates; the maps are concatenated and passed to the joint feature learning network, whose convolutional layers and per-pixel softmax classify landslide versus nonlandslide. It predicts the inventory directly without generating a change magnitude image.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net [46]; TensorFlow 1.12.0",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides authors’ code, weights, or configuration. The paper describes parallel U-Net-based feature extractors for the two dates, concatenation into a joint feature-learning network, pixelwise softmax classification, and direct prediction without a change-magnitude image. It gives some settings: 128×128 three-channel inputs, n=64, ReLU, dropout keep_prob=0.6, Xavier initialization, cross-entropy loss, AdamOptimizer, and learning rate 10⁻⁴; it also states A–E are training sites and F–M test sites, with rotation augmentation. But the detailed contents of Table I, which is cited for the network architecture, are not provided in the supplied paper text, leaving the layer specifications and complete architecture unclear. The augmentation settings, batch size, training duration or stopping rule, and further training details are also absent. Those omissions prevent an equivalent implementation of the authors’ adapted network.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and lists no links, and no checked link provides DP-FCN code, weights, or configuration. The cited U-Net and TensorFlow do not provide the authors’ adapted implementation, and no published implementation route for DP-FCN is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither the DP-FCN implementation nor either required main-experiment dataset is available through the paper links or a researched route. The supplied assessments rate reconstruction of DP-FCN, the bitemporal aerial-image blocks, and the ground reference maps as unlikely."
+}

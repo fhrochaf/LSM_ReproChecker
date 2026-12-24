@@ -1,0 +1,151 @@
+{
+  "datasets": [
+    {
+      "name": "Post-earthquake optical remote sensing image",
+      "description": "The model’s RGB optical input is listed as a 5 m post-earthquake image acquired after 8 August 2017. The workflow describes cloud masking and mosaicking of pre- and post-earthquake optical imagery; the post-event imagery also contributes to the time-series interpretation used to identify coseismic landslides.",
+      "roles": [
+        "INPUT",
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Ministry of Land and Resources, China",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is a 5 m RGB post-earthquake optical image for the 2017 China earthquake study, attributed in the paper to China’s Ministry of Land and Resources.",
+        "access": "UNKNOWN",
+        "access_notes": "The paper’s attribution identifies an originating ministry, but searches found no definitive public catalogue or portal for the specific 5 m post-event image product; access could not be confirmed.",
+        "source_url": null
+      },
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or accessible checked link provides the imagery. Table 1 attributes a 5 m post-earthquake image to the Ministry of Land and Resources, China, and says it was acquired after 8 August 2017. The paper also describes cloud masking and mosaicking of multitemporal images over the 917 km² study area. But it does not identify exact acquisition dates, scenes or records, and the dataset access notes report no definitive public catalogue or portal for this specific product; access is unknown. The paper therefore does not pin down imagery that can be retrieved as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; no dataset link or checked link provides this imagery. Researched route: the Ministry of Land and Resources is named, but no definitive public catalogue or portal for the specific 5 m post-event product was found, and access is unknown."
+    },
+    {
+      "name": "DEM extracted from ZY3 DLC data",
+      "description": "A 5 m DEM generated from post-earthquake ZY3 DLC stereo mapping data acquired October 2017–January 2018. It is used as one of the topographic channels in the six-feature model input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "ZY3 DLC stereo mapping satellite raw data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link gives the DEM or its raw input. Table 1 identifies 2.5 m ZY3 DLC stereo mapping raw data from the Land Satellite Remote Sensing Application Center, acquired October 2017–January 2018, and the study area is specified as 917 km². The paper says the 5 m DEM was produced using “multi class image pair combined DSM extraction” and “median synthesis filtering” with PCI tools. However, no data access route for the raw stereo data is provided, nor are the processing settings described sufficiently to recreate the authors’ derived DEM. The named source and date range alone do not establish access to the records or the resulting product.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; no checked link provides the DEM or its raw stereo input. Researched route: none is identified; the named source and acquisition period do not establish access to the records or the derived DEM."
+    },
+    {
+      "name": "Slope",
+      "description": "A 5 m slope layer produced by data processing from the DEM extracted from ZY3 DLC data. It is used as one of the topographic channels in the six-feature model input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "DEM extracted from ZY3 DLC data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this layer. Table 1 gives its 5 m resolution and October 2017–January 2018 date range, and the methods say slope is derived from the ZY3 DLC DEM; no slope layer or method-specific configuration is shared. Rebuilding it would require the DEM, which has no checked download route and is itself an author-derived product whose stereo-processing details are insufficiently specified. Thus the paper and sources found do not let a reader obtain the slope layer as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; no checked link provides the slope layer. Researched route: none is identified, and rebuilding it depends on the unavailable DEM."
+    },
+    {
+      "name": "Aspect",
+      "description": "A 5 m aspect layer produced by data processing from the DEM extracted from ZY3 DLC data. It is used as one of the topographic channels in the six-feature model input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "DEM extracted from ZY3 DLC data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this layer. Table 1 gives its 5 m resolution and October 2017–January 2018 date range, and the methods say aspect is derived from the ZY3 DLC DEM; no aspect layer or method-specific configuration is shared. Rebuilding it would require the DEM, which has no checked download route and is itself an author-derived product whose stereo-processing details are insufficiently specified. Thus the paper and sources found do not let a reader obtain the aspect layer as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; no checked link provides the aspect layer. Researched route: none is identified, and rebuilding it depends on the unavailable DEM."
+    },
+    {
+      "name": "Coseismic landslide cataloguing data based on pre-earthquake and post-earthquake multi temporal optical images",
+      "description": "The authors interpreted the pre- and post-earthquake imagery to catalogue 937 Jiuzhaigou earthquake-triggered landslides. They formed label masks and 256 × 256 PASCAL-format samples, applied sample standardization and enhancement, and randomly divided samples into training, test, and verification sets in a 6:3:1 proportion. The masks provide the reference labels for the main experiment.",
+      "roles": [
+        "FIT",
+        "TEST",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Pre-earthquake optical remote sensing image",
+        "Post-earthquake optical remote sensing image"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Post-earthquake optical remote sensing image: This is a 5 m RGB post-earthquake optical image for the 2017 China earthquake study, attributed in the paper to China’s Ministry of Land and Resources.",
+        "access": "UNKNOWN",
+        "access_notes": "Post-earthquake optical remote sensing image: The paper’s attribution identifies an originating ministry, but searches found no definitive public catalogue or portal for the specific 5 m post-event image product; access could not be confirmed.",
+        "source_url": null
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the catalogue, masks, or prepared samples. The paper states that authors interpreted pre- and post-earthquake imagery, identified 937 landslides in the 917 km² study area, and treated a feature as earthquake-triggered based on its absence or change between the images. It specifies 256 × 256 PASCAL-format samples and a random training/test/verification split of 6:3:1. But the imagery itself is not pinned down to exact acquisitions, and the hand-interpreted catalogue and masks are not shared; the cited imagery source has no confirmed access route. Although sample size, format, and split proportions are stated, the interpretation labels and exact samples cannot be reconstructed from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; no checked link provides the catalogue, masks, or prepared samples. Researched route: the stated route is to the source post-earthquake imagery, for which no definitive public catalogue or portal was found and access is unknown; it does not provide the prepared catalogue or samples."
+    }
+  ],
+  "methods": [
+    {
+      "name": "embedded multichannel spectral–topographic feature fusion model",
+      "description": "The proposed model uses RGB optical imagery together with DEM, slope, and aspect features. It normalizes the feature bands and applies an embedded pre-convolution using three 3 × 3 convolution kernels to fuse the multichannel input into three channels. DeepLab V3+ with a ResNet50 backbone, atrous convolution, an ASPP encoder, and a decoder then produces the landslide segmentation. The six-feature input version is the proposed method; the single-image inputs, alternative backbones, and U-Net experiments are comparisons or ablations rather than separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "DeepLab V3+ [74] and ResNet [75]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "There is no checked link providing the authors’ code, weights, or configuration; the checked method and landing-page links are empty. The paper gives the main workflow: combine RGB imagery, DEM, slope, and aspect; normalize bands using a min–max formula; apply three 3 × 3 pre-convolution kernels with stride 1 and padding 1 to form three channels; then use DeepLab V3+ with a ResNet50 backbone, atrous convolution, ASPP, and a decoder. It also gives 256 × 256 samples, a random 6:3:1 split, and reports a 100-epoch experiment for the proposed six-feature model. However, important reproducibility details are missing or underspecified: the loss, optimizer and learning rate, batch size, augmentation settings, the precise normalization ranges, and sufficient specification of the added pre-convolution module and relevant DeepLab settings (including atrous rates). The paper says parameters were adjusted based on convergence but does not give the resulting settings. These omissions prevent rebuilding an equivalent trained workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and the link checks are empty; no paper link provides the authors’ code, weights, or configuration. No published implementation of this authors’ adapted method is identified; the cited DeepLab V3+ and ResNet are base methods, not the authors’ implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets—including the optical input, DEM-derived inputs, and landslide labels—are not clearly obtainable and are assessed UNLIKELY to be reconstructed; none is excluded as a source of an available or likely derived dataset. The proposed model’s implementation is also not clearly obtainable and is assessed UNLIKELY to be rebuilt."
+}

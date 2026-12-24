@@ -1,0 +1,68 @@
+{
+  "datasets": [
+    {
+      "name": "optical disaster images",
+      "description": "The input images are the 109 high-resolution optical aerial disaster images in the cited Sichuan and surrounding-areas dataset, each 1181 × 1181 pixels. The authors randomly split the data into training, validation, and test parts at a 7:1:2 ratio. Training inputs were resized to 512 × 512; the original size was retained for testing.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "High-precision aerial imagery and interpretation dataset of landslide and debris flow disaster in Sichuan and surrounding areas"
+      ],
+      "link": "http://dx.doi.org/10.11922/sciencedb.j00001.00222",
+      "link_assessment": [
+        {
+          "url": "http://dx.doi.org/10.11922/sciencedb.j00001.00222",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.scidb.cn/en/detail?dataSetId=803952485596135424",
+          "note": null,
+          "name": "optical disaster images",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The DOI resolved to a ScienceDB dataset page, but the page returned no readable content when inspected. The dataset and any files or details it may contain could not be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked DOI link (http://dx.doi.org/10.11922/sciencedb.j00001.00222) resolves to a ScienceDB dataset page, but the page returned no readable content; the check therefore could not verify downloadable data or access conditions. The paper identifies the source as the “High-precision aerial imagery and interpretation dataset of landslide and debris flow disaster in Sichuan and surrounding areas” [41] and gives its DOI, and reports 109 optical images and 109 annotations, each 1181 × 1181 pixels, covering named regions/events and a stated longitude/latitude range. It says the dataset dates from 2008 onward but does not identify the acquisition dates or individual images. The authors’ 7:1:2 random split and training resize to 512 × 512 are described, but exact split membership is not given. Those preparation details could support an equivalent split if the source data were obtainable; however, no accessible checked link or dataset-access route verifies that the source data can be obtained. The DOI page is the deciding source, so the paper and checked sources do not establish a route to obtain the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the DOI link http://dx.doi.org/10.11922/sciencedb.j00001.00222 resolves to a ScienceDB page, but it is NOT_ACCESSIBLE and provides no verified dataset artifact. Researched route: dataset_access is null, and the assessment says no route verifies that the source data can be obtained."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CoWNet",
+      "description": "CoWNet takes high-resolution optical aerial images and uses a ResNet101 encoder to extract high- and low-level features. Its correlation weighted module (CoW) measures correlations among feature vectors to adaptively weight context and adjust the effective receptive field; its feature fusion module (FFM) combines high-level semantic context with low-level boundary cues. The network’s learned segmentation output identifies landslide and debris-flow damaged areas. The reported configurations that add or remove CoW and FFM are ablations of this method, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the ResNet101 encoder, the intended operations and equations for CoW, and the high-/low-level feature fusion stages of FFM. It also reports a 100-epoch, batch-size-4 training run, SGD with default hyperparameters, initial learning rate 0.01 with linear decay, and the augmentation types. But it does not specify the loss, and the descriptions do not fully define the contributed modules for implementation (including relevant convolution, nonlinear and normalization layer settings and feature/channel dimensions). Some preprocessing and training details, such as normalization and exact augmentation settings, are also absent. The architecture and training description are therefore insufficient to rebuild an equivalent workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides CoWNet code, weights, or configuration; the landing page has no links and the link checks are empty. No published implementation route is identified, and the workflow assessment says the description is insufficient to rebuild an equivalent workflow."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN input dataset, optical disaster images, has no verified access route and is assessed UNLIKELY to be obtained. CoWNet’s implementation is not provided or otherwise identified, and its workflow is assessed UNLIKELY to be rebuilt."
+}

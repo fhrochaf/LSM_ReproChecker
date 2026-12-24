@@ -1,0 +1,254 @@
+{
+  "datasets": [
+    {
+      "name": "img_for_ML",
+      "description": "The authors’ shared, preprocessed multiband input image used by the classifier in the four main case studies. SAR and topographic bands were reprojected and resampled to match Sentinel-2 pixels at 10 m, and the bands and derived indices were stacked. Sentinel-2 inputs include pre- and post-event imagery, spectral bands, differences, and indices; the paper compares TOA imagery with SIAC-derived SR. Sentinel-1 pre/post-event data were summarized using temporal medians and combined ascending and descending observations. PALSAR-2 data were available only for the Japan case study. Topographic bands were derived from ASTER GDEM Version 3.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the paper says satellite imagery was provided by the ESA Copernicus program and NASA and accessed through GEE",
+      "derived_from": [
+        "Sentinel-2 L1C (TOA)",
+        "Sentinel-1 C-band Interferometric Wide swath, Ground Range Detected (COPERNICUS_S1_GRD)",
+        "PALSAR-2 L-band ScanSAR Level 2.2 backscatter data",
+        "ASTER Global Digital Elevation Model (GDEM) Version 3"
+      ],
+      "link": "https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat",
+      "link_assessment": [
+        {
+          "url": "https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat",
+          "status": "LOGIN_REQUIRED",
+          "http_status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcG976fYyU03VnCOwQGEGrY2TLSXGdlfDl7rE3tBd6AW2vFv6At2yr4JxJwRbzBHM3O4CnItYFO_BrHcCx-UvGq-8vdHggs35zTYStAPl_ePzjzZXSU2gd1iIPVbkVy1XLpC94x-QPUJwjcNfXQDdQ7KmUDukiuP1E3k1sPQWN-vNdPYMmNA-wff48JrMteMF0EMopOIKp2g335UkQ5XvPXmbWKEwAFhH4mar14-_CGD1aeF85M&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S504805236:1797207852144153",
+          "note": null,
+          "name": "ML-LaDeCORSat GEE repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "ML-LaDeCORsat",
+            "img_for_ML",
+            "JPN case study ground truthing polygons and training/validation samples"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL points to the specific Google Earth Engine repository `users/speterstum/ML_LaDeCORSat`, rather than a platform front page. It requires a Google account on the public platform; the findings identify this author-provided repository as the GEE method and as containing the shared input image and Japan ground-truth/sample assets. The repository contents were not directly inspectable without signing in.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked ML-LaDeCORSat GEE repository link (https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat) is identified as providing the shared img_for_ML asset. The link assessment marks the artifact accessible, although it requires a Google account and repository contents were not directly inspectable without signing in. The paper’s Data Availability Statement also says the repository includes the preprocessed stacked input image. Since the artifact is provided by this checked link, likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the checked “ML-LaDeCORSat GEE repository” link (https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat) is ACCESSIBLE with OWN_ARTIFACT relevance and names img_for_ML; its Google sign-in requirement is for a public platform. The Sentinel-1 and PALSAR-2 catalog links describe source collections, not this processed image, and the Sentinel-2 and ASTER links do not provide it. Researched route: dataset_access is null, so no separate route was identified."
+    },
+    {
+      "name": "JPN case study ground truthing polygons and training/validation samples",
+      "description": "The shared GEE assets include the selected ground-truth polygons and the authors’ stratified point samples. The inventory was spatially limited to the study area, excluding some distant or isolated polygons. Per site, 6000 points were sampled: 3000 landslide points, 2000 non-landslide points, and 1000 non-landslide points in a 100 m ring around landslide areas. Each group was split 80:20 into training and validation points. The polygons also supported all-pixel evaluation. The paper acknowledges Zhang, Li, Wang and Iio as providing the Hokkaido inventory and lists Wang et al. [62] in its inventory table.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors prepared the shared GEE assets; the paper acknowledges Zhang, Li, Wang and Iio [35] as inventory providers and lists Wang et al. [62] in the inventory table",
+      "derived_from": [
+        "2018 Hokkaido coseismic landslide inventory"
+      ],
+      "link": "https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat",
+      "link_assessment": [
+        {
+          "url": "https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat",
+          "status": "LOGIN_REQUIRED",
+          "http_status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcG976fYyU03VnCOwQGEGrY2TLSXGdlfDl7rE3tBd6AW2vFv6At2yr4JxJwRbzBHM3O4CnItYFO_BrHcCx-UvGq-8vdHggs35zTYStAPl_ePzjzZXSU2gd1iIPVbkVy1XLpC94x-QPUJwjcNfXQDdQ7KmUDukiuP1E3k1sPQWN-vNdPYMmNA-wff48JrMteMF0EMopOIKp2g335UkQ5XvPXmbWKEwAFhH4mar14-_CGD1aeF85M&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S504805236:1797207852144153",
+          "note": null,
+          "name": "ML-LaDeCORSat GEE repository",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "ML-LaDeCORsat",
+            "img_for_ML",
+            "JPN case study ground truthing polygons and training/validation samples"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL points to the specific Google Earth Engine repository `users/speterstum/ML_LaDeCORSat`, rather than a platform front page. It requires a Google account on the public platform; the findings identify this author-provided repository as the GEE method and as containing the shared input image and Japan ground-truth/sample assets. The repository contents were not directly inspectable without signing in.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked ML-LaDeCORSat GEE repository link (https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat) is identified as providing the Japan ground-truth polygons and training/validation sample assets. The link assessment marks the artifact accessible, although it requires a Google account and repository contents were not directly inspectable without signing in. The paper’s Data Availability Statement also says the repository includes ground-truth polygons and training and validation point samples. Since the artifact is provided by this checked link, likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the checked “ML-LaDeCORSat GEE repository” link (https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat) is ACCESSIBLE with OWN_ARTIFACT relevance and names these assets; its Google sign-in requirement is for a public platform. Researched route: dataset_access is null, so no separate route was identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ML-LaDeCORsat",
+      "description": "The authors’ GEE workflow prepares and stacks optical, SAR, and topographic bands at 10 m, then trains a supervised classifier using stratified landslide and non-landslide samples. Inputs include Sentinel-2 post-event bands, pre/post spectral differences and indices, Sentinel-1 change features, topographic derivatives, and PALSAR-2 features for the Japan case study. The method compares CART, Random Forest, GTB, SVM, and Naive Bayes classifier options; GTB achieves the best reported results. A Gaussian kernel filter is applied to remove isolated predicted pixels. These classifier choices are variants within the named method, rather than separately named methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat",
+      "workflow_assessment": {
+        "reasoning": "The checked ML-LaDeCORSat GEE repository link (https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat) is identified as providing the authors’ method implementation. The link assessment marks the artifact accessible, though it requires a Google account and the repository contents were not directly inspectable without signing in. The paper’s Data Availability Statement likewise says the repository includes scripts implementing ML-LaDeCORsat. Since the implementation is provided by this checked link, likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The checked “ML-LaDeCORSat GEE repository” link (https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat) is ACCESSIBLE with OWN_ARTIFACT relevance and names ML-LaDeCORsat, providing the authors’ implementation. The link requires a Google account on the public platform; repository contents were not directly inspectable without signing in."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Sentinel-2 L1C (TOA) multispectral bands",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://developers.google.com/earth-engine/datasets/catalog/sentinel-2"
+      },
+      {
+        "name": "Sentinel-1 C-band Interferometric Wide swath, Ground Range Detected",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD"
+      },
+      {
+        "name": "PALSAR-2 L-band ScanSAR Level 2.2 backscatter data",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_2_ScanSAR"
+      },
+      {
+        "name": "ASTER Global Digital Elevation Model (GDEM) Version 3",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://gee-community-catalog.org/projects/aster/"
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://code.earthengine.google.com/?accept_repo=users/speterstum/ML_LaDeCORSat",
+      "status": "LOGIN_REQUIRED",
+      "http_status": 200,
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://uc.appengine.google.com/_ah/conflogin?state%3D~AJKiYcG976fYyU03VnCOwQGEGrY2TLSXGdlfDl7rE3tBd6AW2vFv6At2yr4JxJwRbzBHM3O4CnItYFO_BrHcCx-UvGq-8vdHggs35zTYStAPl_ePzjzZXSU2gd1iIPVbkVy1XLpC94x-QPUJwjcNfXQDdQ7KmUDukiuP1E3k1sPQWN-vNdPYMmNA-wff48JrMteMF0EMopOIKp2g335UkQ5XvPXmbWKEwAFhH4mar14-_CGD1aeF85M&passive=true&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S504805236:1797207852144153",
+      "note": null,
+      "name": "ML-LaDeCORSat GEE repository",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "ML-LaDeCORsat",
+        "img_for_ML",
+        "JPN case study ground truthing polygons and training/validation samples"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL points to the specific Google Earth Engine repository `users/speterstum/ML_LaDeCORSat`, rather than a platform front page. It requires a Google account on the public platform; the findings identify this author-provided repository as the GEE method and as containing the shared input image and Japan ground-truth/sample assets. The repository contents were not directly inspectable without signing in.",
+      "found_on": null
+    },
+    {
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/sentinel-2",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://developers.google.com/earth-engine/datasets/catalog/sentinel-2",
+      "note": null,
+      "name": "Sentinel-2 L1C (TOA) multispectral bands",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible Google Earth Engine catalog page describes Sentinel-2, including Level-1C top-of-atmosphere reflectance, its spectral bands, and general availability dates. It is a third-party catalog entry, not the dataset itself, so it does not provide the Sentinel-2 L1C data; the dataset access reference determines that.",
+      "found_on": null
+    },
+    {
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD",
+      "note": null,
+      "name": "Sentinel-1 C-band Interferometric Wide swath, Ground Range Detected",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Sentinel-1 C-band Interferometric Wide swath, Ground Range Detected (COPERNICUS_S1_GRD)"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible Google Earth Engine catalog page describes the COPERNICUS/S1_GRD image collection and its Sentinel-1 GRD scenes, bands, and preprocessing. It is a third-party dataset page, and the publication identifies this collection as a source for img_for_ML; the page does not show the study’s specific records or selection.",
+      "found_on": null
+    },
+    {
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_2_ScanSAR",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_2_ScanSAR",
+      "note": null,
+      "name": "PALSAR-2 L-band ScanSAR Level 2.2 backscatter data",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "PALSAR-2 L-band ScanSAR Level 2.2 backscatter data"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible Google Earth Engine catalog page describes the JAXA/ALOS/PALSAR-2 Level 2.2 ScanSAR collection, including its bands and spatial resolution, and identifies JAXA EORC as the provider. This is the public source dataset used by the paper, not an author-produced artifact; the page does not provide the authors’ processed img_for_ML image or specify the particular records they used.",
+      "found_on": null
+    },
+    {
+      "url": "https://gee-community-catalog.org/projects/aster/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://gee-community-catalog.org/projects/aster/",
+      "note": null,
+      "name": "ASTER Global Digital Elevation Model (GDEM) Version 3",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible GEE Community Catalog entry describes ASTER GDEM V3, including its 30 m postings, 1° tile structure, source-data format, and NASA EOSDIS citation. It is a third-party catalog page, not a data download or dataset-access page, and its Earth Engine Snippet section shows no usable access link.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The publication’s checked GEE repository link provides the ML-LaDeCORsat implementation and both required MAIN-experiment datasets, img_for_ML and JPN case study ground truthing polygons and training/validation samples. The other checked catalog links describe source collections or documentation and are not needed to establish this coverage."
+}

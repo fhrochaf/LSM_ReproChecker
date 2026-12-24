@@ -1,0 +1,94 @@
+{
+  "datasets": [
+    {
+      "name": "landslide sample dataset with 4000 tags",
+      "description": "The authors produced XML-format bounding-box labels for the selected image samples using the LablImg label production platform. Experts from the State Key Laboratory of Geological Hazard Prevention and Geological Environment Protection interpreted the landslides. The paper reports 4000 tags and describes the labels as used with the image samples for training and evaluation. It gives inconsistent split details: Section 2.2 reports 100 training and 20 test images, while Section 4.2 reports a 60-image validation set.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; expert interpretation by the State Key Laboratory of Geological Hazard Prevention and Geological Environment Protection",
+      "derived_from": [
+        "Planet satellite data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the labels, and dataset_access is null. The paper (Section 2.2) says experts interpreted the landslides and created XML labels for 120 image samples, reporting 100 training and 20 test images; Section 4.2 instead reports a 60-image validation set without explaining how it relates to that split. Although the paper gives the label format, source of interpretation, and total of 4000 tags, the expert-drawn labels are not mechanically rebuildable, and the exact label records and split membership are not shared or specified. The source passage and the absence of a dataset record or download decide the assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link supplies the labels. Researched route: dataset_access is null, and no route to the label records was found."
+    },
+    {
+      "name": "orthophotos",
+      "description": "The model input consists of RGB orthophotos made from Planet imagery taken on 18 September 2018, at 3 m resolution. The paper identifies the imagery as Planet’s SuperDove image and says the affected-area images were corrected and stitched to create orthophotos. The authors selected 120 images with dense landslide coverage and cut them into 800 m × 800 m samples in ArcGIS. Section 2.2 reports 100 training images and 20 test images; Section 4.2 separately reports validation on 60 images, without explaining how that validation set relates to the stated split.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Planet satellite data"
+      ],
+      "link": "https://www.planet.com/explorer/",
+      "link_assessment": [
+        {
+          "url": "https://www.planet.com/explorer/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.planet.com/explorer/",
+          "note": null,
+          "name": "Planet Explorer",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link resolves to Planet’s Explorer portal, a third-party imagery access service, rather than a dataset-specific record or download page. The page returned HTTP 200 but no readable text, so it does not establish that the paper’s orthophotos are available there; the dataset access reference would need to identify those orthophotos.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Planet Explorer link (https://www.planet.com/explorer/) resolves to an accessible third-party portal, but its link assessment says it is not a dataset-specific record or download page and does not establish that the paper’s orthophotos are available there. The paper’s Section 2.2 identifies Planet imagery dated 18 September 2018, 3 m resolution, and SuperDove, and describes RGB image correction and stitching. It also says the authors selected 120 images with dense landslide coverage and cut 800 m × 800 m samples, but does not specify the exact image records or selection procedure. The study area is given as Hokkaido, but the exact image extent is not pinned down; the stated 100/20 train-test split conflicts with the separate 60-image validation set in Section 4.2. The portal is only a route to imagery, not the orthophotos artifact, and the paper does not make the derived image set and its partitions identifiable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.planet.com/explorer/ is ACCESSIBLE but provides no dataset artifact; it resolves to Planet’s general Explorer portal, not a dataset-specific record or download. Researched route: dataset_access is null, so no route to the paper’s orthophotos was found."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOv3 convolutional neural network",
+      "description": "The authors adapted the open YOLOv3 algorithm for co-seismic landslide detection in satellite-image orthophotos, using Darknet-53 for feature extraction and three prediction scales to predict landslide bounding boxes. They resized images to 416 × 416 × 3, adjusted saturation and exposure for sample augmentation, and tuned YOLOv3 parameters for the task. The network was implemented using TensorFlow. The paper reports parameter adjustment and training, not distinct proposed variants.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Redmon and Farhadi, “YOLOv3: An Incremental Improvement” (reference 32); TensorFlow 2.0",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ code, weights, or configuration. The paper identifies YOLOv3 with Darknet-53, three prediction scales, a single target category, 416 × 416 × 3 inputs, and describes the loss, augmentation, and many training settings (including 6000 iterations, learning rate 0.001, batch size 64, and momentum 0.9). However, it says the YOLOv3 parameters were adjusted for landslides without specifying the resulting adjustments or their tuning procedure. It also mentions K-means anchor estimation but gives no resulting anchors or sufficient clustering settings. The paper’s 100/20 split conflicts with its separate 60-image validation set, and the sample selection is not fully specified. These omissions prevent rebuilding the adapted workflow as described, despite the named public YOLOv3 base and substantial training details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the authors’ adapted code, weights, or configuration; the link checks are empty and the method link is null. No researched route to the authors’ adapted implementation is given; the cited YOLOv3 base does not provide their task-specific adaptations."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither the adapted YOLOv3 implementation nor the required main-experiment datasets—landslide sample dataset with 4000 tags and orthophotos—has an available artifact. Their supplied likelihood assessments are all UNLIKELY, so none is likely to be obtained or rebuilt."
+}

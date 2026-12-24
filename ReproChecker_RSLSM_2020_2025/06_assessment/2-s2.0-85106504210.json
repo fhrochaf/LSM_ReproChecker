@@ -1,0 +1,99 @@
+{
+  "datasets": [
+    {
+      "name": "landslide interpretation map",
+      "description": "Authors’ reference labels for the training and test areas: 366 landslides in the training area and 233 in the test area. The paper says the interpretation map was field-verified, with a reported interpretation accuracy of 98%. The labels were split to correspond to the training and test image areas and prepared for model use; the paper states the data are available on request from the corresponding author.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; available on request from the corresponding author",
+      "derived_from": [
+        "UAV remote sensing data in the Jiuzhaigou area"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the map; the paper’s Data Availability Statement says the data are available on request from the corresponding author, which is not an access route here. The paper identifies the two areas and the counts (366 training-area and 233 test-area landslides) and says the interpretation was field-verified with 98% accuracy, but does not provide the hand-drawn labels or enough detail to recreate them. The locations are indicated in Figure 8, but exact records or label geometries are not provided. Since the map is authors’ interpreted reference data, it cannot be rebuilt from the UAV imagery description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the map; the paper says it is available on request from the corresponding author, which is not an access route here. Researched route: none is identified."
+    },
+    {
+      "name": "COCO2014",
+      "description": "The authors used weights obtained by training Mask R-CNN on COCO2014 as pretraining weights, then trained the landslide model on the Jiuzhaigou training samples.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Lin et al. [48]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "COCO 2014 is the 2014 image-and-annotation release of the Common Objects in Context dataset, maintained by the COCO project.",
+        "access": "OPEN",
+        "access_notes": "The COCO project provides the 2014 image archives and annotations for direct download from its website and image hosting portal without registration.",
+        "source_url": "https://cocodataset.org/#download"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link is listed as providing the dataset artifact. However, the paper names COCO2014 and cites Lin et al. [48], and the dataset_access entry identifies the COCO project’s 2014 download page (https://cocodataset.org/#download) as an open route to the 2014 images and annotations. The named fixed release pins down the dataset; no study-specific selection, conversion or split of COCO is described. The paper uses it for pretraining Mask R-CNN weights, rather than as the landslide training set.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides COCO2014. Researched route: the dataset access identifies the COCO project’s open 2014 download page (https://cocodataset.org/#download) as providing its images and annotations."
+    },
+    {
+      "name": "UAV data in the Jiuzhaigou area",
+      "description": "The authors prepared 256 × 256-pixel image patches from high-resolution UAV imagery for training and testing. The training area contains 366 landslides over 34.6 km² near Panda Sea, Wuhua Sea, and Jianzhu Sea; the test area contains 233 landslides over 12.6 km² from Shangsizhai to Ganhaizi. Training patches were augmented by rotations and flips, producing 9,762 training samples. The paper describes the imagery as post-earthquake data but does not give its acquisition date. The UAV imagery was provided by the Sichuan Earthquake Administration; the study data are available on request from the corresponding author.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Sichuan Earthquake Administration",
+      "derived_from": [
+        "UAV data in the Jiuzhaigou area"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the imagery. The paper says the Sichuan Earthquake Administration provided post-earthquake UAV data and its Data Availability Statement says the study data are available on request from the corresponding author. It gives broad training and test locations and areas (34.6 km² near Panda Sea, Wuhua Sea and Jianzhu Sea; 12.6 km² from Shangsizhai to Ganhaizi), but no acquisition date, flight or image identifiers, or exact imagery extent. It describes cropping to 256 × 256 pixels and training augmentation by rotations and flips, but the source imagery cannot be retrieved or pinned down from those details. The request-only data route does not supply the artifact.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the imagery; the paper says it was provided by the Sichuan Earthquake Administration and study data are available on request from the corresponding author. Researched route: none is identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ResNeXt50 + Improved FPN + Ledge",
+      "description": "The proposed improved Mask R-CNN uses ResNeXt50 as its feature extractor, adds bottom-up connections to the feature pyramid network, and adds an edge-consistency loss calculated from predicted and reference masks using Sobel filters. It takes UAV image blocks as input and produces landslide detections and masks; the neural network makes the landslide decisions. The paper reports ResNeXt50 and ResNeXt50 + Improved FPN as comparisons/ablations of the complete method, not separate contributed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Mask R-CNN [38]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights or configuration, so the paper’s description alone must suffice. It gives the main architecture and changes: Mask R-CNN with ResNeXt50, the added bottom-up FPN connections and their convolution/stride operations (Equation 1), and an edge-consistency loss using Sobel filters on predicted and reference masks with an MSE formulation (Equations 2–4). It also describes the processing sequence, 256 × 256 patches, rotations and flips, 9,762 augmented training samples, Keras, learning rate 0.0001, batch size 4, 200 epochs and 2,440 steps per epoch. However, it does not state the optimizer, the exact pretrained checkpoint or several implementation details of the edge-loss branch, and the UAV acquisition and exact sample/patch preparation are not reproducible from the data description. These omissions prevent an equivalent workflow from being rebuilt reliably from the paper alone; the case is a deep-learning method whose training and implementation specifics are incomplete.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides code, weights, or configuration for this method. The cited Mask R-CNN [38] is its base method, not a published implementation of the authors’ ResNeXt50 + Improved FPN + Ledge adaptations."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required landslide interpretation map and UAV data in the Jiuzhaigou area are not clearly obtainable and are assessed as unlikely to be reconstructed; the method’s implementation is also not clearly obtainable and is assessed as unlikely to be rebuilt. COCO2014 is pretraining-only and does not change the status."
+}

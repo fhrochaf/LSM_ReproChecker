@@ -1,0 +1,238 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie DEM",
+      "description": "Elevation input co-registered with the Bijie RGB imagery. The paper reports a 2 m DEM, bilinear resampling to align it with the RGB grid, 3 × 3 Gaussian smoothing, and min–max scaling; segmentation inputs are extracted as 512 × 512 patches. The paper attributes the DEM in the dataset to Li et al. (2024).",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the paper attributes the dataset DEM to Li et al. (2024)",
+      "derived_from": [
+        "Bijie Landslide Dataset"
+      ],
+      "link": "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie DEM",
+            "Bijie landslide masks"
+          ],
+          "specifies": [
+            "Bijie DEM",
+            "Bijie landslide masks"
+          ],
+          "found_links": null,
+          "evidence": "The page describes the open Bijie landslide dataset and says it provides corresponding DEM data and landslide boundary mask files, matching the paper’s Bijie DEM and mask data. It reports 770 landslide and 2003 non-landslide samples from TripleSat imagery captured May–August 2018, and cites the earlier Ji et al. (2020) publication, so this is a third-party dataset reused by the paper.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Wuhan University GPCV Bijie dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) is accessible and explicitly provides the Bijie DEM, so the data artifact is given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "paper links: https://gpcv.whu.edu.cn/data/Bijie_pages.html is ACCESSIBLE and THIRD_PARTY, and provides the Bijie DEM. researched route: the same Wuhan University GPCV page is identified as the open dataset access route for the DEM."
+    },
+    {
+      "name": "Bijie landslide masks",
+      "description": "Reference masks for the Bijie landslide and non-landslide samples. The paper reports 770 positive and 2003 negative samples, with 1849 images used for training and 924 for validation/testing under a spatial split. Masks are used for segmentation and for the tile-level detection labels; test masks are eroded by two pixels for evaluation.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; source data credited to Geospatial Pattern and Comparison Vision Group, Wuhan University (2018)",
+      "derived_from": [
+        "Bijie Landslide Dataset"
+      ],
+      "link": "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie DEM",
+            "Bijie landslide masks"
+          ],
+          "specifies": [
+            "Bijie DEM",
+            "Bijie landslide masks"
+          ],
+          "found_links": null,
+          "evidence": "The page describes the open Bijie landslide dataset and says it provides corresponding DEM data and landslide boundary mask files, matching the paper’s Bijie DEM and mask data. It reports 770 landslide and 2003 non-landslide samples from TripleSat imagery captured May–August 2018, and cites the earlier Ji et al. (2020) publication, so this is a third-party dataset reused by the paper.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Wuhan University GPCV Bijie dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) is accessible and explicitly provides the Bijie landslide masks, so the data artifact is given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "paper links: https://gpcv.whu.edu.cn/data/Bijie_pages.html is ACCESSIBLE and THIRD_PARTY, and provides the Bijie landslide masks. researched route: the same Wuhan University GPCV page is identified as the open dataset access route for the masks."
+    },
+    {
+      "name": "L4S-256 RGB ortho-image chips",
+      "description": "RGB input from the corpus the paper calls L4S-256, originally released as Landslide Segmentation from Satellite Images / Landslide4Sense 2022. It comprises 1980 256 × 256 chips and has official train, validation, and test folders with a 70/20/10 split. The paper standardizes input channels before training. It says the original sensor is unspecified in the dataset description, although Table 1 lists Sentinel-2; the paper does not resolve this inconsistency.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Barman (2023)",
+      "derived_from": null,
+      "link": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided",
+      "link_assessment": [
+        {
+          "url": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided",
+          "note": null,
+          "name": "L4S-256 dataset",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The Kaggle page returned a browser-verification challenge rather than readable dataset details, so its files and description could not be inspected. The link was therefore not accessible for assessing its contents or relationship to the publication.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "These are RGB chips from the Landslide Segmentation from Satellite Images dataset attributed to Barman and listed on Kaggle.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The matching Landslide Segmentation from Satellite Images dataset is listed on Kaggle by Niyar R. Barman; downloading from Kaggle requires a free account. The search did not find a separate, account-free provider for the RGB chips.",
+        "source_url": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Kaggle link (https://www.kaggle.com/datasets/niyarrbarman/landslide-divided) was not accessible for inspection and does not count as a checked artifact. However, dataset_access identifies an open-registration download route at that same Kaggle source, and the paper names the Barman (2023) corpus as L4S-256, describes its 1,980 256 × 256 RGB chips, and says it uses the official train/validation/test folders (70/20/10; Table 1 gives the counts). Those details identify the corpus and its partitions well enough to retrieve the chips as used. The paper’s conflicting sensor descriptions (unspecified sensor in the text versus Sentinel-2 in Table 1) leave metadata unclear but do not prevent identifying the named chips.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "paper links: https://www.kaggle.com/datasets/niyarrbarman/landslide-divided returned a browser-verification challenge and is NOT_ACCESSIBLE, so it does not provide a checked artifact. researched route: dataset access identifies this Kaggle listing as an OPEN_REGISTRATION route to the named L4S-256 corpus; the given assessment rates retrieval as LIKELY."
+    },
+    {
+      "name": "L4S-256 binary masks",
+      "description": "Binary landslide-footprint masks paired with the L4S-256 RGB chips. The paper adopts the benchmark’s official train, validation, and test folders; the masks serve as reference labels for segmentation and tile-level detection.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Barman (2023)",
+      "derived_from": null,
+      "link": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided",
+      "link_assessment": [
+        {
+          "url": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided",
+          "note": null,
+          "name": "L4S-256 dataset",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The Kaggle page returned a browser-verification challenge rather than readable dataset details, so its files and description could not be inspected. The link was therefore not accessible for assessing its contents or relationship to the publication.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "These are binary landslide masks paired with the L4S-256 RGB chips in the Landslide Segmentation from Satellite Images dataset attributed to Barman.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The matching Landslide Segmentation from Satellite Images dataset is listed on Kaggle by Niyar R. Barman; downloading from Kaggle requires a free account. The search did not find a separate, account-free provider for the paired masks.",
+        "source_url": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Kaggle link (https://www.kaggle.com/datasets/niyarrbarman/landslide-divided) was not accessible for inspection and does not count as a checked artifact. Dataset_access gives an open-registration route to the paired masks at that source. The paper identifies the Barman (2023) L4S-256 corpus, states that each of its 1,980 chips has a paired binary footprint mask, and specifies use of the official train/validation/test folders (70/20/10; counts in Table 1). This pins down the benchmark labels and partitions sufficiently to obtain them as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "paper links: https://www.kaggle.com/datasets/niyarrbarman/landslide-divided returned a browser-verification challenge and is NOT_ACCESSIBLE, so it does not provide a checked artifact. researched route: dataset access identifies this Kaggle listing as an OPEN_REGISTRATION route to the paired masks; the given assessment rates retrieval as LIKELY."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Dual-Stream Attention Network",
+      "description": "The proposed network processes co-registered RGB imagery and DEMs in separate lightweight encoders, concatenates their features at matching scales, and uses decoder-context attention gates to modulate skip features. An encoder–decoder and sigmoid output head produce pixel-wise landslide probabilities, thresholded at 0.5. The authors also evaluate its tile-level detection variant, which replaces the segmentation output with a two-class classifier; the single-modality, early-fusion, and no-attention configurations are ablations, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/deepdyn/dualstream-attention",
+      "workflow_assessment": {
+        "reasoning": "The authors’ GitHub link (https://github.com/deepdyn/dualstream-attention) returned 404, so no accessible code, weights, or configuration artifact was found. Sections 3 and 4.3 give substantial guidance: separate RGB and DEM encoders, late concatenation, gated skip features, an encoder–decoder, a sigmoid output and 0.5 threshold, loss/optimizer details, augmentation, and training/evaluation settings. But the description is not sufficiently consistent to rebuild an equivalent workflow. The five encoder stages are specified alongside only a three-value channel schedule, and the text conflicts on whether blocks are ordinary, depth-wise separable, or residual. The gate/fusion descriptions also vary. The tile-level detection variant is said to replace the segmentation output with a two-class classifier, but its classifier details are not given. Training objectives conflict as well: the optimization section and Table 2 specify BCE as the main loss, whereas Section 4.3 specifies BCE plus a soft Dice penalty. These missing and conflicting method-specific details make rebuilding the described method unlikely.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The authors' link, https://github.com/deepdyn/dualstream-attention, is BROKEN (404) and NOT_ACCESSIBLE, so it provides no code, weights, or configuration; the landing page is also NOT_ACCESSIBLE and lists no links. No researched published implementation is identified, and the given workflow assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/deepdyn/dualstream-attention",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://github.com/deepdyn/dualstream-attention",
+      "note": null,
+      "name": "Dual-Stream Attention Network",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link returned a 404 and was not accessible, so its contents could not be inspected.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required Bijie DEM and masks are directly available through the Wuhan University GPCV link, but the required L4S-256 chips and masks are only likely obtainable through the Kaggle route. The Dual-Stream Attention Network implementation is not available at its broken GitHub link and is assessed as unlikely to rebuild."
+}

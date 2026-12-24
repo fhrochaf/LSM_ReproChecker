@@ -1,0 +1,107 @@
+{
+  "datasets": [
+    {
+      "name": "Luding dataset images",
+      "description": "Input multispectral images prepared from GF-2 satellite data (orbit number 43565), acquired on 10 September 2022. The authors report radiometric calibration, orthorectification, and band fusion. They used 283 landslide images and applied horizontal and vertical flipping to expand the dataset to 849 images, then resized the images to 256 × 256 pixels and randomly divided them into training, validation, and test sets in a 7:2:1 ratio.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GF-2 satellite data (orbit number 43565), acquired on 10 September 2022"
+      ],
+      "link": "https://www.cresda.com/zgzywxyyzx/index.html",
+      "link_assessment": [
+        {
+          "url": "https://www.cresda.com/zgzywxyyzx/index.html",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "China Center for Resources Satellite Data and Application portal",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a ConnectError. Its contents could not be inspected, so whether it provides either Luding dataset or relates to the publication cannot be determined.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these prepared images. The linked China Center for Resources Satellite Data and Application portal failed with a ConnectError, so it does not provide an inspectable download or record. The paper’s Data Availability Statement says the satellite imagery can be acquired from that center, and Section 2.1 pins the source to GF-2 orbit 43565 acquired on 10 September 2022. That is useful acquisition precision, but the paper does not give the exact scene footprint or a reproducible procedure for selecting the 283 landslide images, and it does not specify enough detail to reproduce radiometric calibration, orthorectification, and band fusion. The reported flips, 256 × 256 resizing, and 7:2:1 random split do not recover the authors’ selected patches or exact partitions. Labels were produced by visual interpretation, not shared or mechanically reconstructible. Thus the source acquisition is partly identifiable, but the dataset as used cannot be rebuilt from the paper and the inaccessible portal.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the China Center for Resources Satellite Data and Application portal (https://www.cresda.com/zgzywxyyzx/index.html) was UNCHECKED/NOT_ACCESSIBLE after a ConnectError, so it does not establish that the prepared images are provided. Researched route: no dataset access or other route to the dataset is recorded."
+    },
+    {
+      "name": "Luding dataset",
+      "description": "Input multispectral imagery from GF-2, orbit number 43565, acquired on 10 September 2022. The authors report radiometric calibration, orthorectification and band fusion, followed by resizing to 256 × 256 pixels and a random 7:2:1 training, validation and test split. The satellite imagery was acquired from the China Center for Resources Satellite Data and Application.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GF-2 satellite data (orbit number 43565)"
+      ],
+      "link": "https://www.cresda.com/zgzywxyyzx/index.html",
+      "link_assessment": [
+        {
+          "url": "https://www.cresda.com/zgzywxyyzx/index.html",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "China Center for Resources Satellite Data and Application portal",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a ConnectError. Its contents could not be inspected, so whether it provides either Luding dataset or relates to the publication cannot be determined.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this dataset. The China Center for Resources Satellite Data and Application portal is the cited source, but its checked link failed with a ConnectError; the paper’s Data Availability Statement only says the satellite imagery can be acquired there. Section 2.1 identifies GF-2 orbit 43565 and the 10 September 2022 acquisition, but does not specify the exact extent or a reproducible procedure for producing the authors’ images and labels. It reports radiometric calibration, orthorectification, band fusion, resizing to 256 × 256, and a random 7:2:1 split, but not enough processing and selection detail to recreate the samples or their partitions. The paper says labels were created by visual interpretation of 283 landslide images; those hand-interpreted labels cannot be reconstructed from the imagery description alone. Consequently, the cited acquisition is partly pinned down, but not the dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the China Center for Resources Satellite Data and Application portal (https://www.cresda.com/zgzywxyyzx/index.html) was UNCHECKED/NOT_ACCESSIBLE after a ConnectError, so it does not establish that the dataset is provided. Researched route: no dataset access or other route to the dataset is recorded."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DBSANet",
+      "description": "The authors’ semantic-segmentation network uses parallel ResNet-18 and Swin Transformer (Swin-T) encoder branches. Its Feature Fusion Module (FFM) fuses features from the two branches, and its Spatial Gate Attention Module (SGAM) reweights encoder and decoder features in the skip connections; the decoder produces pixel-level landslide segmentations. The paper evaluates the complete network on the Bijie and Luding datasets; component ablations are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the paper’s description decides this. It gives the main workflow and substantial training details: parallel ResNet-18 and Swin-T encoders, feature fusion, decoder and skip connections with SGAM, 256 × 256 inputs, AdamW, dataset-specific initial learning rates, cosine annealing, batch size 4, 60 epochs, and a weighted cross-entropy plus Dice loss with stated class weights and α. However, the newly designed FFM and SGAM are not specified sufficiently to rebuild equivalent components: key layer-level and parameter details of their operations are missing, and the decoder’s residual-block configuration is not fully defined. The paper also does not provide a complete implementation-level specification for reproducing the model. The case is a described public-base architecture with author-added modules whose structures are not fully specified; without an implementation link, the workflow is unlikely to be rebuilt as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper’s landing page lists no links, and the supplied link checks are empty; no accessible paper link provides DBSANet code, weights, or configuration. No published implementation route is identified for this NEW_CODE method."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "DBSANet has no available implementation and is assessed UNLIKELY to be rebuilt because key details of its FFM, SGAM, and decoder are missing. Both required MAIN INPUT datasets, Luding dataset images and Luding dataset, are NOT_CLEARLY_OBTAINABLE and assessed UNLIKELY to be reconstructed; the cited satellite portal link was inaccessible."
+}

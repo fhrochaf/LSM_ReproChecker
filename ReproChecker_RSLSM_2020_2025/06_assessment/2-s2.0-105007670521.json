@@ -1,0 +1,51 @@
+{
+  "datasets": [
+    {
+      "name": "Beichuan County landslide extraction dataset",
+      "description": "The authors prepared 4879 image patches from high-resolution Google Earth imagery at 0.5 m spatial resolution, dividing the imagery into 256 × 256-pixel patches. The patches were randomly split 6:2:2 into 2927 training, 976 validation, and 976 test images; the network input is specified as 3 × 256 × 256. The authors also tested augmentation settings on training samples, including rotation, contrast adjustment, and chromaticity adjustment. The Data Availability Statement says the original contributions are included in the article and further inquiries may be directed to the corresponding author; no retrieval URL is printed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth images with a spatial resolution of 0.5 m"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset_access route is provided. Section 2.2 identifies high-resolution Google Earth imagery at 0.5 m and Beichuan County, but gives no acquisition dates or specific imagery records, so the exact temporal coverage and source images cannot be pinned down. The paper describes manually outlining landslide boundaries, rasterizing labels, and making 256 × 256 patches; it reports 4,879 patches and a random 6:2:2 split (2,927/976/976), but does not provide the imagery, hand-drawn labels, or exact split membership. The Data Availability Statement says original contributions are included in the article and further inquiries may be directed to the corresponding author, but gives no retrieval link; the figures do not provide the dataset itself. The Google Earth imagery and the authors’ manual interpretation and patch preparation therefore cannot be obtained or reconstructed as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked publication links, and the Data Availability Statement provides no retrieval URL; the article’s figures do not supply the dataset. Researched route: no dataset access or provider route is given, and the assessment finds the source imagery, labels, and split cannot be obtained or reconstructed as used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DS Net",
+      "description": "DS Net is a dual-encoder, single-decoder segmentation network. Its Swin Transformer encoder extracts hierarchical image features, while the image encoder of pretrained CLIP provides local and global features. The Prior Knowledge Integration (PKI) module uses attention to combine CLIP features; the Cross-Feature Aggregation (CFA) module fuses them with image features using attention and SimAM. A hierarchical decoder produces the landslide mask. The reported method uses the Swin Transformer backbone; ResNet50 and ResNet101 are evaluated as backbone ablations, not separate contributed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Swin Transformer [35], CLIP [28], and SimAM [30]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides authors’ code, weights, or configuration. The paper describes the dual-encoder/single-decoder design, names Swin Transformer and CLIP, and gives high-level descriptions and equations for PKI and CFA/SimAM. It also reports several training settings, including 100 epochs, batch size 8, 3 × 256 × 256 input, SGD, and a learning-rate schedule. However, the descriptions do not specify enough to rebuild the authors’ contributed implementation: the exact Swin and CLIP variants/checkpoints and feature dimensions, detailed PKI/CFA module structure and settings, and the hierarchical decoder’s implementation are not fully specified. The loss function is also not stated, and the augmentation choices are named without their precise settings. Thus the paper’s description is not sufficient to rebuild an equivalent DS Net workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication links provide DS Net code, weights, or configuration; the link checks are empty. No researched route to the authors’ implementation is identified, and the paper’s description is assessed as insufficient to rebuild the contributed implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither DS Net nor the required Beichuan County landslide extraction dataset has an available or identified obtainable artifact. Their given likelihood assessments are UNLIKELY, so neither the method nor the required input data is likely to be reconstructed."
+}

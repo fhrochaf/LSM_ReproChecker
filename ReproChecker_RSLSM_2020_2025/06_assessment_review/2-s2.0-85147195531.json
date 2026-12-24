@@ -1,0 +1,4 @@
+{
+  "reviewer_reproducibility_status": "LEVEL_3B",
+  "reviewer_reproducibility_assessment": "The authors mention (https://github.com/zxk688) as the github account to share the produced dataset (and it can be accessed in https://github.com/zxk688/GVLM). The implementation of PG-DPRL is not shared."
+}

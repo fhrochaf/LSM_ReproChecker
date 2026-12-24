@@ -1,0 +1,149 @@
+{
+  "datasets": [
+    {
+      "name": "Aerial photographs",
+      "description": "Post-disaster aerial photographs published by the Geospatial Information Authority of Japan (GSI), prepared by the authors as 1024 × 1024 pixel image patches at 0.5 m/px. The main experiment uses 788 patches from the July 2018 western Japan heavy rains and the September 2018 Hokkaido Eastern Iburi earthquake for training and validation (591 training and 197 validation patches), and 145 patches from the July 2017 Northern Kyushu heavy rains for testing. For Cases 2–4, the training patches are augmented as described in the method entries; validation and test patches are not described as augmented.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Geospatial Information Authority of Japan (GSI)",
+      "derived_from": [
+        "aerial photographs published by the Geospatial Information Authority of Japan (GSI)"
+      ],
+      "link": "https://maps.gsi.go.jp/",
+      "link_assessment": [
+        {
+          "url": "https://maps.gsi.go.jp/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://maps.gsi.go.jp/",
+          "note": null,
+          "name": "Geospatial Information Authority of Japan (GSI) map portal",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page loads as GSI’s general map portal and displays a notice identifying it as 地理院地図 (GSI Maps); it is not a dataset-specific page for the post-disaster aerial photographs. This is a third-party provider portal, so it does not itself provide the paper’s “Aerial photographs” dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these photographs as used. The GSI Maps portal (https://maps.gsi.go.jp/) resolves, but its link assessment says it is a general map portal, not a dataset-specific page or download for the post-disaster photographs. Section 2.2 identifies GSI aerial photographs and the disaster periods (July 2017, July 2018, and September 2018), and gives the prepared patch size and resolution (1024 × 1024 pixels at 0.5 m/px), the overall counts, and the 4:1 training/validation division. It does not identify exact acquisition dates, individual scenes or patch locations, or how patches were selected from the affected areas in Figure 2; exact split membership is also absent. This is the case where a general provider portal and broad event descriptions do not pin down the records used, so the authors’ derived patch dataset cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://maps.gsi.go.jp/ is accessible but is only the general GSI map portal and provides no dataset-specific record or download for these photographs. Researched route: dataset_access is null, and the checked portal does not identify the exact photographs or the prepared patch dataset."
+    },
+    {
+      "name": "Ground truth",
+      "description": "Reference labels for slope-failure regions in the image patches, used for training, validation, and testing. The paper says slope failures were identified by GSI or by the authors during disaster surveys; the masks/labels used with the prepared patches are not given a separate retrieval link.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the paper also credits GSI with identifying some slope failures",
+      "derived_from": [
+        "aerial photographs published by the Geospatial Information Authority of Japan (GSI)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the masks or labels, and there is no dataset access route. Section 2.2 says slope failures were identified by GSI or by the authors during disaster surveys; Figure 2 shows examples but not a retrievable label set. The paper does not provide the hand-identified/refined masks or enough information to recreate them, nor a separate source for labels assigned to the training, validation, and test patches. This is the case of author-produced, hand-identified labels that are not shared and cannot be rebuilt from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link is listed for this dataset, and the landing page has no links. Researched route: dataset_access is null; the paper describes labels identified by GSI or the authors but provides no retrievable label set or route."
+    },
+    {
+      "name": "MS COCO dataset",
+      "description": "The Mask R-CNN model starts from weights pretrained using MS COCO.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "MS COCO is a large-scale image dataset for object recognition and segmentation, maintained by the COCO project with Microsoft among its organizers.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The official COCO download page provides dataset splits for download and says users agree to the terms of use when downloading.",
+        "source_url": "https://cocodataset.org/dataset/download.htm"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked dataset link is listed as providing this artifact. The dataset_access entry points to the official COCO download page (https://cocodataset.org/dataset/download.htm), which provides downloadable splits with open registration. Section 2.4.1 says the model uses weights already trained on MS COCO, but does not specify a release or split. This is the named-public-dataset case: the paper identifies MS COCO, and the official download route gives access to its splits; no study-specific selection or processing of COCO data is described.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides this dataset. Researched route: the dataset_access names the official COCO download page, https://cocodataset.org/dataset/download.htm, which offers downloadable splits with open registration."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Mask R-CNN (Case 2)",
+      "description": "Uses Mask R-CNN with a ResNet101 backbone and weights pretrained on MS COCO to detect and segment slope-failure regions in post-disaster aerial-image patches. Case 2 applies CutMix once to the original training images, producing an augmented training set of 12,411 images; the network’s detection and mask heads make the landslide decision. The unaugmented Case 1 is the comparison condition, not a separate method entry.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "He et al. [38]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper specifies Mask R-CNN with a ResNet101 backbone, the multitask loss and λ = 10, input size 1024 × 1024, SGD, learning rate 0.001, weight decay 0.0001, batch size 3, and MS COCO pretraining. It gives the training/validation split and says Case 2 applies CutMix once, making 20 augmented images per original. However, it does not specify CutMix sampling or region settings sufficiently to recreate the augmentation. The reported minimum-validation-loss epoch is not a full training stopping protocol. This is the case where the base model is named and some standard settings are given, but missing settings for the authors’ method-specific augmentation prevent an equivalent workflow from being rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked link provides the authors’ code, weights, or configuration; the method link is null, and the landing page and link checks list no links. He et al. [38] is cited as the source, but no published implementation route is identified for the authors’ Case 2 adaptation, including its CutMix setup."
+    },
+    {
+      "name": "Mask R-CNN (Case 3)",
+      "description": "Uses the same Mask R-CNN and ResNet101 setup as Case 2, but applies CutMix twice when augmenting the training images, producing a 12,411-image training set. The network’s detection and mask heads make the landslide decision.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "He et al. [38]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives the shared Mask R-CNN/ResNet101 setup, loss and λ = 10, input size, optimizer, learning rate, weight decay, batch size, COCO pretraining, and data split. It says CutMix is performed twice, but does not give the sampling/region settings or enough procedural detail to recreate those operations. The reported minimum-validation-loss epoch does not specify a full training stopping protocol. This is the case where missing settings for the authors’ method-specific augmentation prevent an equivalent workflow from being rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked link provides the authors’ code, weights, or configuration; the method link is null, and the landing page and link checks list no links. He et al. [38] is cited as the source, but no published implementation route is identified for the authors’ Case 3 adaptation, including its two CutMix operations."
+    },
+    {
+      "name": "Mask R-CNN (Case 4)",
+      "description": "Uses the same Mask R-CNN and ResNet101 setup as Case 2, applying CutMix once followed by rotation and warping to augment the training images, producing a 12,411-image training set. The network’s detection and mask heads make the landslide decision.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "He et al. [38]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper specifies the shared Mask R-CNN/ResNet101 setup, loss and λ = 10, input size, SGD, learning rate, weight decay, batch size, COCO pretraining, and data split. For Case 4 it says CutMix is followed by rotation and warping at a fixed probability, but does not state the probability or the rotation/warping settings and procedure. The reported minimum-validation-loss epoch is not a full training stopping protocol. This is the case where the named base and general training settings are supplemented by an underspecified method-specific augmentation, so an equivalent workflow cannot be rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked link provides the authors’ code, weights, or configuration; the method link is null, and the landing page and link checks list no links. He et al. [38] is cited as the source, but no published implementation route is identified for the authors’ Case 4 adaptation, including its CutMix, rotation, and warping settings."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required Aerial photographs and Ground truth have no obtainable artifact and are assessed unlikely to be reconstructed; all three Mask R-CNN case implementations are also unavailable and assessed unlikely to be rebuilt. MS COCO is obtainable through the researched route, but is PRETRAINING-only and does not change the status."
+}

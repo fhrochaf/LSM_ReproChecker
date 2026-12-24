@@ -1,0 +1,76 @@
+{
+  "datasets": [
+    {
+      "name": "Luding multi-modal landslide dataset",
+      "description": "Author-prepared optical image samples used as model inputs. The dataset has 657 paired samples of 224 × 224 pixels; the optical source is ZY-1, listed at 2 m spatial resolution and acquired on 2022/09/10. The paper does not provide a retrieval link; its data availability statement says the data will be made available on request.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "ZY-1"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset; the paper’s data availability statement says only that data will be made available on request. Table 1 identifies the input sources and dates (GF-3 PolSAR, 8 m, 2022/09/06; ZY-1 optical, 2 m, 2022/09/10), and the text describes Pauli decomposition and use of a 12.5 m DEM for alignment. The paper reports 657 paired 224 × 224 samples and gives per-class train/test counts in Table 2. But it does not give an exact spatial extent or identify the source image records, explain how patches were selected or cut, describe how the labels were produced, or state how the train/test samples were assigned. The sensor names and dates therefore do not let a reader retrieve or rebuild the authors’ prepared samples and labels as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is given, and the statement that data will be made available on request does not provide the artifact. Researched route: none is named; the supplied assessment says the sample and label creation details are insufficient to retrieve or rebuild the dataset as used."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The paper states that the optical and SAR feature-extraction backbones are initialized from a pretrained Swin Transformer-Tiny model trained on ImageNet, then fine-tuned during training. No retrieval link for ImageNet is given in the paper.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset artifact. The ImageNet project download page, https://image-net.org/download.php, is an access route that requires login or an access request and acceptance of terms; it does not itself supply the records. The paper says the Swin Transformer-Tiny backbones were pretrained on ImageNet, but does not specify a release, subset, or version. Because the paper does not pin down which ImageNet records were used, the project page and generic dataset name are not enough to obtain the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no link provides ImageNet. Researched route: the dataset access names the ImageNet project download page, https://image-net.org/download.php, with OPEN_REGISTRATION access; the supplied assessment notes that the paper does not specify the release, subset, or version used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MCSTNet",
+      "description": "MCSTNet uses separate Swin Transformer feature-extraction branches for optical and PolSAR images, then fuses their higher-level features using multi-modal patch merging and multi-modal cross Swin Transformer blocks with the MCMSA mechanism. A multi-label classification head predicts scene categories, including landslide. The authors also propose WASL as a training loss for class imbalance; the BCE and ASL results are comparisons, not separate mapping methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Swin Transformer (Liu et al., 2021)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides MCSTNet code, weights, or configuration; the checked-links list is empty. The paper describes separate Swin Transformer feature-extraction branches for optical and PolSAR inputs, followed by multi-modal patch merging and MCSTB blocks using MCMSA, with a multi-label classification head. It gives MCMSA equations and sets the head count to four; it also describes WASL and gives θ = 0.8 and k = 1. The training description names Adam and gives a batch size of 32, and the input samples are 224 × 224. Important details remain missing: the paper does not state the train/test assignment procedure, learning rate, epoch count or stopping rule, or augmentation settings. It also does not give the γ+ and γ− settings for the asymmetric-loss component used in WASL. The network description and reported values therefore do not suffice to rebuild the workflow and training as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-links list is empty, so no accessible paper link provides MCSTNet code, weights, or configuration. No researched route to a published implementation is given; the supplied assessment also rates reconstruction as unlikely because important workflow and training details are missing."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "MCSTNet has no provided implementation artifact and is assessed as unlikely to be rebuilt; the required Luding multi-modal landslide dataset is neither provided nor likely to be reconstructed. ImageNet is pretraining-only and is excluded from the required-data assessment."
+}

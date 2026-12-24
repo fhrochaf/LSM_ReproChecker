@@ -1,0 +1,79 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie Landslide Dataset (images)",
+      "description": "Google Images from 2019 at 0.8 m resolution, supplied as image samples and resized to 256 × 256 pixels. The authors split the samples for training, validation, and testing and augmented training samples using flips, filtering, gamma adjustment, and noise. The main Bijie experiment used 70 landslide samples for testing and the remaining 700 original landslide samples, along with augmented landslide and non-landslide samples, for training; the training data were also divided into training and validation portions. The paper does not state a retrieval link for separate prepared image splits or augmented images; the cited dataset link is given below.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the underlying dataset was released by Ji et al. [28]",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie Landslide Dataset (images)"
+          ],
+          "specifies": [
+            "Bijie Landslide Dataset (images)"
+          ],
+          "found_links": [],
+          "evidence": "The page describes the open Bijie landslide dataset and its image samples, masks, DEMs, and boundary coordinates, and cites the earlier Ji et al. study; it is a dataset page for the underlying third-party data. Its description says the images were cropped from TripleSat imagery captured May–August 2018 (770 landslide and 2,003 non-landslide images), which differs from the paper’s description of Google Images from 2019 at 0.8 m resolution; the page does not show links to prepared splits or augmented samples.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Wuhan University GPCV Bijie dataset page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the underlying third-party dataset, but its description identifies TripleSat image samples captured May–August 2018, whereas this paper describes the Bijie inputs as Google Images from 2019 at 0.8 m. The page does not provide the authors’ prepared image splits or augmented samples. The paper says 70 of 770 landslide samples were used for testing, the remainder and augmented samples for training, and that 80%/20% of the training data were assigned to training and validation; however, it does not specify which 70 samples were selected or enough augmentation parameters to reconstruct the prepared data exactly. The accessible source therefore does not pin down the images as used, and the paper does not make the authors’ derived version rebuildable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible third-party page at http://gpcv.whu.edu.cn/data/Bijie_pages.html names this dataset in its provides field and gives the Bijie image dataset. Researched route: the open GPCV page is for the underlying TripleSat collection, not the authors’ prepared splits or augmented images; it does not independently establish those prepared materials."
+    }
+  ],
+  "methods": [
+    {
+      "name": "FCN-FL",
+      "description": "The authors adapt a fully convolutional network (FCN) using VGG16. They add higher-resolution feature-map connections (1/2 and 1/4 resolution) and use focal loss (α = 0.25, γ = 1.75) to reduce the influence of easy background pixels. The network classifies image pixels as landslide or non-landslide. This variant is trained without the five-fold cross-validation used by FCN-FLK.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Shelhamer, Long, and Darrell, “Fully Convolutional Networks for Semantic Segmentation” [41]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides authors’ code, weights, or configuration; the cited FCN paper [41] is a method source, not an implementation artifact for this adaptation. The paper describes a VGG16-based FCN, adds connections from the 1/2- and 1/4-resolution feature maps, and specifies focal-loss parameters α = 0.25 and γ = 1.75. It also describes the input data and an 80%/20% training/validation division. But it does not give a complete reproducible training configuration, including optimizer, learning rate, epochs or stopping rule, and batch size; augmentation settings are also only described in broad terms. Those missing training values and settings prevent a reader from rebuilding an equivalent workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides FCN-FL code, weights, or configuration (there are no checked links); the cited FCN paper [41] is the method source, not an implementation artifact for this adaptation. No researched route to an implementation of FCN-FL is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required Bijie Landslide Dataset (images) is counted as available through the checked GPCV dataset link, while FCN-FL has no available implementation artifact and its workflow assessment rates reconstruction as unlikely. Thus the required data, but not the method, determines the level."
+}

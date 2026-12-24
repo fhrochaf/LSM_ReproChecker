@@ -1,0 +1,127 @@
+{
+  "datasets": [
+    {
+      "name": "SPOT-6 multi-spectral image",
+      "description": "A 1.5 m multispectral image acquired on 20 May 2016. Its red, green, blue, and near-infrared bands are used for segmentation and the object-based classification rules.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "SPOT-6 multispectral satellite imagery is an Airbus commercial Earth-observation product.",
+        "access": "PAID",
+        "access_notes": "SPOT 6/7 archive imagery can be ordered through commercial providers such as Airbus OneAtlas and Sentinel Hub. The paper identifies a specific 1.5 m multispectral acquisition from 20 May 2016; no generally available free route for that scene was found.",
+        "source_url": "https://collections.eurodatacube.com/spot"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this scene. The dataset_access source, https://collections.eurodatacube.com/spot, describes a commercial access route rather than a checked scene download. The paper identifies SPOT-6 multispectral imagery, 1.5 m resolution, the acquisition date (20 May 2016), and the study area around Muzaffarabad and Balakot; it also specifies the red, green, blue and NIR bands. Those details make the particular acquisition reasonably identifiable through a paid archive route, even though the paper gives no scene identifier or exact footprint coordinates. The scene can therefore likely be obtained as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided. Researched route: https://collections.eurodatacube.com/spot identifies a paid commercial route for SPOT-6 imagery; the specific acquisition is identified in the paper, but no scene download is supplied directly."
+    },
+    {
+      "name": "ALOS PALSAR DEM derivatives",
+      "description": "The authors use terrain and hydrologic layers derived from a 12.5 m ALOS PALSAR DEM. The paper names elevation, slope, hill-shade, flow direction, and stream network in its methods, and also lists aspect and relief among the derivatives used for detection. These layers contribute to segmentation and/or the object-based rules.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the DEM was downloaded from the Alaska Satellite Facility",
+      "derived_from": [
+        "ALOS PALSAR DEM"
+      ],
+      "link": "https://www.asf.alaska.edu/",
+      "link_assessment": [
+        {
+          "url": "https://www.asf.alaska.edu/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://asf.alaska.edu/",
+          "note": null,
+          "name": "ALOS PALSAR DEM derivatives",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the Alaska Satellite Facility (ASF) homepage, describing ASF and linking to its data-discovery tools; it is not a dataset record or download page for the ALOS PALSAR DEM derivatives. ASF is the third-party provider named in the paper, so this link is a provider portal rather than access to the dataset itself.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): ALOS PALSAR DEM: This is elevation information associated with ALOS PALSAR products distributed by NASA’s Alaska Satellite Facility Distributed Active Archive Center (ASF DAAC).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ALOS PALSAR DEM: ASF Data Search is the provider portal for ASF ALOS PALSAR products; ASF Earth science data access uses a free NASA Earthdata Login. The search found ASF product listings and access guidance, but not a separately named DEM-only catalog item matching the paper’s wording.",
+        "source_url": "https://asf.alaska.edu/how-to/data-basics/datasets-available-from-asf-sar-daac"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked link, https://asf.alaska.edu/, resolves to the ASF homepage, not to the DEM or the authors’ derivatives. Dataset_access identifies an open-registration route through ASF for ALOS PALSAR products, but notes that no separately named DEM-only catalog item matching the paper’s wording was found. The paper identifies a 12.5 m ALOS PALSAR DEM, the general study area, and derivatives including elevation, slope, hill-shade, flow direction and stream network (with aspect and relief also mentioned); it names ArcGIS 10.2.2 for their preparation. However, it does not pin down the specific DEM record or acquisition, nor enough detail to select and reproduce the derived layers reliably from the portal. The ASF route is available, but the exact source data used are not sufficiently identified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.asf.alaska.edu/ is ACCESSIBLE but is an ASF portal with relevance THIRD_PARTY and provides no dataset; it is not the derivatives. Researched route: https://asf.alaska.edu/how-to/data-basics/datasets-available-from-asf-sar-daac describes open-registration access to ALOS PALSAR products, but no matching DEM-only item or the authors’ prepared derivatives was identified."
+    },
+    {
+      "name": "accurate landslide inventory",
+      "description": "The authors manually developed the reference inventory by visually interpreting the SPOT-6 multispectral image and verifying the interpretation in the field. It is used to assess the mapped results against reference landslides.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "SPOT-6 multi-spectral image"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): SPOT-6 multi-spectral image: SPOT-6 multispectral satellite imagery is an Airbus commercial Earth-observation product.",
+        "access": "PAID",
+        "access_notes": "SPOT-6 multi-spectral image: SPOT 6/7 archive imagery can be ordered through commercial providers such as Airbus OneAtlas and Sentinel Hub. The paper identifies a specific 1.5 m multispectral acquisition from 20 May 2016; no generally available free route for that scene was found.",
+        "source_url": "https://collections.eurodatacube.com/spot"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access record provides the inventory. The paper says it was manually developed by visual interpretation of the SPOT-6 image and verified in the field (Section 3.4), but does not share the labels or specify a reproducible set of mapped landslides or field observations. Its source image is identified as a particular paid SPOT-6 acquisition, but that cannot recreate the authors’ visual delineations and field verification. Because this is author-created reference data, it cannot be rebuilt from the described source and procedure alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no inventory link or checked link is provided. Researched route: the paid SPOT-6 route at https://collections.eurodatacube.com/spot concerns the source image, not the authors’ manually interpreted and field-verified inventory; the labels are not shared."
+    }
+  ],
+  "methods": [
+    {
+      "name": "proposed method",
+      "description": "The authors use eCognition Developer to segment the SPOT-6 imagery and DEM-derived layers, selecting scale parameter 74 using ESP-2. They then apply object-based rules to remove false positives and identify landslides, using spectral, textural, contextual, and terrain information; the landslide criteria include NDVI, mean slope, and mean brightness. This is the authors’ proposed method, distinct from the three published OBIA methods evaluated for comparison.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "eCognition Developer 9.0 (eCognition Developer 2014)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, configuration, or other implementation artifact; the paper’s eCognition Developer 9.0 reference is software information, not their rule set. The paper gives the main workflow: multi-resolution segmentation, scale 74 selected with ESP-2, shape 0.1 and compactness 0.5 (Figure 3), followed by false-positive removal and landslide classification. It lists class features in Table 2 and supplies many thresholds in Table 8, with spectral-index descriptions in Table 3, then describes spatial-association merging and export in Section 3.3. But the rule-based workflow is not specified completely: some listed features, including mean elevation for landslides, have no corresponding threshold or full rule; Table 2 also gives qualitative feature descriptions without complete operational criteria. The exact rule ordering and settings needed to implement all classifications and reproduce the post-processing are not fully stated. Since this is an author-proposed rule-based method and some decision rules/settings are missing, an equivalent workflow cannot be rebuilt reliably from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides the authors’ eCognition rule set, configuration, code, or other implementation artifact; the link checks are empty and the landing page is NOT_ACCESSIBLE with no links. The cited eCognition Developer software and the described workflow are not an implementation artifact, and no published implementation route is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required SPOT-6 multi-spectral image is likely obtainable through the paid archive route, but it is not directly provided; the proposed method, ALOS PALSAR DEM derivatives, and accurate landslide inventory are not clearly obtainable and are assessed as unlikely to be reconstructed. Thus some required data are likely obtainable, while neither the method nor the required data are made available by the paper."
+}

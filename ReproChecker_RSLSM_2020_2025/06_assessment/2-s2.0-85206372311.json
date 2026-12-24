@@ -1,0 +1,106 @@
+{
+  "datasets": [
+    {
+      "name": "S2A-O",
+      "description": "Post-landslide Sentinel-2A surface-reflectance imagery used as model input. Jiuzhaigou imagery was collected on September 7, 2017, and Luding imagery on September 6, 2022. The paper screened images for cloud-pixel rates below 20%, unified coordinate systems, georeferenced and radiometrically corrected the imagery, resampled it to 10 m, and selected the bands used in the sample library. It reports 571 images per sample-data type at 256 × 256 pixels; samples without real values were removed, and random sliding windows of 128 × 128 pixels with a 64-pixel step were used. This image input is also used in S2A-OD, where DEM is added.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; imagery obtained through Google Earth Engine",
+      "derived_from": [
+        "Sentinel-2A surface reflectance images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this dataset. The paper says Sentinel-2A surface-reflectance imagery was obtained through Google Earth Engine and gives post-event dates (September 7, 2017, for Jiuzhaigou and September 6, 2022, for Luding), study areas, a cloud-pixel threshold below 20%, resampling to 10 m, and 10-band sample inputs. This helps identify the imagery, but the paper does not name the specific GEE collection/product version or pin down the exact scenes and spatial cutouts. It also describes 571 images per sample type, removal of samples without real values, and random 128 × 128 windows at 64-pixel steps, without enough detail to reconstruct which samples and windows were used. The paper’s GEE availability statement gives a retrieval route, not the prepared sample artifact. This is a derived dataset whose exact contents and selection cannot be recovered from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides S2A-O; the landing page is NOT_ACCESSIBLE and has no links. Researched route: no dataset-access route is recorded, and the description does not identify the exact Earth Engine product, scenes, or prepared samples."
+    },
+    {
+      "name": "landslide samples",
+      "description": "The authors manually annotated landslides using historical data and Google imagery with visual interpretation. Shuzheng Valley and Detuo town were test areas, and the remaining areas supplied training samples. Training samples were divided into fitting and validation sets at a 7:3 ratio. The annotations provide the reference labels for the image input configurations.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Tian et al. (2019); Xu (2022)",
+      "derived_from": [
+        "historical data",
+        "Google imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google imagery: Google imagery is satellite and aerial imagery displayed through Google Maps and Google Earth, with imagery sourced from Google and its providers.",
+        "access": "OPEN",
+        "access_notes": "Google imagery: Imagery can be viewed through Google Maps or Google Earth as a visual reference without an account. This is viewing access, not an open download route for the underlying imagery; Google’s satellite-tile API requires an API key and follows its service and pricing terms.",
+        "source_url": "https://developers.google.com/maps/documentation/tile/satellite"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these labels. The paper says landslides were manually labelled using historical data and Google imagery with visual interpretation; Shuzheng Valley and Detuo town are test areas, the remaining areas are training areas, and training samples were split 7:3 into fitting and validation sets. This identifies broad spatial roles and the split proportion, but not the individual label polygons or the exact annotation decisions. The cited historical sources (Tian et al. 2019 and Xu 2022) do not, from the paper’s account, specify the complete manually interpreted labels used here, especially the Google imagery dates and the authors’ interpretation/refinement. The dataset_access route is Google imagery, and the checked satellite-tile documentation provides a viewing/API route rather than the prepared labels or an exact imagery record. Hand-drawn labels cannot be rebuilt from these details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the labels; the landing page is NOT_ACCESSIBLE and has no links. Researched route: Google’s satellite-tile documentation (https://developers.google.com/maps/documentation/tile/satellite) provides an imagery viewing/API route, not the prepared landslide annotations."
+    },
+    {
+      "name": "Google imagery",
+      "description": "Imagery used by the authors as a visual reference when annotating landslide samples; the paper does not specify the imagery dates or a retrieval URL. It is not described as a model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google imagery is satellite and aerial imagery displayed through Google Maps and Google Earth, with imagery sourced from Google and its providers.",
+        "access": "OPEN",
+        "access_notes": "Imagery can be viewed through Google Maps or Google Earth as a visual reference without an account. This is viewing access, not an open download route for the underlying imagery; Google’s satellite-tile API requires an API key and follows its service and pricing terms.",
+        "source_url": "https://developers.google.com/maps/documentation/tile/satellite"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the exact imagery used. The paper names Google imagery as a visual reference for manual annotation but gives no acquisition dates or retrieval details. The dataset_access source, Google’s satellite-tile documentation (https://developers.google.com/maps/documentation/tile/satellite), describes a viewing/API route and does not identify the imagery records for the study locations and dates. Since imagery shown for a place can vary by date, the paper does not pin down which imagery informed the annotations.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the study’s imagery records; the landing page is NOT_ACCESSIBLE and has no links. Researched route: the dataset access names Google’s satellite imagery viewing/API route (https://developers.google.com/maps/documentation/tile/satellite), making Google imagery obtainable, though the study’s exact imagery dates and records are unspecified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MFLD-Net",
+      "description": "MFLD-Net segments landslides from one of four evaluated input configurations: post-landslide Sentinel-2A imagery (S2A-O), that imagery with NASADEM (S2A-OD), pre/post reflectance-difference imagery (S2A-D), or reflectance-difference imagery with NASADEM (S2A-DD). Its ResNet101 encoder extracts features; the spatial-ASPP module with strip pooling captures multiscale context; and the decoder fuses features and uses transposed convolutions to produce pixel-level masks. These are input variants of the proposed network, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "qu-yu/Spectral_Landslide_detecetion (github.com)",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights, or configuration; the listed GitHub repository has no corresponding checked-link result. The paper gives the broad workflow and core design: ResNet101 encoder, feature fusion, a spatial-ASPP module with dilated convolutions, average pooling and strip pooling, and a decoder using transposed convolutions, dropout and batch normalization. It also reports PyTorch 1.13.1, BCE loss, Adam, initial learning rate 0.01, weight decay 0.005, batch size 8, 200 epochs, and a 7:3 training/validation split. However, the description does not specify enough implementation detail to rebuild an equivalent network reliably: for example, the exact spatial-ASPP dilation rates and layer/channel configuration, precise feature-fusion and decoder structure, and dropout settings are not given. The preprocessing normalization is also not defined in sufficient detail, and the sampling description does not fully specify the training/validation membership. These missing architecture and data-processing details make the workflow insufficiently pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The listed link, qu-yu/Spectral_Landslide_detecetion (github.com), has no checked-link result, and the landing page is NOT_ACCESSIBLE with no links; no accessible paper link provides the authors’ code, weights, or configuration. No researched route to an implementation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets, S2A-O and landslide samples, and the MFLD-Net implementation are not clearly obtainable, and their supplied likelihood assessments are UNLIKELY. Google imagery is SUPPORT-only, so its obtainable route does not change the status."
+}

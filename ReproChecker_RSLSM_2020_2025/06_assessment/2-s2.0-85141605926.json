@@ -1,0 +1,75 @@
+{
+  "datasets": [
+    {
+      "name": "semantic segmentation labels",
+      "description": "The authors used LabelMe to annotate the landslide bodies in the constructed dataset, representing landslide areas in white. The labels were divided with the dataset into training, test, and validation sets in a 7:2:1 ratio and used as reference masks.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors.",
+      "derived_from": [
+        "constructed landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the labels, and dataset_access is null. The paper’s Dataset section says the authors used LabelMe to annotate landslide bodies as white masks; it gives no released masks or detailed annotation protocol. The 7:2:1 training/test/validation ratio is stated, but not the membership of each split or a procedure for recreating it. Because these are manually drawn labels, they cannot be rebuilt as the labels used from the cited source alone. The paper’s reference [20] concerns the source imagery dataset, not these annotations.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the labels; the landing page is NOT_ACCESSIBLE and has no links. Researched route: dataset_access is null, so no route to the annotation masks was found."
+    },
+    {
+      "name": "1215 remote sensing images of landslides",
+      "description": "The authors collected 1215 postlandslide remote-sensing images across the stated areas in Sichuan and surrounding regions to construct their dataset. These images are the model inputs. The dataset was divided into training, test, and validation sets in a 7:2:1 ratio; the images were input at 512 × 512 pixels. The paper does not specify sensor, acquisition dates, or an image retrieval URL.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "High-Precision aerial imagery and interpretation dataset of landslide and debris flow disaster in Sichuan and surrounding areas"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access route provides the images. The Dataset section says they are based on the “High-Precision aerial imagery and interpretation dataset of landslide and debris flow disaster in Sichuan and surrounding areas” [20], and that the authors selected landslide-prone areas and collected 1215 images across Qiaojia and Ludian, Lanzhou and Linxia, Wuzhou, and Jiuzhaigou. But the paper gives no sensor, acquisition dates, image retrieval URL, or precise list of image records. It states a 7:2:1 split and 512 × 512 input size, but not how the 1215 images were selected from the source or assigned to splits. The cited source [20] is not accompanied by an accessible checked dataset link here, and even the paper’s description does not pin down the exact images used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the images; the landing page is NOT_ACCESSIBLE and has no links. Researched route: dataset_access is null, and no route to the exact 1215 images was found."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Reg-SA–UNet++",
+      "description": "Segments single-temporal postlandslide remote-sensing images. The authors adapt UNet++ by replacing its encoder convolution blocks with RegNet, adding Shuffle Attention modules at encoder-decoder connections, and removing deep-supervision pruning. Nested feature fusion is retained, and a final softmax classification produces pixel-level landslide predictions; training uses Matthews correlation coefficient loss (MCL). Reg–UNet and SA–UNet are ablation configurations, not separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "UNet++ [23], RegNet [18], and SA-Net [19].",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the main changes to UNet++: RegNet replaces encoder convolution blocks, Shuffle Attention modules are added at encoder-decoder connections, deep-supervision pruning is removed, and the output uses softmax with Matthews correlation coefficient loss. It also gives Adam, initial learning rate 0.001, weight decay 0.0005, cosine annealing, a 512 × 512 input, a 200-epoch maximum, and stopping after 10 validation epochs without improvement. However, it does not specify the RegNet variant or the searched stage widths/block counts, which are necessary to instantiate the encoder. The attention integration/settings are not fully specified, and batch size and augmentation are not reported. The 7:2:1 data split is given without a split procedure. These gaps prevent an equivalent workflow from being rebuilt from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides the authors’ code, weights, or configuration; the landing page is NOT_ACCESSIBLE and the link checks are empty. The cited UNet++ [23], RegNet [18], and SA-Net [19] are source methods, not a published implementation of the authors’ Reg-SA–UNet++ adaptation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets, semantic segmentation labels and 1215 remote sensing images of landslides, are not clearly obtainable and are assessed UNLIKELY to reconstruct. Reg-SA–UNet++ is also not clearly obtainable, and its workflow is assessed UNLIKELY to rebuild."
+}

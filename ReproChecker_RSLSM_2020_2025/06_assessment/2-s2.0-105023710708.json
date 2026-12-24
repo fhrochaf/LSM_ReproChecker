@@ -1,0 +1,228 @@
+{
+  "datasets": [
+    {
+      "name": "LSVs",
+      "description": "Author-derived model inputs: slope, topographic openness, plan and profile curvature, terrain roughness index (TRI), and topographic position index (TPI), generated from the original 1 m × 1 m DTM. MI uses default window sizes; MII uses optimized sizes that differ for scarps and bodies.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "lidar–DTM data with a 1 m × 1 m resolution"
+      ],
+      "link": "https://doi.org/10.22000/798",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.22000/798",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.radar-service.eu/radar/en/dataset/eVgYFPPpSvbnieJT",
+          "note": null,
+          "name": "Dataset: Detailed geomorphological mapping based on geographic information systems and remote sensing data of Jena and surrounds, Germany",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The accessible RADAR dataset record describes a detailed geomorphological map of Jena made by manual interpretation of LiDAR and other sources. Its storage table lists no files, and the page does not identify the paper’s LSVs or landslide inventory map as included data, so it does not show access to those named datasets.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): lidar–DTM data with a 1 m × 1 m resolution: This is a 1 m digital terrain model for Thuringia, distributed as open height data by the Thuringian State Office for Land Management and Geoinformation (TLBG) through GDI-Th.",
+        "access": "OPEN",
+        "access_notes": "lidar–DTM data with a 1 m × 1 m resolution: The Thuringian geoportal’s open height-data service provides the 1 m DTM as downloadable tiles; the portal identifies the data as open geodata and indicates no account requirement.",
+        "source_url": "https://geoportal.thueringen.de/gdi-th/download-offene-geodaten/download-hoehendaten"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The LSV artifact was not given by an accessible checked link. The checked DOI resolves to the RADAR record, but the record lists no files and does not identify the study’s LSVs as included data. The paper identifies the source as 1 m × 1 m lidar–DTM for the Jena study area, lists the derived variables (slope, openness, plan and profile curvature, TRI, and TPI), names ArcGIS 10.7 and R 4.3.2, and gives the window sizes in Table 1 for MI and MII, separately for scarps and bodies. The open Thuringian geoportal route provides the source DTM tiles, and the approximately 150 km² study area is described and shown in the paper. Some calculation settings are not fully documented, but the principal source, variables, study area, and window sizes are specified. This fits the case where author-derived data can be rebuilt from an open source and a sufficiently described preparation procedure, rather than a shared-artifact case; the geoportal route and the paper’s Data and window-size descriptions decide the assessment.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible DOI https://doi.org/10.22000/798 resolves to a RADAR record, but provides no files and does not identify the LSVs; the paper’s upon-request statement is not an accessible artifact. Researched route: the GDI-Th height-data portal (https://geoportal.thueringen.de/gdi-th/download-offene-geodaten/download-hoehendaten) provides the source DTM, not the prepared LSVs."
+    },
+    {
+      "name": "landslide inventory map",
+      "description": "The authors’ manually prepared reference map of landslide scarps and bodies, delineated using DTM hillshades and relevant LSVs. It was used as a reference during model development and for the final accuracy assessment; about 10% of mapped landslides were field-validated.",
+      "roles": [
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "lidar–DTM data with a 1 m × 1 m resolution"
+      ],
+      "link": "https://doi.org/10.22000/798",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.22000/798",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.radar-service.eu/radar/en/dataset/eVgYFPPpSvbnieJT",
+          "note": null,
+          "name": "Dataset: Detailed geomorphological mapping based on geographic information systems and remote sensing data of Jena and surrounds, Germany",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The accessible RADAR dataset record describes a detailed geomorphological map of Jena made by manual interpretation of LiDAR and other sources. Its storage table lists no files, and the page does not identify the paper’s LSVs or landslide inventory map as included data, so it does not show access to those named datasets.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): lidar–DTM data with a 1 m × 1 m resolution: This is a 1 m digital terrain model for Thuringia, distributed as open height data by the Thuringian State Office for Land Management and Geoinformation (TLBG) through GDI-Th.",
+        "access": "OPEN",
+        "access_notes": "lidar–DTM data with a 1 m × 1 m resolution: The Thuringian geoportal’s open height-data service provides the 1 m DTM as downloadable tiles; the portal identifies the data as open geodata and indicates no account requirement.",
+        "source_url": "https://geoportal.thueringen.de/gdi-th/download-offene-geodaten/download-hoehendaten"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The inventory artifact was not given by an accessible checked link. The checked DOI resolves to an accessible RADAR record, but its storage table lists no files and it does not identify this paper’s inventory map as included data. The paper says the authors manually delineated landslide scarps and bodies in ArcMap 10.7 using hillshades and LSVs, at scales of 1:1000 to 1:200, and field-validated about 10% of mapped landslides; it reports 34 deep-seated and 6 shallow landslides. The data-availability statement says the resulting data can be obtained from the first author upon reasonable request and also points to the checked DOI, but the checked record does not provide the map. The open DTM route can provide the source terrain data, not the authors’ hand-drawn boundaries or field-validated labels. This is the case of an author-created, manually labelled dataset that is not shared through the accessible checked link and cannot be rebuilt from the description. The RADAR record and the paper’s Data availability and inventory-preparation passages decide the assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible DOI https://doi.org/10.22000/798 resolves to a RADAR record with no files and does not identify the inventory map; the paper says the map is available upon request. Researched route: the GDI-Th height-data portal (https://geoportal.thueringen.de/gdi-th/download-offene-geodaten/download-hoehendaten) provides source DTM tiles, not the authors’ manually delineated and field-validated map."
+    },
+    {
+      "name": "lidar–DTM data with a 1 m × 1 m resolution",
+      "description": "Lidar DTM for the Jena study area, provided by TLUBN. It is the source for the LSV inputs and was also visually interpreted, including through hillshade derivatives, when preparing the inventory; the raw DTM is not described as a direct model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Thuringian State Office for Soil Management and Geoinformation (TLUBN, 2019)",
+      "derived_from": null,
+      "link": "https://tlubn.thueringen.de/",
+      "link_assessment": [
+        {
+          "url": "https://tlubn.thueringen.de/",
+          "status": "BLOCKED",
+          "http_status": 200,
+          "final_url": "https://tlubn.thueringen.de/",
+          "note": null,
+          "name": "TLUBN",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The automated check reported the link as BLOCKED, so the page could not be inspected. It was refused by the automated check; this is not evidence that the TLUBN resource or lidar–DTM data are gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is a 1 m digital terrain model for Thuringia, distributed as open height data by the Thuringian State Office for Land Management and Geoinformation (TLBG) through GDI-Th.",
+        "access": "OPEN",
+        "access_notes": "The Thuringian geoportal’s open height-data service provides the 1 m DTM as downloadable tiles; the portal identifies the data as open geodata and indicates no account requirement.",
+        "source_url": "https://geoportal.thueringen.de/gdi-th/download-offene-geodaten/download-hoehendaten"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked TLUBN home-page link was blocked and does not provide the DTM, while the accessible RADAR DOI record does not provide the study’s DTM. However, dataset_access identifies an open route through the Thuringian State Office’s GDI-Th height-data portal, where 1 m DTM tiles are downloadable without an account. The paper identifies the data as lidar–DTM at 1 m × 1 m resolution, cites TLUBN (2019), describes the Jena study area as approximately 150 km², and shows it in the study-area figure. This is a standard regional elevation layer: the named product/resolution and study area identify the tiles to retrieve. The paper’s Data section and the GDI-Th portal route decide the assessment; the blocked TLUBN link is not evidence that another route is unavailable. This fits the case of a named elevation product that can be obtained and subset to the stated area.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the TLUBN link (https://tlubn.thueringen.de/) is BLOCKED and the accessible RADAR DOI record (https://doi.org/10.22000/798) does not provide the study DTM. Researched route: the GDI-Th height-data portal (https://geoportal.thueringen.de/gdi-th/download-offene-geodaten/download-hoehendaten) offers open downloadable 1 m DTM tiles."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Model I (MI)",
+      "description": "Uses default moving-window sizes to derive land-surface variables (LSVs) from the 1 m × 1 m lidar DTM. It segments scarps and bodies separately using multi-resolution segmentation, classifies objects with an SVM, then applies expert-defined object-based rules to refine the mapping.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": true,
+      "source": "eCognition 10.3",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ implementation. The paper’s code-availability statement says the code is available from the first author upon reasonable request, which is not an accessible checked artifact. The paper identifies eCognition 10.3, the 1 m DTM and LSV inputs, and the general sequence of segmentation, SVM classification, and rule-based refinement. It gives MI segmentation settings in Sect. 3.2.2 and extensive refinement conditions in Appendix A. However, the SVM kernel and hyperparameters are not specified. Although the paper reports total training-sample areas by class and model, it does not provide the exact samples or a reproducible procedure for drawing them; it also says samples were iteratively adjusted without giving a complete rule for those adjustments. Thus the machine-learning decision component and training protocol are not fully specified. This is the case of a method whose workflow cannot be rebuilt equivalently because essential classifier and sample-selection details are missing; the paper’s code-availability statement and the method description decide the assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page lists “Code used in this research,” but gives no link, and the paper says code is available only from the first author upon reasonable request; neither makes the implementation accessible. The listed Sîrbu et al. (2019) first version also has no link and is described as a prior version, not the authors’ MI implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Code used in this research",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": null
+      },
+      {
+        "name": "First version related to optimal moving-window sizes (Sîrbu et al., 2019)",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": null
+      },
+      {
+        "name": "Dataset: Detailed geomorphological mapping based on geographic information systems and remote sensing data of Jena and surrounds, Germany (RADAR)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.22000/798"
+      },
+      {
+        "name": "TLUBN",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://tlubn.thueringen.de/"
+      }
+    ],
+    "author_statement": "“The code used in this research is available from the first author upon reasonable request. The first version related to optimal moving-window sizes was previously published by Sîrbu et al. (2019). The resulting data used in this research can be obtained from the first author upon reasonable request and are also publicly available at https://doi.org/10.22000/798 (Zangana et al., 2023a) and https://tlubn.thueringen.de/ (last access: 29 November 2025).”"
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.22000/798",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.radar-service.eu/radar/en/dataset/eVgYFPPpSvbnieJT",
+      "note": null,
+      "name": "Dataset: Detailed geomorphological mapping based on geographic information systems and remote sensing data of Jena and surrounds, Germany",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible RADAR dataset record describes a detailed geomorphological map of Jena made by manual interpretation of LiDAR and other sources. Its storage table lists no files, and the page does not identify the paper’s LSVs or landslide inventory map as included data, so it does not show access to those named datasets.",
+      "found_on": null
+    },
+    {
+      "url": "https://tlubn.thueringen.de/",
+      "status": "BLOCKED",
+      "http_status": 200,
+      "final_url": "https://tlubn.thueringen.de/",
+      "note": null,
+      "name": "TLUBN",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The automated check reported the link as BLOCKED, so the page could not be inspected. It was refused by the automated check; this is not evidence that the TLUBN resource or lidar–DTM data are gone.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required LSV inputs are likely rebuildable from the open source DTM and the described variables and window sizes, but the required inventory map is unlikely to be reconstructed. Model I (MI) is not available and is assessed as unlikely to rebuild equivalently, so neither the method nor all required data are readily available."
+}

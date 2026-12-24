@@ -1,0 +1,130 @@
+{
+  "datasets": [
+    {
+      "name": "HR-GLDD dataset",
+      "description": "The authors use the public HR-GLDD dataset [47] as GMNet input imagery and reference labels, dividing it into 1,400 training and 350 testing samples. The input images and corresponding labels are listed separately here because they serve different roles.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "S.R. Meena et al., cited as [47]",
+      "derived_from": [
+        "HR-GLDD dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper names HR-GLDD, cites Meena et al. [47], calls it public, and reports 1,400 training and 350 testing samples. No checked download link or dataset-access route for the data is provided. The citation identifies the release, but the sources found here do not give a route to retrieve it; the paper also gives no sample-selection procedure beyond the counts. Thus the used data cannot be obtained or rebuilt from the available source information. The deciding source is the paper’s Section 4.1 and reference [47], with no checked dataset link or access route.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is provided for HR-GLDD. Researched route: none is identified; the paper's citation [47] identifies the release but the supplied assessment found no retrieval route."
+    },
+    {
+      "name": "Landslide4Sense dataset",
+      "description": "The authors use the public Landslide4Sense dataset [48] as GMNet input imagery and reference labels, dividing it into 1,600 training and 600 testing samples. The input images and corresponding labels are listed separately here because they serve different roles.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "O. Ghorbanzadeh et al., cited as [48]",
+      "derived_from": [
+        "Landslide4Sense dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense dataset: Landslide4Sense is a multisource landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence (IARAI), with Sentinel-2 and ALOS PALSAR-derived inputs.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense dataset: The benchmark data are publicly downloadable from the dataset’s Zenodo record; IARAI also provides the benchmark description and baseline materials on GitHub.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Zenodo record at https://zenodo.org/records/10463239 is an open route to the released benchmark data, but the dataset-access information says the authors’ prepared data are not in the catalogue. The paper names the benchmark and says it divided the data into 1,600 training and 600 testing samples. This identifies a re-split and gives its sizes; under the stated rule, an equivalent split can be made without reproducing the exact sample membership. The record provides the source data, and the paper supplies enough split information for an equivalent used dataset.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is provided for Landslide4Sense. Researched route: the open Zenodo record, https://zenodo.org/records/10463239, provides a route to the released benchmark data, though the prepared partition is not in the catalogue."
+    },
+    {
+      "name": "Bijie Landslide Dataset",
+      "description": "The authors use the public Bijie Landslide Dataset [49] as GMNet input imagery and reference labels, dividing it into 700 training and 70 testing samples. They also use this dataset for the reported ablation and parameter-sensitivity experiments. The input images and corresponding labels are listed separately here because they serve different roles.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "S. Ji et al., cited as [49]",
+      "derived_from": [
+        "Bijie Landslide Dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Wuhan University GPCV page at https://gpcv.whu.edu.cn/data/Bijie_pages.html provides an open route to the released images and related vector and DEM data, but the dataset-access information describes this as the source, not the authors’ prepared partition. The paper names the dataset and says it divided it into 700 training and 70 testing samples, including use in the ablation and parameter-sensitivity experiments. The stated division gives enough to make an equivalent re-split; exact membership is not needed under the stated rule.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is provided for the Bijie Landslide Dataset. Researched route: the open Wuhan University GPCV dataset page, https://gpcv.whu.edu.cn/data/Bijie_pages.html, provides access to the source images and related data, not the authors' prepared partition."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The paper states that the GMNet backbone was pretrained on ImageNet and that the other network parts were trained from scratch.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "J. Deng et al., cited as [50]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper says the GMNet backbone was pretrained on ImageNet and cites [50]. The ImageNet download page, https://image-net.org/download.php, is a route to request or access downloads after login and acceptance of the stated terms, rather than a direct copy of the data. The named dataset and citation identify the source, and the paper does not describe a study-specific subset. The available route and identification are sufficient to obtain the named pretraining dataset.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is provided for ImageNet. Researched route: https://image-net.org/download.php offers access to downloads after login or an access request and acceptance of the terms."
+    }
+  ],
+  "methods": [
+    {
+      "name": "GMNet",
+      "description": "GMNet takes post-landslide RGB remote-sensing images as input. Its global information extraction stage fuses features from a ResNet101 convolution branch and a transformer branch. Semantic information enhancement modules use spatial attention and atrous convolutions in skip connections; the multi-scale feature fusion stage combines upsampled features using an extended FPN and pyramid pooling. The resulting network makes pixel-level landslide/background predictions. The paper reports the full GMNet; its component ablations and parameter settings are not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "PyTorch; ResNet101; Vision Transformer (ViT)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides GMNet code, weights, or configuration, so the paper’s description decides this assessment. The paper describes the overall workflow and the ResNet101 and transformer branches, the GIE/SIE/MFF roles, several module equations and settings, input resizing, augmentation types, BCE loss, Adam settings, and dataset-specific batch sizes, learning rates, and epochs. However, key details of the contributed architecture remain under-specified, including parts of the extended FPN and pyramid-pooling construction and some branch and fusion layer details. The augmentation ranges and some implementation settings are also not fixed. Those gaps prevent a reader from rebuilding an equivalent GMNet workflow reliably from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper landing page is NOT_ACCESSIBLE and the checked-link list is empty, so no paper link provides GMNet code, weights, or configuration. No published implementation route is identified for this adapted method; the supplied assessment finds reconstruction from the description unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "GMNet's implementation is not provided and is assessed as unlikely to be rebuilt; HR-GLDD is also not clearly obtainable and is assessed as unlikely. Landslide4Sense and Bijie Landslide Dataset have researched source-data routes and are assessed as likely to support equivalent partitions, so some required data can be obtained or rebuilt, but no required data or method artifact was made available through the paper's links."
+}

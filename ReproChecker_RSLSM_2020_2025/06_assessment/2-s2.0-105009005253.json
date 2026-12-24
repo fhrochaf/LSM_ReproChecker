@@ -1,0 +1,107 @@
+{
+  "datasets": [
+    {
+      "name": "corresponding masks",
+      "description": "Reference landslide masks corresponding to the GDCLD imagery, prepared as 1024 × 1024 patches along with the image crops. They provide labels for the training and validation sets and ground truth for the test set.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GDCLD landslide dataset"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.13612636",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.13612636",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13612636",
+          "note": null,
+          "name": "GDCLD landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "corresponding masks"
+          ],
+          "specifies": [
+            "corresponding masks"
+          ],
+          "found_links": null,
+          "evidence": "The Zenodo record is an open dataset by Fang, Fan and Wang, rather than an artifact produced by the Lights-Transformer authors. It provides 1024 × 1024 train and validation image-label TIFFs, but describes the test package as original imagery, not test masks; therefore it supports the cited masks only partially, not the claim that masks for all three splits are available here.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Zenodo record for the GDCLD landslide dataset (https://doi.org/10.5281/zenodo.13612636; resolves to https://zenodo.org/records/13612636) is accessible and provides 1024 × 1024 image-label TIFFs for training and validation. However, its test package is described as original imagery, not test masks, so the link does not provide the full artifact described here, which includes ground truth for the test set. The paper identifies the nine GDCLD regions and names Lushan, Palu, Mesetas, and Sumatra as test regions; it says the remaining data are split 3:1 into training and validation, but does not identify the exact regional/sample allocation or test-mask files. The missing test labels cannot be rebuilt from the imagery or split description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Zenodo link (https://doi.org/10.5281/zenodo.13612636) provides training and validation image-label TIFFs, but its test package is described as original imagery, not test masks, so it does not provide the full dataset of masks described here. Researched route: no separate dataset access or route is given; the same Zenodo record is only a partial source and does not supply the missing test masks."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Lights-Transformer",
+      "description": "The authors’ encoder–decoder segmentation model processes 1024 × 1024 remote-sensing image patches using Overlap Patch Embedding, Efficient Self-Attention, Mix-FNN, Overlap Patch Merging, and a Fusion Block to extract and combine features. A Light Segmentation Head produces landslide masks, with the trained neural network making the landslide/background decision. The reported ablation variants switch modules off and are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the paper’s description decides reproducibility. It gives the encoder–decoder concept and names Overlap Patch Embedding, Efficient Self-Attention, Mix-FNN, Overlap Patch Merging, Fusion Block, and Light Segmentation Head. It specifies some elements, including a 3 × 3 convolution in Mix-FNN, the Fusion Block’s 1 × 1 convolutions, batch normalization, sigmoid, bilinear upsampling and element-wise multiplication, and training settings (PaddlePaddle, batch size 2, 30,000 iterations, SGD, weight decay 4.0 × 10⁻⁵, learning rate 0.01, and CrossEntropyLoss). But key implementation-defining details are missing: patch embedding kernel/stride and overlap, the ESA approximation ratio and complete operation, the Overlap Patch Merging algorithm, and the segmentation head’s convolution kernel sizes and channel counts. The pretrained initialization is not identified, and the region/sample split is not fully specified. These gaps prevent a reader from rebuilding an equivalent workflow that behaves as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked paper link, https://doi.org/10.5281/zenodo.13612636, is ACCESSIBLE but has THIRD_PARTY relevance and provides the GDCLD dataset, not the authors’ code, weights, or configuration for Lights-Transformer. No cited published implementation or other route for this NEW_CODE method is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "GDCLD landslide dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.13612636"
+      }
+    ],
+    "author_statement": "The GDCLD landslide dataset is freely available at https://doi.org/10.5281/zenodo.13612636 accessed on 24 October 2024."
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.5281/zenodo.13612636",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/13612636",
+      "note": null,
+      "name": "GDCLD landslide dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "corresponding masks"
+      ],
+      "specifies": [
+        "corresponding masks"
+      ],
+      "found_links": null,
+      "evidence": "The Zenodo record is an open dataset by Fang, Fan and Wang, rather than an artifact produced by the Lights-Transformer authors. It provides 1024 × 1024 train and validation image-label TIFFs, but describes the test package as original imagery, not test masks; therefore it supports the cited masks only partially, not the claim that masks for all three splits are available here.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required corresponding masks are not fully provided by the Zenodo link, and the supplied assessment rates the missing test labels UNLIKELY to be reconstructed. Lights-Transformer has no available implementation link and is also assessed UNLIKELY to be rebuilt; neither required data nor method therefore meets a higher level."
+}

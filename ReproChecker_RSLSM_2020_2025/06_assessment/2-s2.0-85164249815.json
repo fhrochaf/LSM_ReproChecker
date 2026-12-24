@@ -1,0 +1,139 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel−1 amplitude-ratio-change stacks",
+      "description": "The authors use Sentinel−1 GRD Interferometric Wide Swath amplitude data in VV and VH polarizations, with ascending and descending acquisitions. They prepare temporal-median pre-event stacks (from 2015 until each event) and post-event stacks (within 2–3 weeks after each event), combine ascending and descending data, and calculate amplitude-ratio change. These derived layers are inputs to the eight-area landslide-detection experiment and the type-classification analysis.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel−1 GRD Interferometric Wide Swath product"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies these derived stacks. The paper identifies Sentinel−1 GRD IW amplitude data, VV and VH, combined ascending and descending observations, and temporal-median stacks from 2015 to each event and within 2–3 weeks after it (Sections 3.2 and 4.1.2). Table 1 names the eight event areas and years, but does not give precise event dates or the exact acquisition records and extent used. The paper says the data are available on GEE, but the checked links provide no data record or script. The approximate post-event windows and unpinned acquisition records mean the stacks cannot be identified as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these derived stacks. Researched route: no dataset access or provider route is given; the paper’s mention of GEE does not provide a data record or script."
+    },
+    {
+      "name": "Sentinel−2 optical composites and differential spectral indices",
+      "description": "The authors use Sentinel−2 Multispectral Instrument Level−1C top-of-atmosphere data selected with cloud-cover estimates below 10%. For each event, they prepare temporal-median pre-event composites from the six months before the event and post-event composites from within 2–3 weeks after it, then calculate rdNDVI, dBSI, and dBI. The composites and derived indices are inputs to the eight-area landslide-detection experiment and the type-classification analysis.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel−2 Multispectral Instrument Level−1C top-of-atmosphere data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies these derived composites or indices. The paper names Sentinel−2 MSI Level−1C TOA data, cloud cover below 10%, median pre-event composites from the six months before each event, post-event composites within 2–3 weeks, and the indices used (Section 3.3). Table 1 identifies event areas and years but not exact event dates or acquisition records. Thus, the image windows and scenes cannot be pinned down as used. The paper says Sentinel−2 data are available through GEE, but the checked links provide no data record or script.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these composites or indices. Researched route: no dataset access or provider route is given; the paper’s mention of GEE does not provide a data record or script."
+    },
+    {
+      "name": "slope and curvature",
+      "description": "The authors derive slope and curvature layers from the 1 arc-second SRTM V3 DEM in Google Earth Engine. These terrain layers are used for filtering false positives in the landslide-detection workflow.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "SRTM V3"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the derived terrain layers. The paper names the source as the 1 arc-second SRTM V3 DEM, says the terrain layers are derived in GEE, and identifies the eight study areas in Table 1 and Figure 1. SRTM is a named global product with no temporal window to resolve, and slope and curvature are standard terrain derivatives; the paper also describes their filtering role and gives slope/curvature filtering information in Sections 3.4 and 4.1.1. The exact study-area boundaries and curvature calculation are not fully specified, but the product, resolution, processing context, and locations are sufficient to obtain equivalent terrain layers.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these derived terrain layers. Researched route: no dataset access or provider route for these layers is given; naming SRTM V3 as their source does not provide the derived artifact."
+    },
+    {
+      "name": "historical landslide data from eight study areas",
+      "description": "The authors compile historical landslide data for eight Asian events from 2017–2020, drawing on published studies, Geospatial Information Authority of Japan materials, field-survey reports, and a local newspaper, as detailed in Table 1. They divide the 245 landslide locations into training data (70%, 171 locations) and validation data (30%, 74 locations). These labels support the main landslide-detection evaluation; data for Ehime, Kumamoto, and Hokkaido are also used in the landslide-type classification analysis.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; compiled from the sources listed in Table 1",
+      "derived_from": [
+        "historical landslide inventories for the Hokkaido, Hiroshima, Ehime, Kyushu, Kumamoto, Yunnan, Chiang Rai, and Brebes events"
+      ],
+      "link": "https://drive.google.com/drive/folders/1MQLMHsOOTB_aQKAEWl4k1VpZgT_1f8FR?usp=share_link",
+      "link_assessment": [
+        {
+          "url": "https://drive.google.com/drive/folders/1MQLMHsOOTB_aQKAEWl4k1VpZgT_1f8FR?usp=share_link",
+          "status": "LOGIN_REQUIRED",
+          "http_status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://drive.google.com/drive/folders/1MQLMHsOOTB_aQKAEWl4k1VpZgT_1f8FR?usp%3Dshare_link&followup=https://drive.google.com/drive/folders/1MQLMHsOOTB_aQKAEWl4k1VpZgT_1f8FR?usp%3Dshare_link&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S504805236:1797211831209858",
+          "note": null,
+          "name": "historical landslide data from eight study areas",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "historical landslide data from eight study areas"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL points to a specific Google Drive folder, and the finding identifies it as the authors’ historical landslide data; a free Google account on the public Google Drive platform is sufficient to access a shared item. The folder contents were not visible in the resolution result, so no records, files, or further links could be verified.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Google Drive folder at https://drive.google.com/drive/folders/1MQLMHsOOTB_aQKAEWl4k1VpZgT_1f8FR?usp=share_link is identified as providing the authors’ historical landslide data and is marked ACCESSIBLE, so its artifact decides the assessment. The link check notes that login is required and the folder contents were not visible, but identifies the data artifact as accessible through Google Drive. Under the artifact rule, the likelihood is null; the paper’s description of sources and split is not needed to judge a shared artifact.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the Google Drive folder (https://drive.google.com/drive/folders/1MQLMHsOOTB_aQKAEWl4k1VpZgT_1f8FR?usp=share_link) is assessed ACCESSIBLE with relevance OWN_ARTIFACT and provides this dataset. Although its raw status is LOGIN_REQUIRED, the check says a free Google account on the public platform is sufficient; the folder contents were not visible. Researched route: none is specified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Combination of optical images and SAR images for detecting landslide scars, using a classification and regression tree",
+      "description": "The authors prepare multitemporal Sentinel−2 composites and calculate rdNDVI, dBSI, and dBI, then prepare multitemporal Sentinel−1 amplitude-ratio-change layers. CART combines the optical indices and SAR change layer to classify landslide locations; the paper compares the optical-indices-only input with the combined optical-and-SAR input. Slope and curvature filtering, derived from SRTM, reduce false positives. The workflow is implemented on Google Earth Engine.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ code, weights, or configuration, so the workflow must be judged from the paper. The paper gives the general sequence: prepare multitemporal Sentinel−2 indices and Sentinel−1 amplitude-ratio change, apply CART on GEE, and use SRTM-derived slope and curvature filtering. It reports index thresholds in Section 5.1, a 70/30 split of 245 landslide locations, and F1-score assessment. But it does not adequately specify how non-landslide training samples were selected, the CART settings, or a fully specified training procedure. The exact event acquisition windows and spatial extents are also not pinned down, and the equations referenced for the indices are not visible in the supplied text. These missing sample, input-preparation, and classifier details prevent a reader from rebuilding an equivalent workflow reliably.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides the authors’ code, weights, or configuration for this NEW_CODE method, and the link checks list no other links. No published implementation route is identified; the workflow description in the paper is not an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The method has no provided implementation, and the Sentinel−1 and Sentinel−2 inputs are UNLIKELY to be reconstructed as used. The historical landslide data are available, and slope and curvature are LIKELY to be rebuilt, but not all required data are available; therefore, neither the method nor all required data are readily available, though some data are likely obtainable or reproducible."
+}

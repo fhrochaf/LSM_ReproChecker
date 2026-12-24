@@ -1,0 +1,258 @@
+{
+  "datasets": [
+    {
+      "name": "Gaofen-2 image patches",
+      "description": "High-resolution source-domain inputs for the proposed transfer-learning workflow. The post-earthquake images were acquired on 18 November 2022, 5 February 2023, and 10 April 2023. After radiometric and atmospheric correction, orthorectification, registration, and fusion, the authors produced 1-m RGB images and clipped them into nonoverlapping 128×128×3 patches; the dataset contains 7,195 patches. These inputs are used to train the source model.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Gaofen-2 images"
+      ],
+      "link": "https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/view?usp=sharing",
+      "link_assessment": [
+        {
+          "url": "https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/view?usp=sharing",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/view?usp=sharing",
+          "note": null,
+          "name": "Luding Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Gaofen-2 image patches",
+            "Sentinel-2 landslide label patches"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The URL points to a specific Google Drive file, and the retrieved page requests Google sign-in; a free Google account can access items on this public platform. The citing findings identify it as the authors’ “Luding Landslide Dataset,” comprising the Gaofen-2 image patches and Sentinel-2 landslide label patches; the file’s contents and any further links were not visible on the sign-in page.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Google Drive link for the authors’ “Luding Landslide Dataset” is marked ACCESSIBLE and explicitly provides the Gaofen-2 image patches. The paper also describes the source acquisition dates, processing, 1-m RGB output, and nonoverlapping 128×128 patching, but the accessible data artifact decides this assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Google Drive file, https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/view?usp=sharing, provides the Gaofen-2 image patches. Researched route: none is specified for this dataset; the provided paper link makes the artifact available."
+    },
+    {
+      "name": "Sentinel-2 landslide label patches",
+      "description": "Authors’ landslide-boundary reference masks corresponding to the Sentinel-2 patches, sized 128×128×1. Geological experts interpreted the inventory using pre- and post-earthquake Gaofen-2 and Sentinel-2 imagery, then checked and refined it. The Sentinel-2 labels are used for target-model training and validation and for assessment in the two designated test regions; the paper reports 28.7 km² of landslides interpreted using Sentinel-2 imagery.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Gaofen-2 images",
+        "Sentinel-2 images"
+      ],
+      "link": "https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/view?usp=sharing",
+      "link_assessment": [
+        {
+          "url": "https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/view?usp=sharing",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/view?usp=sharing",
+          "note": null,
+          "name": "Luding Landslide Dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Gaofen-2 image patches",
+            "Sentinel-2 landslide label patches"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The URL points to a specific Google Drive file, and the retrieved page requests Google sign-in; a free Google account can access items on this public platform. The citing findings identify it as the authors’ “Luding Landslide Dataset,” comprising the Gaofen-2 image patches and Sentinel-2 landslide label patches; the file’s contents and any further links were not visible on the sign-in page.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2 images: Sentinel-2 multispectral satellite imagery is produced for the Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2 images: Copernicus Sentinel data are free and open, with access through the Copernicus Data Space Ecosystem using a registered account. The paper does not specify a product level or retrieval record, so this judgement is for Sentinel-2 imagery as normally distributed.",
+        "source_url": "https://sentinels.copernicus.eu/sentinel-data-access/registration"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Google Drive link for the authors’ “Luding Landslide Dataset” is marked ACCESSIBLE and explicitly provides the Sentinel-2 landslide label patches. The paper describes expert interpretation and refinement and the patch dimensions; the accessible data artifact decides this assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Google Drive file, https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/view?usp=sharing, provides the Sentinel-2 landslide label patches. Researched route: the Copernicus Data Space Ecosystem registration page is a route to Sentinel-2 imagery, not these prepared label patches."
+    },
+    {
+      "name": "Google Earth images",
+      "description": "Used by the experts to check and refine interpreted landslide boundaries. The paper does not specify image dates or particular records, and these images are not described as model inputs.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper says Google Earth images were used to check and refine the interpreted inventory, but gives no image dates or specific records. The checked Google Earth historical-imagery access source offers viewing where available, not a verified route to obtain the underlying files; without acquisition dates or record identifiers, the imagery used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are given for the Google Earth images. Researched route: the Google Earth historical-imagery page provides platform viewing, not a verified route to obtain the underlying image files; dates and records are unspecified."
+    },
+    {
+      "name": "landslide distribution data provided by Zhao et al.",
+      "description": "Used to cross-check the visually interpreted inventory during dataset construction; the paper does not describe it as model input or as the labels directly used for model fitting or testing.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Zhao et al. [45]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is landslide-distribution data attributed in the paper to Zhao et al. and used to cross-check an interpreted inventory.",
+        "access": "UNKNOWN",
+        "access_notes": "The citation is given only as “Zhao et al. [45]” and the description does not identify an event, location, or full reference. Live searches did not find a definitive matching dataset or public provider/catalogue, so its access route could not be established.",
+        "source_url": null
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper says this data was used to cross-check the interpreted inventory and cites Zhao et al. [45]; the reference list identifies the cited work as “Understanding of landslides induced by 2022 Luding earthquake, China.” However, the dataset-access check found no definitive matching dataset or public provider, and its access route is unknown. The paper does not specify the data records or a way to retrieve them, so the cross-check data as used cannot be obtained from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are given for this dataset. Researched route: no definitive matching dataset or public provider/catalogue was found, and its access route is unknown."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Trans-UNet",
+      "description": "The proposed landslide segmentation method combines a hierarchical Transformer encoder for global context, a U-shaped full-scale feature extraction (U-FFE) module for multiscale details, and a convolutional decoder (C-Decoder) for feature fusion and pixel classification. Its proposed transfer-learning strategy first trains the model on high-resolution Gaofen-2 imagery, initializes the low-resolution Sentinel-2 model with those learned parameters, initially freezes the encoder while adjusting the decoder, and then fine-tunes all layers. The paper also reports traditional-training comparisons and module ablations; these are not separate proposed methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/Geohazard-Research/Trans-Unet-pytorch",
+      "workflow_assessment": {
+        "reasoning": "The checked GitHub link provides the authors’ Trans-UNet implementation code, including implementation and training scripts, and its README links a specific Google Drive file of Trans-UNet training weights. These accessible method artifacts decide this assessment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible GitHub link, https://github.com/Geohazard-Research/Trans-Unet-pytorch, provides the authors' Trans-UNet implementation code and links to its training weights at https://drive.google.com/file/d/1bvKRlljkYc_Tyl52f1Lkn8TTKmY3TWJu/view?usp=sharing. Both links name Trans-UNet and provide its method artifacts."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/Geohazard-Research/Trans-Unet-pytorch",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/Geohazard-Research/Trans-Unet-pytorch",
+      "note": null,
+      "name": "Trans-UNet implementation code",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Trans-UNet"
+      ],
+      "specifies": [
+        "Trans-UNet"
+      ],
+      "found_links": [
+        "https://drive.google.com/file/d/1bvKRlljkYc_Tyl52f1Lkn8TTKmY3TWJu/view?usp=sharing"
+      ],
+      "evidence": "The repository README describes a Trans-UNet model for landslide mapping, and the file listing includes implementation and training scripts such as TransUNet2.py and train.py; its stated architecture matches the paper's method. The README links training weights for the model, but the training script uses a generic training_img directory and does not identify the paper's named datasets.",
+      "found_on": null
+    },
+    {
+      "url": "https://data.cresda.cn",
+      "status": "BLOCKED",
+      "http_status": 403,
+      "final_url": "https://data.cresda.cn",
+      "note": null,
+      "name": "Chinese Earth Observation Satellite Data Service",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The automated check was refused with HTTP 403, so the page was not accessible for inspection. This does not establish that the service or data is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/view?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/1P24cPyJCFPvMqEG2Goe8oFuTcFl4LP_B/view?usp=sharing",
+      "note": null,
+      "name": "Luding Landslide Dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Gaofen-2 image patches",
+        "Sentinel-2 landslide label patches"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The URL points to a specific Google Drive file, and the retrieved page requests Google sign-in; a free Google account can access items on this public platform. The citing findings identify it as the authors’ “Luding Landslide Dataset,” comprising the Gaofen-2 image patches and Sentinel-2 landslide label patches; the file’s contents and any further links were not visible on the sign-in page.",
+      "found_on": null
+    },
+    {
+      "url": "https://drive.google.com/file/d/1bvKRlljkYc_Tyl52f1Lkn8TTKmY3TWJu/view?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/1bvKRlljkYc_Tyl52f1Lkn8TTKmY3TWJu/view?usp=sharing",
+      "note": null,
+      "name": "Trans-UNet training weights",
+      "artifact_kind": [
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Trans-UNet"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The linked project README labels this specific Google Drive file as the location of the Trans-Unet model’s training weights. The Drive page prompted for Google sign-in, but it is a specific file on a public platform that can be opened with a free account; the repository’s code and description match the paper’s Trans-UNet method. The file contents themselves were not visible in the inspected page.",
+      "found_on": "https://github.com/Geohazard-Research/Trans-Unet-pytorch"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The accessible GitHub repository provides the Trans-UNet implementation, and the accessible Google Drive dataset file provides both required datasets: Gaofen-2 image patches and Sentinel-2 landslide label patches. Google Earth images and landslide distribution data provided by Zhao et al. are SUPPORT-only, so they do not determine the status."
+}

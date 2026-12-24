@@ -1,0 +1,160 @@
+{
+  "datasets": [
+    {
+      "name": "VOC dataset",
+      "description": "The authors train an initial model on the larger VOC dataset, then use that model as the starting point for transfer learning. The paper does not specify the VOC release or split.",
+      "roles": [
+        "INPUT",
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "VOC dataset website",
+      "derived_from": null,
+      "link": "http://host.robots.ox.ac.U.K./pascal/VOC/",
+      "link_assessment": [
+        {
+          "url": "http://host.robots.ox.ac.U.K./pascal/VOC/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "VOC dataset",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was UNCHECKED and the request failed with a ConnectError, so the page was not accessible for inspection. This does not establish whether the VOC dataset page or its contents are available.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "PASCAL VOC is an object-recognition and segmentation benchmark maintained by the PASCAL Visual Object Classes project.",
+        "access": "OPEN",
+        "access_notes": "The dataset is downloadable without an account through the PASCAL VOC source and is also distributed through dataset tools such as TensorFlow Datasets. The paper does not specify a release or split, so this judgement is for the dataset as normally distributed.",
+        "source_url": "https://www.tensorflow.org/datasets/catalog/voc"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked VOC URL was not accessible and provides no artifact. Dataset access lists an open route through the PASCAL VOC source and TensorFlow Datasets, but the paper only says the initial model was trained on the “larger VOC dataset”; it does not identify the release or split. Thus the paper does not pin down which VOC records were used. The case for a named public benchmark used as released does not apply fully here because the release is unspecified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the VOC URL, http://host.robots.ox.ac.U.K./pascal/VOC/, was UNCHECKED and NOT_ACCESSIBLE, so it provides no verified artifact. Researched route: the dataset access names the open TensorFlow Datasets VOC catalogue at https://www.tensorflow.org/datasets/catalog/voc; this is a route to the dataset, although the paper does not specify its release or split."
+    },
+    {
+      "name": "Jiuzhaigou landslide labels",
+      "description": "The authors annotated the Jiuzhaigou images using LabelImg. Multiple experts reviewed the labels and resolved discrepancies through feedback. These labels are used as reference boxes for model training and evaluation; the paper does not specify the split.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the label artifact. The accessible repository at https://github.com/mengshaoqiang/A-Transfer-Learning-Network-for-Earthquake-induced-Landslide-Remote-Sensing-Image-Detection includes a Jiuzhaigou YAML naming data paths, but its checked-link evidence says the images and labels are not included. The paper says the 391 images were extracted from Google Earth based on landslide locations and geohazards-department data, without giving acquisition dates or identifying the individual imagery records. It also says labels were drawn in LabelImg, reviewed by multiple experts, and resolved through feedback. These hand-created labels cannot be rebuilt from the imagery description, and the paper does not specify the data split. Google Earth’s historical-imagery page is a viewing route, not a download of the prepared imagery or labels. This is the case of authors’ own hand-labelled data not shared, with no sufficient route to rebuild it.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible repository at https://github.com/mengshaoqiang/A-Transfer-Learning-Network-for-Earthquake-induced-Landslide-Remote-Sensing-Image-Detection specifies Jiuzhaigou data paths but does not include the images or labels. Researched route: the Google Earth historical-imagery page at https://developers.google.com/maps/documentation/earth/historical-imagery is a viewing route for source imagery, not a route to the prepared imagery or hand-created labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "TLSTMF-YOLO",
+      "description": "The paper proposes a YOLOv5-based detector with a C3-Swin-Transformer backbone, CBAM modules and BiFPN for feature fusion. It uses transfer learning, AdamW and a cosine learning-rate strategy, and predicts landslide bounding boxes from remote-sensing images. The paper reports ablations and transformer-module comparisons, not as separate proposed methods. Results sections also call the model “STAFM-YOLO,” while the title and abstract call it “TLSTMF-YOLO.”",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv5",
+      "link": "https://github.com/mengshaoqiang/A-Transfer-Learning-Network-for-Earthquake-induced-Landslide-Remote-Sensing-Image-Detection.",
+      "workflow_assessment": {
+        "reasoning": "The accessible checked repository, https://github.com/mengshaoqiang/A-Transfer-Learning-Network-for-Earthquake-induced-Landslide-Remote-Sensing-Image-Detection, provides the method’s code and configuration, including yolov5scbam-swin-bifpn.yaml, as well as a checkpoint. Because an accessible checked link provides method artifacts, the likelihood is null; the method description is not assessed here.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, OWN_ARTIFACT repository at https://github.com/mengshaoqiang/A-Transfer-Learning-Network-for-Earthquake-induced-Landslide-Remote-Sensing-Image-Detection provides code and configuration and names TLSTMF-YOLO. The checkpoint is not identified as trained TLSTMF-YOLO weights, but the code and configuration are method artifacts."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/mengshaoqiang/A-Transfer-Learning-Network-for-Earthquake-induced-Landslide-Remote-Sensing-Image-Detection",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/mengshaoqiang/A-Transfer-Learning-Network-for-Earthquake-induced-Landslide-Remote-Sensing-Image-Detection",
+      "note": null,
+      "name": "TLSTMF-YOLO research code",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS",
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "TLSTMF-YOLO"
+      ],
+      "specifies": [
+        "Jiuzhaigou landslide labels",
+        "TLSTMF-YOLO"
+      ],
+      "found_links": [],
+      "evidence": "The repository is owned by mengshaoqiang and contains training and detection scripts, model configuration files (including yolov5scbam-swin-bifpn.yaml), and a checkpoint named yolor-ssss-s2d.pt; it has no README or releases. Its Jiuzhaigou YAML names train, validation, and test paths, but the repository listing does not include the dataset images or labels, and the YOLOR-named checkpoint is not identified as trained TLSTMF-YOLO weights.",
+      "found_on": null
+    },
+    {
+      "url": "http://host.robots.ox.ac.U.K./pascal/VOC/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "VOC dataset",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was UNCHECKED and the request failed with a ConnectError, so the page was not accessible for inspection. This does not establish whether the VOC dataset page or its contents are available.",
+      "found_on": null
+    },
+    {
+      "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "note": null,
+      "name": "Bijie landslide dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page describes the Bijie landslide dataset and its contents: TripleSat imagery from May–August 2018, landslide and non-landslide image counts, boundary files, and DEM data. It cites Ji et al. (2020), so this is a third-party dataset; Bijie is not among the datasets listed for the analysis.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "TLSTMF-YOLO’s code and configuration are available through the linked repository. The required VOC dataset is only obtainable through the researched route and is assessed UNLIKELY to reconstruct precisely because its release and split are unspecified; Jiuzhaigou landslide labels are not clearly obtainable and are assessed UNLIKELY to rebuild."
+}

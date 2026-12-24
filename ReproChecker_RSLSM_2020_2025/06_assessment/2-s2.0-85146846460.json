@@ -1,0 +1,113 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide labels",
+      "description": "Reference annotations for landslides and non-landslide images used with the image splits to train, validate, and test the models. The paper describes positive images as having annotated landslide labels and negative images as containing non-landslide scenes. The data are from the Bijie data set, whose 770 positive and 2,003 negative instances are reported; the study uses a 70%/15%/15% training/validation/test split.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Ji et al. (2020)",
+      "derived_from": [
+        "Bijie landslide data set"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access entry directly provides these labels. The deciding source is Section 3.1 of the paper, which identifies the freely available Bijie landslide data set cited to Ji et al. (2020), reports 770 positive and 2,003 negative instances, and states that the data are split 70%/15%/15% for training, validation, and testing. The paper describes positive labels as landslide annotations and negative images as non-landslide scenes, and says the images are resized to 64 × 64 pixels. The exact split membership is not given, but the stated proportions are enough to reproduce an equivalent split; resizing is described as up- or downscaling. The benchmark name and cited source identify the records, and the paper states that the dataset is freely available.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and has no links, so no checked link provides the labels. Researched route: dataset_access is null; although the paper identifies the cited Bijie data set as freely available, no provider page or catalogue entry is supplied."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The paper evaluates a U-Net baseline trained on the Bijie satellite images. Its encoder–decoder segmentation network predicts landslide versus background pixels.",
+      "implementation_origin": "PRIOR_METHOD",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ronneberger et al. (2015)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the standard U-Net baseline (contracting and expansive paths, ReLU, max-pooling, up-convolution, and concatenation) and cites Ronneberger et al. (2015). It gives the data resizing and split proportions, and specifies Adam, learning rate 0.001, 300 epochs, and batch size 4. Equations (1)–(2) describe the softmax-based energy/loss. Although the paper omits some implementation details, such as the exact split membership and augmentation settings, the named public baseline and stated workflow and training values provide enough to rebuild an equivalent method.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and has no links, and the method link is null; no implementation artifact is provided. Researched route: Ronneberger et al. (2015) is cited, but no route to its published implementation is supplied."
+    },
+    {
+      "name": "U-Net + ResNet-50",
+      "description": "This variant uses ResNet-50 as the backbone in the U-Net-based segmentation model. Trained on the Bijie satellite images, it produces binary landslide/background masks; this is one of the four backbone variants evaluated alongside the U-Net baseline.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ronneberger et al. (2015); He et al. (2016)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper names U-Net and ResNet-50, describes residual blocks in general terms, and gives data resizing and split proportions plus Adam, learning rate 0.001, 300 epochs, and batch size 4. However, it does not specify how the ResNet-50 backbone is integrated into U-Net or provide enough architectural detail to reconstruct that adapted variant. Equations (1)–(2) describe the softmax-based energy/loss, but the missing integration details are method-defining.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and has no links, and the method link is null; no authors’ adapted code, weights, or configuration is provided. No researched route to this implementation is supplied."
+    },
+    {
+      "name": "U-Net + ResNet-101",
+      "description": "This variant uses ResNet-101 as the backbone in the U-Net-based segmentation model. It is trained on the Bijie satellite images and predicts binary landslide/background masks.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ronneberger et al. (2015); He et al. (2016)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper names U-Net and ResNet-101 and gives a general description of residual blocks, along with the data resizing and split proportions and the main training settings (Adam, learning rate 0.001, 300 epochs, batch size 4). It does not specify how ResNet-101 is integrated into U-Net or give enough detail to reconstruct the adapted architecture. Equations (1)–(2) describe the softmax-based energy/loss, but the missing integration details make an equivalent implementation uncertain.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and has no links, and the method link is null; no authors’ adapted code, weights, or configuration is provided. No researched route to this implementation is supplied."
+    },
+    {
+      "name": "U-Net + VGG-19",
+      "description": "This variant uses VGG-19 as the backbone in the U-Net-based segmentation model. It is trained on the Bijie satellite images and predicts binary landslide/background masks.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ronneberger et al. (2015); Simonyan and Zisserman (2015)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes VGG-19’s general convolution, activation, and pooling components and gives the data resizing and split proportions and main training settings (Adam, learning rate 0.001, 300 epochs, batch size 4). It does not specify how VGG-19 is integrated into U-Net or provide enough detail to reconstruct the adapted architecture. Equations (1)–(2) describe the softmax-based energy/loss, but the missing integration details are method-defining.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and has no links, and the method link is null; no authors’ adapted code, weights, or configuration is provided. No researched route to this implementation is supplied."
+    },
+    {
+      "name": "U-Net + DenseNet-121",
+      "description": "This variant uses DenseNet-121 as the backbone in the U-Net-based segmentation model. It is trained on the Bijie satellite images and predicts binary landslide/background masks.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ronneberger et al. (2015); Huang et al. (2018)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes DenseNet’s dense blocks and feature-map connections generally and gives the data resizing and split proportions and main training settings (Adam, learning rate 0.001, 300 epochs, batch size 4). It does not give enough detail about how DenseNet-121 is integrated into U-Net to reconstruct the adapted architecture. Equations (1)–(2) describe the softmax-based energy/loss, but the missing integration details prevent a confident equivalent rebuild.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the landing page is NOT_ACCESSIBLE and has no links, and the method link is null; no authors’ adapted code, weights, or configuration is provided. No researched route to this implementation is supplied."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No checked paper link or supplied route makes the Bijie landslide labels or any method artifact available. The labels and U-Net are assessed as likely to be reproduced, but the four adapted U-Net variants are assessed as unlikely to be reconstructed."
+}

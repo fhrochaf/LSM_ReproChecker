@@ -1,0 +1,83 @@
+{
+  "datasets": [
+    {
+      "name": "GeoEye-1 image data",
+      "description": "The authors selected GeoEye-1 imagery (0.5 m spatial resolution) from Google Earth for the northern mountainous area of Tuergen Township, Xinyuan County, and prepared image sets for DGCNet. The training-results section reports three training images, one validation image, and one test image. An earlier data-selection description instead says three images were labeled for training and another was used for testing, so the paper is inconsistent about the split counts.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GeoEye-1 image data from Google Earth"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the imagery. The paper identifies GeoEye-1 at 0.5 m resolution, obtained from Google Earth, and gives the broad location as the northern mountainous area of Tuergen Township, Xinyuan County (Section 2, Figure 1). But it gives no acquisition dates or specific image records, so the imagery used cannot be pinned down from Google Earth. It also gives inconsistent split counts: Section 2 says three images were selected for training and another for testing, while Section 4.1 reports three training images, one validation image and one test image. The described image selection and exact split therefore cannot be reconstructed.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the imagery; the landing-page entry “Original contributions (article/Supplementary Material)” has no URL or checked artifact link. Researched route: dataset_access is null; although the paper mentions Google Earth, it gives no specific image records or acquisition dates, and no route to the imagery used is provided."
+    },
+    {
+      "name": "landslide labeling",
+      "description": "The authors labeled landslide areas in the selected Tuergen Township imagery using Labelme. These labels serve as references for model fitting, validation, and test evaluation; the test output is compared with a manual interpretation. The paper describes the imagery splits inconsistently, as noted in the input-data entry.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GeoEye-1 image data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the labels. Section 2 says the authors manually selected landslide areas in Labelme and exported the annotations; Figure 2 shows examples. The paper does not provide the label files or enough information to reproduce the authors’ manual delineations. The imagery split is also inconsistent between Section 2 and Section 4.1, leaving the labels’ precise sample and partition membership unclear. Because hand-drawn labels cannot be rebuilt from the imagery and description alone, the labels as used are not obtainable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the label files; the landing-page entry “Original contributions (article/Supplementary Material)” has no URL or checked artifact link. Researched route: dataset_access is null, and no route to the authors’ Labelme annotations is provided; the described manual delineation is not itself a reproducible artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Dual Graph Convolutional Network (DGCNet)",
+      "description": "The method uses GeoEye-1 imagery with a ResNet-series backbone (specified as ResNet50), followed by a DGCNHead with coordinate-space and feature/channel-space graph convolution branches. These branches model spatial relationships among pixels and correlations among feature channels; their outputs are mapped back and combined with the original features to produce landslide-segmentation predictions. The model is trained with cross-entropy loss. GoogLeNet is presented as a comparison model, not as a contributed method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Zhang et al. (2019), “Dual graph convolutional network for semantic segmentation”",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ code, weights or configuration. The paper describes the broad workflow: a ResNet-series backbone specified as ResNet50, followed by a DGCNHead with coordinate-space and feature/channel-space graph convolution branches whose outputs are mapped back and combined with the original features; it names cross-entropy loss (Sections 3.2 and 4.1). However, the paper directs readers to Zhang et al. (2019) for the specific model structure without a checked implementation link, and its own description does not specify the DGCNHead’s complete structure or settings. It also does not give the optimizer, learning rate or augmentation and preprocessing settings for DGCNet, and its training/validation/test image counts conflict between Sections 2 and 4.1. Thus the method’s described workflow cannot be rebuilt sufficiently from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides DGCNet code, weights, or configuration; the link checks are empty and the method link is null. The paper refers to Zhang et al. (2019), but no route to a published implementation is supplied, and the described workflow omits implementation details needed to reconstruct it."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Original contributions (article/Supplementary Material)",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      }
+    ],
+    "author_statement": "The original contributions presented in the study are included in the article/Supplementary Material, further inquiries can be directed to the corresponding author."
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required GeoEye-1 image data and landslide labeling are not clearly obtainable and are assessed UNLIKELY to be reconstructed; neither is excluded as a source of an available or likely derived dataset. DGCNet’s implementation is also not clearly obtainable and is assessed UNLIKELY to be rebuilt, so no required data or method artifact is available or likely."
+}

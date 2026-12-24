@@ -1,0 +1,126 @@
+{
+  "datasets": [
+    {
+      "name": "merged file, experimental site 1",
+      "description": "Prepared model input for the earthquake-induced Japan site. The authors combine four PlanetScope spectral channels (blue, green, red, and near-infrared), NDVI, DEM, and six DEM-derived topographic factors: slope, aspect, hill shade, curvature, profile curvature, and plan curvature. The DEM is bilinearly resampled to match the optical-image resolution; the merged data are Z-score normalized and divided into 128 × 128 patches with 20% overlap. The site is a target domain in Group A and a source domain in Group B. The paper states that study data are available from the corresponding author upon reasonable request.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope satellite images",
+        "DEM data of the Alaska Satellite Facility"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access record supplies this merged file. The paper’s data-preprocessing section specifies four PlanetScope bands, NDVI, DEM and six terrain factors, bilinear DEM resampling, Z-score normalization and 128 × 128 patches with 20% overlap. But the site is only identified as a selected location in the Iburi-Tobu area (Figure 3); the exact image acquisition dates, PlanetScope scenes and geographic extent are not given. The DEM is attributed to the Alaska Satellite Facility and identified as 12.5 m, but no specific product or release is stated. The paper’s data availability statement says study data are available from the corresponding author upon reasonable request, not through a checked download. Thus, the inputs and preprocessing are partly described, but the records used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link supplies this merged file; the paper’s request-based data statement is not an artifact link. Researched route: none is identified, and the supplied assessment says exact scenes and extent cannot be pinned down."
+    },
+    {
+      "name": "ground truth of the experimental site",
+      "description": "Landslide reference data for the earthquake-induced Japan site, comprising 6,287 landslides. The labels are used to train DSFA when the site is the source domain in Group B and to evaluate predictions when it is the target domain in Group A. The paper states that study data are available from the corresponding author upon reasonable request.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Shahabi and Ghorbanzadeh (2022); Xu et al. (2022)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is Japan-site landslide reference data containing 6,287 landslides, attributed to earlier researchers and used in the DSFA study.",
+        "access": "RESTRICTED",
+        "access_notes": "The DSFA paper states that study data are available from the corresponding author upon reasonable request; this is a request-based route that may be refused, and no open download for this exact ground-truth product was found.",
+        "source_url": "https://www.tandfonline.com/doi/full/10.1080/17538947.2023.2229794"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this inventory. The dataset access notes identify the Taylor & Francis article page (https://www.tandfonline.com/doi/full/10.1080/17538947.2023.2229794), but it is the paper page, not a ground-truth download; its stated access route is a request to the corresponding author. The paper identifies 6,287 landslides at the Japan site and cites Shahabi and Ghorbanzadeh (2022) and Xu et al. (2022), but does not identify an accessible inventory record or specify the exact inventory version and extent. The labels were obtained from other researchers, and the paper gives no procedure to recreate them. The precise reference data used therefore cannot be obtained from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link supplies the inventory. Researched route: the dataset access points to the Taylor & Francis paper page (https://www.tandfonline.com/doi/full/10.1080/17538947.2023.2229794), not an inventory download; the stated route is only upon request, and no exact inventory record was found."
+    },
+    {
+      "name": "landslide inventory map for the period 2004–2018",
+      "description": "The Forestry Bureau of Taiwan created an island-wide landslide inventory. The authors select a region for experimental site 2, with 3,021 landslides; these selected labels train DSFA when the site is the source domain in Group A and evaluate predictions when it is the target domain in Group B. The paper states that study data are available from the corresponding author upon reasonable request.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Forestry Bureau of Taiwan",
+      "derived_from": [
+        "island-wide landslide inventory map for the period 2004–2018"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access record supplies either the island-wide Forestry Bureau inventory or the authors’ selected subset. The paper names the source and period (2004–2018), and says it randomly selects a region in Taiwan with 3,021 landslides, but does not give coordinates or another exact spatial boundary, or explain the random selection procedure. The selected labels are therefore not identifiable from the source description, and the subset cannot be rebuilt from the paper. The data availability statement offers only access from the corresponding author upon reasonable request.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link supplies the selected Taiwan inventory. Researched route: none is identified for the island-wide inventory or the authors’ subset; the paper’s request-based data statement is not a dependable route to the exact labels."
+    },
+    {
+      "name": "landslide inventory mapping of this region",
+      "description": "Reference inventory for the Brazil experimental site, manually generated by other scholars using high-resolution satellite images and comprising 832 landslides. It is used to assess Group C, where this site is the target domain. The paper states that study data are available from the corresponding author upon reasonable request.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Netto et al. (2013)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is a manually mapped Brazil-site reference inventory of 832 landslides, compiled by researchers using high-resolution satellite imagery.",
+        "access": "RESTRICTED",
+        "access_notes": "The study reports that its data are available from the corresponding author upon reasonable request; no open download for this exact 832-landslide inventory was found.",
+        "source_url": "https://www.tandfonline.com/doi/full/10.1080/17538947.2023.2229794"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides this inventory. The dataset access notes point to the Taylor & Francis article page (https://www.tandfonline.com/doi/full/10.1080/17538947.2023.2229794), not an inventory download, and report no open download for the exact data. The paper cites Netto et al. (2013) and describes a manually generated inventory for the Brazil region, with 832 landslides and a study area of 625 km². It does not provide the inventory records or enough information to reproduce hand-drawn labels from the cited imagery. The paper’s request-based data availability statement does not provide a dependable route to the exact reference data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link supplies this inventory. Researched route: the dataset access points to the Taylor & Francis paper page (https://www.tandfonline.com/doi/full/10.1080/17538947.2023.2229794), not the inventory; no open download for the exact 832-landslide data was found, and the paper offers only access upon request."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DSFA",
+      "description": "DSFA uses labeled source-scene images and unlabeled target-scene images for cross-scene landslide segmentation. It first uses a StyTr2-based style-adaptation strategy to generate source-content images with target-scene style. It then trains an improved U-Net3+ segmentation network, replacing encoder max-pooling with tokenized MLP modules, using source-label segmentation loss together with adversarial domain alignment and maximum mean discrepancy feature-distance minimization. At inference, the trained segmentation network predicts landslides in the target scene. The reported ablation settings are component tests of DSFA, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "StyTr2 (Deng et al., 2022) and U-Net3+ (Huang et al., 2020)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies DSFA code, weights or configuration. The paper gives the broad workflow: StyTr2-based source-to-target style transfer; an improved U-Net3+ with tokenized MLP modules replacing encoder max-pooling; a five-layer domain discriminator; source-label Dice losses at two decoder scales; adversarial losses and MMD feature alignment; then target-scene inference. It provides some values, including adversarial weights, loss coefficients, discriminator kernel and channel counts, SGD settings, batch size, learning rate and iterations. However, the implementation is not specified well enough to rebuild an equivalent workflow: the tokenized MLP integration and settings are not fully defined; discriminator details beyond its layer count, kernel size and channels are missing; and the MMD kernel settings are not given. The StyTr2 adaptation training procedure and configuration are also not specified, nor are image augmentation settings or a complete training/evaluation split and patch-use protocol. The named base models and partial training values do not resolve these missing components, so the workflow cannot be rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link supplies DSFA code, weights, or configuration; the link checks are empty and the landing page is not accessible. No published implementation route for DSFA is identified; the cited StyTr2 and U-Net3+ are base models, not the authors’ DSFA implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "DSFA and all four required MAIN-experiment datasets have no available artifact, and their supplied likelihood assessments are UNLIKELY. The paper links and identified routes do not provide the method implementation or the exact data needed to reproduce the experiments."
+}

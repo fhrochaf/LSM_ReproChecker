@@ -1,0 +1,158 @@
+{
+  "datasets": [
+    {
+      "name": "Iburi landslide masks",
+      "description": "The authors used the landslide database released for the Iburi study area by Zhang et al. (2019) to prepare binary per-pixel reference masks. The masks were clipped into 128 × 128-pixel patches corresponding to the inputs and used as training labels and test references under the random 7:3 split.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; based on the landslide database released by Zhang et al. (2019)",
+      "derived_from": [
+        "landslide database for the Iburi study area"
+      ],
+      "link": "https://zenodo.org/record/2577300#.YzKiSXZByUl",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/record/2577300#.YzKiSXZByUl",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/2577300#.YzKiSXZByUl",
+          "note": null,
+          "name": "Iburi landslide masks",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible Zenodo record is a 2019 dataset by Shuai Zhang and coauthors, describing an Iburi landslide inventory and related materials. It provides the source inventory, not the paper’s derived binary masks clipped into 128 × 128 patches or its FIT/TEST split, so it does not provide the named “Iburi landslide masks.”",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Zenodo record at https://zenodo.org/records/2577300 is accessible, but it provides the Zhang et al. source landslide inventory, not the paper’s derived binary masks, 128 × 128 patches, or train/test partition. The paper identifies the Iburi study area by coordinates (141°53′–142°2′E, 42°41′–42°50′N), says it used the Zhang et al. inventory, and describes clipping corresponding reference masks into patches using a 128 × 128 window with stride 128. It reports 252 Iburi patches and a random 7:3 split (176 training, 76 test). The source inventory and the stated area, patching procedure, and split proportion make the labels and partition rebuildable by mechanical conversion; exact random membership is not needed. Thus the link supplies the source, but not the derived artifact.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record at https://zenodo.org/record/2577300#.YzKiSXZByUl provides the Zhang et al. source inventory, not these derived masks, patches, or split. Researched route: no separate dataset-access route is specified for the masks; the source inventory and described conversion make them likely to rebuild, but do not provide the artifact."
+    },
+    {
+      "name": "Sentinel-2 imagery (Wen-Du study area)",
+      "description": "Input imagery for the main experiment. The authors used Sentinel-2 images collected from March 1 to September 1, 2020, filtered to a cloud-pixel percentage below 30%, applied cloud masks, and generated a minimum-value composite. They selected bands B1–B12, reprojected the imagery to WGS 84/Pseudo-Mercator (EPSG: 3857), resampled it to 10 m by bilinear interpolation, normalized each channel by its mean, and cut it into 128 × 128-pixel patches with a stride of 128 pixels.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2"
+      ],
+      "link": "https://developers.google.com/earth-engine/datasets/catalog/",
+      "link_assessment": [
+        {
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://developers.google.com/earth-engine/datasets/catalog/",
+          "note": null,
+          "name": "Google Earth Engine datasets catalog",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page is Google Earth Engine’s public catalog, listing and describing many Earth science datasets; it is a third-party catalog, not a dataset-specific record or download page. Although it serves as a portal for finding data, it does not provide the study-area Sentinel-2 imagery or NASADEM data, nor does it show the paper’s specific imagery dates, selection, or preprocessing.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN",
+        "access_notes": "Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Google Earth Engine datasets catalog link is an accessible general catalog, not the study imagery or a record identifying its collection. The paper gives the Wen-Du bounds (103°29′–103°40′E, 31°11′–31°20′N), the March 1–September 1, 2020 period, a cloud-pixel threshold below 30%, cloud masking, minimum-value compositing, bands B1–B12, reprojection and resampling, and patching. However, it does not identify the Sentinel-2 collection/product level or specific records, nor fully specify the cloud-mask procedure. The Copernicus access route in dataset_access provides open access to Sentinel-2 generally, but does not pin down which imagery was used. The missing product/collection identification leaves the input records insufficiently precise.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Google Earth Engine datasets catalog at https://developers.google.com/earth-engine/datasets/catalog/ is a general catalogue and does not provide or identify the study imagery. Researched route: the dataset access names the open Sentinel-2 source at https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2, so Sentinel-2 scenes are obtainable, though the specific collection and records used are not pinned down."
+    },
+    {
+      "name": "NASADEM data (Wen-Du study area)",
+      "description": "Input elevation data for the main experiment. The authors reprojected and bilinearly resampled NASADEM to 10 m, calculated slope and aspect, normalized the elevation, slope, and aspect channels by their per-channel means, and cut them into 128 × 128-pixel patches with a stride of 128 pixels. These terrain channels were combined with the Sentinel-2 channels as model input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "NASADEM"
+      ],
+      "link": "https://developers.google.com/earth-engine/datasets/catalog/",
+      "link_assessment": [
+        {
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://developers.google.com/earth-engine/datasets/catalog/",
+          "note": null,
+          "name": "Google Earth Engine datasets catalog",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page is Google Earth Engine’s public catalog, listing and describing many Earth science datasets; it is a third-party catalog, not a dataset-specific record or download page. Although it serves as a portal for finding data, it does not provide the study-area Sentinel-2 imagery or NASADEM data, nor does it show the paper’s specific imagery dates, selection, or preprocessing.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Google Earth Engine catalog link is a portal rather than the study-area elevation data. The paper identifies NASADEM, describes it as reprocessed SRTM at 30 m, and cites JPL (2020), which names NASADEM Merged DEM Global 1 arc second V001. It also gives the Wen-Du study extent and describes reprojection, bilinear resampling to 10 m, slope and aspect calculation, normalization, and patching. Because the cited product/version and study area identify the standard global elevation layer, the data can be retrieved and the described derived terrain channels rebuilt; the catalog link itself does not provide the artifact.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible Google Earth Engine datasets catalog at https://developers.google.com/earth-engine/datasets/catalog/ is a general portal, not the study-area NASADEM data. Researched route: no provider page or catalogue entry is specified in dataset access; the cited NASADEM product/version and described processing make the data likely to retrieve and rebuild, but no direct product route is given here."
+    }
+  ],
+  "methods": [
+    {
+      "name": "dual-encoder U-Net",
+      "description": "The authors preprocess Sentinel-2 bands and NASADEM-derived elevation, slope, and aspect. Optical bands enter the master encoder and DEM data enter the companion encoder; features are fused layer by layer and passed to a decoder with attention-gated skip connections. The network makes per-pixel landslide/background predictions and is trained with a joint weighted cross-entropy and Dice loss. This is the proposed method evaluated against SegNet, U-Net, and Attention U-Net; those are comparison methods, not separate contributions.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the paper says the code is available from the corresponding author on reasonable request. The paper gives the inputs and preprocessing, random 7:3 train/test split, flip augmentation, weighted cross-entropy plus Dice loss and its weights, Adam settings, learning rate, weight decay, batch size, and epochs. It also describes the two encoders, layer-wise feature fusion, bridge, decoder, attention-gated skip connections, and cites the attention module. However, the proposed architecture is not specified fully enough to implement equivalently: defining implementation details such as the encoder/decoder channel widths and several layer-level choices are not clearly fixed in the text. The general description and cited U-Net/attention concepts do not fill in those specifics for this new architecture.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides the authors’ code, weights, or configuration; the paper says code is available from the corresponding author on reasonable request, which is not an available artifact. No published implementation route for this new method is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The method’s implementation is not available and is assessed as unlikely to be reconstructed equivalently. No required dataset artifact is directly available; although Sentinel-2 is obtainable, its likelihood is UNLIKELY, while Iburi landslide masks and NASADEM data are assessed as LIKELY to be rebuilt, supporting this level."
+}

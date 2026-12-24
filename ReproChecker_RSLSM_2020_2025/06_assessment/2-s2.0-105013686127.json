@@ -1,0 +1,749 @@
+{
+  "datasets": [
+    {
+      "name": "GLaD4CD",
+      "description": "The authors’ prepared dataset of 174 global pre- and post-event Sentinel-2 Level-1C image pairs. Candidate events were checked for suitable, visible imagery, and the selected pairs were retrieved as patches using Google Earth Engine. The 157 pairs outside the manually annotated test subset were used for unsupervised training. Adapted Metric-CD uses RGB bands; LandslideMetric-CD uses all 13 bands. The 17 test pairs are also used as model inputs at inference.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 Level-1C (S2L1C)"
+      ],
+      "link": "https://zenodo.org/records/10800338",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/records/14226448",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/14226448",
+          "note": null,
+          "name": "GLaD4CD dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "specifies": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/14226448/files/GLaD4CD_2.0.zip?download=1"
+          ],
+          "evidence": "The open Zenodo record names Leonardi, Yordanov, and Brovelli as creators and describes GLaD4CD, including 174 event records and Sentinel-2 image patches. It says the archive contains PRE and POST patches and a TEST set of 17 bi-temporal pairs with change-map labels in CM; the updated version includes all 13 Sentinel-2 bands. The record provides the dataset archive, including the annotated test subset.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/10800338",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10800338",
+          "note": null,
+          "name": "GLaD4CD",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "specifies": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10800338/files/landslide_inventory.csv?download=1",
+            "https://zenodo.org/records/10800338/files/LANDSLIDE_DATASET.zip?download=1"
+          ],
+          "evidence": "The Zenodo record names the dataset “GLaD4CD,” credits the publication’s authors, and describes an inventory of 174 events. Its ZIP contains pre- and post-event image patches plus 17 validation pairs and change-map labels, providing both GLaD4CD and the Manually annotated test set; the page also specifies the file structure and five bands (B02, B03, B04, B08, and CLM).",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/14226448/files/GLaD4CD_2.0.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/14226448/files/GLaD4CD_2.0.zip?download=1",
+          "note": null,
+          "name": "GLaD4CD_2.0.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "specifies": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "found_links": null,
+          "evidence": "The accessible Zenodo record identifies this open dataset as an outcome of the authors’ work. Its archive preview shows TRAIN and TEST folders with PRE/POST Sentinel-2 image patches and TEST/CM change-map labels, matching the GLaD4CD dataset and its 17-pair manually annotated test set.",
+          "found_on": "https://zenodo.org/records/14226448"
+        },
+        {
+          "url": "https://zenodo.org/records/10800338/files/landslide_inventory.csv?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10800338/files/landslide_inventory.csv?download=1",
+          "note": null,
+          "name": "landslide_inventory.csv",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GLaD4CD"
+          ],
+          "specifies": [
+            "GLaD4CD"
+          ],
+          "found_links": [],
+          "evidence": "The CSV is accessible and lists event dates, locations, sources, and pre- and post-event Sentinel-2 dates for the 174 events. Its Zenodo record identifies it as part of the authors’ GLaD4CD dataset; this file provides the inventory, not the image patches or annotated test labels.",
+          "found_on": "https://zenodo.org/records/10800338"
+        },
+        {
+          "url": "https://zenodo.org/records/10800338/files/LANDSLIDE_DATASET.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10800338/files/LANDSLIDE_DATASET.zip?download=1",
+          "note": null,
+          "name": "LANDSLIDE_DATASET.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "specifies": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "found_links": [],
+          "evidence": "The ZIP resolves as a 1.99 GB data file. Its Zenodo record identifies it as part of the authors’ GLaD4CD dataset and describes pre/post-event image patches plus a 17-pair validation set with change-map labels; it specifies five bands (B02, B03, B04, B08, and CLM). That supports the GLaD4CD and manually annotated test-set entries, though the record’s five-band description differs from the paper’s account of using all 13 Sentinel-2 bands for LandslideMetric-CD.",
+          "found_on": "https://zenodo.org/records/10800338"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record https://zenodo.org/records/14226448 and its GLaD4CD_2.0.zip provide the authors’ dataset: the record identifies 174 events, PRE/POST Sentinel-2 patches, and the updated all-13-band version. The paper’s dataset-creation section describes compiling and cleaning an inventory, manually checking image suitability, selecting 174 events, and retrieving patches using event coordinates and exact image dates. It also states that 17 pairs were annotated and the rest used for training. The older accessible record at https://zenodo.org/records/10800338 describes a five-band archive, while the newer accessible archive is the one whose description matches the paper’s all-band account. Because an accessible checked link provides the dataset artifact, likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo records https://zenodo.org/records/10800338 and https://zenodo.org/records/14226448 are OWN_ARTIFACT links that provide GLaD4CD; the latter describes the updated all-band archive. Researched route: none needed beyond these paper links."
+    },
+    {
+      "name": "Manually annotated test set",
+      "description": "Reference annotations manually created for 17 of the 174 GLaD4CD bi-temporal image pairs and used to assess the methods. The paper calls this the test set, though some results text also refers to these labeled pairs as validation images.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GLaD4CD"
+      ],
+      "link": "https://zenodo.org/records/10800338",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/records/14226448",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/14226448",
+          "note": null,
+          "name": "GLaD4CD dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "specifies": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/14226448/files/GLaD4CD_2.0.zip?download=1"
+          ],
+          "evidence": "The open Zenodo record names Leonardi, Yordanov, and Brovelli as creators and describes GLaD4CD, including 174 event records and Sentinel-2 image patches. It says the archive contains PRE and POST patches and a TEST set of 17 bi-temporal pairs with change-map labels in CM; the updated version includes all 13 Sentinel-2 bands. The record provides the dataset archive, including the annotated test subset.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/10800338",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10800338",
+          "note": null,
+          "name": "GLaD4CD",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "specifies": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/10800338/files/landslide_inventory.csv?download=1",
+            "https://zenodo.org/records/10800338/files/LANDSLIDE_DATASET.zip?download=1"
+          ],
+          "evidence": "The Zenodo record names the dataset “GLaD4CD,” credits the publication’s authors, and describes an inventory of 174 events. Its ZIP contains pre- and post-event image patches plus 17 validation pairs and change-map labels, providing both GLaD4CD and the Manually annotated test set; the page also specifies the file structure and five bands (B02, B03, B04, B08, and CLM).",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/14226448/files/GLaD4CD_2.0.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/14226448/files/GLaD4CD_2.0.zip?download=1",
+          "note": null,
+          "name": "GLaD4CD_2.0.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "specifies": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "found_links": null,
+          "evidence": "The accessible Zenodo record identifies this open dataset as an outcome of the authors’ work. Its archive preview shows TRAIN and TEST folders with PRE/POST Sentinel-2 image patches and TEST/CM change-map labels, matching the GLaD4CD dataset and its 17-pair manually annotated test set.",
+          "found_on": "https://zenodo.org/records/14226448"
+        },
+        {
+          "url": "https://zenodo.org/records/10800338/files/LANDSLIDE_DATASET.zip?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10800338/files/LANDSLIDE_DATASET.zip?download=1",
+          "note": null,
+          "name": "LANDSLIDE_DATASET.zip",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "specifies": [
+            "GLaD4CD",
+            "Manually annotated test set"
+          ],
+          "found_links": [],
+          "evidence": "The ZIP resolves as a 1.99 GB data file. Its Zenodo record identifies it as part of the authors’ GLaD4CD dataset and describes pre/post-event image patches plus a 17-pair validation set with change-map labels; it specifies five bands (B02, B03, B04, B08, and CLM). That supports the GLaD4CD and manually annotated test-set entries, though the record’s five-band description differs from the paper’s account of using all 13 Sentinel-2 bands for LandslideMetric-CD.",
+          "found_on": "https://zenodo.org/records/10800338"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record https://zenodo.org/records/14226448 and its GLaD4CD_2.0.zip include the TEST subset and change-map labels; the record identifies 17 bi-temporal pairs. The paper says 17 of the 174 pairs were manually annotated for assessment. The older accessible archive at https://zenodo.org/records/10800338 also describes a labeled 17-pair subset, though its record describes five bands. The newer archive provides the annotated test-set artifact, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo records https://zenodo.org/records/10800338 and https://zenodo.org/records/14226448 are OWN_ARTIFACT links that provide the labeled 17-pair test subset. Researched route: none needed beyond these paper links."
+    },
+    {
+      "name": "SSL4EO-S12",
+      "description": "Dataset used to pretrain the SSL4EO DINO model used as the frozen feature extractor in LandslideMetric-CD. The paper specifies Sentinel-2 Level-1C imagery with all 13 spectral bands for DINO pretraining.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Wang et al. (2023)",
+      "derived_from": null,
+      "link": "https://github.com/zhu-xlab/SSL4EO-S12",
+      "link_assessment": [
+        {
+          "url": "https://github.com/zhu-xlab/SSL4EO-S12",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/zhu-xlab/SSL4EO-S12",
+          "note": null,
+          "name": "SSL4EO-S12 dataset, models, and source code",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "SSL4EO-S12",
+            "LandslideMetric-CD"
+          ],
+          "specifies": [
+            "SSL4EO-S12",
+            "LandslideMetric-CD"
+          ],
+          "found_links": [
+            "https://mediatum.ub.tum.de/1660427",
+            "https://drive.google.com/file/d/1RyJnGznSbMparS88BhHkXxETf0K-qYqI/view?usp=sharing",
+            "https://drive.google.com/file/d/1sRWcYbaWs-efXza6kw03GlJQdZHq5iRN/view?usp=sharing",
+            "https://mediatum.ub.tum.de/1702379",
+            "https://huggingface.co/datasets/wangyi111/SSL4EO-S12",
+            "https://drive.google.com/file/d/1iSHHp_cudPjZlshqWXVZj5TK74P32a2q/view?usp=sharing",
+            "https://drive.google.com/file/d/1B4o_NvY7O6fJrvsOUR-7QzLYNpRL1ieA/view?usp=sharing",
+            "https://drive.google.com/file/d/1CseO5vvMReGlAulm5o4ZgbjUgj8VlAH7/view?usp=sharing",
+            "https://drive.google.com/file/d/1kjQWfPRI5z43EmRkw5fzgHU01hB7E_4H/view?usp=sharing"
+          ],
+          "evidence": "The accessible repository README identifies SSL4EO-S12 as a large-scale pretraining dataset and links its raw, compressed, example, and hosted copies; it also provides source code and pretrained model checkpoints, including DINO models for 13-band Sentinel-2 L1C inputs. The README cites Wang et al. (2022), so this is a third-party resource reused by the paper, not an implementation of the paper's full LandslideMetric-CD workflow; it provides the SSL4EO-S12 data and pretrained DINO model weights used by that method.",
+          "found_on": null
+        },
+        {
+          "url": "https://drive.google.com/file/d/1sRWcYbaWs-efXza6kw03GlJQdZHq5iRN/view?usp=sharing",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://drive.google.com/file/d/1sRWcYbaWs-efXza6kw03GlJQdZHq5iRN/view?usp=sharing",
+          "note": null,
+          "name": "SSL4EO-S12 example subset (100 patches)",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "SSL4EO-S12"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The SSL4EO-S12 repository README identifies this Google Drive item as an example 100-patch subset of the SSL4EO-S12 dataset. The Drive page prompted for sign-in; this is a specific item on the public Google Drive platform, which can be opened with a free Google account. The dataset is third-party, not produced for the landslide publication.",
+          "found_on": "https://github.com/zhu-xlab/SSL4EO-S12"
+        }
+      ],
+      "dataset_access": {
+        "summary": "SSL4EO-S12 is a multimodal Sentinel-1 and Sentinel-2 pretraining dataset released by the Wang et al. research team.",
+        "access": "OPEN",
+        "access_notes": "The dataset repository says the full raw dataset and compressed versions are available through mediaTUM, and provides an example subset via Google Drive. The named dataset includes Sentinel-2 TOA/Level-1C data; the repository describes Sentinel-2 TOA multispectral imagery.",
+        "source_url": "https://github.com/zhu-xlab/SSL4EO-S12"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible repository https://github.com/zhu-xlab/SSL4EO-S12 identifies SSL4EO-S12 and links to full raw and compressed dataset copies and hosted alternatives. The paper identifies the relevant data as Sentinel-2 Level-1C imagery with all 13 spectral bands, and the repository describes Sentinel-2 TOA/Level-1C imagery. Although the linked mediaTUM page was blocked in the check, the accessible repository identifies other dataset routes. Since an accessible checked link provides the dataset artifact, likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper link: https://github.com/zhu-xlab/SSL4EO-S12 is accessible and its checked THIRD_PARTY entry provides SSL4EO-S12, linking the raw, compressed, and hosted data copies; its example subset is also linked. Researched route: the dataset access names this same repository as the route to the dataset; the linked mediaTUM page was NOT_ACCESSIBLE, which does not negate the accessible repository link."
+    },
+    {
+      "name": "ImageNet",
+      "description": "Pretraining data for the VGG-16 feature extractor used by Adapted Metric-CD.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Russakovsky et al. (2015)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides ImageNet data itself. The paper identifies ImageNet and cites Russakovsky et al. (2015) as the pretraining source for VGG-16. The ImageNet download portal listed in dataset access offers downloads after login or an access request and acceptance of its terms. The named dataset and citation identify the standard resource, and the paper does not describe a custom subset or relabeling. A registration-based route is given and the data used is identifiable, so it is likely obtainable as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none checked provide ImageNet data. Researched route: the ImageNet download portal at https://image-net.org/download.php offers the named dataset after registration or access approval, and the assessment considers the standard pretraining data identifiable and likely obtainable."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Adapted Metric-CD",
+      "description": "The authors adapt Metric-CD so it can train on multiple bi-temporal landslide image pairs and infer on new pairs without retraining for each scene. It uses Sentinel-2 RGB bands B02, B03 and B04, applies Polynomial Color Correction, and uses a VGG-16 Deep-Feature Extractor initialized with ImageNet-pretrained weights and a ResNet-based Deep-Change Probability Generator. The probability maps and extracted features are optimized using the similarity-dissimilarity loss terms described in the paper, including the implementation’s InfoNCE term; the probability generator produces the change maps.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Bandara and Patel (2023), Metric-CD implementation",
+      "link": "https://github.com/wgcban/Metric-CD",
+      "workflow_assessment": {
+        "reasoning": "The checked link https://github.com/wgcban/Metric-CD provides the upstream Metric-CD implementation, not the authors’ adapted code, weights, or configuration. The paper describes adapting the training loop for multiple bi-temporal pairs, using RGB bands with Polynomial Color Correction, a VGG-16 feature extractor initialized with ImageNet weights, a ResNet-based change-probability generator, and four loss terms including the implementation’s InfoNCE term. It gives a learning rate of 0.0001, 50 epochs, and early stopping, and the dataset split is specified as 157 training pairs and 17 annotated test pairs. However, the paper does not fully specify the authors’ training-loop changes or the configuration needed to rebuild them. It omits values such as InfoNCE temperatures, optimizer and batch size, and the early-stopping criterion; it also does not provide the precise augmentation/input-size settings. The public base is identified, but the adaptations and configuration are not described sufficiently to rebuild an equivalent workflow. This is the case of an adapted public method with important implementation and training details missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible https://github.com/wgcban/Metric-CD link is THIRD_PARTY and provides no Adapted Metric-CD artifact; it is the upstream Metric-CD implementation. No checked link provides the authors’ adapted code, weights, or configuration, and the supplied assessment rates reconstruction as UNLIKELY."
+    },
+    {
+      "name": "LandslideMetric-CD",
+      "description": "This further adaptation of Metric-CD replaces the VGG-16 feature extractor with the SSL4EO DINO geospatial foundation model and uses all 13 Sentinel-2 bands. DINO is used as a fixed feature extractor in a linear-probing framework; the ResNet-based change-probability generator and similarity-dissimilarity loss make the change decision. The authors omit Polynomial Color Correction, downsample probability maps to the DINO feature-map size for feature-loss calculation, and use random brightness and contrast adjustments for augmentation.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Bandara and Patel (2023), Metric-CD implementation; SSL4EO-S12 DINO model",
+      "link": "https://github.com/wgcban/Metric-CD",
+      "workflow_assessment": {
+        "reasoning": "The checked link https://github.com/wgcban/Metric-CD provides upstream Metric-CD code, not the authors’ LandslideMetric-CD implementation. The accessible repository https://github.com/zhu-xlab/SSL4EO-S12 provides SSL4EO-S12 resources, including DINO model resources, but not the full landslide-method implementation. The paper describes replacing VGG-16 with a frozen SSL4EO DINO feature extractor for all 13 Sentinel-2 bands, retaining the ResNet-based change-probability generator and similarity-dissimilarity loss, resizing probability maps to 14 × 14 for feature-loss calculation, omitting PCC, and applying random brightness and contrast adjustments. It gives the learning rate and epoch count by reference to the RGB setup, but does not sufficiently specify the method-specific implementation and training configuration: for example, optimizer, batch size, InfoNCE temperatures, early-stopping criterion, and the precise author changes to the training loop are absent. The named public base and DINO resources do not fill those description gaps, so a reader could not reliably rebuild an equivalent workflow from the paper’s description. This is the case of an adapted public method with essential configuration and implementation details missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible https://github.com/wgcban/Metric-CD link is THIRD_PARTY and does not provide LandslideMetric-CD code; https://github.com/zhu-xlab/SSL4EO-S12 is also THIRD_PARTY and provides SSL4EO-S12 resources, not the authors’ full adaptation. No checked link provides this method’s own implementation, and the supplied assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "GLaD4CD dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://zenodo.org/records/14226448"
+      },
+      {
+        "name": "Metric-CD implementation (GitHub repository)",
+        "artifact_kind": [
+          "CODE"
+        ],
+        "link": null
+      },
+      {
+        "name": "SSL4EO-S12 dataset, models, and source code (GitHub)",
+        "artifact_kind": [
+          "DATA",
+          "MODEL_WEIGHTS",
+          "CODE"
+        ],
+        "link": null
+      },
+      {
+        "name": "GLaD4CD",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://zenodo.org/records/10800338"
+      }
+    ],
+    "author_statement": "The page states that the GLaD4CD dataset “has been published and is freely available on Zenodo.” Its Data availability statement says: “The dataset used for the study is publicly available. GLaD4CD: https://zenodo.org/records/10800338”. It also states that the Metric-CD implementation was published in a GitHub repository and that the SSL4EO dataset, models, and source code are publicly available on GitHub. No Code availability statement is shown."
+  },
+  "links": [
+    {
+      "url": "https://zenodo.org/records/14226448",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/14226448",
+      "note": null,
+      "name": "GLaD4CD dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GLaD4CD",
+        "Manually annotated test set"
+      ],
+      "specifies": [
+        "GLaD4CD",
+        "Manually annotated test set"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/14226448/files/GLaD4CD_2.0.zip?download=1"
+      ],
+      "evidence": "The open Zenodo record names Leonardi, Yordanov, and Brovelli as creators and describes GLaD4CD, including 174 event records and Sentinel-2 image patches. It says the archive contains PRE and POST patches and a TEST set of 17 bi-temporal pairs with change-map labels in CM; the updated version includes all 13 Sentinel-2 bands. The record provides the dataset archive, including the annotated test subset.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/10800338",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10800338",
+      "note": null,
+      "name": "GLaD4CD",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "GLaD4CD",
+        "Manually annotated test set"
+      ],
+      "specifies": [
+        "GLaD4CD",
+        "Manually annotated test set"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/10800338/files/landslide_inventory.csv?download=1",
+        "https://zenodo.org/records/10800338/files/LANDSLIDE_DATASET.zip?download=1"
+      ],
+      "evidence": "The Zenodo record names the dataset “GLaD4CD,” credits the publication’s authors, and describes an inventory of 174 events. Its ZIP contains pre- and post-event image patches plus 17 validation pairs and change-map labels, providing both GLaD4CD and the Manually annotated test set; the page also specifies the file structure and five bands (B02, B03, B04, B08, and CLM).",
+      "found_on": null
+    },
+    {
+      "url": "https://emergency.copernicus.eu/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://emergency.copernicus.eu/",
+      "note": null,
+      "name": "Copernicus Emergency Management Service",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible page is the Copernicus Emergency Management Service portal homepage, with service information, use cases, and links to recent events; it is not a specific dataset record or download page. It is a third-party portal, so it does not itself provide a dataset for the paper.",
+      "found_on": null
+    },
+    {
+      "url": "https://svs.gsfc.nasa.gov/4710",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://science.nasa.gov/svs/global-landslide-catalog-update-2019/",
+      "note": null,
+      "name": "Global Landslide Catalog of NASA Goddard Space Flight Center",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to NASA’s “Global Landslide Catalog (update 2019)” visualization page, which displays map images of 11,033 reported rainfall-triggered landslides from 2007–2019. It links separately to the catalog on data.gov; this page provides visualization outputs, not access to the catalog records or to any of the publication’s listed datasets.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.progettoiffi.isprambiente.it/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.progettoiffi.isprambiente.it/",
+      "note": null,
+      "name": "Italian Landslide Inventory",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page describes ISPRA’s IFFI as Italy’s official national landslide inventory and says its data are published online. This is the provider’s information portal, not the inventory’s own dataset record or download page, so it does not itself provide the dataset.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.gsi.ie/en-ie/data-and-maps/Pages/Geohazards.aspx",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://www.gsi.ie/en-ie/data-and-maps/Pages/Geohazards.aspx",
+      "note": null,
+      "name": "Irish Landslide Repository",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link returned HTTP 404 and was not accessible for inspection; this does not establish that the repository or artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://earthobservatory.nasa.gov/images/151016/landslides-in-turkiye",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://science.nasa.gov/earth/earth-observatory/landslides-in-turkiye-151016/",
+      "note": null,
+      "name": "Landslides in Türkiye",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link resolves to a readable NASA Earth Observatory article with downloadable Landsat images from February 11, 2022 and February 14, 2023, plus an astronaut photograph. It describes NASA’s identification of more than 100 landslides and links to a separate NASA mapping portal, but it does not provide the paper’s named datasets or methods, nor does the page itself identify a dataset called “Regional inventory of 2023 earthquakes-triggered landslides in Turkey.”",
+      "found_on": null
+    },
+    {
+      "url": "https://www.itc.nl/about-itc/centres-of-expertise/centre-for-disaster-resilience/what-we-do/education-training/Landslides-Course-21-25-November/",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://www.itc.nl/about-itc/centres-of-expertise/centre-for-disaster-resilience/what-we-do/education-training/Landslides-Course-21-25-November/",
+      "note": null,
+      "name": "University of Twente landslides course",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link returned HTTP 404 and was not accessible, so its content could not be inspected.",
+      "found_on": null
+    },
+    {
+      "url": "https://floodlist.com/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://floodlist.com/",
+      "note": null,
+      "name": "FloodList",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page is FloodList’s third-party flood-news website, showing news reports such as an article about flooding in France; it does not expose a structured dataset or publication code. It is an information source, not access to any of the paper’s named datasets or methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://lecconotizie.com/",
+      "status": "BLOCKED",
+      "http_status": 403,
+      "final_url": "https://lecconotizie.com/",
+      "note": null,
+      "name": "LeccoNotizie",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was blocked from the automated check (HTTP 403), so its contents could not be inspected. This is not evidence that the reported data artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://apps.sentinel-hub.com/eo-browser/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://apps.sentinel-hub.com/eo-browser/",
+      "note": null,
+      "name": "Sentinel Hub EO Browser",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page says the EO Browser has been deprecated and directs users to Planet Insights Browser or Copernicus Browser; it does not provide a dataset, code, or model files. This is a third-party browser/provider page, not a dataset record, so it does not itself provide any of the publication’s datasets or methods.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/wgcban/Metric-CD",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/wgcban/Metric-CD",
+      "note": null,
+      "name": "Metric-CD GitHub repository",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The repository describes itself as the official PyTorch implementation of Bandara and Patel’s earlier Metric-CD paper, and contains source code, a demo notebook, and OSCD example files. It does not provide the paper’s Adapted Metric-CD or LandslideMetric-CD adaptations, or its named datasets; it is the upstream implementation rather than an artifact produced for this publication.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/zhu-xlab/SSL4EO-S12",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/zhu-xlab/SSL4EO-S12",
+      "note": null,
+      "name": "SSL4EO-S12 dataset, models, and source code",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "SSL4EO-S12",
+        "LandslideMetric-CD"
+      ],
+      "specifies": [
+        "SSL4EO-S12",
+        "LandslideMetric-CD"
+      ],
+      "found_links": [
+        "https://mediatum.ub.tum.de/1660427",
+        "https://drive.google.com/file/d/1RyJnGznSbMparS88BhHkXxETf0K-qYqI/view?usp=sharing",
+        "https://drive.google.com/file/d/1sRWcYbaWs-efXza6kw03GlJQdZHq5iRN/view?usp=sharing",
+        "https://mediatum.ub.tum.de/1702379",
+        "https://huggingface.co/datasets/wangyi111/SSL4EO-S12",
+        "https://drive.google.com/file/d/1iSHHp_cudPjZlshqWXVZj5TK74P32a2q/view?usp=sharing",
+        "https://drive.google.com/file/d/1B4o_NvY7O6fJrvsOUR-7QzLYNpRL1ieA/view?usp=sharing",
+        "https://drive.google.com/file/d/1CseO5vvMReGlAulm5o4ZgbjUgj8VlAH7/view?usp=sharing",
+        "https://drive.google.com/file/d/1kjQWfPRI5z43EmRkw5fzgHU01hB7E_4H/view?usp=sharing"
+      ],
+      "evidence": "The accessible repository README identifies SSL4EO-S12 as a large-scale pretraining dataset and links its raw, compressed, example, and hosted copies; it also provides source code and pretrained model checkpoints, including DINO models for 13-band Sentinel-2 L1C inputs. The README cites Wang et al. (2022), so this is a third-party resource reused by the paper, not an implementation of the paper's full LandslideMetric-CD workflow; it provides the SSL4EO-S12 data and pretrained DINO model weights used by that method.",
+      "found_on": null
+    },
+    {
+      "url": "https://mediatum.ub.tum.de/1660427",
+      "status": "BLOCKED",
+      "http_status": 200,
+      "final_url": "https://mediatum.ub.tum.de/1660427",
+      "note": null,
+      "name": "SSL4EO-S12",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The automated check was blocked, so the page could not be inspected. This does not establish that the artifact is gone.",
+      "found_on": "https://github.com/zhu-xlab/SSL4EO-S12"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1RyJnGznSbMparS88BhHkXxETf0K-qYqI/view?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/1RyJnGznSbMparS88BhHkXxETf0K-qYqI/view?usp=sharing",
+      "note": null,
+      "name": "Google Drive file linked from SSL4EO-S12",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL resolves to a Google Drive page, but the retrieved page shows a Google sign-in prompt rather than the file or its description. The file contents could not be inspected, so its artifact type and relationship to the publication are undetermined.",
+      "found_on": "https://github.com/zhu-xlab/SSL4EO-S12"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required MAIN datasets, GLaD4CD and Manually annotated test set, are available through the accessible Zenodo links. Neither method’s own adapted implementation is provided, and both are assessed as unlikely to be reconstructed; the pretraining-only datasets do not determine the required-data status."
+}

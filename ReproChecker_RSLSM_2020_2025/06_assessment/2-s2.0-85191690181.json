@@ -1,0 +1,94 @@
+{
+  "datasets": [
+    {
+      "name": "UAV images",
+      "description": "The authors acquired 10 RGB digital orthophoto maps (DOMs) over Sunjiagou Coal Mine using a FEIMA D2000 UAV with a D-CAM2000 visible-light module. The paper reports 0.05 m spatial resolution and acquisition dates from 22 July 2022 through 23 April 2023 (monthly dates listed in Table 2). Landslide-area images were cropped and scaled to 1280 × 1280 pixels; the training samples were augmented with rotations, horizontal and vertical flips, brightness, contrast and saturation adjustments, and Gaussian noise. Orthophotos also support the reported multi-period landslide-change application. The authors state that supporting data are available on request; no retrieval URL is printed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the images. Section 2.2 and Table 2 identify the FEIMA D2000 UAV with D-CAM2000 module, the Sunjiagou Coal Mine study area, 0.05 m resolution, and ten acquisition dates from 22 July 2022 to 23 April 2023; the paper also gives the study-area coordinates. These details make the acquisition period and location fairly precise, but the authors’ orthophotos are the study’s own data, and the paper provides no download or retrieval route for the actual image records. The Data Availability Statement says supporting data will be made available by the authors on request, which does not provide access. Thus the exact images used, including those for the multi-period application, cannot be obtained from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the images; the landing page is accessible but contains no links. Researched route: no dataset access or other route is supplied, and the authors’ on-request statement is not a retrieval route."
+    },
+    {
+      "name": "landslide samples labeled in YOLO format",
+      "description": "The authors used LabelImg to annotate landslide areas with YOLO-format labels for the cropped UAV image samples. The text does not specify how these samples were divided into training, validation, and test subsets; it describes model training but does not report a validation set.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the samples or labels. Section 3.1 says the authors selected and cropped landslide-area images from the UAV orthophotos, scaled them to 1280 × 1280 pixels, and used LabelImg to draw YOLO-format labels; Sections 3.1.1–3.1.2 describe augmentation types. The paper does not identify the individual crops, specify the crop-selection procedure, provide the hand-drawn annotations, or state training/validation/test membership or a validation split. The Data Availability Statement offers the supporting data only on request, and no accessible data route is listed. Since the hand labels and sample selection cannot be recreated from the description, the dataset as used is not obtainable from the sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides the samples or labels; the landing page is accessible but contains no links. Researched route: no dataset access or other route is supplied, and the authors’ on-request statement is not a retrieval route."
+    },
+    {
+      "name": "203 landslides in the study area",
+      "description": "Reference landslide identifications used to assess detection results: the authors report 203 landslides identified through field investigation and visual interpretation of images, against which model detections were checked. The paper does not state that these assessment references are a separate held-out split from the LabelImg training samples. Supporting data are available from the authors on request; no retrieval URL is printed.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV images",
+        "RTK field survey"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these reference data. Section 4.3 says the 203 landslides were identified through field investigation and visual interpretation of images, and uses them to check detections; the paper does not provide their locations or outlines, nor establish that they are a separate held-out set from the LabelImg training samples. The Data Availability Statement says supporting data will be made available by the authors on request, with no accessible download route. Because the references depend on field investigation and visual interpretation and are not shared, they cannot be reconstructed from the paper’s counts and description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked paper link provides these reference data; the landing page is accessible but contains no links. Researched route: no dataset access or other route is supplied, and the authors’ on-request statement is not a retrieval route."
+    }
+  ],
+  "methods": [
+    {
+      "name": "improved YOLOv8 algorithm",
+      "description": "The authors adapt YOLOv8 by embedding a Convolutional Block Attention Module (CBAM), with channel and spatial attention, to detect landslides in cropped RGB UAV orthophotos. The model is initialized with YOLOv8n.pt and its learned detector produces landslide bounding boxes. The authors also describe a geolocation procedure that preserves crop coordinates and transforms detected pixel coordinates into map coordinates; this localizes detections but is not a separate landslide-decision method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv8; PyTorch 1.13",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper identifies YOLOv8 and the added CBAM, and explains CBAM’s channel and spatial attention operations (Section 3.2.2); it also gives the named YOLOv8n.pt initialization, PyTorch 1.13, SGD, learning rate 0.01, batch size 8, and 200 epochs (Section 4.1). However, it does not specify where or how CBAM is inserted into the YOLOv8 architecture or provide the module’s full configuration, and the loss is not stated. Although it lists augmentation types, it does not give their settings; nor does it report the data split or how samples were allocated for training and evaluation. The geolocation procedure is described with coordinate transformations, but does not supply the missing detector implementation details. The added-module and training/data-protocol omissions mean a reader cannot rebuild an equivalent workflow from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Link checks: none were supplied, and the accessible landing page has no links providing the authors’ code, weights, or configuration. No researched route to a published implementation of this adapted method is supplied; the cited YOLOv8 base does not provide the authors’ CBAM adaptation."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required datasets—UAV images, landslide samples labeled in YOLO format, and 203 landslides in the study area—and the improved YOLOv8 algorithm have no available or otherwise identified artifact. Their supplied likelihood assessments are all UNLIKELY, leaving neither the method nor required data available or likely to be rebuilt."
+}

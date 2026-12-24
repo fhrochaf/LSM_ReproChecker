@@ -1,0 +1,93 @@
+{
+  "datasets": [
+    {
+      "name": "RapidEye images of Lushan",
+      "description": "Post-event RapidEye imagery at 5 m spatial resolution, acquired May 12, 2013. For LandsNet, the authors normalized the image channels and prepared 128 × 128 image patches with a stride of 64. Training patches were augmented by rotation; test-area patches were not augmented. The paper reports 942 Lushan training samples and evaluates the method in two Lushan test areas.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors (prepared from imagery available through Planet Explorer)",
+      "derived_from": [
+        "RapidEye satellite images acquired on May 12, 2013"
+      ],
+      "link": "https://api.planet.com",
+      "link_assessment": [
+        {
+          "url": "https://api.planet.com",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://docs.planet.com/",
+          "note": null,
+          "name": "Planet API",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolved to Planet’s general documentation site, with platform, API, and data-catalog guidance. This is a third-party provider portal, not a dataset record or download page; it does not provide the study’s “RapidEye images of Lushan” or specify which imagery was used.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper’s “Optical Images and Landslide Inventories” section identifies post-event RapidEye imagery at 5 m resolution, acquired May 12, 2013, and says it was available from Planet Explorer. The preprocessing section identifies the images as standard orthorectified Level-3A products and describes normalization and 128 × 128 patching with a stride of 64. The checked Planet API link resolves to Planet’s general documentation, not a record or download for the study imagery. Thus, a Planet Explorer route is named, but the paper and checked link do not pin down the exact image coverage and training-area extents or the author-prepared patches (including the reported 942 training samples) well enough to retrieve the data as used. The acquisition date and general Lushan location help, but the missing spatial and sample precision make this UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the checked Planet API link resolves to accessible Planet documentation, but provides no dataset and is not a dataset record or download page. Researched route: dataset_access is null, so no provider page or catalogue entry for these images was found."
+    },
+    {
+      "name": "Reference landslide inventories for Lushan",
+      "description": "Author-prepared binary reference labels, with 1 denoting landslide and 0 background, used for training on Lushan training areas and testing in two Lushan test areas. The authors produced the inventories using change detection and visual interpretation of pre-event RapidEye images acquired April 17, 2013. Google Earth imagery and landslide maps interpreted by [50] and [55] were consulted during visual interpretation. Corresponding labels were prepared as patches for the LandsNet workflow.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "pre-event RapidEye optical images acquired on April 17, 2013"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The paper’s “Optical Images and Landslide Inventories” section says the authors prepared binary inventories using change detection and visual interpretation of pre-event RapidEye images acquired April 17, 2013, consulting Google Earth imagery and landslide maps cited as [50] and [55]. The labels were then prepared as patches for the LandsNet workflow. No checked link provides these author-prepared labels. The cited maps are references used during interpretation, not the exact binary labels. The paper gives the label encoding and general preparation approach, but not the hand-interpreted boundaries, exact spatial extents, or sufficient details to recreate the labels and patch membership. These labels cannot be rebuilt from the description, so this is UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link is provided or checked for the author-prepared inventories. Researched route: dataset_access is null; the cited maps are sources consulted during interpretation, not the resulting binary labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "LandsNet",
+      "description": "The authors normalize RapidEye image channels, cut images and corresponding binary inventory labels into 128 × 128 patches with a stride of 64, and augment training patches by rotations of 90°, 180°, and 270°. LandsNet is a cascaded CNN using residual blocks, attention modules on skip connections, and sequentially aggregated dilated convolutions (rates 2, 4, and 6); a softmax layer predicts landslide/background labels. At inference, overlapping image patches are classified and mosaicked, then area opening (threshold 100) and hole filling are applied. This is the proposed method evaluated in both earthquake regions; the paper does not present the regions or morphological-processing results as separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides LandsNet code, weights, or configuration. The paper gives substantial workflow and training detail: Z-score channel normalization with values clipped to [−1, 1], 128 × 128 patches at stride 64, rotations of 90°, 180°, and 270° for training, cross-entropy loss, SGD, batch size 4, initial learning rate 0.001 reduced by a factor of 10 every 10 epochs, and about 30 epochs. It also describes residual blocks, additive attention on skip connections, sequentially aggregated dilated convolutions with rates 2, 4, and 6, a softmax output, and inference mosaicking followed by area opening (threshold 100) and hole filling. But the supplied paper text does not include the detailed architecture contents referred to in Fig. 5 and Table II, such as the complete layer-by-layer topology and channel configuration. It also identifies training and test areas only in general terms, without exact spatial partition details. The missing architecture specification is method-defining, so a reader could not rebuild an equivalent LandsNet from this description alone. This is UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No links were provided or checked, so no link gives LandsNet code, weights, or configuration; the method is NEW_CODE and no published implementation route is identified. The paper’s workflow description is not itself an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets, RapidEye images of Lushan and Reference landslide inventories for Lushan, are not clearly obtainable and are assessed UNLIKELY to be rebuilt; LandsNet is likewise not clearly obtainable and assessed UNLIKELY to be rebuilt. No checked link provides a deciding dataset or method artifact."
+}

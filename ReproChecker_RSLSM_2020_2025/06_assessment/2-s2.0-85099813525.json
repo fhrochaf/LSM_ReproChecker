@@ -1,0 +1,84 @@
+{
+  "datasets": [
+    {
+      "name": "high-resolution remote sensing images within 60 km of the landslide area of Jinsha River",
+      "description": "High-resolution satellite remote-sensing images from within 60 km of the landslide area are used as model inputs. The paper reports 300 landslide images for training and 100 mixed satellite images for testing, including 20 non-landslide images. It does not specify the sensor, acquisition dates, provider, or a retrieval link.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides these images. Section 3.3 reports 300 landslide images for training and 100 mixed satellite images for testing, including 20 non-landslide images, and describes the area only as within 60 km of the landslide area of Jinsha River. The paper gives no sensor or product, acquisition dates, provider, exact extent, image records, or image-selection and labelling procedure. Thus the records and the train/test membership cannot be identified. This is the case of author-used data with no source found and insufficient description to rebuild it, rather than a named public benchmark used as released.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is provided for these images. Researched route: no dataset-access route is given, and the description does not identify a provider or specific image records from which to obtain them."
+    },
+    {
+      "name": "landslide influence factors",
+      "description": "Factors incorporated into the models as constraints include soil erodibility, fault-zone and earthquake factors, river influence, rainfall, vegetation coverage, and slope. The paper describes some derivation methods, but does not identify the underlying source datasets or give a retrieval link.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides these factors. Section 3.1 names factors and describes some derivations, including Kriging interpolation for fault and earthquake factors and NDVI for vegetation coverage, but it does not identify the underlying source datasets, their dates or versions, or the spatial extent and inputs used to produce the study’s layers. The factor layers are described as author-prepared, but their sources and preparation are not specified sufficiently to obtain or rebuild them. This is the case of study-prepared data with no identified source and insufficient derivation details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is provided for these factors. Researched route: no dataset-access route is given, and the underlying source datasets and sufficient layer-preparation details are not identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DBN",
+      "description": "The DBN model takes preprocessed remote-sensing imagery, reduces its dimensions using PCA, and feeds pixel features through stacked restricted Boltzmann machines to a classifier. Landslide-influence factors are incorporated as constraints; the learned network makes the landslide classification.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration. The paper describes PCA, stacked restricted Boltzmann machines, and a classifier, and Table 1 gives three layers, 100 neurons, tradeoff parameter 0.3, sparsity constant 0.2, and 500 iterations. However, it does not sufficiently specify the image preprocessing and training-sample procedure, the classifier, or how the influence factors are applied as constraints. The input imagery and factor data are also not identifiable. This is the case of a new method whose workflow and method-specific components are not described sufficiently to rebuild; the listed settings alone do not make it reproducible.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides DBN code, weights, or configuration; the link checks are empty. No published implementation route is identified, and the described settings do not supply the missing method-specific workflow."
+    },
+    {
+      "name": "CDN",
+      "description": "The convolutional neural-deep belief network combines CNN- and DBN-derived features from remote-sensing imagery, with landslide influence factors used as constraints. The combined features are passed to a classifier that makes the landslide classification. This is distinct from the DBN model, which does not include the CNN feature-processing branch.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration. The paper describes combining CNN- and DBN-derived features and gives some CNN settings in Table 2: four layers, a 3×3 kernel, learning rate 0.1, and 100 neurons. It does not sufficiently specify the CNN architecture and operations, feature-fusion procedure, classifier and loss, or how the influence factors constrain the model. The image preprocessing, training-sample procedure, and data split are also missing, and the input datasets are not identifiable. This is the case of a new method with insufficiently described architecture and method-specific components, so an equivalent workflow cannot be rebuilt from the paper’s description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No accessible checked paper link provides CDN code, weights, or configuration; the link checks are empty. No published implementation route is identified, and the described settings do not supply the missing architecture and method-specific workflow."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Both MAIN input datasets are required and have UNLIKELY reconstruction assessments; neither has an available artifact or identified route. DBN and CDN likewise lack provided implementations and have UNLIKELY workflow assessments, so neither the required data nor the methods are available or likely to be rebuilt."
+}

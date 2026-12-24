@@ -1,0 +1,208 @@
+{
+  "datasets": [
+    {
+      "name": "1-m DEMs",
+      "description": "The 2018 1-m DEM tiles from 3DEP cover the study area. The authors merged 20 tiles and resampled and grid-aligned the resulting raster to approximately 3 m to match the 1/9 arc-second DEM. Together, the two DEM inputs are differenced to create the DoD; the DoD is thresholded at 1.5 m, and Hillshades derived from the DEMs support visual assessment. The paper states that data will be available upon request.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "1-m DEMs acquired in 2018 from 3DEP"
+      ],
+      "link": "https://www.usgs.gov/the-national-map-data-delivery/gis-data-download",
+      "link_assessment": [
+        {
+          "url": "https://www.usgs.gov/the-national-map-data-delivery/gis-data-download",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.usgs.gov/the-national-map-data-delivery/gis-data-download",
+          "note": null,
+          "name": "1-m DEMs",
+          "artifact_kind": [
+            "DOCUMENTATION",
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The USGS page describes The National Map Downloader and other tools for accessing broad collections of geospatial data, including 3DEP elevation DEMs. It is a third-party data-access portal, not the dataset’s own page, and it does not identify or provide the specific 2018 1-m DEM tiles used in the study.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked USGS National Map Data Delivery page is an accessible portal for 3DEP DEMs, but it does not provide or identify the specific tiles used. Section 4.1 names 3DEP 1-m DEMs acquired in 2018, and Section 4.2 says 20 tiles were merged; the study is described as parts of San Francisco and Marin Counties, covering more than 2000 km². This gives the product, year, and broad region, but not the exact tile records or a precise study-area boundary with which to select the same 20 tiles. The authors also say in the Data Availability Statement that data will be available upon request. The merged, aligned and resampled raster is study-derived and is not shared. The USGS portal is a route to the general product, not the specific data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible USGS National Map Data Delivery portal (https://www.usgs.gov/the-national-map-data-delivery/gis-data-download) is a general 3DEP access portal and does not identify or provide the specific 2018 tiles. Researched route: none is specified in dataset access; the assessment says the exact tiles and merged study raster cannot be pinned down, and the paper offers the data only upon request."
+    },
+    {
+      "name": "customized vector basemap",
+      "description": "The authors customized the World Topographic Map to display water bodies, buildings, and roads, using it as auxiliary information to assess candidate changes and distinguish landslides from other causes of elevation change.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "World Topographic Map"
+      ],
+      "link": "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer",
+      "link_assessment": [
+        {
+          "url": "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer",
+          "note": null,
+          "name": "customized vector basemap",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "customized vector basemap"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The ArcGIS service page identifies World_Basemap_v2 as an indexed vector-tile service and provides tile access; its copyright lists Esri and other external sources. It is the third-party basemap underlying the authors’ customized auxiliary map, but the page does not show their customizations or exact data selections.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked ArcGIS VectorTileServer link is accessible and provides the underlying World_Basemap_v2 service, but its assessment says it does not provide the authors’ customizations or exact data selections. In Section 4.3, the paper identifies the World Topographic Map and says the authors customized it to display water bodies, buildings and roads, with the other features transparent; it also describes the colors used. That gives a reader the source, geographic context and intended visible feature categories, so an equivalent customized map can be recreated from the linked service. The exact style configuration is not supplied, but the source and described selections are sufficient for this auxiliary map.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible ArcGIS VectorTileServer link (https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer), assessed as THIRD_PARTY, provides the named dataset. The link assessment notes it does not show the authors’ customizations or exact selections. Researched route: none is specified in dataset access."
+    },
+    {
+      "name": "U.S. Landslide Inventory",
+      "description": "The authors compared detected locations with this inventory and associated reports. The paper describes it as an interactive map compiled from local, state, and federal organizations; many landslide locations are approximate.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "USGS",
+      "derived_from": null,
+      "link": "https://www.usgs.gov/programs/landslide-hazards/data#:~{}:text=U.S.%20Landslide%20Inventory,inventory%20files%20for%20further%20information",
+      "link_assessment": [
+        {
+          "url": "https://www.usgs.gov/programs/landslide-hazards/data#:~{}:text=U.S.%20Landslide%20Inventory,inventory%20files%20for%20further%20information",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.usgs.gov/programs/landslide-hazards/data#:~{}:text=U.S.%20Landslide%20Inventory,inventory%20files%20for%20further%20information",
+          "note": null,
+          "name": "U.S. Landslide Inventory",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The accessible USGS page describes the U.S. Landslide Inventory as an interactive map and says it links to original digital inventory files. This is a USGS data-and-tools portal page, not the inventory’s own record or download page, so it does not itself provide the dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "The U.S. Landslide Inventory is a national compilation maintained by the USGS from contributions by local, state, and federal organizations.",
+        "access": "OPEN",
+        "access_notes": "USGS provides an interactive inventory map and links to GIS data and original digital inventory files through its landslide data pages.",
+        "source_url": "https://www.usgs.gov/programs/landslide-hazards/science/interactive-us-landslide-data-maps"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked USGS landslide-data page is documentation, not the inventory itself. The dataset_access notes an open route to the interactive map and GIS/original inventory files, but the paper does not identify a dated inventory release or list the particular records used. It says the inventory is compiled from local, state and federal organizations, and describes comparing detections with inventory locations and associated reports; it notes that many locations are approximate. The study area is given broadly as parts of San Francisco and Marin Counties, and the paper discusses examples, but does not specify a complete record-selection rule or the records included in the comparison. Thus the open portal does not pin down the inventory snapshot and records used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible USGS data page (https://www.usgs.gov/programs/landslide-hazards/data) is documentation and does not itself provide the inventory. Researched route: dataset access identifies an open route to the interactive map and GIS/original inventory files (https://www.usgs.gov/programs/landslide-hazards/science/interactive-us-landslide-data-maps), though the assessment says it does not identify the exact snapshot or records used."
+    },
+    {
+      "name": "Global Landslide Catalog (GLC)",
+      "description": "The authors compared detected locations with this catalog. The paper describes it as a database of rainfall-triggered landslides compiled from media reports, scientific reports, disaster databases, and other sources; many locations are approximate.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Kirschbaum et al. (2010, 2015)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The Global Landslide Catalog is a NASA Goddard catalog of reported rainfall-triggered landslide events.",
+        "access": "OPEN",
+        "access_notes": "A public CSV export is available through the NASA Open Data Portal and Data.gov; the catalog listing notes that this export is a one-time snapshot current as of March 7, 2016.",
+        "source_url": "https://catalog.data.gov/dataset/global-landslide-catalog-export"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the catalog artifact. The dataset_access describes an open CSV export through NASA Open Data Portal/Data.gov, but specifically identifies it as a one-time snapshot current as of March 7, 2016. The paper names the Global Landslide Catalog and cites Kirschbaum et al. (2010, 2015), but does not say which catalog version or snapshot it used. It also gives only a broad study-area description (parts of San Francisco and Marin Counties, more than 2000 km²), without specifying the exact boundary or the selection procedure for catalog records. Although the paper says locations are often approximate and describes some example events, those details do not identify the complete records used. The open snapshot route therefore does not pin down the GLC data as used in this publication.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no link was supplied or checked for this dataset. Researched route: dataset access identifies an open CSV export through the NASA Open Data Portal/Data.gov (https://catalog.data.gov/dataset/global-landslide-catalog-export), but it is a one-time snapshot and the assessment says the paper does not identify the snapshot or records used."
+    },
+    {
+      "name": "Google Earth images",
+      "description": "The authors visually assessed detected changes against historical imagery in Google Earth Pro. October 2009 was selected for the pre-event view, and September 2018 or June 2019 for post-event views. The check was limited to areas without dense canopy and vegetation; the images were used for visual verification, not as inputs to the detection workflow.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth Pro",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the image files. The dataset_access notes that Google Earth offers free historical-image viewing, but not a verified route to download the imagery as standalone files, and coverage and dates vary by location. Section 5.2 gives October 2009 for pre-event views and September 2018 or June 2019 for post-event views, and says checks were limited to areas without dense canopy and vegetation. However, it does not specify the exact locations or image acquisitions used for the full visual assessment; the stated months and general study area do not identify the individual imagery records. The access route and broad date windows therefore do not let a reader obtain the images as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link was supplied or checked for the imagery. Researched route: dataset access points to historical-imagery documentation (https://developers.google.com/maps/documentation/earth/historical-imagery), not a verified route to obtain the standalone images used; the assessment says their full acquisitions and locations are not specified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "multi-temporal DEM-based landslide detection method",
+      "description": "The authors merge tiles from the 2010–2011 1/9 arc-second DEM and the 2018 1-m DEM, then project, resample, and align them before subtracting the older surface from the newer one to produce a DEM of Difference (DoD). A 1.5-m Level of Detection threshold marks candidate elevation changes. The authors then use multidirectional Hillshades and a customized vector basemap to visually distinguish landslides from construction, water-body changes, erosion, and other causes. The paper presents a single workflow, not separate method variants.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "ArcGIS Pro (Version 2.6)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link provides code, weights or configuration. The paper describes the main workflow: merge DEM tiles, project the 1/9 arc-second DEM to the 1-m DEM’s coordinate system, bilinearly resample and align the grids, subtract the older DEM from the newer one, apply a 1.5-m LoD threshold, and inspect multidirectional hillshades and the customized basemap to classify candidate changes. It also names ArcGIS Pro 2.6 and explains the trial-and-error basis for choosing the threshold. However, the final landslide/nonlandslide decision relies on visual pattern recognition and interpretation of candidate changes, without a sufficiently specified set of rules for consistently reproducing those classifications. The paper also does not identify the exact DEM tiles used. The missing operational decision criteria make the workflow difficult to rebuild as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked link provides code, model weights, or configuration for the authors' workflow; the landing page has no links and the link checks are empty. ArcGIS Pro 2.6 is named as the underlying tool, but no published implementation of this method is identified, and the assessment says the visual classification criteria are insufficiently specified to rebuild it consistently."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The accessible ArcGIS link provides the required customized vector basemap dataset, while no method artifact is provided. The 1-m DEM tiles and exact U.S. Landslide Inventory and GLC records are not pinned down, so the available data artifact does not cover all required inputs and validation data."
+}

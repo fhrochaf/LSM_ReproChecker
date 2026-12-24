@@ -1,0 +1,118 @@
+{
+  "datasets": [
+    {
+      "name": "ASAR (AP mode)",
+      "description": "A pre- and post-Typhoon Morakot Envisat Advanced SAR image pair over the Putanpunas catchment: 2009/07/15 and 2009/08/19, both descending, at 22 m resolution. The listed polarizations are VV and HH for the first acquisition and VV and VH for the second. The authors performed radiometric and orbital correction and coregistration, then used the images in slant-range coordinates to derive the log-ratio change image and subsequent feature layers. No scene retrieval link or provider for these particular acquisitions is given.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Envisat Advanced SAR (ASAR) images acquired 2009/07/15 and 2009/08/19"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or dataset-access route is listed, and the checked links contain no source for these acquisitions. Table 1 and the text identify the sensor, AP mode, descending track, dates (2009/07/15 and 2009/08/19), polarizations, 22 m resolution, and Putanpunas catchment area; the paper also describes radiometric/orbital correction, coregistration, and use of slant-range images. However, it gives no provider, product level, scene identifiers, or retrieval source to locate the exact acquisitions. The dates and region narrow the search but do not establish a route to these exact records or fully specify the products used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed, and the landing page is accessible but has no links; the checked links give no ASAR artifact. Researched route: no provider or retrieval route for these exact acquisitions is identified."
+    },
+    {
+      "name": "18 landslide areas and 15 nonlandslide areas",
+      "description": "The authors selected these areas as test areas to examine indicator differences between landslide and nonlandslide regions. The paper does not make clear whether these labelled areas were used to fit the supervised classifier or in another stage, so their precise reference-data role is uncertain.",
+      "roles": [
+        "UNSURE"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "ASAR (AP mode)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or access route is listed. Section 4 and Figure 7 state that the authors selected 18 landslide and 15 nonlandslide areas before and after Typhoon Morakot, and show outlines over the LR image and a SPOT-5 image. The paper does not provide the sample polygons or coordinates as data, nor a precise procedure for selecting them. Their role is also not fully clear: they are used to compare indicator values, but the paper does not establish whether they were used to fit the supervised classifier. They are author-selected samples derived from the ASAR data and cannot be reconstructed precisely from the description and figure.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed, and the landing page is accessible but has no links; the checked links provide no sample polygons or coordinates. Researched route: no dataset-access route is given, and the samples cannot be reconstructed precisely from the paper’s description and figure."
+    },
+    {
+      "name": "archived landslide inventory database",
+      "description": "The reviewed, archived landslide inventory is used as reference data to compare the detected polygons and assess the results. The paper does not name the inventory’s provider or give a retrieval link.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or access route is listed, and the checked links provide no inventory source. The Results section says the detected polygons were compared with an archived landslide inventory database; Figure 12 shows an overlay and the text describes comparison against inventory data. The paper does not name the inventory provider or record, specify its exact coverage or date, or provide a retrieval route. The generic description does not identify which inventory records were used, so the reference data cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is listed, and the landing page is accessible but has no links; the checked links give no inventory artifact. Researched route: no provider, record, or retrieval route is identified for the inventory used."
+    },
+    {
+      "name": "SPOT-5 image",
+      "description": "Optical imagery acquired around the event is used for visual inspection and as a figure base; it is not described as an input read by the detection method.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "SPOT-5 image data are Earth-observation scenes from the SPOT satellite, whose archive is made available through CNES’s SPOT World Heritage program.",
+        "access": "OPEN",
+        "access_notes": "CNES’s SPOT World Heritage site says the SPOT 1–5 archive is free to the public; it distributes archived scenes at L1A level. This establishes an open route for the named, otherwise-unspecified SPOT-5 image product, not necessarily the exact processed figure image.",
+        "source_url": "https://regards.cnes.fr/html/swh/Home-swh3.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link gives the image itself. The dataset-access information points to the CNES SPOT World Heritage portal (https://regards.cnes.fr/html/swh/Home-swh3.html), which states that SPOT 1–5 archive scenes are free and distributed at L1A level; this is an access route, not a record for the image used. The paper identifies SPOT-5 imagery in Figure 7 as acquired during the same period and Figure 12 as acquired after the typhoon, but gives no exact acquisition date, scene identifier, or other image-specific locator. The portal therefore does not pin down the particular scene or processed figure image.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link gives the image, and the landing page is accessible but has no links. Researched route: the dataset access names the CNES SPOT World Heritage portal (https://regards.cnes.fr/html/swh/Home-swh3.html), an open route to SPOT 1–5 archive scenes, but it does not identify the exact scene or processed figure image."
+    }
+  ],
+  "methods": [
+    {
+      "name": "OBIA-based SAR intensity-image processing framework",
+      "description": "The framework preprocesses a pre- and post-event Envisat ASAR image pair and calculates a log-ratio intensity-change image in slant-range coordinates. It derives statistical, polarimetric, spatial-autocorrelation and texture features, segments candidate areas with Multiresolution Segmentation followed by Spectral Difference Segmentation, and classifies the resulting objects. The paper evaluates several supervised classifiers and selects Random Forest for the reported workflow; the classifier makes the final landslide/nonlandslide decision. The OBIA workflow is implemented in eCognition.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "eCognition",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides author code, weights, or configuration; the paper says the OBIA was implemented in eCognition, but the software is not the authors' implementation artifact. Sections 3.1–3.2 describe the main sequence: preprocess and coregister the two ASAR images in SNAP, form the slant-range log-ratio, spatially filter, derive polarimetric, autocorrelation, texture and statistical features, segment using MRS followed by SDS, classify objects, and transform detected polygons for comparison. The final classifier is Random Forest. However, the paper does not give the MRS and SDS settings or their thresholds, the relevant spatial-filter and feature-calculation parameters, or the Random Forest hyperparameters. It also does not specify how the training samples for object classification were drawn or partitioned; the 18 and 15 test areas are described for indicator assessment, and their classifier-training role is unclear. These missing workflow-defining values and sample details prevent an equivalent implementation from being rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and there are no checked links providing the authors’ code, configuration, or other implementation artifact. The paper identifies eCognition as the software used, but no researched route to an implementation of this specific workflow is given; the supplied assessment also rates reconstruction as unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required ASAR (AP mode), 18 landslide areas and 15 nonlandslide areas, and archived landslide inventory database are not clearly obtainable and are each assessed as unlikely to be reconstructed. The OBIA-based SAR intensity-image processing framework has no available implementation artifact and is also assessed as unlikely to be rebuilt; SPOT-5 image is support-only and excluded."
+}

@@ -1,0 +1,222 @@
+{
+  "datasets": [
+    {
+      "name": "CBERS4A WPM imagery for the Labelled Dataset",
+      "description": "The authors used the four optical WPM bands (blue, green, red, and near-infrared) from image 201/143, acquired in August 2020. The image was used without radiometric or atmospheric correction and tiled into 32 × 32-pixel patches with zero-padding at image borders. These patches provide the image input for the training and test areas; the paper describes an approximately 70:30 spatial split.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the patches from CBERS4A imagery; INPE is identified as the satellite operator and image-download provider.",
+      "derived_from": [
+        "CBERS4A WPM image 201/143 (August 2020)"
+      ],
+      "link": "http://www2.dgi.inpe.br/catalogo/explore",
+      "link_assessment": [
+        {
+          "url": "http://www2.dgi.inpe.br/catalogo/explore",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "CBERS-04A image catalog",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a ConnectError. The catalog and its contents could not be inspected, so this does not establish that the artifact is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the image artifact. The CBERS-04A image catalog link (http://www2.dgi.inpe.br/catalogo/explore) was not accessible when checked, but that failed check does not establish that the catalog or imagery is gone. Section 2.2.1 says the images are freely downloadable from INPE. The paper identifies the WPM optical bands and image path/row 201/143, acquired in August 2020, and gives the image dimensions. It also describes using the image without radiometric or atmospheric correction and tiling it into 32 × 32-pixel patches with zero-padding. However, it does not give the exact acquisition date or a precise definition of the spatial train/test boundary; it only says the split was nearly 70:30. The applicable case is a free archive route that is not enough by itself because the records and derived partition as used are not fully pinned down. The imagery and patches therefore cannot confidently be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the CBERS-04A image catalog (http://www2.dgi.inpe.br/catalogo/explore) was UNCHECKED/NOT_ACCESSIBLE, and the supplementary-material link (https://www.tandfonline.com/doi/suppl/10.1080/01431161.2023.2197130) was BLOCKED; neither verifies this imagery as an artifact. Researched route: dataset_access is null; although the assessment describes INPE as a free-download source, the exact acquisition and used split are not pinned down, so no qualifying route to the imagery as used is established."
+    },
+    {
+      "name": "Cluster Dataset (CD)",
+      "description": "The authors created the dataset for the proposed framework’s pre-training step from five CBERS4A WPM images (path/row 200/142, 200/143, 201/142, 201/143, and 202/143). Images were tiled into 32 × 32-pixel patches with zero-padding; ocean and urban coastal areas were removed. K-means clustering with 2, 4, 6, 8, 10, or 12 clusters assigned labels to tiles, followed by class balancing. The resulting clustered data were used to train DenseNet121 in the pre-training step; its weights were then used to fine-tune the CNNs.",
+      "roles": [
+        "INPUT",
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the dataset from CBERS4A imagery; INPE is identified as the satellite operator and image-download provider.",
+      "derived_from": [
+        "CBERS4A WPM images 200/142, 200/143, 201/142, 201/143, and 202/143"
+      ],
+      "link": "http://www2.dgi.inpe.br/catalogo/explore",
+      "link_assessment": [
+        {
+          "url": "http://www2.dgi.inpe.br/catalogo/explore",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectError",
+          "name": "CBERS-04A image catalog",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request failed with a ConnectError. The catalog and its contents could not be inspected, so this does not establish that the artifact is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared Cluster Dataset. The CBERS-04A image catalog link (http://www2.dgi.inpe.br/catalogo/explore) was not accessible when checked, while Section 2.2.1 describes INPE as a free download source; the failed check alone does not show the catalog is gone. Section 2.3.2 names five WPM path/row images, the four optical bands, 32 × 32-pixel tiling and zero-padding, removal of ocean and urban coastal areas, the tested k-means cluster counts, and class balancing. But the paper gives no acquisition dates for those five images or sufficiently precise procedures for excluding areas and selecting/balancing the tiles. The applicable case is an authors-derived dataset whose source route alone does not identify the records or reproduce the undocumented selection and preparation. The CD as used is therefore not reproducible from the paper and source found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the CBERS-04A image catalog (http://www2.dgi.inpe.br/catalogo/explore) was UNCHECKED/NOT_ACCESSIBLE, and the supplementary-material link (https://www.tandfonline.com/doi/suppl/10.1080/01431161.2023.2197130) was BLOCKED; neither verifies the prepared Cluster Dataset. Researched route: dataset_access is null, and the described INPE image source does not identify the exact acquisitions or reproduce the authors’ tile selection and preparation."
+    },
+    {
+      "name": "Labelled Dataset (LD) landslide labels",
+      "description": "The authors rasterized a landslide vector into a mask and labelled a tile as landslide if it intersected the mask by at least one pixel. The vector comprises 384 landslides identified from the 1967 inventory map and visual interpretation of current images. The labels were split between training and test areas; the paper reports 276 landslides in the training area and 108 in the test area. Its augmentation description separately reports 390 labelled landslides, split into 241 training and 149 test landslides; positive training tiles were augmented using horizontal, vertical, and combined horizontal–vertical flips to form LD30 and LD50. The paper’s descriptions therefore report differing counts and splits.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; the 1967 inventory map is attributed to Fúlfaro et al. (1976).",
+      "derived_from": [
+        "1967 inventory map",
+        "current images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset access provides the authors’ raster labels or landslide vector. Section 2.3.2 says the vector was based on the 1967 Fúlfaro et al. (1976) inventory map and visual interpretation of current images, then rasterized; a tile was positive if it intersected the mask by at least one pixel. The paper reports a nearly 70:30 spatial split and gives counts of 276 and 108 landslides in one passage, but later reports 390 labelled landslides split into 241 and 149, so the counts and partitions are inconsistent. It does not identify the current images used for interpretation or provide the hand-interpreted labels and exact spatial split. The applicable case is authors’ hand-drawn/refined data that cannot be rebuilt from the cited inventory alone or from the description. The labels as used are therefore unobtainable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the authors’ raster labels or landslide vector; the supplementary-material link (https://www.tandfonline.com/doi/suppl/10.1080/01431161.2023.2197130) was BLOCKED. Researched route: dataset_access is null, and the supplied assessment says the cited inventory and paper description do not identify the interpreted current images or exact labels and spatial split."
+    }
+  ],
+  "methods": [
+    {
+      "name": "proposed deep learning framework",
+      "description": "The proposed framework adds a pre-training step to the standard CNN workflow. The authors create a Cluster Dataset by applying k-means to CBERS4A imagery, use it to pre-train DenseNet121, and transfer those weights to fine-tune semantic-segmentation CNNs. The framework is evaluated with U-Net, FPN, and LinkNet, and with LD30 and LD50 augmentation settings and different cluster counts; these are variants of the proposed framework, not separate contributions. The CNN segmentation output makes the landslide decision. The standard framework is a comparison, not a separate contributed method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Segmentation Models python library (Yakubovskiy 2019).",
+      "link": "https://github.com/SPAMLab/data_sharing/tree/main/Relict_landslides_CNN_kmeans",
+      "workflow_assessment": {
+        "reasoning": "The accessible checked link https://github.com/SPAMLab/data_sharing/tree/main/Relict_landslides_CNN_kmeans is assessed as providing the authors’ framework code. Its README points to the matching Codeberg folder; the separate Codeberg link was blocked, but the GitHub link is itself recorded as accessible and as providing this method. Under the requested artifact rule, the implementation was given, so no description-based likelihood judgment is needed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible GitHub link https://github.com/SPAMLab/data_sharing/tree/main/Relict_landslides_CNN_kmeans provides CODE for this framework. The supplementary-material link (https://www.tandfonline.com/doi/suppl/10.1080/01431161.2023.2197130) and linked Codeberg repository (https://codeberg.org/SPAMLab_USP/data_sharing) were BLOCKED, while the accessible third-party Segmentation Models library (https://github.com/qubvel/segmentation_models) does not provide the authors’ framework."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "http://www2.dgi.inpe.br/catalogo/explore",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectError",
+      "name": "CBERS-04A image catalog",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible when checked: the request failed with a ConnectError. The catalog and its contents could not be inspected, so this does not establish that the artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/SPAMLab/data_sharing/tree/main/Relict_landslides_CNN_kmeans",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/SPAMLab/data_sharing/tree/main/Relict_landslides_CNN_kmeans",
+      "note": null,
+      "name": "Relict landslides CNN k-means code",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "proposed deep learning framework"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://codeberg.org/SPAMLab_USP/data_sharing",
+        "/SPAMLab_USP/data_sharing/src/branch/main/Relict_landslides_CNN_kmeans"
+      ],
+      "evidence": "The GitHub directory README says its contents moved to Codeberg. The Codeberg repository lists the matching Relict_landslides_CNN_kmeans folder and identifies it as code for the cited 2023 paper, supporting that it provides the authors’ framework code; the folder listing itself could not be inspected in detail.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.tandfonline.com/doi/suppl/10.1080/01431161.2023.2197130",
+      "status": "BLOCKED",
+      "http_status": 403,
+      "final_url": "https://www.tandfonline.com/doi/suppl/10.1080/01431161.2023.2197130",
+      "note": null,
+      "name": "Supplementary material",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": null,
+      "found_links": null,
+      "evidence": "The link was blocked with HTTP 403 by the automated check, so its contents could not be inspected. This does not establish that the supplementary material is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/qubvel/segmentation_models",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/qubvel/segmentation_models",
+      "note": null,
+      "name": "Segmentation Models Python library",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The repository README identifies this as a general-purpose Keras/TensorFlow library for segmentation models, including U-Net, FPN, and LinkNet; the file listing contains their implementation code. It cites Pavel Iakubovskii (2019) and is not the authors’ repository, so it provides the library code used as a source, not the publication’s proposed framework or its datasets.",
+      "found_on": null
+    },
+    {
+      "url": "https://codeberg.org/SPAMLab_USP/data_sharing",
+      "status": "BLOCKED",
+      "http_status": 403,
+      "final_url": "https://codeberg.org/SPAMLab_USP/data_sharing",
+      "note": null,
+      "name": "SPAMLab data_sharing repository",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was blocked with HTTP 403, so its page and contents could not be inspected. The automated check refused access; this is not evidence that the artifact is gone.",
+      "found_on": "https://github.com/SPAMLab/data_sharing/tree/main/Relict_landslides_CNN_kmeans"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The framework’s artifact is available through the accessible GitHub code link, while none of the required datasets—the CBERS imagery, Cluster Dataset (CD), or Labelled Dataset (LD)—is available, and each has an UNLIKELY reconstruction assessment. The available method artifact, rather than the unavailable required data, determines the verdict."
+}

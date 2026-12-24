@@ -1,0 +1,156 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1A image data of VH and VV polarization modes",
+      "description": "SAR input to the model. The paper uses Sentinel-1A L1 single look complex data acquired May 29, 2021, in interferometric wide acquisition mode with VH and VV polarization. It describes multilooking, filtering, geocoding, radiometric calibration, terrain correction and resampling; the processed imagery is exported as PNG, then cut into 256 × 256 patches using a 128-pixel step. The same area split separates training and test areas.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the imagery from data obtained from the Alaska Satellite Facility (ASF).",
+      "derived_from": [
+        "Sentinel-1A data in L1 single look complex mode"
+      ],
+      "link": "https://asf.alaska.edu/",
+      "link_assessment": [
+        {
+          "url": "https://asf.alaska.edu/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://asf.alaska.edu/",
+          "note": null,
+          "name": "Alaska Satellite Facility (ASF)",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is the Alaska Satellite Facility’s general homepage, describing its SAR data services and linking to data-discovery tools such as Vertex; it is a provider portal, not a specific Sentinel-1A dataset record or download page. It therefore does not itself provide the paper’s “Sentinel-1A image data of VH and VV polarization modes.”",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked ASF link (https://asf.alaska.edu/) is an accessible provider homepage, not a dataset record or download page, so it does not give the derived imagery artifact. The paper identifies Sentinel-1A L1 single-look-complex data, VH/VV polarization, IW mode, and the acquisition date of May 29, 2021, and names the Bailong River Basin experimental scene. Those details identify the product and date, but the exact scene extent and the training/test area boundaries are not given in the text. The paper describes multilooking, filtering, geocoding, radiometric calibration, terrain correction, resampling, and patching, but refers to Tables I–III for processing parameters that are not included in the supplied text. Thus the source data may be searchable from ASF, but the paper and checked link do not sufficiently pin down the spatial subset and reproduce the processed, patched data as used. This is the case where a provider portal is available, but the study’s derived data are not specified sufficiently.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible ASF homepage (https://asf.alaska.edu/) is a provider portal and provides no specific Sentinel-1A dataset record or download. Researched route: no dataset-access route is supplied; the ASF homepage does not identify the exact scene or provide the derived imagery."
+    },
+    {
+      "name": "Sentinel-2A images",
+      "description": "Optical input to the model. The paper uses cloud-free imagery from April 29, 2021, obtained at L1C level, atmospherically corrected with Sen2Cor to L2A, resampled to 10 m, cropped to the experimental scene, and exported as PNG. Twelve bands are used; images are cut into 256 × 256 patches using a 128-pixel step, with the same area split separating training and test areas.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors prepared the imagery from data obtained from the European Space Agency (ESA).",
+      "derived_from": [
+        "Sentinel-2A data at the L1C level"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel-2A images",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible: the resolution result reports a connection timeout. The page could not be inspected, which is not evidence that the artifact is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked SciHub link (https://scihub.copernicus.eu/) timed out; that does not establish that the data are unavailable, but no other checked link provides the image artifact. The paper identifies Sentinel-2A L1C imagery from April 29, 2021, describes it as cloud-free, and gives the main processing steps: Sen2Cor atmospheric correction to L2A, resampling to 10 m, cropping to the experimental scene, and PNG export. An exact tile identifier is not essential for a standard archive product when date and area identify the records, but the paper does not precisely delimit the experimental scene or the training/test areas. Its patching procedure is given, but the resulting samples and area-based split cannot be reconstructed without those extents. This is the case where the source and acquisition date are named, but the spatial selection needed to obtain the data as used is not pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu/ was unchecked after a connection timeout, so it did not provide a verified artifact. Researched route: no dataset-access route is supplied, and the experimental-scene extent needed to identify the imagery is not specified."
+    },
+    {
+      "name": "slope and aspect images",
+      "description": "Terrain inputs calculated from the ALOS 12.5 m DEM, resampled for the experimental scene, and exported as PNG images. They are cut into 256 × 256 patches using a 128-pixel step, aligned with the other inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "ALOS 12.5 m DEM Resolution"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "There is no checked link or dataset-access route for these derived images. The paper says slope and aspect were calculated from an “ALOS 12.5 m DEM Resolution” DEM, then resampled in ArcMap 10.7 and exported as PNG. It does not identify a specific DEM record or provide a precise experimental-scene extent, and the terrain-derivative and resampling settings are not stated. The source and processing details therefore do not allow a reader to rebuild the aligned terrain images and patches as used. This is the case of study-prepared data whose source and preparation are not specified sufficiently for reconstruction.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are supplied or checked for these derived images. Researched route: no dataset-access route is supplied; the paper does not identify a specific DEM record or precise scene extent from which to reconstruct them."
+    },
+    {
+      "name": "Google Earth",
+      "description": "Imagery consulted for visual interpretation of landslide boundaries when preparing the reference labels; it is not described as a model input. The paper does not state the imagery dates.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth provides a viewer for historical satellite and aerial imagery from multiple imagery providers, including the named commercial sources.",
+        "access": "OPEN",
+        "access_notes": "Google Earth’s historical-imagery viewer lets users inspect available historical imagery at no charge. This is viewer access; it does not provide unrestricted downloads of the original CNES/Airbus, DigitalGlobe, or SPOT scene files.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The dataset-access information identifies Google Earth’s historical-imagery viewer as an open viewing route, but says it does not provide unrestricted downloads of original scene files. The paper says Google Earth imagery was used for visual interpretation of landslide boundaries, alongside historical landslide data and fieldwork verification, but gives no imagery dates or specific records. A reader can access the viewer, but cannot identify the imagery used to prepare the reference labels. This is the case where an open route exists but the records used are not pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none are supplied or checked for Google Earth imagery. Researched route: the dataset access names Google Earth’s open historical-imagery viewer (https://developers.google.com/maps/documentation/earth/historical-imagery), but the imagery dates and specific records used are not identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "A Multi-Input Channel U-Net Landslide Detection Method Fusing SAR Multisource Remote Sensing Data",
+      "description": "The proposed method uses Sentinel-1A VH and VV imagery, 12 bands of Sentinel-2A imagery, and slope and aspect images. SAR data and the optical-plus-terrain data enter through separate input channels, with their feature maps concatenated after an initial scale of feature extraction. The U-Net encoder-decoder performs pixel-level landslide segmentation, and attention modules in its skip connections spatially weight features to emphasize landslide-related regions. The paper also tests optical-only and traditional U-Net configurations as comparisons and input/model variants; these are not distinct proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net [39], Attention U-Net [42], TensorFlow API and Keras library",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link provides the authors’ code, weights, or configuration, so the workflow must be judged from the paper description. The paper gives the broad sequence and inputs; 256 × 256 patches with a 128-pixel step; mirroring and rotation augmentation; an 8:2 random training/validation split; 128 epochs, batch size 16, learning rate 0.0001, Adam, and binary cross-entropy. It describes a U-Net base, separate SAR and optical-plus-terrain input streams merged after an initial feature-extraction scale, and an attention block using concatenation, two 1 × 1 convolutions, ReLU, sigmoid, and a Hadamard product. However, the exact network configuration and attention-block settings needed to implement an equivalent architecture are not fully specified in the supplied description. The training and test areas are said to be independent, but their boundaries are not identified; furthermore, the stated 3,153 samples conflict with the stated 2,850 training plus 573 validation samples. Thus the paper describes the base, added module, and much of the training protocol, but leaves method-defining architecture and data-protocol details unresolved. This is the case where the workflow cannot be rebuilt reliably from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper links provide this method’s code, weights, or configuration; the method link is null and the supplied link checks are empty. The cited U-Net, Attention U-Net, TensorFlow, and Keras do not provide the authors’ adapted implementation, and no researched route to that implementation is supplied."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The proposed method and the three required MAIN INPUT datasets—Sentinel-1A image data of VH and VV polarization modes, Sentinel-2A images, and slope and aspect images—are not clearly obtainable, and each has UNLIKELY reconstruction likelihood. Google Earth is SUPPORT-only and used in an ADDITIONAL experiment, so it is not required."
+}

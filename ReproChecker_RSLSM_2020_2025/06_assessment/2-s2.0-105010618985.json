@@ -1,0 +1,223 @@
+{
+  "datasets": [
+    {
+      "name": "NDVI",
+      "description": "Study-prepared input for the Pinetown calibration experiment. The authors used 3 m PlanetScope Ortho Scene (Dove-R) imagery from 29 March 2022 (pre-event) and 28 April 2022 (post-event), calculated NDVI from the near-infrared and red bands, and computed pixel-wise change from the pre- and post-event NDVI values.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Planet Labs PBC (2018)",
+      "derived_from": [
+        "PlanetScope Ortho Scene (Dove-R)"
+      ],
+      "link": "https://api.planet.com",
+      "link_assessment": [
+        {
+          "url": "https://api.planet.com",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://docs.planet.com/",
+          "note": null,
+          "name": "Planet API",
+          "artifact_kind": [
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolves to Planet Documentation, with general information and guides for Planet's platform and APIs. Planet is the third-party imagery provider, but this page is a documentation portal, not a dataset record or download page; it does not provide or specify the study's NDVI imagery.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the prepared NDVI or its source scenes: the Planet API link resolves to general Planet documentation, not a dataset record or download. The paper identifies PlanetScope Ortho Scene (Dove-R), 3 m imagery, the Pinetown pre-event date (29 March 2022) and post-event date (28 April 2022), and says NDVI was calculated from the red and near-infrared bands. This gives the product, dates, and broad area, but not an accessible route to the specific scenes; the Planet documentation does not provide them. The paper acknowledges that the imagery was used under a data use agreement, but no checked link supplies the imagery or prepared NDVI data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Planet API link resolves to general Planet documentation and provides neither NDVI nor the specific source scenes. Researched route: no dataset-access route is given, and the assessment says the identified scenes were used under a data use agreement without an accessible route to them."
+    },
+    {
+      "name": "slope and VDCN covariates",
+      "description": "Study-prepared input covariates for the Pinetown calibration experiment. Slope and Vertical Distance to Channel Network (VDCN) were derived from a 30 m SRTM DEM, processed in QGIS 3.30.3 and SAGA GIS 9.0.2, and resampled to the 3 m NDVI grid using nearest-neighbour resampling.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; United States Geological Survey (USGS)",
+      "derived_from": [
+        "Shuttle Radar Topography Mission (SRTM) 1 Arc-Second Digital Terrain Elevation Data, version SRTM1S29E028V3"
+      ],
+      "link": "https://earthexplorer.usgs.gov/",
+      "link_assessment": [
+        {
+          "url": "https://earthexplorer.usgs.gov/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://earthexplorer.usgs.gov/",
+          "note": null,
+          "name": "USGS EarthExplorer",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The page is USGS EarthExplorer, a general search portal with controls to choose datasets, define an area and date range, and order or download scenes; it notes that login is required for downloads. It is a third-party portal, not the dataset’s own record or download page, and the page does not identify or provide the specific “slope and VDCN covariates” or SRTM dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): SRTM: The 1-arc-second Shuttle Radar Topography Mission elevation product is maintained and distributed by the USGS EROS archive.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "SRTM: USGS describes the product as openly distributed and directs users to search and download it through EarthExplorer; download access is through the USGS portal.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked USGS EarthExplorer link is a general search portal, not a download of the prepared covariates. Dataset access gives an open-registration route to SRTM, and the paper identifies the source as SRTM 1 Arc-Second Digital Terrain Elevation Data, version SRTM1S29E028V3. It also names QGIS 3.30.3 and SAGA GIS 9.0.2, gives the 30 m source resolution, and specifies resampling to the NDVI grid using nearest-neighbour resampling. However, for VDCN the paper only says it used the DEM, flow accumulation, and channel network, and selected main rivers and notable tributaries; it does not give the channel-network delineation parameters or identify the selected tributaries. The source DEM is identifiable, but the derived covariates as used cannot be reliably reconstructed from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: USGS EarthExplorer is a general search portal and does not provide the prepared covariates. Researched route: the USGS EROS page gives access to the SRTM source DEM, not the derived slope and VDCN covariates; the supplied assessment also says the VDCN details are insufficient for reliable reconstruction."
+    },
+    {
+      "name": "315 landslides scars in the U60F catchment",
+      "description": "The authors manually digitized 315 landslide-scar polygons in Pinetown after remotely inspecting imagery around February, March, and April 2022. They used the polygons to extract 45,096 raster-grid points and NDVI values to calculate the calibration thresholds.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth Pro historical imagery",
+        "ESRI Satellite (ArcGIS/World_Imagery)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth Pro historical imagery: Historical satellite and aerial imagery is made viewable through Google Earth Pro, which Google provides as free desktop software.",
+        "access": "OPEN",
+        "access_notes": "Google Earth Pro historical imagery: Google Earth Pro provides a historical-imagery timeline for viewing available past imagery. This is access through Google Earth’s viewer, not a public download of the original imagery scenes.",
+        "source_url": "https://maps.google.com/intl/en/earth/versions"
+      },
+      "obtainability_assessment": {
+        "reasoning": "There is no link or dataset access for the author-prepared polygons. Section 3.2 says the authors visually inspected Google Earth Pro historical imagery, switching among February, March, and April 2022, then manually digitized 315 scar polygons. The Google Earth Pro access route is a viewer, not a download of the imagery or polygons. The paper gives the catchment and approximate inspection period, but not the exact imagery acquisitions or the manually interpreted polygon boundaries. Section 3.4 describes using points inside those polygons to extract raster values, but the polygons and resulting 45,096 points are not shared. Hand-drawn labels cannot be rebuilt from this description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the polygons. Researched route: Google Earth Pro provides a viewer for historical imagery, not the author-digitized polygons; their boundaries are not supplied."
+    },
+    {
+      "name": "Pinetown validation dataset",
+      "description": "Author-prepared reference points for assessing the Pinetown map: 315 landslide points and 1,575 non-landslide points, for 1,890 points in total. The authors checked the reference against imagery; a mapped scar counted as a hit if it covered all or part of a landslide.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "315 landslides scars in the U60F catchment",
+        "Google Earth Pro historical imagery",
+        "ESRI Satellite (ArcGIS/World_Imagery)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth Pro historical imagery: Historical satellite and aerial imagery is made viewable through Google Earth Pro, which Google provides as free desktop software.",
+        "access": "OPEN",
+        "access_notes": "Google Earth Pro historical imagery: Google Earth Pro provides a historical-imagery timeline for viewing available past imagery. This is access through Google Earth’s viewer, not a public download of the original imagery scenes.",
+        "source_url": "https://maps.google.com/intl/en/earth/versions"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link gives the author-prepared validation points or their labels. Section 3.6 specifies 315 landslide points and 1,575 non-landslide points, a 1:5 ratio, and says the authors checked the reference against Google Earth Pro and ArcGIS/World Imagery; a hit is a predicted polygon covering all or part of a landslide. But the point locations are not supplied, and the paper does not explain how the non-landslide points were selected. The imagery sources are routes for visual checking, not records of the prepared validation set, so its points and reference judgements cannot be reconstructed from the paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for the validation points or labels. Researched route: Google Earth Pro provides imagery for viewing, not the prepared validation set, and the supplied assessment says the point locations and non-landslide selection are not given."
+    },
+    {
+      "name": "Google Earth Pro historical imagery",
+      "description": "Imagery the authors visually inspected to identify and digitize Pinetown landslide-scar polygons, and used when checking the Pinetown reference points. The paper identifies the historical imagery function and mentions inspection of imagery around February, March, and April 2022.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth Pro",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Historical satellite and aerial imagery is made viewable through Google Earth Pro, which Google provides as free desktop software.",
+        "access": "OPEN",
+        "access_notes": "Google Earth Pro provides a historical-imagery timeline for viewing available past imagery. This is access through Google Earth’s viewer, not a public download of the original imagery scenes.",
+        "source_url": "https://maps.google.com/intl/en/earth/versions"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The dataset access route is Google Earth Pro’s historical-imagery viewer, not a download of the underlying image scenes. Section 3.2 says the authors switched among imagery from February, March, and April 2022 to identify scars, and Section 3.6 says imagery was used for validation. The paper gives the general location and months, but not the exact acquisition dates or records used at each location. The viewer route and approximate months therefore do not pin down the imagery as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed. Researched route: the Google Earth Pro versions page offers the historical-imagery viewer, but not the specific imagery acquisitions used; the supplied assessment says the dates and records are not pinned down."
+    },
+    {
+      "name": "ESRI Satellite (ArcGIS/World_Imagery) map",
+      "description": "Imagery accessed through the QuickMapServices plugin in QGIS and used for visual inspection and ground-truth checking in Pinetown; it was not a model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ESRI Satellite (ArcGIS/World_Imagery)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "World Imagery is an Esri basemap that combines satellite and aerial imagery from commercial and contributor sources.",
+        "access": "OPEN",
+        "access_notes": "Available as a basemap through ArcGIS Online and the World Imagery service used by mapping clients such as QGIS QuickMapServices. This provides access to the map layer, not the underlying source imagery assets.",
+        "source_url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+      },
+      "obtainability_assessment": {
+        "reasoning": "Dataset access gives an open route to the World Imagery basemap, but not to its underlying source imagery assets. Section 3.2 identifies use of the ESRI Satellite (ArcGIS/World_Imagery) map through QGIS QuickMapServices, and Section 3.6 says it was used for Pinetown reference checking. The paper does not identify the imagery dates or specific records viewed. Since the checked access route provides the map layer rather than a pinned set of source images, the imagery as used is not identifiable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed. Researched route: the ArcGIS item page named in dataset access provides a route to the World Imagery map layer, but not its underlying source imagery assets or the particular imagery dates viewed."
+    }
+  ],
+  "methods": [
+    {
+      "name": "pixel-based change detection method using fuzzy membership functions",
+      "description": "The method computes pre- and post-event NDVI from PlanetScope Ortho Scene (Dove-R) imagery and calculates pixel-wise NDVI change. It combines fuzzy membership outputs for NDVI change, slope, and Vertical Distance to Channel Network (VDCN): NDVI uses a Z-shaped curve with thresholds −0.3 and −0.1 and weight 1.5; slope and VDCN use S-shaped curves with thresholds 5°–12° and 10–20 m. The aggregated fuzzy values are thresholded at mean optimality values from 0.5 to 0.8 to identify candidate landslide scars, followed by polygon conversion, buffering, and size limits. The paper applies the calibrated thresholds to Port St. Johns as an extrapolation, not as a distinct method.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ implementation, code, or configuration, so the paper’s description decides reproducibility. It gives the broad workflow: calculate pre- and post-event NDVI and pixel-wise change; derive slope and VDCN; apply fuzzy membership functions; aggregate the outputs and threshold at mean optimality values; convert candidate pixels to polygons; and apply buffers and size limits. It specifies a Z-shaped NDVI curve with thresholds −0.3 and −0.1 and weight 1.5, S-shaped slope and VDCN curves with thresholds 5°–12° and 10–20 m, and polygon size limits of 100–8,000 m². The paper also gives the imagery dates, calibration-sample procedure, and software. It does specify a 30 m buffer in the discussion, so buffer distance is not a missing detail. However, the VDCN channel-network delineation parameters and the specific rivers and tributaries selected are not provided, and the paper does not explain exactly how the NDVI weight of 1.5 is incorporated into the aggregation described as a mean. These missing details make the workflow insufficiently specified for an equivalent rebuild.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides the authors’ code, configuration, or other implementation artifact; the landing page is not accessible and has no links. No researched route to a published implementation is identified, and the supplied workflow assessment rates reconstruction as unlikely because key VDCN and aggregation details are missing."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets NDVI, slope and VDCN covariates, 315 landslides scars in the U60F catchment, and Pinetown validation dataset are not available, and each is assessed as unlikely to be reconstructed; none is excluded as a source of an available or likely derived dataset. The method’s implementation is also not available and is assessed as unlikely to be rebuilt; the Planet API and EarthExplorer links provide no required artifact."
+}

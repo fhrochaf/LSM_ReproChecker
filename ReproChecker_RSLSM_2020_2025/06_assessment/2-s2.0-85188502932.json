@@ -1,0 +1,158 @@
+{
+  "datasets": [
+    {
+      "name": "multi-temporal Sentinel-1 images for training and validation",
+      "description": "The authors selected Sentinel-1 imagery for landslide sampling in five northwestern Vietnam regions, with acquisitions chosen to correspond temporally to landslide occurrences during 2015–2023. The VH and VV bands were used alone or fused with the four Sentinel-2 bands in the model input configurations. These selected images supplied training and validation inputs; the paper does not give their exact acquisition dates or Sentinel-1 product level.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Copernicus Open Access Hub",
+      "derived_from": [
+        "Sentinel-1"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Copernicus Open Access Hub",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The request to the Copernicus Open Access Hub failed with a connection timeout, so the page was not accessible and its contents could not be inspected. This does not establish whether the linked page provides the cited Sentinel imagery.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1: Sentinel-1 SAR satellite data are produced for the Copernicus Programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1: The former Copernicus Open Access Hub has been replaced by the Copernicus Data Space Ecosystem. Its catalogue provides Sentinel-1 RAW, GRD, and SLC products for download; the current data-access route requires user authorization/account access.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the selected images: the Copernicus Open Access Hub link is reported as not accessible, and the dataset_access entry identifies the Copernicus Data Space Ecosystem as a route to Sentinel-1 products, not the prepared image set. The paper identifies Sentinel-1 imagery for five northwestern Vietnam regions and a 2015–2023 period, with scenes selected in relation to landslide occurrence. But it gives neither product level nor exact acquisition dates or scene IDs, and does not specify enough about the selection to identify the scenes used. The open-registration source route therefore does not pin down the records. This is the underspecified archive case: the imagery as used is unlikely to be retrieved exactly.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Copernicus Open Access Hub link (https://scihub.copernicus.eu/) was NOT_ACCESSIBLE and does not provide a checked artifact. Researched route: the Copernicus Data Space Ecosystem Sentinel-1 page (https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1) provides source products, but the reported information does not identify the selected scenes."
+    },
+    {
+      "name": "input images",
+      "description": "The authors selected multi-temporal Sentinel-1 and Sentinel-2 imagery for five regions in northwestern Vietnam, with image dates from 2015–2023 chosen in relation to landslide occurrences. They report eight extracted image areas, with total sample coverage exceeding 1,350 km², and use 128 × 128 samples. Model configurations receive different combinations of Sentinel-1 VH and VV bands and the four 10 m Sentinel-2 bands (red, green, blue, and near-infrared). The main evaluation includes held-out areas in Lai Chau and Hoa Binh, which were excluded from training and validation. The images were obtained through the Copernicus Open Access Hub; the paper does not state product levels or exact acquisition dates.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; imagery obtained from the Open Access Hub – Copernicus",
+      "derived_from": [
+        "Sentinel-1",
+        "Sentinel-2"
+      ],
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Copernicus Open Access Hub",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The request to the Copernicus Open Access Hub failed with a connection timeout, so the page was not accessible and its contents could not be inspected. This does not establish whether the linked page provides the cited Sentinel imagery.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1: Sentinel-1 SAR satellite data are produced for the Copernicus Programme and distributed through the Copernicus Data Space Ecosystem. | Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1: The former Copernicus Open Access Hub has been replaced by the Copernicus Data Space Ecosystem. Its catalogue provides Sentinel-1 RAW, GRD, and SLC products for download; the current data-access route requires user authorization/account access. | Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these prepared inputs. The paper’s Methods section says Sentinel-1 and Sentinel-2 imagery was obtained through the Open Access Hub; that link is reported as not accessible, while dataset_access describes routes to the underlying satellite products rather than the prepared inputs. The paper gives a broad 2015–2023 period, five regions, eight extracted image areas totalling over 1,350 km², 128 × 128 samples, and the bands used. Figures 3–4 and the sampling description provide some spatial context, and the paper says images were selected around landslide occurrences and that Lai Chau and Hoa Binh were held out for testing. However, exact acquisition dates and scene IDs, product levels, and a reproducible scene-selection procedure are missing; the exact extents and sample membership are not pinned down either. The general satellite archive route is not enough to recover the authors’ inputs as used. This is the underspecified archive and derived-selection case, so the dataset is unlikely to be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the Copernicus Open Access Hub link (https://scihub.copernicus.eu/) was NOT_ACCESSIBLE, and no checked link provides the prepared inputs. Researched route: the Sentinel-1 page (https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1) and the dataset access’s mentions of Sentinel-2 access through ESA and Google Earth Engine concern underlying products, not the exact scenes, extents, and samples used; no specific Sentinel-2 route URL is supplied."
+    },
+    {
+      "name": "Google Earth Pro three-dimensional models",
+      "description": "The authors examined these models to interpret landslide landforms and help distinguish landslide traces from other land cover during preparation of the manually digitized reference masks. They were consulted by people preparing the labels; the models are not described as model inputs.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "These streamed 3D map and terrain models are Google Earth content maintained and served by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth allows users to view map content, including 3D imagery, through its Earth viewer; Google’s terms permit viewing but prohibit mass downloading or bulk copying of the content.",
+        "source_url": "https://www.google.com/help/terms_maps-earth"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the models the label interpreters consulted. The paper’s sample-preparation section says Google Earth Pro 3D models were used to examine landslide landforms, but it does not identify the specific locations or dates of the consulted models. The dataset_access entry points to Google Earth viewing and terms, not a record or download of the exact models, and notes that bulk downloading or copying is prohibited. Because the consulted content can vary by place and time, the paper does not pin down what was used. This is the case where an open viewing route does not identify the records; the models as used are unlikely to be obtained.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link to the models was provided or checked. Researched route: the Google Earth viewing and terms page (https://www.google.com/help/terms_maps-earth) concerns viewing Google Earth content, but does not identify or provide the specific models consulted."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net",
+      "description": "The authors trained U-Net segmentation models on 128 × 128 patches using the four 10-m Sentinel-2 bands, Sentinel-1 VH and VV bands, or the stated combinations of these inputs. They describe using a ResNet34-based U-shaped model and report configurations using Adam and Adagrad. The model’s learned network produces the landslide/non-landslide segmentation. As part of the reported consolidated strategy, predictions from four selected models are combined: U-Net with Sentinel-2 alone, U-Net3+ with Sentinel-2 alone, U-Net with Sentinel-2 plus Sentinel-1 VV, and U-Net with Sentinel-2 plus Sentinel-1 VH.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Keras API within the TensorFlow framework [66]; U-Net architecture",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides authors’ code, weights or configuration; the methods link is null and the checked-links list is empty. The paper gives the broad workflow, 128 × 128 inputs, candidate Sentinel band combinations, a ResNet34-based U-shaped model, and reports Adam and Adagrad configurations. It also describes general encoder/decoder components and reports a stopping point of about 200 epochs or convergence. But it does not specify a complete architecture/configuration, the loss function, batch size, learning rate, augmentation, or exact training/validation sample split and preprocessing. The description of the decision workflow is therefore incomplete despite the named Keras/TensorFlow framework and U-Net base. This fits the case of a method with missing workflow values and details, so it is unlikely to be rebuilt equivalently.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the methods link is null and the checked-links list is empty, so no link provides the authors’ code, weights, or configuration. No cited implementation route is supplied for the study’s U-Net implementation; the paper’s workflow description is not an implementation artifact."
+    },
+    {
+      "name": "U-Net3+",
+      "description": "The authors trained U-Net3+ segmentation models on the same 128 × 128 patches and Sentinel-1/Sentinel-2 input-fusion options as the U-Net models, with Adam and Adagrad configurations. Its encoder-decoder and skip connections aggregate feature information at multiple scales, and the network produces the landslide/non-landslide segmentation. The Sentinel-2-only U-Net3+ model is one of the four models whose predictions are combined in the authors’ consolidated strategy.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Keras API within the TensorFlow framework [66]; U-Net3+ [60]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides authors’ code, weights or configuration; the methods link is null and the checked-links list is empty. The paper identifies U-Net3+ and describes its full-scale skip connections, multi-scale feature aggregation, bilinear upsampling, and some filter and activation details. It also gives the 128 × 128 inputs, possible Sentinel band combinations, and Adam/Adagrad configurations. However, it does not give a complete architecture/configuration for the implementation, the loss function, batch size, learning rate, augmentation, or exact training/validation sample split and preprocessing. The approximate stopping description does not supply a full training protocol. The named published architecture does not fill in the study-specific workflow that is missing. This fits the case of a method with an incompletely specified component and training protocol, so it is unlikely to be rebuilt equivalently.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the methods link is null and the checked-links list is empty, so no link provides the authors’ code, weights, or configuration. Although U-Net3+ is cited, no accessible cited-implementation route is given in the supplied checks or research information."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN INPUT datasets, multi-temporal Sentinel-1 images for training and validation and input images, and both methods, U-Net and U-Net3+, are not clearly obtainable and are each assessed as UNLIKELY to be reconstructed as used. Google Earth Pro three-dimensional models are SUPPORT-only and do not determine the status."
+}

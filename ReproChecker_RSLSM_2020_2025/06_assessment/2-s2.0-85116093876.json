@@ -1,0 +1,209 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1",
+      "description": "Raw-level VV-VH SAR data used as before- and after-event inputs for the main experiment in both pilot areas. Table 1 lists ascending acquisitions on 06/12/2020 and 06/24/2020 and descending acquisitions on 06/16/2020 and 06/28/2020, at 10 m resolution. The authors process the two orbits separately. The paper says the data came from the Copernicus Open Access Hub but prints no retrieval URL.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Copernicus Open Access Hub",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Sentinel-1 SAR satellite data are produced for the Copernicus Programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The former Copernicus Open Access Hub has been replaced by the Copernicus Data Space Ecosystem. Its catalogue provides Sentinel-1 RAW, GRD, and SLC products for download; the current data-access route requires user authorization/account access.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the scenes themselves. The paper identifies raw-level VV-VH Sentinel-1 data, both ascending and descending, and Table 1 gives acquisition dates (June 12, 16, 24, and 28, 2020), 10 m resolution, and the two pilot areas. The Copernicus Data Space Ecosystem Sentinel-1 page (https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1) provides an open-registration route and lists RAW products. The dates, orbits, study areas, and product type are enough to locate the records in its catalogue, although the paper gives no scene IDs.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the scenes; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: the Copernicus Data Space Ecosystem Sentinel-1 page (https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1) provides an open-registration catalogue route for the relevant product; the supplied assessment says the acquisition dates, orbits, and study areas make the records locatable."
+    },
+    {
+      "name": "SRTM",
+      "description": "Digital elevation model used for spatial co-registration of the before- and after-event SAR images.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The 1-arc-second Shuttle Radar Topography Mission elevation product is maintained and distributed by the USGS EROS archive.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "USGS describes the product as openly distributed and directs users to search and download it through EarthExplorer; download access is through the USGS portal.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the DEM itself. The paper names SRTM and identifies the study areas, but does not specify the resolution or version used. The checked USGS EROS page (https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1) provides a download route specifically for the 1-arc-second SRTM product; the paper does not establish that this is the product used. Thus, the available route does not pin down the exact elevation data used for co-registration.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the DEM; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: the USGS EROS SRTM page (https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1) gives an open-registration route to the 1-arc-second product, although the paper does not specify the resolution or version used."
+    },
+    {
+      "name": "change training sample (C) and unchanged training sample (NC)",
+      "description": "The authors select pixel groups associated with ground change and no ground change to form the C and NC samples used to train the DBN/BP change-detection algorithm. The paper does not provide a retrieval link or a detailed selection procedure.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-1"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-1: Sentinel-1 SAR satellite data are produced for the Copernicus Programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-1: The former Copernicus Open Access Hub has been replaced by the Copernicus Data Space Ecosystem. Its catalogue provides Sentinel-1 RAW, GRD, and SLC products for download; the current data-access route requires user authorization/account access.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link gives the prepared samples. The paper says that groups of pixels associated with ground change and no ground change were selected from the SAR images to form C and NC, but it does not specify their locations, numbers, selection procedure, or partitioning. The Copernicus Data Space Ecosystem Sentinel-1 page (https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1) provides a route to the source imagery, not these author-selected samples. Because the sampling is not described and the sample artifact is not shared, the samples as used cannot be reconstructed.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the prepared samples; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: the Copernicus Data Space Ecosystem page (https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1) gives access to source imagery, not the authors’ selected C and NC samples, whose locations and selection procedure are not specified."
+    },
+    {
+      "name": "TerraSAR-X",
+      "description": "High-resolution TerraSAR-X Single Look Complex image used as input to the separate threshold procedure. Table 1 lists a 1 m acquisition dated 06/28/2020 and labels it descending orbit; the text and figure descriptions conflict on the orbit direction. The authors state that the data were provided through a collaboration between Airbus Defence and Space and UN-SPIDER.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Airbus Defence and Space, through a collaboration agreement with UN-SPIDER",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "TerraSAR-X Single Look Complex imagery is produced by the TerraSAR-X mission, operated by DLR with commercial distribution by Airbus Defence and Space.",
+        "access": "PAID",
+        "access_notes": "Airbus’s OneAtlas provides SPOT and TerraSAR-X archive imagery through commercial ordering. DLR also describes a separate scientific route involving registered users and project proposals; that route is not an open entitlement to the requested scene.",
+        "source_url": "https://www.un-spider.org/links-and-resources/data-sources/oneatlas-airbus"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the image. The paper identifies a 1 m TerraSAR-X SLC acquisition dated June 28, 2020, but gives conflicting information about its orbit and study area: Table 1 labels it descending and associates it with San Francisco Ozolotepec, while the text says ascending and the results associate the TerraSAR-X layer with San Pedro Totolapa. The OneAtlas link (https://www.un-spider.org/links-and-resources/data-sources/oneatlas) describes commercial access to archive imagery, but the conflicting details prevent confidently identifying the same scene for retrieval.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link supplies the image; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: the OneAtlas route (https://www.un-spider.org/links-and-resources/data-sources/oneatlas-airbus) offers commercial access to TerraSAR-X archive imagery, but the supplied assessment notes conflicting orbit and study-area information that leaves the exact scene uncertain."
+    },
+    {
+      "name": "landslide inventory",
+      "description": "The authors manually constructed the inventory by visually comparing SPOT-7 imagery before and after the earthquake and complementing the interpretation with CENAPRED field data. It records 190 active co-seismic landslides and is used as the reference for accuracy assessment of the detected maps.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; field data provided by CENAPRED",
+      "derived_from": [
+        "SPOT-7",
+        "field data provided by CENAPRED"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): SPOT-7: SPOT-7 imagery is a commercial satellite product of Airbus Defence and Space; ERMEX is Mexico’s satellite reception station and was named as the provider in the paper. | field data provided by CENAPRED: Field observations and measurements attributed to Mexico’s National Center for Disaster Prevention (CENAPRED); a public catalogue for this specific field-data product was not found.",
+        "access": "UNKNOWN",
+        "access_notes": "SPOT-7: Airbus’s OneAtlas offers SPOT 6/7 archive imagery for purchase, including pay-per-order access. The search found no general public download catalogue for the particular ERMEX-provided scenes. | field data provided by CENAPRED: Live search found CENAPRED publications and general hazard information but no definitive catalogue, download route, or access procedure for the specific field observations described. No definitive access status could be established.",
+        "source_url": "https://oneatlas.airbus.com/service/one-tasking"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link gives the inventory. The paper says the authors manually interpreted landslides by comparing SPOT-7 imagery and supplemented that interpretation with CENAPRED field observations; it reports 190 active co-seismic landslides. It does not provide the resulting labels or enough detail to reconstruct the hand-drawn boundaries. The OneAtlas page (https://oneatlas.airbus.com/service/one-tasking) offers a commercial route to SPOT imagery, but not this prepared inventory. The dataset-access notes also report no definitive public catalogue or route for the specific CENAPRED field observations. Retrieving source imagery and field data would not reproduce the authors’ manual inventory.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the inventory; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: the OneAtlas page (https://oneatlas.airbus.com/service/one-tasking) concerns source imagery, not the authors’ inventory, and no definitive catalogue or access route was found for the specific CENAPRED field observations."
+    },
+    {
+      "name": "SPOT-7",
+      "description": "Pansharpened 1.5 m imagery used for visual interpretation and comparison to construct the reference landslide inventory; it is not described as an input to the automated detection method. The text describes pre- and post-event image sets, while Table 1 lists acquisitions dated 06/27/2020 and 11/09/2020. The paper acknowledges ERMEX as the provider and gives no retrieval URL.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Satellite Station Reception Mexico–New Generation (ERMEX)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "SPOT-7 imagery is a commercial satellite product of Airbus Defence and Space; ERMEX is Mexico’s satellite reception station and was named as the provider in the paper.",
+        "access": "PAID",
+        "access_notes": "Airbus’s OneAtlas offers SPOT 6/7 archive imagery for purchase, including pay-per-order access. The search found no general public download catalogue for the particular ERMEX-provided scenes.",
+        "source_url": "https://oneatlas.airbus.com/service/one-tasking"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the scenes. The paper identifies pansharpened 1.5 m SPOT-7 imagery and the study areas, but its temporal descriptions conflict: the text refers to imagery from before the event in May and after it in September, while Table 1 lists acquisitions on June 27 and November 9, 2020. The OneAtlas page (https://oneatlas.airbus.com/service/one-tasking) gives a paid route for SPOT 6/7 archive imagery, but the conflicting dates and area descriptions leave uncertainty about which records were used for the visual interpretation.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the scenes; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: the OneAtlas page (https://oneatlas.airbus.com/service/one-tasking) offers paid access to SPOT 6/7 archive imagery, though the supplied assessment notes conflicting timing and area descriptions for the imagery used."
+    },
+    {
+      "name": "field data provided by CENAPRED",
+      "description": "Field observations, including landslide locations and some scarp and deposit measurements, used to complement the visually interpreted reference inventory; they are not described as model inputs.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "National Center of Disaster Prevention (CENAPRED)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Field observations and measurements attributed to Mexico’s National Center for Disaster Prevention (CENAPRED); a public catalogue for this specific field-data product was not found.",
+        "access": "UNKNOWN",
+        "access_notes": "Live search found CENAPRED publications and general hazard information but no definitive catalogue, download route, or access procedure for the specific field observations described. No definitive access status could be established.",
+        "source_url": null
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these observations. The paper describes CENAPRED field data as including landslide locations and some scarp and deposit measurements, used to supplement the visual inventory, but does not identify individual records or give a retrieval procedure. The dataset-access search found no definitive catalogue or access route for the specific observations. The source attribution to CENAPRED alone does not let a reader obtain the same field data.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these observations; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: no definitive catalogue, download route, or access procedure for the specific CENAPRED field data was found."
+    }
+  ],
+  "methods": [
+    {
+      "name": "semi-automated methodology",
+      "description": "The authors process pre- and post-event Sentinel-1 VV-VH raw-level images separately by orbit. The workflow includes shadow masking, Sigma calibration, Lee refined filtering, SRTM-based co-registration, and a DBN/BP change-detection algorithm trained with changed (C) and unchanged (NC) pixel samples; principal component analysis produces the final change image, followed by slope masking and spatial filtering. The learned DBN/BP change-detection component makes the landslide decision. The paper says this algorithm is based on Gong et al. (2012), but does not provide an implementation link.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. The paper gives a broad sequence: separate orbit processing; shadow masking, Sigma calibration, Lee refined filtering, and SRTM co-registration; DBN/BP change detection trained using C and NC samples; PCA; slope masking above 10°; a 5 × 5 smoothing kernel and removal of pixels with connectivity below 2; and a further filter removing groups larger than a massive landslide reported in the study area. It cites Gong et al. (2012) as the basis, but does not give enough detail to rebuild the authors’ implementation: the DBN architecture and settings, BP training details and loss, sample-selection procedure, and important preprocessing and filtering parameters are not specified. The final area-filter criterion is also not operationally defined. These missing decision and workflow details prevent an equivalent implementation from being rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the link checks are empty and the landing page is NOT_ACCESSIBLE, so no checked link provides code, weights, or configuration for this method. Researched route: the paper cites Gong et al. (2012) as its basis, but this method is NEW_CODE and no route to the authors’ implementation is given; the workflow assessment also identifies unspecified implementation details."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The semi-automated methodology has no available author implementation, and none of the required datasets is directly available through the paper’s links. Sentinel-1 is assessed as likely retrievable, while SRTM, the C/NC samples, TerraSAR-X, and the landslide inventory are assessed unlikely; thus some required data are likely to be obtained, but the method and full data are not readily available."
+}

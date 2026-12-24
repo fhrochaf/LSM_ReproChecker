@@ -1,0 +1,95 @@
+{
+  "datasets": [
+    {
+      "name": "source domain images",
+      "description": "Planet Scope surface reflectance imagery from November 2018 for the 346 km² Hokkaido study region. Used as source-domain model input, paired with target-domain images from matching geographic locations. Image patches are randomly clipped to 128 × 128 pixels for model input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Planet Scope surface reflectance"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access provides these study inputs. Section II.B identifies PlanetScope surface-reflectance imagery at 3 m resolution, acquired in November 2018, over a 346 km² Hokkaido study region; it also says the images are used in 128 × 128 patches. This identifies the product, approximate period, and area, but not the specific image records or exact study boundary. The paper also does not give enough detail to reconstruct which patches were selected. The product and approximate area and month do not pin down the imagery as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link is provided; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: dataset access is null, and the assessment says the product, approximate time, and area do not identify the imagery and patches used."
+    },
+    {
+      "name": "target domain landslide inventories",
+      "description": "The authors manually digitized landslides based on Planet Scope imagery to validate the model. The target-domain inventories for 2019, 2020, 2021, and 2022 are reference labels for evaluation; they are not used as training labels.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Planet Scope surface reflectance"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access provides these author-created labels. Section II.B says the authors manually digitized landslides from PlanetScope imagery to validate the model. The paper identifies the target years and gives acquisition months—May 2019, October 2020, August 2021, and October 2022—and an approximate study area, but it does not share the inventory or specify a reproducible way to recreate the manual delineations. The imagery cannot reproduce hand-drawn labels by itself. This is the case of labels drawn by the authors and not shared.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link is provided; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: dataset access is null; the described acquisition years and months do not provide or reproducibly specify the authors’ manually digitized labels."
+    },
+    {
+      "name": "Japan_hokkaido landslide dataset (source domain images)",
+      "description": "The authors’ prepared source-domain imagery for the main Hokkaido experiment: Planet Scope surface reflectance imagery at 3 m spatial resolution, acquired in November 2018 over the experimental region. Images are randomly clipped into 128 × 128 pixel patches for training. The images are style-transferred to target-domain styles during PluTsa training.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Planet Scope surface reflectance"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset access provides this author-prepared dataset. Section II.B identifies the source imagery as 3 m PlanetScope surface reflectance from November 2018 over the 346 km² Hokkaido experimental region. Section IV.A says images are randomly clipped into 128 × 128 patches, but does not identify the exact source scenes or boundary, how patches were selected beyond being random, or the resulting samples and splits. Thus, the paper does not specify the prepared imagery received by training well enough to recreate it from the named source product and month.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or accessible checked link is provided; the landing page is NOT_ACCESSIBLE and the link checks are empty. Researched route: dataset access is null, and the assessment says the exact scenes, boundary, selected patches, and resulting samples and splits are not specified well enough to recreate the prepared dataset."
+    }
+  ],
+  "methods": [
+    {
+      "name": "PluTsa",
+      "description": "The authors’ framework uses a UNet segmentation network with source- and target-period imagery. It applies paired cross-temporal style adaptation using StyTr2 to transfer target-image style to source images, then uses a temporal-aware pairing constraint on features from same-location source and target images. Progressive label upgradation iteratively generates and filters target-domain pseudolabels to guide training alongside source labels. The segmentation network makes the landslide-pixel decisions.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the overall workflow and its components: a UNet segmentation model; paired same-location cross-temporal style transfer using the named StyTr2 model; the tpc feature constraint in (2); source and target BCE losses in (1) and (4); and the total loss in (5). It reports batch size 8 per domain, 128 × 128 inputs, 100 maximum epochs, Adam, an initial learning rate of 0.001 with cosine annealing, β = γ = 0.01, and the selected PLU thresholds δ = 0.8, 0.6, and 0.4. StyTr2 is a named published base, so its architecture need not be treated as an unspecified PluTsa contribution. However, the paper does not state the fixed epoch interval used to generate PLU predictions, sufficiently specify how predictions from the three models are selected and compared to form confidence, or fully specify the pseudolabel update/filtering procedure. It also leaves the details of pairing and patch selection unclear, and gives no value for the Gaussian RBF kernel in the tpc constraint. These omissions concern the proposed workflow and prevent an equivalent implementation from being rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper provides no method link, the landing page is NOT_ACCESSIBLE, and the link checks are empty; thus no accessible link provides PluTsa code, weights, or configuration. No published implementation of PluTsa is identified as a researched route; StyTr2 is a named base method, not the authors’ PluTsa implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "PluTsa and all three MAIN required datasets lack available artifacts and are assessed UNLIKELY to be reconstructed or obtained. No derived dataset is available or likely, so none of these datasets is excluded as a source."
+}

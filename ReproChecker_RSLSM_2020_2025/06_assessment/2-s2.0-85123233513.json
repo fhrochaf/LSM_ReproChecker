@@ -1,0 +1,205 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-2 imagery (bands 2, 3, 4, and 8)",
+      "description": "The authors accessed Sentinel-2 level-1C imagery through Google Earth Engine, applied atmospheric correction with Sen2Cor in SNAP, and stacked bands 2, 3, 4, and 8 for ResU-Net patches and the OBIA workflow. The derived NDVI is also used in OBIA. The paper does not give the acquisition dates for the model imagery.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 level-1C products"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery used. In “Study area and data used,” the paper identifies Sentinel-2 Level-1C products accessed through GEE, names bands 2, 3, 4, and 8 elsewhere in the method, and describes Sen2Cor atmospheric correction. But it does not give acquisition dates for the model imagery. The study location and product identify a retrieval route, but not the scenes or period used. This is the UNLIKELY case: the records used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link is provided for this imagery. Researched route: none is specified in dataset access; the paper’s identification of Google Earth Engine does not give the scenes or acquisition dates used."
+    },
+    {
+      "name": "slope layer",
+      "description": "The authors derived slope from the 12.5 m ALOS DEM. It is stacked with the Sentinel-2 bands as a ResU-Net input and is also used in OBIA.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "ALOS digital elevation model (DEM) (12.5 m)"
+      ],
+      "link": "https://search.asf.alaska.edu/#/",
+      "link_assessment": [
+        {
+          "url": "https://search.asf.alaska.edu/#/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://search.asf.alaska.edu/#/",
+          "note": null,
+          "name": "ASF Search",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolves to the Alaska Satellite Facility (ASF) search site, a third-party search portal rather than a specific ALOS DEM dataset record; the retrieved page returned no readable text. It therefore does not provide the paper’s “slope layer” or show which DEM records were used.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked ASF Search link (https://search.asf.alaska.edu/#/) resolves to a search portal, not a specific DEM record or the prepared slope layer. The dataset-access information instead describes a Copernicus GLO-30 route, which does not match the paper’s stated ALOS DEM at 12.5 m. The paper’s “Study area and data used” section identifies the ALOS product and links ASF Search, but does not identify the DEM records or exact spatial extent used to derive slope. This is the UNLIKELY case: the checked source and paper do not pin down the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://search.asf.alaska.edu/#/ is ACCESSIBLE but provides no specific DEM record or slope layer. Researched route: the dataset-access source, https://registry.opendata.aws/copernicus-dem, describes Copernicus GLO-30, not the stated 12.5 m ALOS DEM used to derive this layer."
+    },
+    {
+      "name": "manual landslide inventory map",
+      "description": "The authors manually digitized the landslides for the study area using Sentinel-2 imagery acquired before July 21, 2016, and corrected the inventory using Google Earth archive imagery after the Morakot typhoon. The inventory labels are used for model training and for validation/testing in the held-out area. The paper reports 895 landslides with a total mapped area of 31.33 km² and describes early stopping based on validation performance.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 imagery acquired before July 21, 2016",
+        "Google Earth archive imagery after the Morakot typhoon"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the inventory. In “Study area and data used,” the paper says the authors manually digitized landslides from Sentinel-2 imagery acquired before July 21, 2016, then corrected them using Google Earth archive imagery after Morakot. It reports 895 landslides and a total area of 31.33 km², but those summary figures do not provide the hand-drawn and corrected labels. The testing-area figure and validation description do not supply the exact inventory or partitions. This is the UNLIKELY case: the labels were created or refined by hand and are not shared or reconstructible from the reported counts.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the inventory map or labels. Researched route: none is specified; the reported counts and description of manual digitization do not provide the labels or partitions."
+    },
+    {
+      "name": "landslide probability map",
+      "description": "The ResU-Net produces a per-pixel probability heatmap with values from 0 to 1. This derived map is provided as an additional OBIA feature in the ResU-Net-OBIA scenario; the paper’s second OBIA ruleset selects objects with probability greater than 0.5.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 imagery (bands 2, 3, 4, and 8)",
+        "slope layer"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2 imagery: These are the Sentinel-2 multispectral patches included in Landslide4Sense, a benchmark dataset maintained by IARAI.",
+        "access": "OPEN",
+        "access_notes": "Sentinel-2 imagery: The IARAI GitHub repository provides download links for the Landslide4Sense training and validation data, including the Sentinel-2 bands in the 128 × 128, 14-layer patches; the search results did not identify an account requirement for those links.",
+        "source_url": "https://github.com/iarai/landslide4sense-2022"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives this derived map. The dataset-access route to the IARAI Landslide4Sense GitHub repository provides benchmark patches, not the study’s probability map. In the method, the paper says the map contains ResU-Net probabilities and is used as an OBIA feature, but the underlying Sentinel-2 acquisition dates are unspecified and the required slope layer is not pinned down. The ResU-Net training data and resulting map are not shared. This is the UNLIKELY case: the particular derived map cannot be obtained or rebuilt from the identified source and paper details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the derived probability map. Researched route: https://github.com/iarai/landslide4sense-2022 is identified as a source of Landslide4Sense benchmark patches, not this study’s ResU-Net probability map."
+    },
+    {
+      "name": "Google Earth archive imagery",
+      "description": "Archive imagery after the Morakot typhoon was consulted by the authors to correct the manually digitized landslide inventory. The paper does not specify the imagery dates; the method does not read this imagery as model input.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is historical satellite and aerial imagery displayed in Google Earth, supplied by Google and third-party imagery providers.",
+        "access": "OPEN",
+        "access_notes": "Historical imagery can be viewed in the free Google Earth application. This is viewing access, not a general download route for the original imagery scenes.",
+        "source_url": "https://newsinitiative.withgoogle.com/resources/trainings/google-historical-imagery-google-earth-maps-and-timelapse"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The dataset-access source is Google’s historical-imagery guidance, which describes viewing historical imagery in Google Earth, not obtaining the original imagery scenes used. The paper’s “Study area and data used” section says only that archive imagery after Morakot was consulted to correct the inventory; it does not specify dates or individual imagery records. This is the UNLIKELY case: the imagery used cannot be pinned down, and viewing access alone does not identify or supply those records.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the archive imagery used. Researched route: the dataset-access source, https://newsinitiative.withgoogle.com/resources/trainings/google-historical-imagery-google-earth-maps-and-timelapse, describes viewing historical imagery, but does not identify or supply the specific imagery records consulted."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ResU-Net",
+      "description": "The authors designed and trained a residual U-Net for pixel-wise landslide mapping. It takes 128 × 128 patches of four Sentinel-2 bands (2, 3, 4, and 8) stacked with slope, and outputs pixel-level landslide probabilities. The network uses residual blocks, binary cross-entropy loss, and the Adam optimizer. This entry is the standalone ResU-Net scenario, without OBIA refinement.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides authors’ code, weights, or configuration. The “Residual U-Net (ResU-Net)” section and Table 1 describe much of the architecture: three downsampling and upsampling levels, residual blocks, convolution sizes and channel counts, skip connections, and a 1 × 1 sigmoid output. The paper also gives the five input layers, 128 × 128 patch size, binary cross-entropy loss, Adam optimizer, and early stopping based on validation performance. However, it does not give the exact training/validation split or sample-selection procedure, optimizer learning rate, batch size, stopping patience or epoch limit, or augmentation and normalization settings. This is the UNLIKELY case: several training-protocol values and data-partition details needed to rebuild the workflow are missing.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides ResU-Net code, weights, or configuration; the link checks are empty. No researched route to a published implementation is identified, and the paper’s architectural and training descriptions are not an implementation artifact."
+    },
+    {
+      "name": "OBIA",
+      "description": "The authors apply a rule-based object-based image analysis workflow to the original image-derived features, without ResU-Net probabilities. Sentinel-2 imagery and slope are segmented in eCognition using multiresolution segmentation (scale 55, shape 0.7, compactness 0.3), followed by spectral-difference merging. Rules using NDVI, slope, and object length-to-width ratio classify landslide objects and remove likely riverbeds.",
+      "implementation_origin": "EXISTING_TOOL",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "eCognition™",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides an eCognition project or rule configuration. In “Knowledge-based OBIA,” the paper gives the main segmentation and classification values: multiresolution segmentation at scale 55, shape 0.7, compactness 0.3; spectral-difference merging with maximum 10% dissimilarity; NDVI below 0.1 and slope above 15°; and removal of objects with length-to-width ratio above 100. It identifies the five input layers and gives the NDVI and L2W definitions. The standalone OBIA description is less explicit about the ordering and application of rules without the probability feature, but the stated segmentation, thresholds, and object filter provide enough to rebuild an equivalent rule-based workflow. This is the LIKELY case: the main rule parameters and processing steps needed for an equivalent workflow are described.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides an eCognition project or rule configuration; the link checks are empty. The described tool settings are not an artifact, and no route to a published implementation is identified."
+    },
+    {
+      "name": "ResU-Net-OBIA",
+      "description": "The integrated method applies the OBIA rules to the original image-derived features together with the ResU-Net probability heatmap. The rules use spectral, slope, NDVI, probability, and object length-to-width features; the paper specifies a probability threshold greater than 0.5 and removes objects with length-to-width values greater than 100. ResU-Net generates probabilities, while rule-based OBIA makes the final object-level classification, so the workflow is hybrid.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or an eCognition configuration. The paper specifies the OBIA segmentation settings, 10% spectral-difference merge, NDVI and slope criteria, probability threshold above 0.5, and L2W removal above 100; it also describes the ResU-Net architecture and loss. However, the integrated workflow depends on ResU-Net probabilities, and the paper omits key training-protocol details, including the exact data split and sample selection, learning rate, batch size, and stopping parameters. The probability map and its inputs are also not supplied or fully pinned down. This is the UNLIKELY case: the full integrated workflow cannot be rebuilt from the described data and missing training details.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides code, weights, or an eCognition configuration for ResU-Net-OBIA; the link checks are empty. No researched route to a published implementation is identified, and the paper-described thresholds and workflow are not an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method artifact is available, and the required Sentinel-2 imagery (bands 2, 3, 4, and 8), slope layer, manual landslide inventory map, and landslide probability map are all assessed unlikely to be obtained or rebuilt. OBIA is assessed likely to be rebuilt from its described rules, so some workflow is likely reproducible despite the unavailable artifacts."
+}

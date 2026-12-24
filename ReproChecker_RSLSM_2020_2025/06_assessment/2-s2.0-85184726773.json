@@ -1,0 +1,264 @@
+{
+  "datasets": [
+    {
+      "name": "remote sensing image dataset",
+      "description": "The authors downloaded Google Earth images at 2000 × 2000 resolution, processed and randomly cropped them into 11,010 patches at 640 × 640 pixels, then randomly split the patches into training, validation, and test sets in an 80%/10%/10% ratio. The images are the model inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.10053430",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10053430",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10053430",
+          "note": null,
+          "name": "Loess landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "remote sensing image dataset",
+            "object detection labels"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Zenodo record is titled “Loess landslide dataset with 11,010 images and all labeled” and says it was created by a group at Chengdu University of Technology for loess-landslide detection, matching the publication’s datasets. The record is readable, but its files are restricted and unavailable for inspection; it gives no exact records, splits, or other dataset details.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper says the images came from Google Earth, with 1,916 images at 2000 × 2000 pixels from three broadly indicated areas, randomly cropped into 11,010 patches at 640 × 640 and split 80%/10%/10%. It does not give acquisition dates, precise source-image locations or records, or enough detail to reproduce the random crop selection. The checked Google Earth historical-imagery source is a viewing route, not a verified way to download these exact image files, and imagery dates vary. The Zenodo record at https://doi.org/10.5281/zenodo.10053430 identifies the dataset but its files are restricted and unavailable for inspection, so it does not provide the image artifact or pin down the records used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, own-artifact Zenodo record https://doi.org/10.5281/zenodo.10053430 provides the remote sensing image dataset, although its files are restricted and unavailable for inspection. Researched route: the cited Google Earth historical-imagery page is a viewing route, not a verified source for the exact prepared image files."
+    },
+    {
+      "name": "object detection labels",
+      "description": "Experts visually identified and interpreted landslide locations using Arcmap 10.2, and manually labeled the landslide objects with Labelimg. Three landslide experts cross-validated the interpretations. The labels accompany the cropped image patches and are split for fitting, validation, and testing in the same 80%/10%/10% proportions.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.10053430",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.10053430",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/10053430",
+          "note": null,
+          "name": "Loess landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "remote sensing image dataset",
+            "object detection labels"
+          ],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The Zenodo record is titled “Loess landslide dataset with 11,010 images and all labeled” and says it was created by a group at Chengdu University of Technology for loess-landslide detection, matching the publication’s datasets. The record is readable, but its files are restricted and unavailable for inspection; it gives no exact records, splits, or other dataset details.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper says experts interpreted landslides in ArcMap 10.2, manually labeled objects with LabelImg, and had three experts cross-validate the interpretations. These manually created labels cannot be reconstructed from the broad study-area description; the paper does not provide the exact source images or the hand-drawn labels. The 80%/10%/10% split proportions are stated, but not the label records or split membership. The checked Zenodo record at https://doi.org/10.5281/zenodo.10053430 names the labels, but its files are restricted and unavailable for inspection, so it does not supply the label artifact. Google Earth imagery is only the stated source material, not a route to the exact labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible, own-artifact Zenodo record https://doi.org/10.5281/zenodo.10053430 provides the object detection labels, although its files are restricted and unavailable for inspection. Researched route: Google Earth historical imagery is the stated source material, not a route to the exact labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Our landslide detection model",
+      "description": "The authors adapt YOLOv5 for loess-landslide object detection using 640 × 640 Google Earth image patches. They add Coordinate Attention after the first C3 module in the backbone, integrate CBAM into the neck’s C3 module, replace the YOLO Head with Decoupled Head Mini, and replace CIoU with SIoU loss. The trained neural network predicts landslide classes and bounding boxes. The reported ablation configurations test components of this full method and are not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Ultralytics LLC",
+      "link": "https://github.com/ultralytics/yolov5; https://zenodo.org/records/10054593",
+      "workflow_assessment": {
+        "reasoning": "The authors’ implementation artifacts are provided by the accessible Zenodo links: https://zenodo.org/records/10054593 supplies code/configuration (including common.py and the model YAML), and https://zenodo.org/records/10054497 supplies trained weights and training outputs (including best.pt and hyp.yaml). The checked Ultralytics YOLOv5 repository provides the upstream base. Because the authors’ implementation artifact is given, the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible own-artifact Zenodo links https://zenodo.org/records/10054593 and https://zenodo.org/records/10054497 provide the model’s code/configuration and trained weights/training outputs, respectively. The accessible Ultralytics YOLOv5 repository is third-party upstream code and does not provide the authors’ adaptations; the Zenodo links provide those artifacts directly."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://doi.org/10.5281/zenodo.10053430",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10053430",
+      "note": null,
+      "name": "Loess landslide dataset",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "remote sensing image dataset",
+        "object detection labels"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The Zenodo record is titled “Loess landslide dataset with 11,010 images and all labeled” and says it was created by a group at Chengdu University of Technology for loess-landslide detection, matching the publication’s datasets. The record is readable, but its files are restricted and unavailable for inspection; it gives no exact records, splits, or other dataset details.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/10054497",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10054497",
+      "note": null,
+      "name": "Training outputs of the loess landslide detector",
+      "artifact_kind": [
+        "MODEL_WEIGHTS",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Our landslide detection model"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://zenodo.org/records/10054497/files/Training%20outputs%20of%20the%20loess%20landslide%20detector.zip?download=1"
+      ],
+      "evidence": "The Zenodo record, created by paper author Qingyun Ji, describes training outputs and lists an archive containing best.pt weights, hyp.yaml, and results.csv. It provides trained weights and training outputs for “Our landslide detection model,” but no source code or either named dataset; the listed hyp.yaml filename does not expose settings to inspect.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/ultralytics/yolov5",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ultralytics/yolov5",
+      "note": null,
+      "name": "Ultralytics YOLOv5",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Our landslide detection model"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible repository is owned by Ultralytics and describes YOLOv5 as its computer-vision model; it includes source files such as `train.py`, `detect.py`, and model definitions, plus generic pretrained checkpoints in its releases. This provides the upstream YOLOv5 code used as a basis for “Our landslide detection model,” but the repository does not show the paper’s CA, CBAM, Decoupled Head Mini, or SIoU adaptations, or provide the paper’s landslide data or trained weights.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/10054593",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10054593",
+      "note": null,
+      "name": "Documents related to Loess Landslide Detector",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Our landslide detection model"
+      ],
+      "specifies": [
+        "Our landslide detection model"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/10054593/files/Loess%20Landslide%20Detector.zip?download=1"
+      ],
+      "evidence": "The open Zenodo record is authored by Qingyun Ji and describes files to replace in the YOLO project; its archive preview lists `common.py` and `loess landslide.yaml` (and a README), matching the paper’s landslide detector implementation and configuration. The record provides no dataset or trained weights; its ZIP download is the code/configuration artifact.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/10054497/files/Training%20outputs%20of%20the%20loess%20landslide%20detector.zip?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10054497/files/Training%20outputs%20of%20the%20loess%20landslide%20detector.zip?download=1",
+      "note": null,
+      "name": "Training outputs of the loess landslide detector",
+      "artifact_kind": [
+        "MODEL_WEIGHTS",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Our landslide detection model"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The Zenodo record identifies this as open training output from the loess landslide detector, created by Qingyun Ji, and describes a weights file and training-results CSV. The archive preview lists best.pt, results.csv, and hyp.yaml, providing model weights, training-result data, and a configuration file for the publication’s landslide detection model.",
+      "found_on": "https://zenodo.org/records/10054497"
+    },
+    {
+      "url": "https://zenodo.org/records/10054593/files/Loess%20Landslide%20Detector.zip?download=1",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/10054593/files/Loess%20Landslide%20Detector.zip?download=1",
+      "note": null,
+      "name": "Loess Landslide Detector",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Our landslide detection model"
+      ],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible Zenodo record identifies this open archive as “Documents related to Loess Landslide Detector,” created by paper author Ji, Qingyun. Its preview lists `common.py` and `loess landslide.yaml`; the record’s instructions say to use these files with YOLO, supporting code and configuration access for the paper’s model. The preview does not list the paper’s image or label datasets or trained weights.",
+      "found_on": "https://zenodo.org/records/10054593"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The publication provides artifacts for the required image dataset and labels through https://doi.org/10.5281/zenodo.10053430, and for Our landslide detection model through https://zenodo.org/records/10054593 and https://zenodo.org/records/10054497. These links cover the required data and the authors’ implementation."
+}

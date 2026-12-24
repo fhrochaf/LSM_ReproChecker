@@ -1,0 +1,73 @@
+{
+  "datasets": [
+    {
+      "name": "1200 optical remote sensing images of landslides in western Sichuan Province, China",
+      "description": "Optical remote-sensing images used as Light-Net inputs. The paper reports 1200 images split into training, validation, and test sets at a ratio of 8:1:1. Training images were augmented; validation images were not augmented and were used to evaluate the model after epochs, while the test set was used for testing. The paper does not identify the sensor, acquisition dates, or a retrieval source.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or access route is listed, and there are no checked links that provide the images. Section 4.2 identifies 1,200 optical remote-sensing images from western Sichuan and gives the study-area latitude/longitude bounds in Section 2, but does not identify a sensor, product or level, acquisition dates, provider, or individual scenes. The 8:1:1 train/validation/test ratio and use of training-set augmentation are stated, but the images selected for each split and the augmentation procedure are not. The paper therefore does not pin down the source images or how to obtain the set as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided (the landing page is accessible but contains no links); the dataset access is also null. Researched route: none is listed, and the paper does not identify a sensor, product, dates, provider, or scenes from which the image set could be obtained."
+    },
+    {
+      "name": "Landslide labels for the 1200 optical remote sensing images",
+      "description": "Reference labels used for object-detection training and evaluation on the corresponding training, validation, and test splits. The paper mentions manual labeling errors but does not specify the label format or provide further details on how the labels were prepared.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "1200 optical remote sensing images of landslides in western Sichuan Province, China"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link or dataset access is listed for the labels, and no checked link provides them. The paper says the images were used for detection training and evaluation and notes manual labeling errors in the conclusion, but does not specify the label format, labeling procedure, or label contents. The image-set split ratio is stated in Section 4.2, but the label membership in each split is not provided. Because the labels are author-prepared and apparently hand-labeled, they cannot be reconstructed from the images and the paper’s description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided (the landing page is accessible but contains no links); the dataset access is also null. Researched route: none is listed; the paper does not specify the label format or preparation sufficiently to obtain or reconstruct the author-prepared labels."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Light-Net",
+      "description": "Light-Net adapts the CenterNet framework for 512 × 512 × 3 optical-image inputs. Its CBAM-Mini backbone uses Ghost-BottleNecks with channel and spatial attention in place of the ResNet50 backbone, and its decoder adds cross-layer multiscale feature fusion using GhostModule operations. The authors then train the student network with feature-based knowledge distillation from a Yolov5x teacher, using a confidence-weighted foreground mask. The student detection network makes the landslide-detection decision. CBAM-Mini without the later fusion and distillation additions is reported as an intermediate model/comparison, rather than a separate full method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "CenterNet",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives a substantial outline: CenterNet is adapted with a five-stage CBAM-Mini/Ghost-BottleNeck backbone (Table 1), 512 × 512 × 3 inputs, three multiscale fusion stages, and a Yolov5x teacher with an adaptive 1 × 1 convolution layer and confidence-weighted feature distillation; it also gives the distillation equations and some optimizer settings in Sections 3–4.2. However, it does not fully specify the implementation-critical architecture and training details needed for an equivalent build, including exact Ghost-BottleNeck/GhostModule settings and the full CenterNet detection-head/loss setup. The training description omits epochs or a stopping rule, batch size, and the augmentation operations and settings. The split is given only as an 8:1:1 ratio, without membership details. These missing method and training specifications prevent a reader from rebuilding the workflow reliably from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The landing page is accessible but has no links, and there are no checked links providing Light-Net code, weights, or configuration. CenterNet is the cited base framework, not the authors’ adapted implementation; no published implementation route for Light-Net is listed."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required image inputs and labels are both not clearly obtainable and assessed as unlikely to be reconstructed; neither is excluded through the derived-from rule. Light-Net’s adapted implementation is not provided and is also assessed as unlikely to be rebuilt reliably from the paper’s incomplete implementation and training details."
+}

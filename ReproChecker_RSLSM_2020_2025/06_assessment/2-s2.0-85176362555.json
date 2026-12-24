@@ -1,0 +1,85 @@
+{
+  "datasets": [
+    {
+      "name": "landslide sample database",
+      "description": "The authors created landslide labels by manually mapping boundaries using historical landslide points in Wenchuan County (2010–2022) and Google Earth imagery. They report boundary information for 1367 landslides, overlay the interpretation data on the cropped images to create positive labels, and randomly select 512 × 512-pixel non-landslide samples (including water, roads, buildings, and forest land). The sample data were shuffled and split into training and testing sets. Landslides that could not be identified from the images were excluded from the interpretation database used for samples.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "historical landslide points",
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the prepared database. The dataset_access source, Google Earth historical imagery documentation (https://developers.google.com/maps/documentation/earth/historical-imagery), describes access to imagery, not the authors’ labels or samples. The paper identifies the county and says historical landslide points in Wenchuan County from 2010–2022 were used to manually map boundaries against Google Earth imagery; it reports boundaries for 1,367 landslides and describes interpretation cues and exclusions. But the historical-point records are not identified, and manually interpreted boundaries cannot be recreated from the description. Positive labels were made by overlaying the interpretation database on sequential 512 × 512 crops; negative samples were randomly selected, then samples were shuffled and split into training and testing sets. The paper does not specify the negative-sample selection procedure, split proportions, or exact membership. The prepared data are not shared, so this database cannot be obtained or rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none of the checked links provides the prepared database. Researched route: the Google Earth historical-imagery documentation (https://developers.google.com/maps/documentation/earth/historical-imagery) is a route to imagery viewing, not to the authors’ labels, samples, or train/test assignments."
+    },
+    {
+      "name": "optical image of the entirety of Wenchuan County",
+      "description": "Three-channel RGB optical imagery used as DPANet input. The authors say they downloaded Google Earth imagery for the area from 2010 to the present and cropped the county-wide optical image into 512 × 512-pixel samples. The paper does not specify the exact image dates or individual image records used; the samples were disordered and randomly divided into training and testing sets.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth imagery: Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth imagery: Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ imagery or crops. The dataset_access source, Google Earth historical imagery documentation (https://developers.google.com/maps/documentation/earth/historical-imagery), describes viewing imagery, not a verified route to download the exact files used. The paper identifies Google Earth imagery and Wenchuan County, and says imagery from 2010 to the present was downloaded and cropped into 512 × 512-pixel samples. It does not give exact acquisition dates or individual image records. Since imagery dates and availability vary by location, the imagery used cannot be pinned down from the source and description; the crop size does not identify the specific resulting samples or their train/test assignment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none of the checked links provides the authors’ imagery or crops. Researched route: the Google Earth historical-imagery documentation (https://developers.google.com/maps/documentation/earth/historical-imagery) describes platform viewing, not a verified route to the exact image files or crops used; the paper does not identify the imagery dates or records."
+    }
+  ],
+  "methods": [
+    {
+      "name": "DPANet",
+      "description": "DPANet segments RGB image tiles. The authors adapt the PSPNet baseline, using a ResNet50 backbone in the main path, with an improved pyramid-pooling module and a spatial attention module for semantic, global, and location information. A separate texture path uses two 7 × 7 convolutions and a 1 × 1 convolution; its features are fused with the main-path features using SECAM, which applies spatial and channel attention. The resulting network makes pixel-wise landslide predictions. The reported Wenchuan test-set results are the main evaluation; the sub-path and SECAM experiments are ablations of DPANet, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "PSPNet",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ code, weights, or configuration; the checked methods and landing-page links are empty. The paper describes RGB input and a PSPNet-based main path using ResNet50, plus a texture path with two 7 × 7 convolutions and a 1 × 1 convolution, and gives the texture-path convolution settings. It describes feature fusion, the improved pyramid-pooling module, SAM, and SECAM, including attention operations and some parameters. However, the structure and settings of the improved pyramid-pooling module and SAM are not sufficiently specified to rebuild the full custom architecture; the SECAM description also leaves implementation details unclear. The paper gives SGD, cross-entropy loss, and a ReduceLROnPlateau learning-rate procedure (initial rate 0.0001, a 10-round criterion, and a 20% reduction), but does not clearly specify the complete training duration/stopping configuration, batch size, augmentation, or the train/test split proportions. The source imagery and prepared samples are also not fully pinned down. These gaps—especially the custom architecture details—make an equivalent workflow unlikely to be rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked methods and landing-page links provide no DPANet code, weights, or configuration; the landing page is accessible but has no links. No researched published implementation of DPANet is identified, and the cited PSPNet baseline is not the authors’ custom implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN data—landslide sample database and optical image of the entirety of Wenchuan County—are not clearly obtainable and are assessed UNLIKELY to reconstruct; DPANet is also not clearly obtainable and is assessed UNLIKELY to rebuild. No method or required-data artifact is made available by the paper’s checked links."
+}

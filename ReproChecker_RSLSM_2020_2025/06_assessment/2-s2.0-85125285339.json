@@ -1,0 +1,175 @@
+{
+  "datasets": [
+    {
+      "name": "post-landslide Sentinel-2 A MSI, Level-1C",
+      "description": "The paper’s Table 1 identifies the post-event image as acquired September 6, 2019, at 10 m resolution, using bands 2, 3, 4, and 8. The authors downloaded and atmospherically corrected the imagery with Sen2Cor; they used it for ResU-Net input and for the OBIA features. For model training and testing, imagery was tiled into non-overlapping 128 × 128 pixel patches. The text also gives a different post-event date (06.08.2019), so the acquisition date is not entirely consistent within the paper.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; Sentinel-2 imagery provided through ESA and Google Earth Engine, as acknowledged in the paper",
+      "derived_from": [
+        "Sentinel-2 A MSI, Level-1C"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the imagery itself; the paper’s acknowledgments name ESA and Google Earth Engine as sources, and Section 2.1/Table 1 identify Sentinel-2A MSI Level-1C, 10 m bands 2, 3, 4, and 8, and a study area in Eastern Iburi. However, the paper gives conflicting post-event dates: Section 2.1 says 06.08.2019, while Table 1 and Figure 2 say September 6, 2019. It also says the imagery was atmospherically corrected with Sen2Cor, but does not provide scene identifiers or exact processing settings. The image archive route is plausible, but the conflicting date prevents confidently identifying the acquisition used. The paper’s 128 × 128 non-overlapping patch description does not resolve which scene was used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides this imagery; the landing page is NOT_ACCESSIBLE and has no links, while the acknowledgments name ESA and Google Earth Engine without a scene-specific link. Researched route: none is specified, and the conflicting post-event dates and absent scene identifiers prevent establishing which acquisition was used."
+    },
+    {
+      "name": "ALOS DEM",
+      "description": "The digital elevation model from JAXA ALOS is used to derive slope and to provide elevation information for the OBIA feature set. Slope is also fused with the post-event Sentinel-2 imagery for the ResU-Net input. The paper does not specify a DEM product version or retrieval record.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "JAXA",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The paper’s unspecified JAXA ALOS DEM is an elevation product; the JAXA product catalogue identifies AW3D30 as its global 30 m ALOS-derived DSM product.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The paper gives no product version or retrieval record, so the exact ALOS DEM cannot be identified definitively. For the standard global 30 m ALOS elevation product, JAXA’s AW3D30 is free but file download requires user registration.",
+        "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the DEM used. The paper identifies a JAXA ALOS DEM and derives slope from it, but does not identify a product version or retrieval record. The JAXA AW3D30 catalogue at https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30 provides a free-with-registration route to a standard ALOS-derived global elevation product, but the access notes explicitly say the paper’s DEM cannot be definitively identified as AW3D30. The study area is described and illustrated, but the source route cannot establish which DEM records or product version the authors used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the DEM. Researched route: the JAXA AW3D30 catalogue (https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30) offers a free-with-registration ALOS-derived product, but the paper does not identify its DEM as AW3D30, so this does not establish access to the dataset used."
+    },
+    {
+      "name": "land-cover and image-difference indices",
+      "description": "Features calculated by the authors for the OBIA stage: BR, GNDVI, and NDVI, plus the pre/post difference indices δRG, δNDVI, and δBR. These features are computed from the pre- and post-landslide Sentinel-2 imagery and used in segmentation and rule-based object classification.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "pre-landslide Sentinel-2 A MSI, Level-1C",
+        "post-landslide Sentinel-2 A MSI, Level-1C"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides these derived features. The paper gives formulas for BR, GNDVI, NDVI, and the pre/post difference indices, identifies their Sentinel-2 bands and the pre-event date (23 May 2016), and says the pre/post band values were normalized before calculating the difference indices. But the post-event date is inconsistent between Section 2.1 and Table 1/Figure 2, and the normalization procedure is not specified. Since the indices are derived from the study imagery rather than a fixed released dataset, those omissions prevent reliably reconstructing them as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these derived features. Researched route: none is specified; the paper describes formulas, but the inconsistent post-event date and unspecified normalization prevent reliably reconstructing the features as used."
+    },
+    {
+      "name": "landslide inventory map",
+      "description": "The inventory map is the reference data for model fitting in the training area and evaluation in the holdout testing area. The authors identify Zhang et al. (2019) as the source map and say they manually improved it using Google Earth images. The resulting author-refined inventory is the label data used in the experiment.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; based on the map produced by Zhang et al. (2019)",
+      "derived_from": [
+        "landslide inventory map produced by Zhang et al. (2019)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the author-refined inventory. Section 2.1 identifies the starting map as the inventory produced by Zhang et al. (2019), but says the authors manually improved it using Google Earth images and does not provide the resulting labels or describe the individual refinements. Even if the cited source map can be identified from the citation, its author-refined version cannot be rebuilt from the paper’s description; the Data Availability Statement says data are available on request, which is not an accessible artifact.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the author-refined inventory; the Data Availability Statement says data are available on request, which is not an accessible artifact. Researched route: none is specified for the refined labels; the cited Zhang et al. (2019) source map is not the authors’ manually improved inventory."
+    },
+    {
+      "name": "Google Earth images",
+      "description": "The authors report using Google Earth images to manually improve the landslide inventory map. These images support human refinement of the reference labels; the paper does not give their dates or a retrieval link.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the image records used. The dataset-access source, https://developers.google.com/maps/documentation/earth/historical-imagery, describes historical imagery viewing through Google Earth, not a verified download of the underlying image files. The paper only says the images were used to manually improve the inventory; it gives no image dates or specific records. The location is broadly identified as Eastern Iburi, but the imagery dates and coverage cannot be pinned down from the paper or the portal.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the image records used. Researched route: the historical-imagery page (https://developers.google.com/maps/documentation/earth/historical-imagery) describes viewing imagery, not a verified route to the underlying image files; the paper gives no dates or specific records."
+    },
+    {
+      "name": "ResU-Net probability map",
+      "description": "The pixel-level landslide probabilities produced by ResU-Net from post-event Sentinel-2 bands and the slope layer. These probabilities are used as an input for OBIA segmentation and rule-based refinement.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 A MSI, Level-1C",
+        "ALOS DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): ALOS DEM: The paper’s unspecified JAXA ALOS DEM is an elevation product; the JAXA product catalogue identifies AW3D30 as its global 30 m ALOS-derived DSM product.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "ALOS DEM: The paper gives no product version or retrieval record, so the exact ALOS DEM cannot be identified definitively. For the standard global 30 m ALOS elevation product, JAXA’s AW3D30 is free but file download requires user registration.",
+        "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the probability map. The paper describes it as an author-produced output of the ResU-Net and uses it as an input to OBIA, but it does not publish the map. Rebuilding it requires the Sentinel-2 imagery and ALOS DEM; the post-event image date is inconsistent, and the paper does not identify the exact ALOS DEM product. The Data Availability Statement says data are available on request, but no accessible artifact is listed.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the probability map. Researched route: none provides the map itself; the JAXA AW3D30 catalogue (https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30) is only a possible source for an input DEM, not the author-produced output."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ResU-Net-OBIA",
+      "description": "The method applies a ResU-Net to post-event Sentinel-2 bands fused with slope to produce pixel-level landslide probabilities. It calculates land-cover and pre/post image-difference indices, then uses these, the probabilities, elevation, and slope for multiresolution segmentation and rule-based refinement of candidate objects. The neural network makes the initial learned prediction, while the OBIA rules refine the final mapped landslides. The ResU-Net-only results are presented as the baseline, not as a separate contribution.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper gives a substantial workflow description: ResU-Net on four Sentinel-2 bands plus slope; a 15-convolution-layer architecture with residual units, batch normalization, ReLU, skip concatenations, and sigmoid output; binary cross-entropy; Adam with learning rate 0.001 and stated beta values; batch size four; 128 × 128 non-overlapping patches; and no augmentation. It also describes the OBIA feature set, eCognition multiresolution segmentation, and rule thresholds. However, important details are inconsistent or underspecified: the post-event date differs within the paper; the split areas and sample membership are not precisely specified; the normalization of pre/post bands is not described; and some OBIA thresholds differ between the prose and Table 4 (for example, the elevation and slope exclusions). The paper mentions early stopping but does not specify a stopping rule or training duration. These omissions make an equivalent end-to-end workflow uncertain despite the detailed architecture and many stated parameters.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides the authors’ code, weights, or configuration; the method link is null, and the NOT_ACCESSIBLE landing page contains no links. No researched route to a published implementation is given; the paper’s workflow description is not an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "ResU-Net-OBIA is assessed UNLIKELY to be reconstructed, and none of the required MAIN datasets—post-landslide Sentinel-2 A MSI, Level-1C, ALOS DEM, land-cover and image-difference indices, landslide inventory map, or ResU-Net probability map—is marked LIKELY or made available. Google Earth images are SUPPORT data and do not change the status."
+}

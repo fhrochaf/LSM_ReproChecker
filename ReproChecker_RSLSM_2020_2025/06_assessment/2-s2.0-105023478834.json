@@ -1,0 +1,270 @@
+{
+  "datasets": [
+    {
+      "name": "Landslide4Sense images",
+      "description": "Multispectral satellite imagery from Japan, India, Nepal, and Taiwan, used as model input. The paper reports 1,980 images, divided into 1,584 training and 396 test images; it further divides the training portion into 1,267 training and 317 validation images. Training images received flip and hazy augmentation, and the proposed preprocessing also includes gamma correction. The training and validation data from this dataset were combined with the corresponding GVLM data for model fitting and validation; the paper reports 12,164 training and 724 validation images after combination, with test sets remaining separate. The stated model input is 128×128×3, but the paper does not explain how the multispectral imagery was converted to three channels.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landslide4Sense dataset"
+      ],
+      "link": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided",
+      "link_assessment": [
+        {
+          "url": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided",
+          "note": null,
+          "name": "Landslide4Sense images",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Landslide4Sense images"
+          ],
+          "specifies": [
+            "Landslide4Sense images"
+          ],
+          "found_links": [],
+          "evidence": "The Kaggle dataset page is accessible and offers a 3,960-file dataset; it says the data was originally made by IARAI for Landslide4Sense 2022, then simplified to remove masks with no annotations, and divided into train, validation, and test segments. This is a third-party dataset copy, not an artifact produced for the MAAU-Net publication; the page does not provide its code or method.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landslide4Sense dataset: Landslide4Sense is a multisource landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence (IARAI), with Sentinel-2 and ALOS PALSAR-derived inputs.",
+        "access": "OPEN",
+        "access_notes": "Landslide4Sense dataset: The benchmark data are publicly downloadable from the dataset’s Zenodo record; IARAI also provides the benchmark description and baseline materials on GitHub.",
+        "source_url": "https://zenodo.org/records/10463239"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked Kaggle dataset page, https://www.kaggle.com/datasets/niyarrbarman/landslide-divided, is accessible and provides the Landslide4Sense images. The artifact is given by this link.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Kaggle page, https://www.kaggle.com/datasets/niyarrbarman/landslide-divided, is a THIRD_PARTY link that provides Landslide4Sense images; the landing-page profile at https://www.kaggle.com/datasets/niyarrbarman/ is only a listing and provides no artifact. Researched route: the dataset access names the public Zenodo record, https://zenodo.org/records/10463239."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The paper states that the MobileNetV2 encoder was pretrained on ImageNet and that its pretrained weights were retained when building MAAU-Net. It does not specify a checkpoint or provide an ImageNet retrieval link.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset artifact. The paper names ImageNet as the source of MobileNetV2 pretraining, and the dataset_access entry identifies the ImageNet project download page, https://image-net.org/download.php, as the route, subject to registration or an access request and the stated terms. The dataset is identified by name and a route is given, so it can be obtained; the unspecified checkpoint is an implementation detail, not a failure to identify the dataset.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none provides ImageNet. Researched route: the dataset access identifies the ImageNet project download page, https://image-net.org/download.php, with access after registration or an access request."
+    },
+    {
+      "name": "GVLM dataset",
+      "description": "Input satellite imagery for the main evaluation. The paper says GVLM contains 17 before-and-after very-high-resolution image pairs and that images were tiled into 256 × 256 patches; all-black patches were removed, leaving 2,542 patches. The authors split these into training, validation, and test sets and applied training augmentation. The paper does not specify the network input-size discrepancy noted above.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "GVLM dataset"
+      ],
+      "link": "https://github.com/zxk688/GVLM",
+      "link_assessment": [
+        {
+          "url": "https://github.com/zxk688/GVLM",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/zxk688/GVLM",
+          "note": null,
+          "name": "GVLM Dataset",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "GVLM dataset"
+          ],
+          "specifies": [
+            "GVLM dataset"
+          ],
+          "found_links": [
+            "https://pan.baidu.com/s/1GYlY16k1zIEf07puGl8l_w?pwd=wsss",
+            "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing"
+          ],
+          "evidence": "The README describes GVLM as 17 bitemporal very-high-resolution image pairs, cites the 2023 Zhang et al. dataset paper, and links to the dataset downloads; the preparation scripts specify 256 × 256 patches and show site names and split logic. The repository also contains dataset-preparation and demo code, but its demo uses ResUnet rather than providing MAAU-Net; GVLM is a pre-existing dataset, so this is THIRD_PARTY.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub repository, https://github.com/zxk688/GVLM, is accessible and is marked as providing the GVLM dataset. The artifact is given by this link; the separately linked Baidu and Google Drive download pages being inaccessible does not change that.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository, https://github.com/zxk688/GVLM, is a THIRD_PARTY link that provides the GVLM dataset. Its linked Baidu and Google Drive downloads are NOT_ACCESSIBLE, but do not negate the repository’s provision. Researched route: no separate dataset-access route is supplied."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MAAU-Net",
+      "description": "The proposed binary segmentation network takes 128×128×3 images and uses a U-Net encoder-decoder with an ImageNet-pretrained MobileNetV2 encoder, an ASPP module at the bottleneck, and attention gates on the skip connections. The decoder upsamples features and combines them with gated encoder features; a sigmoid output predicts landslide versus background per pixel. The authors train it with a combined Binary Cross-Entropy and Tversky loss, using gamma correction and flip and hazy augmentation. The paper’s U-Net component comparisons and preprocessing comparisons are ablations, not separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "MobileNetV2 with ImageNet-pretrained weights",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides MAAU-Net code, weights, or configuration; the accessible GVLM repository’s demo uses ResUnet, not MAAU-Net. The paper describes the broad architecture, including the MobileNetV2 encoder, ASPP dilation rates, attention-gated skip connections, decoder convolutions, and sigmoid output, and specifies 50 epochs, batch size 8, and learning rate 0.00001. However, it omits the optimizer, the combined-loss weight λ and Tversky α/β values, and key preprocessing settings such as gamma and hazy augmentation parameters. It also does not clearly resolve whether the encoder is frozen or explain how the multispectral data becomes 128×128×3 inputs or how 256×256 GVLM patches are handled. These omissions prevent rebuilding an equivalent workflow from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none provides MAAU-Net code, weights, or configuration; the accessible GVLM repository, https://github.com/zxk688/GVLM, provides the dataset and its demo uses ResUnet, not MAAU-Net. The Kaggle link provides data, while the Bijie dataset link is NOT_ACCESSIBLE. No published implementation route is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "GVLM Dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://github.com/zxk688/GVLM"
+      },
+      {
+        "name": "Landslide Segmentation Dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.kaggle.com/datasets/niyarrbarman/"
+      },
+      {
+        "name": "Bijie Landslide Dataset",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.kaggle.com/datasets/ksncik/bijielandslide-dataset"
+      }
+    ],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/zxk688/GVLM",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/zxk688/GVLM",
+      "note": null,
+      "name": "GVLM Dataset",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "GVLM dataset"
+      ],
+      "specifies": [
+        "GVLM dataset"
+      ],
+      "found_links": [
+        "https://pan.baidu.com/s/1GYlY16k1zIEf07puGl8l_w?pwd=wsss",
+        "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing"
+      ],
+      "evidence": "The README describes GVLM as 17 bitemporal very-high-resolution image pairs, cites the 2023 Zhang et al. dataset paper, and links to the dataset downloads; the preparation scripts specify 256 × 256 patches and show site names and split logic. The repository also contains dataset-preparation and demo code, but its demo uses ResUnet rather than providing MAAU-Net; GVLM is a pre-existing dataset, so this is THIRD_PARTY.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/niyarrbarman/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.kaggle.com/datasets/niyarrbarman/",
+      "note": null,
+      "name": "Niyar R Barman datasets profile",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [
+        "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided"
+      ],
+      "evidence": "The Kaggle page is a dataset-listing profile, not the dataset’s own page. It lists “Landslide Segmentation”; its linked dataset page describes a simplified version of the Landslide4Sense dataset made to remove images with no annotations, so the item matches the cited dataset, but the profile itself does not provide the data.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.kaggle.com/datasets/ksncik/bijielandslide-dataset",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.kaggle.com/datasets/ksncik/bijielandslide-dataset",
+      "note": null,
+      "name": "Bijie Landslide Dataset",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL resolved, but the page content could not be inspected: it displayed a browser-check challenge. The artifact and its relationship to the publication could not be verified.",
+      "found_on": null
+    },
+    {
+      "url": "https://pan.baidu.com/s/1GYlY16k1zIEf07puGl8l_w?pwd=wsss",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://pan.baidu.com/share/init?surl=GYlY16k1zIEf07puGl8l_w&pwd=wsss",
+      "note": null,
+      "name": "GVLM dataset (Baidu Drive share)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Baidu share page loaded, but it asks for verification before files can be extracted; no file listing or dataset contents were accessible to inspect. The GVLM repository labels this URL as the GVLM v1.0 download, but the share itself does not let me verify what it provides.",
+      "found_on": "https://github.com/zxk688/GVLM"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://drive.google.com/file/d/1R6U5GmBHVDi9g3XM09jYCnaqWSwEpBj-/view?usp=sharing",
+      "note": null,
+      "name": "GVLM dataset",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The Google Drive URL resolves, but the page returned a Google sign-in prompt and the file contents could not be inspected. The link therefore does not establish what artifact it contains or whether it provides the GVLM dataset.",
+      "found_on": "https://github.com/zxk688/GVLM"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required input datasets, Landslide4Sense images and GVLM dataset, are available through the accessible Kaggle and GitHub links. MAAU-Net’s implementation is not provided, and its workflow assessment rates reconstruction UNLIKELY; ImageNet is PRETRAINING-only and does not determine the required-data status."
+}

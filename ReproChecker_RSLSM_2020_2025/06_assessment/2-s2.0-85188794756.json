@@ -1,0 +1,234 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie landslide dataset",
+      "description": "TripleSat satellite image samples from Bijie, China, acquired between May and August 2018: 770 landslide images and 2003 non-landslide images. The authors resized images to 256 × 256 pixels, normalized pixel values, and randomly allocated the samples into 70% training, 20% validation, and 10% testing subsets.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "http://study.rsgis.whu.edu.cn/pages/download/",
+      "link_assessment": [
+        {
+          "url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "http://study.rsgis.whu.edu.cn/pages/download/",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link returned a 404 error and was not accessible, so its contents could not be inspected to determine what it provides or whether it belongs to the publication.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the authors’ prepared data: the paper’s download URL returned 404. The dataset_access entry identifies the Wuhan University GPCV Bijie page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) as an open route to the source images and related vector and DEM data, rather than to the authors’ resized and partitioned version. The paper identifies TripleSat imagery from Bijie, May–August 2018, with 770 landslide and 2,003 non-landslide samples; it says images were resized to 256 × 256, normalized by 255, and randomly split 70/20/10. These details make the source collection and mechanical preparation identifiable. The exact random split membership or seed is not given, but the stated procedure and proportions allow an equivalent split to be rebuilt.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: http://study.rsgis.whu.edu.cn/pages/download/ returned 404, so it provides no accessible artifact. Researched route: the open Wuhan University GPCV page at https://gpcv.whu.edu.cn/data/Bijie_pages.html provides access to the Bijie source collection; the authors’ resized and partitioned version is not on that page."
+    },
+    {
+      "name": "Landslide bounding boxes",
+      "description": "Bounding-box coordinates around landslide pixels, saved by the authors and used as reference boxes for CRM localization evaluation. The paper reports localization evaluation on 154 landslide test images with bounding-box information.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ saved box coordinates. The GPCV Bijie page (https://gpcv.whu.edu.cn/data/Bijie_pages.html), identified in dataset_access, is an open route to the source images and related vector/boundary data. The paper says the boxes enclose landslide pixels and that their coordinates were saved; the stated conversion from boundaries to enclosing boxes is mechanical. It reports evaluation on 154 landslide test images, matching 20% of the 770 positive images, and describes a random 70/20/10 split. Although the exact split membership and saved coordinates are not provided, the source boundaries and stated sampling and conversion permit an equivalent box set and test subset to be reconstructed.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link is supplied for the saved box coordinates. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html provides source boundary/vector data, not the authors’ saved bounding-box coordinates; the assessment says an equivalent box set can likely be reconstructed from those boundaries."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The pretrained CNN models were initialized with ImageNet weights before task-specific training on the Bijie landslide images.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ImageNet database",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link supplies the ImageNet data artifact. The paper identifies ImageNet as the pretraining database and says the pretrained CNN models used ImageNet weights. The ImageNet download page listed in dataset_access (https://image-net.org/download.php) provides a route after login or access request and acceptance of its terms. The named database and its access route identify a source for the dataset; the paper does not specify a release or exact records, but it describes using pretrained model weights rather than selecting a study-specific subset of ImageNet.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none supplies the ImageNet artifact. Researched route: the ImageNet download page, https://image-net.org/download.php, provides a route to the database after login or an access request and acceptance of its terms."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Majority vote",
+      "description": "The predicted classes from the custom and pretrained CNN models are combined by majority voting; the class with the most votes is the final classification. Unlike the averaging variants, it combines class votes rather than directly averaging model predictions.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs",
+      "workflow_assessment": {
+        "reasoning": "The authors’ implementation is not given by an accessible checked link. The cited GitHub repository resolves, but its checked assessment says it contains code for an unrelated chest-radiograph study and provides none of this paper’s methods. The paper states the decision rule—select the class receiving the most votes—and identifies the model family. Rebuilding the full workflow also requires training the contributing CNNs. The paper describes model architectures and preprocessing, but gives conflicting optimizer information (SGD in one passage and Adam for pretrained models in another), and does not fully specify the custom CNN training setup. The vote rule is clear, but the complete method as used is not sufficiently pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked GitHub link, https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs, is ACCESSIBLE but UNRELATED and provides no implementation of Majority vote."
+    },
+    {
+      "name": "Weighted-averaging",
+      "description": "CNN predictions are combined by a weighted average, with weights based on model performance. The reported weights for Custom Model, VGG-19, Inception-V3, Xception, DenseNet-121, MobileNet, and NASNet-mobile are [0.05, 0.10, 0.19, 0.10, 0.19, 0.15, 0.25], respectively.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs",
+      "workflow_assessment": {
+        "reasoning": "The authors’ implementation is not given by an accessible checked link. The checked GitHub repository is for an unrelated chest-radiograph study, not this landslide paper. The paper specifies the seven model weights as [0.05, 0.10, 0.19, 0.10, 0.19, 0.15, 0.25] and describes combining predictions, so the aggregation rule is largely rebuildable. The full workflow still depends on training the CNNs, and the paper’s training account conflicts about the optimizer and leaves the custom CNN training setup incomplete. Thus the weighted combination is specified, but the full method as used is not reproducible with confidence from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked GitHub link, https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs, is ACCESSIBLE but UNRELATED and provides no implementation of Weighted-averaging."
+    },
+    {
+      "name": "Stacking",
+      "description": "Predictions from multiple CNN models are passed to a meta-learner that produces the final classification. The paper describes the meta-learner’s role but does not specify its type or structure.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs",
+      "workflow_assessment": {
+        "reasoning": "The authors’ implementation is not given by an accessible checked link. The checked GitHub repository implements an unrelated chest-radiograph study. The paper describes passing CNN predictions to a meta-learner but does not specify the meta-learner’s type or structure, so a reader cannot reproduce that defining component. CNN training details also conflict about the optimizer and leave the custom CNN setup incomplete. These omissions prevent rebuilding the method as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked GitHub link, https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs, is ACCESSIBLE but UNRELATED and provides no implementation of Stacking."
+    },
+    {
+      "name": "Ensemble-3",
+      "description": "For localization, the authors upscale and threshold the CRMs from the three selected CNNs (VGG-19, Xception, and DenseNet-121), then average them to produce an ensemble relevance map. Localization is assessed against landslide bounding boxes.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; the CRM method is cited to Kim et al. [49]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies this implementation; the checked GitHub repository is unrelated to the landslide paper. The paper names the three constituent CNNs (VGG-19, Xception and DenseNet-121), describes upscaling their CRMs, thresholding and averaging, and cites Kim et al. [49] for CRM. It gives a general 10%-of-maximum mapping-score cutoff, while Table 6 reports an Ensemble-3 threshold of 0.4; the relation between these threshold descriptions is not clarified. The CNN training account also conflicts about the optimizer and leaves the custom CNN setup incomplete (though this ensemble does not include the custom CNN). These ambiguities make the full workflow difficult to rebuild as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No implementation link is supplied for Ensemble-3; the checked GitHub link, https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs, is ACCESSIBLE but UNRELATED and provides no implementation of this method."
+    },
+    {
+      "name": "Ensemble-5",
+      "description": "For localization, the authors upscale and threshold the CRMs from the five selected CNNs (VGG-19, Xception, DenseNet-121, Inception-V3, and NASNet-mobile), then average them to produce an ensemble relevance map. This variant has five constituent maps.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; the CRM method is cited to Kim et al. [49]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies this implementation; the checked GitHub repository is unrelated to the landslide paper. The paper specifies the five component CNNs (VGG-19, Xception, DenseNet-121, Inception-V3 and NASNet-mobile) and describes upscaling, thresholding and averaging their CRMs. It cites Kim et al. [49] for CRM, but the general 10%-of-maximum cutoff is not reconciled with the Ensemble-5 threshold of 0.3 in Table 6. The CNN training descriptions also conflict about the optimizer. Consequently, the ensemble operation is identifiable, but the complete workflow as used is not fully reproducible.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No implementation link is supplied for Ensemble-5; the checked GitHub link, https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs, is ACCESSIBLE but UNRELATED and provides no implementation of this method."
+    },
+    {
+      "name": "Ensemble-7",
+      "description": "For localization, the authors upscale and threshold the CRMs from seven CNNs (Custom CNN, VGG-19, Xception, DenseNet-121, Inception-V3, NASNet-mobile, and MobileNet), then average them to produce an ensemble relevance map.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; the CRM method is cited to Kim et al. [49]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies this implementation; the checked GitHub repository is unrelated to the landslide paper. The paper identifies all seven constituent CNNs and describes upscaling, thresholding and averaging their CRMs; it also cites Kim et al. [49] for CRM. However, the general 10%-of-maximum cutoff is not reconciled with the Ensemble-7 threshold of 0.4 in Table 6. The model-training description also conflicts about the optimizer and leaves the custom CNN training setup incomplete. These gaps prevent a reliable reconstruction of the complete method as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No implementation link is supplied for Ensemble-7; the checked GitHub link, https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs, is ACCESSIBLE but UNRELATED and provides no implementation of this method."
+    },
+    {
+      "name": "Averaging",
+      "description": "The predictions of the CNN models are averaged to produce the final classification. Unlike weight averaging, this variant does not assign models different weights.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": "https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs",
+      "workflow_assessment": {
+        "reasoning": "The authors’ implementation is not given by an accessible checked link. The checked GitHub repository concerns an unrelated chest-radiograph study. The paper clearly describes simple averaging of the CNN predictions, so the aggregation step itself is straightforward. Rebuilding the full workflow requires the contributing CNN predictions, however, and the paper gives conflicting optimizer information (SGD versus Adam for pretrained models) and incomplete custom CNN training details. The averaging rule is specified, but the whole method as used cannot be reproduced with confidence from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked GitHub link, https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs, is ACCESSIBLE but UNRELATED and provides no implementation of Averaging."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/sivaramakrishnan-rajaraman/Detection-and-visualization-of-abnormality-in-chest-radiographs-using-modality-specific-CNNs",
+      "note": null,
+      "name": "Detection and visualization of abnormality in chest radiographs using modality-specific CNNs",
+      "artifact_kind": [
+        "CODE"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible GitHub repository contains Jupyter notebooks and its README says they implement methods for a study on abnormality detection in chest X-rays, citing Rajaraman et al. (2020). It is not the landslide publication’s code, so it provides none of the datasets or methods listed for that analysis.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "None of the seven methods has an available implementation: the checked GitHub repository is unrelated, and each method is assessed as unlikely to be reproduced. The required Landslide bounding boxes are not available as an artifact but are assessed as likely reconstructible from source boundaries; Bijie landslide dataset is excluded as a source of likely-reconstructible derived data, and ImageNet is pretraining-only."
+}

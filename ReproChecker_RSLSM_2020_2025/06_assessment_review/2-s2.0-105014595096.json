@@ -1,0 +1,4 @@
+{
+  "reviewer_reproducibility_status": "LEVEL_3A",
+  "reviewer_reproducibility_assessment": "The authors shared a repository of source code of YOLO models used in the publication (https://github.com/syy621/YOLOv10-efficientv2/tree/main). The repository leads to a Baidu page which could contain data, but the link has expired."
+}

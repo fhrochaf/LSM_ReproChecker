@@ -1,0 +1,93 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie Landslide Database",
+      "description": "Prepared image inputs for the main experiment, derived from the Bijie Landslide Database. The paper reports 0.8 m image resolution, 770 positive landslides and 2003 negative samples, and a training/validation/test split in a 7.5:2:0.5 ratio. It describes augmentation using mosaic, HSV enhancement, cropping and flipping, noise addition, and angle enhancement. The paper does not specify the satellite sensor or acquisition dates.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie Landslide Database"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this dataset: the YOLO2L GitHub repository contains code, configurations and weights, but its checked-link evidence says it does not include the Bijie Landslide Database. The paper names the Bijie Landslide Database, cites Ji et al. (2020), and thanks GPCV at Wuhan University for providing it. It gives the derived data's resolution (0.8 m), counts (770 positive landslides and 2003 negative samples), split ratio (7.5:2:0.5), and augmentation types. However, it does not identify the sensor or acquisition dates, specify how samples were selected or prepared from the database, or describe how the split was assigned. Thus the named source does not pin down the study's prepared inputs as used, and its preparation cannot be reconstructed from the information given.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link was provided; the accessible YOLO2L repository names the methods, but its checked evidence says it does not include the Bijie Landslide Database. Researched route: no dataset_access route is specified, and the assessment says the prepared inputs cannot be reconstructed from the stated source and preparation details."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLO2L-S",
+      "description": "This lightweight instance-segmentation variant reconstructs the YOLOv5 framework. It uses an EMO-1M backbone, Ghost bottlenecks with SimAM attention in the C3GhostSimAM module, and six DyHeads to process multi-scale features; a segmentation head outputs landslide instances and boundaries. Compared with YOLO2L-M, it uses the smaller EMO configuration and six rather than four DyHeads.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv5 (Jocher et al., 2022)",
+      "link": "https://github.com/OvOEveryday/YOLO2L",
+      "workflow_assessment": {
+        "reasoning": "The accessible YOLO2L repository (https://github.com/OvOEveryday/YOLO2L) provides the authors' model code, configuration files, and weights for YOLO2L-S. Its checked-link evidence specifically identifies EMO and DyHead modules, S/EMO variant configurations, and weights under weights/EMO_1M. The method artifact was given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, own-artifact link https://github.com/OvOEveryday/YOLO2L provides code, configuration files, and weights identified for YOLO2L-S, including the EMO-1M variant."
+    },
+    {
+      "name": "YOLO2L-M",
+      "description": "This YOLOv5-based instance-segmentation variant uses an EMO-2M backbone, Ghost bottlenecks with SimAM attention in the C3GhostSimAM module, and four DyHeads to process multi-scale features; a segmentation head outputs landslide instances and boundaries. Compared with YOLO2L-S, it uses the larger EMO configuration and four rather than six DyHeads.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv5 (Jocher et al., 2022)",
+      "link": "https://github.com/OvOEveryday/YOLO2L",
+      "workflow_assessment": {
+        "reasoning": "The accessible YOLO2L repository (https://github.com/OvOEveryday/YOLO2L) provides the authors' model code, configuration files, and weights for YOLO2L-M. Its checked-link evidence specifically identifies EMO and DyHead modules, S/M variant configurations, and weights under weights/EMO_2M. The method artifact was given, so likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible, own-artifact link https://github.com/OvOEveryday/YOLO2L provides code, configuration files, and weights identified for YOLO2L-M, including the EMO-2M variant."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/OvOEveryday/YOLO2L",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/OvOEveryday/YOLO2L",
+      "note": null,
+      "name": "YOLO2L repository",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "YOLO2L-S",
+        "YOLO2L-M"
+      ],
+      "specifies": [
+        "YOLO2L-S",
+        "YOLO2L-M"
+      ],
+      "found_links": [],
+      "evidence": "The accessible repository contains model code (including EMO and DyHead modules), model configuration files with S/M and EMO variant names, and net.pth files under weights/EMO_1M and weights/EMO_2M. These contents match the cited YOLO2L methods, but the repository listing does not show the Bijie Landslide Database itself; no separate data/code links were exposed in the inspected pages.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_3A",
+  "reproducibility_assessment": "The authors’ implementation artifacts for YOLO2L-S and YOLO2L-M are available through the YOLO2L repository. The required Bijie Landslide Database inputs have no available artifact or identified research route and are assessed as unlikely to be reconstructed; the method availability determines the level."
+}

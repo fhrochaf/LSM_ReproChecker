@@ -1,0 +1,262 @@
+{
+  "datasets": [
+    {
+      "name": "Remote sensing optical images",
+      "description": "The authors obtained complete 18-level images for the Loess Plateau and Jinsha River Basin from Map World, at approximately 0.59 m per pixel. They describe geometric correction, projection, cropping and matching the imagery with the other data layers. The images are inputs to both the optical-only and multisource models.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "National Platform for Common Geospatial Information Services (Map World)",
+      "derived_from": [
+        "remote sensing optical images from Map World"
+      ],
+      "link": "https://www.tianditu.gov.cn/",
+      "link_assessment": [
+        {
+          "url": "https://www.tianditu.gov.cn/",
+          "status": "BROKEN",
+          "http_status": 418,
+          "final_url": "https://www.tianditu.gov.cn/",
+          "note": null,
+          "name": "Remote sensing optical images",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The resolution result reports BROKEN (HTTP 418), so the page was not accessible for inspection. This does not establish that the imagery or service is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the images. The paper’s Data availability statement names Map World and links to https://www.tianditu.gov.cn/, but that check returned HTTP 418 and did not provide imagery or access details. The paper identifies the Loess Plateau and Jinsha River Basin, “complete 18-level images,” and approximately 0.59 m per pixel, but gives no acquisition dates or image identifiers. Figure 1 provides regional coordinates, not the exact imagery dates or records. The general description of geometric correction, projection, cropping, and matching does not resolve which images were used. Because the source can show different imagery dates for the same area, the images as used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.tianditu.gov.cn/ returned HTTP 418 (BROKEN, NOT_ACCESSIBLE) and provides no verified imagery. Researched route: none is specified in dataset_access; the assessment says the imagery used cannot be pinned down from the available location and image details."
+    },
+    {
+      "name": "DEM data",
+      "description": "SRTM elevation data at approximately 30 m resolution, standardized and normalized, with pixel values scaled to [0, 255] for use as an input layer in the multisource model.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Shuttle Radar Topography Mission (SRTM) data",
+      "derived_from": [
+        "SRTM data"
+      ],
+      "link": "https://lpdaac.usgs.gov/products/srtmgl1v003/",
+      "link_assessment": [
+        {
+          "url": "https://lpdaac.usgs.gov/products/srtmgl1v003/",
+          "status": "BROKEN",
+          "http_status": 503,
+          "final_url": "https://lpdaac.usgs.gov/products/srtmgl1v003/",
+          "note": null,
+          "name": "DEM data",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link returned HTTP 503 and was not accessible, so its contents could not be inspected. This does not establish that the SRTM dataset or page is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link directly provides the artifact: the SRTMGL1 v003 product URL (https://lpdaac.usgs.gov/products/srtmgl1v003/) returned HTTP 503. However, the paper identifies SRTM, the URL specifies the SRTMGL1 v003 product, and the paper names the two study regions. This identifies the global elevation source and the area to retrieve. The paper says the values were standardized and normalized to [0, 255] but does not give a formula; this is a limited preprocessing omission, while the source product and study extent are sufficiently identified to recreate an equivalent input layer.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://lpdaac.usgs.gov/products/srtmgl1v003/ returned HTTP 503 (BROKEN, NOT_ACCESSIBLE), so it does not directly provide the data. Researched route: none is specified in dataset_access; the assessment identifies SRTMGL1 v003 and the study areas sufficiently to recreate an equivalent input, with likelihood LIKELY."
+    },
+    {
+      "name": "Landform distribution data",
+      "description": "Landform categories were converted to numeric values and a single-channel grayscale raster, then standardized, normalized and aligned with the other input data. This is an input to the multisource model.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Resource and Environment Science and Data Center",
+      "derived_from": [
+        "Landform distribution data"
+      ],
+      "link": "https://www.resdc.cn/data.aspx?DATAID=124",
+      "link_assessment": [
+        {
+          "url": "https://www.resdc.cn/data.aspx?DATAID=124",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.resdc.cn/data.aspx?DATAID=124",
+          "note": null,
+          "name": "Landform distribution data",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolved with HTTP 200, but the page returned no readable text, so its contents could not be inspected. The link was therefore not accessible for artifact validation; its relationship to the publication and whether it provides the named dataset remain undetermined.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the data. The paper’s Data availability statement names the Resource and Environment Science and Data Center and gives the specific DATAID=124 URL (https://www.resdc.cn/data.aspx?DATAID=124), but the check found no readable page content and no dataset access conditions. The paper describes 25 landform categories and lists their attribute values in Table 1, then describes conversion to a grayscale raster and alignment with the other inputs. It does not establish the source release/version or specify the exact numeric-to-grayscale mapping and rasterization details. The specific record URL and general preparation description do not provide a verified route to obtain the data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.resdc.cn/data.aspx?DATAID=124 resolved but had no readable page content (NOT_ACCESSIBLE), so it does not provide a verified artifact. Researched route: none is specified in dataset_access; the assessment finds the record and preparation details insufficient to verify access to or reconstruct the data as used."
+    },
+    {
+      "name": "Geological mapping data",
+      "description": "The SHP-format data were processed using the character attribute the authors identify as most representative, converted to numeric values, rasterized and aligned with the other input data. This is an input to the multisource model.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "National Geological Archives Data Center",
+      "derived_from": [
+        "Geological mapping data"
+      ],
+      "link": "http://dc.ngac.org.cn/museumDetails?id=10.35080%2Fn01.c.820021",
+      "link_assessment": [
+        {
+          "url": "http://dc.ngac.org.cn/museumDetails?id=10.35080%2Fn01.c.820021",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Geological mapping data",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the check reported a connection timeout, so the page could not be inspected. This does not establish that the data or page is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the data. The paper’s Data availability statement names the National Geological Archives Data Center and links to a specific museum record (http://dc.ngac.org.cn/museumDetails?id=10.35080%2Fn01.c.820021), but the check timed out and no access conditions or alternate download route are given. The paper says the source is SHP data with 20 attributes and that the most representative character attribute was numerically processed, rasterized, and aligned. It does not specify the exact attribute selection rule, value mapping, or rasterization details. The named record and description therefore do not establish how to retrieve the input as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: http://dc.ngac.org.cn/museumDetails?id=10.35080%2Fn01.c.820021 timed out (UNCHECKED, NOT_ACCESSIBLE), so it does not provide a verified artifact. Researched route: none is specified in dataset_access, and the assessment says the record and processing description do not establish retrieval of the input as used."
+    },
+    {
+      "name": "Active fault zones",
+      "description": "The SHP-format fault-zone data were processed using the type attribute, linearly mapped to values from 0 to 255, and prepared as an aligned raster input to the multisource model.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "“Geocloud” system of China Geological Survey",
+      "derived_from": [
+        "Active fault zone data"
+      ],
+      "link": "https://geocloud.cgs.gov.cn/#/home",
+      "link_assessment": [
+        {
+          "url": "https://geocloud.cgs.gov.cn/#/home",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Active fault zones",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible when checked: the request timed out before the page could be inspected. This does not establish that the artifact is gone.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the data. The Data availability statement names the China Geological Survey “Geocloud” system and links to its home page (https://geocloud.cgs.gov.cn/#/home), but the check timed out and the paper does not identify a specific dataset record or access conditions. It describes SHP data, selection of the type attribute, and linear mapping of 160 values to [0, 255], but does not pin down the fault-zone records selected for the study areas or the exact rasterization and alignment. The general portal and processing description are insufficient to identify and retrieve the input as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://geocloud.cgs.gov.cn/#/home timed out (UNCHECKED, NOT_ACCESSIBLE) and does not verify the dataset. Researched route: none is specified in dataset_access; the assessment says the general portal and processing details do not identify the records needed to retrieve the input as used."
+    },
+    {
+      "name": "Our constructed dataset",
+      "description": "Reference masks for 290 landslides in the Loess Plateau and Jinsha River Basin. The authors manually annotated the remote-sensing images under expert guidance. They randomly mixed and split the landslides: 232 were used for training and 28 for testing. The paper says the study data are available from the corresponding author upon reasonable request, but gives no direct retrieval link for the annotations.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "remote sensing optical images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset artifact or accessible checked link is given. The paper’s Data availability statement says the data are available from the corresponding author upon reasonable request, which is not a direct retrieval route. The paper identifies 290 landslides in two regions and gives regional bounds, but says the reference images were manually annotated under expert guidance and does not share the masks; those labels cannot be mechanically reconstructed. The split description is also inconsistent: it says 80%/20%, but reports 232 training and 28 test landslides, which totals 260 rather than 290. The underlying Map World images are not pinned to acquisition dates or identifiers either.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no direct artifact link is listed; the paper offers the data from the corresponding author upon reasonable request, which is not a retrieval route. Researched route: none is specified in dataset_access, and the assessment says the manually annotated masks cannot be mechanically reconstructed."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ResNet50-SA",
+      "description": "The optical-image-only semantic segmentation model uses remote-sensing optical imagery and a ResNet50 feature extractor modified with an attention block and a grouping mechanism. ASPP extracts multiscale features and upsamples them to produce pixelwise landslide predictions. The paper also calls this model “SA-ResNet50-SA (ours)” in Table 3; the reported optical-only results are for this method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet (He et al. 2016)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration. The paper describes a ResNet-based optical segmentation model with a modified bottleneck, an attention block, a grouping mechanism, and ASPP upsampling; it also gives ASPP kernel sizes, output channels, and bilinear upsampling. It reports training settings, including PyTorch 1.4.0, SGD, batch size 64, initial learning rate 0.01, momentum 0.9, polynomial decay, and 250 epochs; it also lists crop-related values, though their wording is unclear. However, the attention block and grouping configuration are not specified in enough detail to reconstruct the modified backbone, and the loss function is not stated. These missing method-defining details prevent rebuilding an equivalent workflow from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no method link is listed, the landing page is NOT_ACCESSIBLE with no links, and the checked-link list is empty; there is no accessible link providing code, weights, or configuration. Researched route: none is identified; the cited ResNet is the base, not a published implementation of this adapted method."
+    },
+    {
+      "name": "SA-MFNet",
+      "description": "The multisource semantic segmentation model uses a ResNet50-SA branch for optical imagery and a ResNet34 branch for the other topic data. It fuses the optical and topic features through element-wise interaction, channel-wise recalibration and a residual connection, then upsamples the fused features for pixelwise landslide predictions. The DEM-only and all-data input configurations are reported as variants of this method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "ResNet (He et al. 2016)",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration. The paper describes a ResNet50-SA optical branch and a ResNet34 branch for topic data, followed by feature concatenation, element-wise interaction, channel-wise recalibration, a residual connection, and upsampling; it also gives equations for the fusion operations. It reports training settings including the optimizer and several hyperparameters, as well as crop-related values whose wording is unclear. But the ResNet50-SA components remain underspecified, the branch feature stages and dimensions are not fully stated, and the loss function is omitted. These missing architecture and training details mean the method cannot be rebuilt as described from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no method link is listed, the landing page is NOT_ACCESSIBLE with no links, and the checked-link list is empty; there is no accessible link providing code, weights, or configuration. Researched route: none is identified for this adapted method; citing ResNet does not provide its own implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither method has an available implementation, and none of the required datasets has an available artifact. DEM data is assessed as likely to be recreated from the identified SRTM product and study areas, while the other required datasets and both methods are assessed as unlikely to be obtained or rebuilt."
+}

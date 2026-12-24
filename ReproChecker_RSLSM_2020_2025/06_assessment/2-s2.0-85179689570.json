@@ -1,0 +1,150 @@
+{
+  "datasets": [
+    {
+      "name": "Luding County landslide imagery",
+      "description": "The authors collected Google Earth imagery from 2020–2022 at 0.4–0.6 m ground resolution and cropped and sequence-named it for neural-network input. The imagery was combined with the Bijie samples to form the paper’s 1,000-image sample dataset. The paper describes an 810/90/100 training/validation/test split and also describes randomly selecting 100 Luding images for testing; it does not make clear how these statements relate to each other or precisely allocate Luding samples across the combined split.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Google Earth imagery from 2020 to 2022"
+      ],
+      "link": "https://pan.cdut.edu.cn:443/link/B007C24A04BAC995CC7D782DE0483C8F",
+      "link_assessment": [
+        {
+          "url": "https://pan.cdut.edu.cn:443/link/B007C24A04BAC995CC7D782DE0483C8F",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://pan.cdut.edu.cn/link/B007C24A04BAC995CC7D782DE0483C8F",
+          "note": null,
+          "name": "Luding County landslide imagery",
+          "artifact_kind": [],
+          "access": "ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link loaded, but the page only says “This address has expired”; it exposes no files, dataset details, or other links to inspect. The page therefore does not establish what the share contained or whether it provided the cited dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked Luding download link resolves only to an expired-address page; it exposes no files or dataset details, and no dataset_access route is listed. The paper identifies Google Earth imagery from 2020–2022, Luding County, and 0.4–0.6 m ground resolution, but does not identify exact image acquisition dates or individual source images. It says the imagery was cropped and sequence-named without enough detail to reconstruct the crops. The 230 landslide labels were drawn by experts in ArcMap by marking boundary points, so they cannot be mechanically rebuilt from the imagery. Although the paper says 100 Luding images were randomly selected for testing, it does not reconcile that with the 810/90/100 split of the combined 1,000-image dataset. The expired link and the paper’s Dataset and Experiment passages decide the assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the checked Luding share link (https://pan.cdut.edu.cn:443/link/B007C24A04BAC995CC7D782DE0483C8F) resolves to an expired-address page and provides no imagery. Researched route: no dataset_access route is listed; the supplied assessment finds the imagery and its crops unlikely to be reconstructed."
+    },
+    {
+      "name": "Bijie landslide labels",
+      "description": "The source dataset contains 770 landslide images interpreted by geologists and validated by fieldwork. The authors combined the dataset with Luding samples for their experiments; the paper does not specify the split allocation for the Bijie labels in the stated 810/90/100 split.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, using the open-source Bijie landslide dataset",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "link_assessment": [
+        {
+          "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+          "note": null,
+          "name": "Bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Bijie landslide labels"
+          ],
+          "specifies": [
+            "Bijie landslide labels"
+          ],
+          "found_links": null,
+          "evidence": "The page describes and offers the Bijie landslide dataset: 770 landslide images, boundary masks and coordinates, and corresponding DEM data, cropped from TripleSat imagery captured May–August 2018. It cites Ji et al. (2020), so this is a third-party dataset reused by the paper; the page’s dataset description supports the cited Bijie landslide labels, but does not show the paper’s split allocation.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Wuhan University GPCV dataset page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) provides the Bijie dataset release, including 770 TripleSat images, boundary masks, coordinates, and DEM data. This checked link gives the dataset artifact; therefore its likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Wuhan University GPCV page (http://gpcv.whu.edu.cn/data/Bijie_pages.html) is a THIRD_PARTY link that provides the Bijie landslide labels. Researched route: dataset_access identifies the open Wuhan University GPCV page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) as the dataset source."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLO + U-Net",
+      "description": "The proposed workflow runs the improved YOLOv4 detector to locate landslides, expands detection boxes according to landslide scale to retain context, masks the remaining background, and then applies the improved U-Net for pixel-level boundary segmentation. The detection and segmentation decisions are made by the neural networks; box expansion and masking are supporting steps.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "The authors adapt YOLOv4 and U-Net; the paper cites DenseNet121, CBAM, and pyramid pooling components to Huang et al. (2017), Woo et al. (2018), and Zhao et al. (2017), respectively.",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link is listed, so no implementation artifact was given. The paper describes the workflow order: detect landslides with improved YOLOv4, expand detection boxes, mask the remaining background, then segment the regions with improved U-Net. It also describes handling missing detection boxes and overlapping boxes. However, the box-expansion formula is unclear in the presented text, and the training descriptions omit settings such as batch size and augmentation. The improved U-Net loss is not specified. These gaps prevent a practitioner from rebuilding the complete workflow reliably. The Method, Experiment, and Model comparison passages decide the assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides this method’s adapted implementation; the landing page is NOT_ACCESSIBLE with no links, and the method has no listed link. The workflow description is not an implementation artifact, and the supplied assessment rates reliable reconstruction as UNLIKELY."
+    },
+    {
+      "name": "improved YOLOv4 model",
+      "description": "The authors replace YOLOv4’s backbone feature extractor with DenseNet121 and add Focal Loss to the confidence-loss calculation. It reads landslide remote-sensing images and predicts detection boxes. The paper reports its performance against traditional YOLOv4, including on the main test data.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv4; DenseNet121 (Huang et al. 2017).",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked code, weights, or configuration link is listed. The paper describes DenseNet121 replacing the YOLOv4 backbone, with SPP, PANet, and YOLO Head, and explains adding Focal Loss to confidence loss. It gives alpha as 0.25, but does not give the gamma value used. It reports 300 epochs, minimum learning rate 0.0001, SGD, and dropout 0.1, but omits batch size and augmentation settings. These missing method and training details prevent reliable reconstruction. The YOLOv4 model improvements and Model comparison passages decide the assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides code, weights, or configuration for this adapted model; the landing page is NOT_ACCESSIBLE with no links, and the method has no listed link. The cited components do not provide the authors’ adaptations, and the supplied assessment rates reliable reconstruction as UNLIKELY."
+    },
+    {
+      "name": "improved U-Net",
+      "description": "The authors use a deep residual feature-extraction structure, add CBAM after the fifth feature layer, and add pyramid pooling in the decoder. It reads image regions and predicts pixel-level landslide masks. The paper evaluates it as a standalone segmentation model and also uses it in YOLO + U-Net.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "U-Net (Ronneberger et al. 2015), CBAM (Woo et al. 2018), and pyramid pooling (Zhao et al. 2017).",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked code, weights, or configuration link is listed. The paper describes a residual feature-extraction backbone, CBAM after the fifth feature layer, and a decoder pyramid-pooling module with stated pooling scales. It reports 200 epochs, minimum learning rate 0.00001, Adam, and dropout 0.1, but does not specify the segmentation loss, batch size, or augmentation settings. The architecture and training description therefore do not provide enough detail to rebuild an equivalent implementation reliably. The U-Net model improvements and Model comparison passages decide the assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked paper link provides code, weights, or configuration for this adapted model; the landing page is NOT_ACCESSIBLE with no links, and the method has no listed link. The cited components do not provide the authors’ adaptations, and the supplied assessment rates reliable reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Bijie landslide labels are available, but required Luding County landslide imagery is not clearly obtainable and is assessed unlikely to be reconstructed; thus the required data as a whole is not available. None of the three method artifacts is available, and each is assessed unlikely to be reconstructed."
+}

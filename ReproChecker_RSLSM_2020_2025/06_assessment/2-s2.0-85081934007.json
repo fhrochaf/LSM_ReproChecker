@@ -1,0 +1,145 @@
+{
+  "datasets": [
+    {
+      "name": "landslide sample library",
+      "description": "The authors used object barycenters to cut 256 × 256-pixel image blocks from the UAV imagery, visually labeled blocks as positive or negative samples, screened some blocks, and expanded samples by rotation and mirroring. The library contains 5,000 positive and 10,000 negative samples. Ten percent (500 positive and 1,000 negative samples) were held out for testing; six-fold cross-validation was used to select the SVM parameter. The image blocks are model inputs and their labels are used for fitting, validation, and held-out testing.",
+      "roles": [
+        "INPUT",
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the library, and dataset_access is absent. Sections 3.3 and 4.3 describe 256 × 256 blocks centered on segmented-object barycenters, visual positive/negative labeling, screening, rotation and mirroring, and the totals of 5,000 positive and 10,000 negative samples. The paper also gives the held-out test counts and six-fold cross-validation, but not the exact sampled blocks, screening decisions, labels, augmentation details, or split membership. The source UAV images are themselves not available as a dataset here. Because manual labeling and screening cannot be reconstructed from these aggregate counts and procedures, the library cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the library. Researched route: dataset_access is absent, and the described counts and procedures do not supply the exact blocks, screening decisions, labels, augmentations, or split."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The paper identifies ImageNet as the source used to pre-train the Decaf classification model. TLOEL transfers features from that model, using the fc6 output with the stated network parameters kept fixed.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "ImageNet library labeled by Stanford University",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset; the dataset_access source is the ImageNet download portal, which offers access after login or an access request but is not itself the data. The paper identifies the source as the ImageNet library labeled by Stanford and says the Decaf model was pretrained using it. However, it does not specify the ImageNet release, subset, or records used for Decaf pretraining. The generic portal and broad dataset name therefore do not pin down the precise data used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides ImageNet. Researched route: dataset_access names the ImageNet download page (https://image-net.org/download.php), available after login or an access request; the specific release, subset, and records used for Decaf pretraining are not identified."
+    },
+    {
+      "name": "landslide data verification points",
+      "description": "Reference points acquired by random sampling through manual visual interpretation and field investigation, then overlaid on extraction results for the mapping accuracy assessment. The paper reports 280 landslide and 320 non-landslide points for experimental image 1; 320 landslide and 350 non-landslide points for experimental image 2; and 160 landslide and 200 non-landslide points for experimental image 3.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these points, and dataset_access is absent. In the accuracy-assessment passage in Section 4.5, the paper reports random sampling, manual visual interpretation and field investigation, with counts for landslide and non-landslide points in each of the three experimental images. It does not provide point coordinates, the exact image extents, or a reproducible sampling procedure beyond saying the points were randomly acquired. The reported totals are not enough to recreate the reference points used in the assessment.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these points. Researched route: dataset_access is absent, and the reported counts and sampling description do not provide coordinates or a reproducible way to recover the reference points."
+    },
+    {
+      "name": "orthoimages",
+      "description": "Three experimental UAV images from high-risk areas in Wenchuan and Baoxing counties, Sichuan Province. The source images were acquired in May 2017 at 0.2 m spatial resolution with a fixed-wing UAV equipped with a SONY Cyber shot DSC RX1 camera. The authors corrected distortion and color/light differences, adjusted image blocks, and orthorectified the imagery; the resulting orthoimages were segmented and used for landslide extraction.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the orthoimages, and dataset_access is absent. Section 2 identifies Wenchuan and Baoxing counties, May 2017, 0.2 m resolution, and a fixed-wing UAV with a SONY Cyber shot DSC RX1 camera; it also gives flight height and overlap. Figures 1 and 9 identify three experimental areas but do not provide exact image footprints or the source flight records. Sections 3.1 and 4.1 describe distortion correction, color/light normalization, image matching, block adjustment and orthorectification, but do not provide the source UAV images or the specific inputs needed to recreate those orthoimages. The study’s imagery therefore cannot be obtained as used from the sources given.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the orthoimages. Researched route: dataset_access is absent; the described acquisition and processing do not provide the source UAV imagery, exact image footprints, or inputs needed to reproduce the orthoimages."
+    },
+    {
+      "name": "positive and negative sample labels",
+      "description": "Reference labels assigned by the authors through visual interpretation to the blocks in the landslide sample library. Labels for the training portion were used to fit the SVM and in six-fold cross-validation; labels for the 10% held-out portion were used for sample-level testing.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "orthoimages"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the labels, and dataset_access is absent. Section 3.3 says the authors visually identified blocks as positive or negative and removed blocks with no practical significance or cluttered surface features; Section 4.3 also describes screening and visual interpretation. The paper gives aggregate sample counts, but not the individual labeled blocks or enough criteria to reproduce the authors’ visual decisions. These hand-assigned labels, derived from the orthoimages, cannot be rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the labels. Researched route: dataset_access is absent, and the aggregate counts and visual-labeling description do not provide the individual labels or enough detail to reproduce the authors’ decisions."
+    }
+  ],
+  "methods": [
+    {
+      "name": "TLOEL",
+      "description": "The authors preprocess the UAV images into orthoimages, segment them into objects using multi-resolution segmentation, and form 256 × 256 image blocks centered on object barycenters. TLOEL uses features from the fc6 layer of the pre-trained Decaf model, kept fixed, and an SVM trained on labeled landslide and non-landslide samples. The resulting features and object/sample comparisons are used to classify segmented objects as landslide or non-landslide.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "ImageNet classification model Decaf, pre-trained by the computer vision research group of the University of California Berkeley",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link provides code, weights, or configuration. The paper gives a workflow: UAV-image preprocessing, multi-resolution segmentation in eCognition 9.0, 256 × 256 blocks centered on object barycenters, fixed Decaf fc6 features, and an SVM. Table 2 gives segmentation parameters for the three experimental images; the paper also gives the linear kernel, L2 regularization, C = 4000 for TL, a 10% held-out sample count, and six-fold cross-validation. However, it does not sufficiently specify the object-level decision step: it says object/sample comparisons or distances are used to classify segmented objects but does not give the comparison rule or how sample predictions are converted into object classifications. The exact input imagery and labels are also unavailable, and preprocessing details such as the distortion parameters and ground-control-point data are not supplied. These gaps prevent rebuilding an equivalent TLOEL workflow from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides TLOEL code, weights, or configuration; the landing page has no links, and the link checks are empty. Researched route: no published implementation route is supplied, and the workflow assessment rates reconstruction as unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN-experiment datasets—the landslide sample library, landslide data verification points, orthoimages, and positive and negative sample labels—are not clearly obtainable and are assessed as unlikely to be reconstructed. TLOEL’s implementation is also not clearly obtainable and is assessed as unlikely; ImageNet is PRETRAINING-only."
+}

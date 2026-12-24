@@ -1,0 +1,611 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+      "description": "Prepared 10 m input layers used in the Sentinel-1-only, combined Sentinel-1 and Sentinel-2, and all-bands settings. The authors prepared pre- and post-event composites and change layers from descending-orbit Sentinel-1 GRD image stacks, with one-, two-, or 12-month periods selected according to local acquisition frequency and seasonality. Terrain correction and associated layover and shadow masks were applied; local incidence angle was also included.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors, using Sentinel-1 GRD products available on Google Earth Engine",
+      "derived_from": [
+        "Sentinel-1 GRD (Ground Range Detected) products",
+        "DEM"
+      ],
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "note": null,
+          "name": "Global landslide mapping source code",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA",
+            "MODEL_WEIGHTS"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "dNDVI",
+            "CART_LC_classified",
+            "Elevation and Slope",
+            "KG_climate",
+            "Popatpv_treeheight",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "specifies": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13471162",
+            "notebooks/test_enseble_classification.ipynb",
+            "configs/experiment/all_channels.yaml",
+            "configs/experiment/sentinel1_2.yaml",
+            "configs/experiment/sentinel1.yaml",
+            "configs/experiment/sentinel2.yaml"
+          ],
+          "evidence": "The repository README identifies this as the code release for the cited paper and links a Zenodo record containing the global dataset, trained models, and code. The repository includes training scripts and experiment/model configuration files; its Sentinel-1 config selects channels 0–8, and the experiment configs cover the named input settings. The linked Zenodo record’s dataset archive contains prepared input and label rasters; the record also lists trained model and code archives.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/13471162",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/13471162",
+          "note": null,
+          "name": "Dataset, models and code for “Automating global landslide detection with heterogeneous ensemble deep-learning classification”",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "specifies": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13471162/files/trained_models.zip?download=1",
+            "https://zenodo.org/records/13471162/files/global_dataset.zip?download=1",
+            "https://zenodo.org/records/13471162/files/code.zip?download=1"
+          ],
+          "evidence": "The open Zenodo record is titled for the paper, credits coauthor Gabriele Franch, and describes the deposit as a dataset, models and code; it is related to the paper’s arXiv preprint. Its files include trained_models.zip, global_dataset.zip and code.zip. The code archive preview shows source files and experiment/model YAML configurations, including Sentinel-1 and all-channel settings and the segmentation architectures; the dataset preview lists SAR input rasters and label rasters. The record therefore provides the named method and Sentinel-1 data, not evidence that it provides the paper’s other named input layers.",
+          "found_on": "https://github.com/franchg/global-landslide-mapping/tree/main"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN",
+        "access_notes": "Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://registry.opendata.aws/copernicus-dem"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record, https://zenodo.org/records/13471162, includes global_dataset.zip; its checked evidence says the archive preview contains SAR input rasters and label rasters and identifies this Sentinel-1 dataset. The linked GitHub repository also links this record. The prepared data artifact is therefore given.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository provides this dataset, and the accessible Zenodo record 13471162 also names it and includes global_dataset.zip. Researched route: the stated Copernicus DEM route is a source for an input, not a separate route to the prepared Sentinel-1 bands."
+    },
+    {
+      "name": "dNDVI",
+      "description": "The 10 m Sentinel-2-derived change-in-NDVI input used in the dNDVI-plus-land-cover, combined, and all-bands settings. The authors added NDVI to pre- and post-event image stacks, created greenest-pixel composites, and subtracted the pre-event composite from the post-event composite.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 (Level 2A) images"
+      ],
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "note": null,
+          "name": "Global landslide mapping source code",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA",
+            "MODEL_WEIGHTS"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "dNDVI",
+            "CART_LC_classified",
+            "Elevation and Slope",
+            "KG_climate",
+            "Popatpv_treeheight",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "specifies": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13471162",
+            "notebooks/test_enseble_classification.ipynb",
+            "configs/experiment/all_channels.yaml",
+            "configs/experiment/sentinel1_2.yaml",
+            "configs/experiment/sentinel1.yaml",
+            "configs/experiment/sentinel2.yaml"
+          ],
+          "evidence": "The repository README identifies this as the code release for the cited paper and links a Zenodo record containing the global dataset, trained models, and code. The repository includes training scripts and experiment/model configuration files; its Sentinel-1 config selects channels 0–8, and the experiment configs cover the named input settings. The linked Zenodo record’s dataset archive contains prepared input and label rasters; the record also lists trained model and code archives.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2 images: Sentinel-2 multispectral satellite imagery is produced for the Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2 images: Copernicus Sentinel data are free and open, with access through the Copernicus Data Space Ecosystem using a registered account. The paper does not specify a product level or retrieval record, so this judgement is for Sentinel-2 imagery as normally distributed.",
+        "source_url": "https://sentinels.copernicus.eu/sentinel-data-access/registration"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub repository lists dNDVI among its provided data, but the evidence for the linked Zenodo data archive identifies SAR rasters and labels and specifically does not establish that the other named input layers, including dNDVI, are included. No accessible checked link is shown to provide this dataset. The paper identifies Sentinel-2 Level-2A, the event dates in Table 1, and the 4 km² case-study areas; it describes greenest-pixel pre/post composites and their subtraction. However, the exact coordinate locations and date windows are not enumerated: windows of one, two, or 12 months were chosen by local acquisition frequency and seasonality. The Sentinel-2 registration route is open, but the records and windows used cannot be pinned down sufficiently to recreate the prepared layer. This is the case of author-derived data whose temporal selection is not specified enough.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository names dNDVI among the data it provides; the Zenodo evidence does not establish that this layer is in its archive. Researched route: the Sentinel-2 access route identifies source imagery, not the prepared dNDVI layer."
+    },
+    {
+      "name": "CART_LC_classified",
+      "description": "Per-case-study land-cover classification input used in the dNDVI-plus-land-cover, combined, and all-bands settings. The authors produced the classification using the ee.smile.CART algorithm in Google Earth Engine, with manually selected class points and pre-event Sentinel-2 imagery, DEM, and pre-event Sentinel-1 VV and VH composites.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Sentinel-2 (Level 2A) images",
+        "Sentinel-1 GRD (Ground Range Detected) products",
+        "DEM"
+      ],
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "note": null,
+          "name": "Global landslide mapping source code",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA",
+            "MODEL_WEIGHTS"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "dNDVI",
+            "CART_LC_classified",
+            "Elevation and Slope",
+            "KG_climate",
+            "Popatpv_treeheight",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "specifies": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13471162",
+            "notebooks/test_enseble_classification.ipynb",
+            "configs/experiment/all_channels.yaml",
+            "configs/experiment/sentinel1_2.yaml",
+            "configs/experiment/sentinel1.yaml",
+            "configs/experiment/sentinel2.yaml"
+          ],
+          "evidence": "The repository README identifies this as the code release for the cited paper and links a Zenodo record containing the global dataset, trained models, and code. The repository includes training scripts and experiment/model configuration files; its Sentinel-1 config selects channels 0–8, and the experiment configs cover the named input settings. The linked Zenodo record’s dataset archive contains prepared input and label rasters; the record also lists trained model and code archives.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Sentinel-2 images: Sentinel-2 multispectral satellite imagery is produced for the Copernicus programme and distributed through the Copernicus Data Space Ecosystem. | Copernicus GLO30m digital elevation model (DEM): Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Sentinel-2 images: Copernicus Sentinel data are free and open, with access through the Copernicus Data Space Ecosystem using a registered account. The paper does not specify a product level or retrieval record, so this judgement is for Sentinel-2 imagery as normally distributed. | Copernicus GLO30m digital elevation model (DEM): The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+        "source_url": "https://sentinels.copernicus.eu/sentinel-data-access/registration"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub repository lists CART_LC_classified among its provided data, but the checked Zenodo archive evidence does not establish that this named layer is included; it identifies SAR rasters and labels, not the other input layers. No accessible checked link is shown to provide the classification artifact. The paper says it was produced separately for each case using ee.smile.CART, pre-event Sentinel-2 with minimal cloud cover, DEM and pre-event Sentinel-1 composites, and manually selected points for listed land-cover classes. The selected points and the specific images/composites are not given, and the manual point selection cannot be reconstructed from the description. The available Sentinel-2 and DEM source routes do not supply these author-prepared labels or samples. This is the case of author-derived data with an unspecified manual sampling procedure.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository names CART_LC_classified among the data it provides; the Zenodo evidence does not establish that this layer is in its archive. Researched route: the listed Sentinel-2 and DEM routes identify source data, not the author-prepared classification."
+    },
+    {
+      "name": "Elevation and Slope",
+      "description": "The elevation band and derived slope band included in the all-bands setting; elevation data were also used for Sentinel-1 terrain correction. The paper says SRTM global 30 m resolution DEM was used below 60° latitude, with local 10 m DEMs for Iceland and Norway. The SRTM DEM was resampled to 10 m for terrain correction.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; the paper names SRTM, IslandsDEM v1.0 10m - awesome-gee-community-catalog for Iceland, and a Norway elevation-data portal",
+      "derived_from": [
+        "SRTM global 30 m resolution DEM",
+        "IslandsDEM v1.0 10m - awesome-gee-community-catalog",
+        "local 10 m DEM for Norway"
+      ],
+      "link": "https://hoydedata.no/LaserInnsyn2/",
+      "link_assessment": [
+        {
+          "url": "https://hoydedata.no/LaserInnsyn2/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://hoydedata.no/LaserInnsyn2/",
+          "note": null,
+          "name": "Norway DEM (Høydedata)",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL returned HTTP 200, but the page provided no readable content (zero characters), so it could not be inspected. Its contents and relationship to the paper’s “Elevation and Slope” dataset therefore could not be determined.",
+          "found_on": null
+        },
+        {
+          "url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "note": null,
+          "name": "Global landslide mapping source code",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA",
+            "MODEL_WEIGHTS"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "dNDVI",
+            "CART_LC_classified",
+            "Elevation and Slope",
+            "KG_climate",
+            "Popatpv_treeheight",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "specifies": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13471162",
+            "notebooks/test_enseble_classification.ipynb",
+            "configs/experiment/all_channels.yaml",
+            "configs/experiment/sentinel1_2.yaml",
+            "configs/experiment/sentinel1.yaml",
+            "configs/experiment/sentinel2.yaml"
+          ],
+          "evidence": "The repository README identifies this as the code release for the cited paper and links a Zenodo record containing the global dataset, trained models, and code. The repository includes training scripts and experiment/model configuration files; its Sentinel-1 config selects channels 0–8, and the experiment configs cover the named input settings. The linked Zenodo record’s dataset archive contains prepared input and label rasters; the record also lists trained model and code archives.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The checked GitHub/Zenodo evidence does not establish that the elevation and slope layers are included in the downloadable dataset; the Zenodo preview identifies SAR rasters and labels. The paper identifies SRTM global 30 m for areas below 60° latitude and names IslandsDEM v1.0 10m for Iceland, but for Norway it only points to Høydedata. The checked Høydedata link, https://hoydedata.no/LaserInnsyn2/, returned no readable content, and no dataset access route is supplied for it. Although the study areas and 10 m resampling for Sentinel-1 terrain correction are described, the specific Norway elevation data cannot be pinned down from the checked source. Thus the elevation-and-slope dataset as used cannot be fully obtained.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository names Elevation and Slope among the data it provides. The Høydedata link is NOT_ACCESSIBLE and does not provide a checkable artifact. Researched route: no separate dataset-access route is supplied."
+    },
+    {
+      "name": "KG_climate",
+      "description": "The Köppen-Geiger climate map input band, at 5 arc-minute spatial resolution for 1986–2010, included in the all-bands setting.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Köppen-Geiger climate map",
+      "derived_from": null,
+      "link": "http://koeppen-geiger.vu-wien.ac.at/",
+      "link_assessment": [
+        {
+          "url": "http://koeppen-geiger.vu-wien.ac.at/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ReadError",
+          "name": "Köppen–Geiger climate map",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was UNCHECKED because the request failed with a ReadError, so the page could not be inspected. It is not accessible; this does not establish that the artifact is gone.",
+          "found_on": null
+        },
+        {
+          "url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "note": null,
+          "name": "Global landslide mapping source code",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA",
+            "MODEL_WEIGHTS"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "dNDVI",
+            "CART_LC_classified",
+            "Elevation and Slope",
+            "KG_climate",
+            "Popatpv_treeheight",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "specifies": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13471162",
+            "notebooks/test_enseble_classification.ipynb",
+            "configs/experiment/all_channels.yaml",
+            "configs/experiment/sentinel1_2.yaml",
+            "configs/experiment/sentinel1.yaml",
+            "configs/experiment/sentinel2.yaml"
+          ],
+          "evidence": "The repository README identifies this as the code release for the cited paper and links a Zenodo record containing the global dataset, trained models, and code. The repository includes training scripts and experiment/model configuration files; its Sentinel-1 config selects channels 0–8, and the experiment configs cover the named input settings. The linked Zenodo record’s dataset archive contains prepared input and label rasters; the record also lists trained model and code archives.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is the 5-arc-minute Köppen–Geiger climate classification for 1986–2010, provided through the Köppen-Geiger map project hosted at globemap.eu.",
+        "access": "OPEN",
+        "access_notes": "The project page offers the 1986–2010 high-resolution map and raster data for download.",
+        "source_url": "https://globemap.eu/koeppen-geiger/present.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides this input layer: the original Köppen–Geiger link was unchecked after a request failure, and the GitHub/Zenodo evidence does not establish that this non-Sentinel layer is in the dataset archive. The paper’s Table 2 identifies the Köppen–Geiger map at 5 arc-minute resolution for 1986–2010. Dataset access identifies an open download route for that same 1986–2010 map through the globemap.eu project. The paper gives the study areas and names the product, so the source data can be retrieved and subset to the case studies; the paper does not specify a resampling method for aligning it with the other bands, but this does not prevent obtaining the named product as used. This is the case of a named global layer with an open route and identifiable period and resolution.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository names KG_climate among the data it provides; the original Köppen–Geiger link is UNCHECKED and does not count. Researched route: dataset access identifies an open route to the 1986–2010 map through globemap.eu."
+    },
+    {
+      "name": "Popatpv_treeheight",
+      "description": "The 30 m global forest canopy height map input band included in the all-bands setting. The paper describes the product as integrating GEDI LiDAR forest-structure measurements and Landsat analysis-ready data time series.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Potapov et al. (2021)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+          "note": null,
+          "name": "Global landslide mapping source code",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "DATA",
+            "MODEL_WEIGHTS"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "dNDVI",
+            "CART_LC_classified",
+            "Elevation and Slope",
+            "KG_climate",
+            "Popatpv_treeheight",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "specifies": [
+            "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+            "heterogeneous ensemble deep-learning classification"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/13471162",
+            "notebooks/test_enseble_classification.ipynb",
+            "configs/experiment/all_channels.yaml",
+            "configs/experiment/sentinel1_2.yaml",
+            "configs/experiment/sentinel1.yaml",
+            "configs/experiment/sentinel2.yaml"
+          ],
+          "evidence": "The repository README identifies this as the code release for the cited paper and links a Zenodo record containing the global dataset, trained models, and code. The repository includes training scripts and experiment/model configuration files; its Sentinel-1 config selects channels 0–8, and the experiment configs cover the named input settings. The linked Zenodo record’s dataset archive contains prepared input and label rasters; the record also lists trained model and code archives.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "This is the 30 m Global Forest Canopy Height, 2019 map developed by the University of Maryland’s Global Land Analysis and Discovery (GLAD) team from GEDI lidar measurements and Landsat data.",
+        "access": "OPEN",
+        "access_notes": "The GLAD product page describes the map and provides access to the dataset; the product is distributed by UMD GLAD.",
+        "source_url": "https://glad.umd.edu/dataset/gedi"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link is shown to provide this layer as part of the paper’s dataset archive; the GitHub/Zenodo evidence does not establish that this non-Sentinel layer is included. The paper’s Table 2 identifies the Potapov et al. (2021) global forest canopy-height product at 30 m and describes its GEDI/Landsat basis. Dataset access identifies the open 30 m Global Forest Canopy Height, 2019 map from UMD GLAD at https://glad.umd.edu/dataset/gedi. The product, version/year, resolution, and study locations are sufficient to retrieve and subset the source layer. This is the case of a named global product with an open route and identifiable records.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository names Popatpv_treeheight among the data it provides. Researched route: dataset access identifies the open UMD GLAD route for the 30 m Global Forest Canopy Height, 2019 map."
+    }
+  ],
+  "methods": [
+    {
+      "name": "heterogeneous ensemble deep-learning classification",
+      "description": "The authors train nine segmentation architectures available through segmentation_models PyTorch (Unet, Unet++, MA-Net, Linknet, FPN, PSP-Net, PAN, DeepLabV3, and DeepLabV3+) with a ResNet34 backbone, five loss functions, and two learning rates. They select models by validation F1 score and average their pixel-level classification outputs to form ensembles of different sizes. The paper tests four input settings—Sentinel-1 bands; dNDVI plus land cover; Sentinel-1 plus Sentinel-2-derived bands; and all bands—along with single-model results. The segmentation networks make the landslide pixel classifications; averaging is the ensemble step, not a separate method.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; segmentation_models PyTorch (SMP) provides the segmentation models",
+      "link": "https://github.com/franchg/global-landslide-mapping/tree/main",
+      "workflow_assessment": {
+        "reasoning": "The authors’ implementation artifact is given by the accessible GitHub repository, https://github.com/franchg/global-landslide-mapping/tree/main, which contains training scripts and experiment/model configurations; the related accessible Zenodo record, https://zenodo.org/records/13471162, includes code.zip and trained_models.zip. Under the artifact rule, the shared implementation decides this entry, so the paper-description-only workflow is not assessed.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "The accessible GitHub repository is an OWN_ARTIFACT link that provides this method’s implementation; the accessible Zenodo record 13471162 also provides it and lists code and trained-model archives. The accessible SMP documentation is THIRD_PARTY documentation and does not provide the authors’ implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "http://koeppen-geiger.vu-wien.ac.at/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ReadError",
+      "name": "Köppen–Geiger climate map",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was UNCHECKED because the request failed with a ReadError, so the page could not be inspected. It is not accessible; this does not establish that the artifact is gone.",
+      "found_on": null
+    },
+    {
+      "url": "https://hoydedata.no/LaserInnsyn2/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://hoydedata.no/LaserInnsyn2/",
+      "note": null,
+      "name": "Norway DEM (Høydedata)",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The URL returned HTTP 200, but the page provided no readable content (zero characters), so it could not be inspected. Its contents and relationship to the paper’s “Elevation and Slope” dataset therefore could not be determined.",
+      "found_on": null
+    },
+    {
+      "url": "https://smp.readthedocs.io/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://smp.readthedocs.io/en/latest/",
+      "note": null,
+      "name": "segmentation_models PyTorch (SMP) documentation",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The page was reachable and presents the third-party Segmentation Models documentation, with topics for architectures including Unet, Linknet, PSPNet, PAN, and DeepLab. It is documentation, not the paper’s code, data, weights, or configuration, and the landing page does not show the paper’s specific model settings.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/franchg/global-landslide-mapping/tree/main",
+      "note": null,
+      "name": "Global landslide mapping source code",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "DATA",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+        "dNDVI",
+        "CART_LC_classified",
+        "Elevation and Slope",
+        "KG_climate",
+        "Popatpv_treeheight",
+        "heterogeneous ensemble deep-learning classification"
+      ],
+      "specifies": [
+        "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+        "heterogeneous ensemble deep-learning classification"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/13471162",
+        "notebooks/test_enseble_classification.ipynb",
+        "configs/experiment/all_channels.yaml",
+        "configs/experiment/sentinel1_2.yaml",
+        "configs/experiment/sentinel1.yaml",
+        "configs/experiment/sentinel2.yaml"
+      ],
+      "evidence": "The repository README identifies this as the code release for the cited paper and links a Zenodo record containing the global dataset, trained models, and code. The repository includes training scripts and experiment/model configuration files; its Sentinel-1 config selects channels 0–8, and the experiment configs cover the named input settings. The linked Zenodo record’s dataset archive contains prepared input and label rasters; the record also lists trained model and code archives.",
+      "found_on": null
+    },
+    {
+      "url": "https://zenodo.org/records/13471162",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/13471162",
+      "note": null,
+      "name": "Dataset, models and code for “Automating global landslide detection with heterogeneous ensemble deep-learning classification”",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+        "heterogeneous ensemble deep-learning classification"
+      ],
+      "specifies": [
+        "Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg)",
+        "heterogeneous ensemble deep-learning classification"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/13471162/files/trained_models.zip?download=1",
+        "https://zenodo.org/records/13471162/files/global_dataset.zip?download=1",
+        "https://zenodo.org/records/13471162/files/code.zip?download=1"
+      ],
+      "evidence": "The open Zenodo record is titled for the paper, credits coauthor Gabriele Franch, and describes the deposit as a dataset, models and code; it is related to the paper’s arXiv preprint. Its files include trained_models.zip, global_dataset.zip and code.zip. The code archive preview shows source files and experiment/model YAML configurations, including Sentinel-1 and all-channel settings and the segmentation architectures; the dataset preview lists SAR input rasters and label rasters. The record therefore provides the named method and Sentinel-1 data, not evidence that it provides the paper’s other named input layers.",
+      "found_on": "https://github.com/franchg/global-landslide-mapping/tree/main"
+    }
+  ],
+  "reproducibility_status": "LEVEL_4",
+  "reproducibility_assessment": "The accessible GitHub repository directly provides the method, heterogeneous ensemble deep-learning classification, and all required datasets: Sentinel-1 bands (preVV, postVV, dVV, preVH, postVH, dVH, Layover, Shadow, liaDeg), dNDVI, CART_LC_classified, Elevation and Slope, KG_climate, and Popatpv_treeheight. The Zenodo record also directly provides the method and Sentinel-1 bands."
+}

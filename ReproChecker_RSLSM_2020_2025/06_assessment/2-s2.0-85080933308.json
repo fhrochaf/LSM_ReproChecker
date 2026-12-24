@@ -1,0 +1,76 @@
+{
+  "datasets": [
+    {
+      "name": "derived features",
+      "description": "The model input is a feature stack derived from the study-area data. For the deep-learning method, it includes hillshades generated from the DEM at a solar elevation of 45° and azimuths of 45°, 180°, and 135°, as well as slope, roughness, valley depth, NDVI, and band brightness. The paper describes features at multiple resolutions (2–16 m); the LiDAR DEM was resampled from approximately 1 m to 2 m. The authors generated 512 × 512 training tiles with 50% overlap and used random rotation and translation augmentation. The Sentinel-2 visible and near-infrared bands were at 10 m resolution.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "DOGAMI Lidar Data Quadrangles LDQ-43123-G5 through -G8, LDQ-43123-F5 through -F8, and LDQ-43123-E5 through -E8",
+        "Sentinel-2 Level-1C"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the derived feature stack. The paper does pin down its source data: the named DOGAMI Lidar Data Quadrangles and Sentinel-2 Level-1C imagery acquired on 20 October 2018, orbit 13, covering the study area (Dataset section, p. 11). It states that the approximately 1 m DEM was resampled to 2 m and lists the derived features and their 2–16 m scales in Table 3; for the deep-learning input it also gives hillshade elevation and azimuth settings (Results, p. 15). However, it does not specify the feature-generation procedures and parameters in enough detail to rebuild the exact multiscale stack—for example, the scale assignment and calculation settings for features such as roughness and valley depth are not pinned down. The source imagery and quadrangles are identifiable, but the study’s derived input data as used is not fully reconstructable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links, and the landing page lists none, that provide the derived feature stack. Researched route: dataset access is null, so no route to the stack was found; the assessment says the exact multiscale stack is not fully reconstructable from the described sources and procedures."
+    },
+    {
+      "name": "SLIDO (Statewide Landslide Information Database of Oregon)",
+      "description": "The landslide inventory for the study area was used as the ground truth. The authors removed rockfalls and debris flows, rasterized the remaining landslide polygons at 2 m resolution, and divided the inventory spatially: the southern region was used for training and the held-out northern region for testing. A small part of the training region was held aside for neural-network validation. The paper says the inventory included mapping added to the third release of SLIDO and describes the 2017 inventory mapping boundary.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Oregon Department of Geology and Mineral Industries (DOGAMI); Burns and Watzig (2014) [79] and Burns, Herinckx, and Lindsey (2017) [80]",
+      "derived_from": [
+        "SLIDO (Statewide Landslide Information Database of Oregon), third release; landslide inventory of portions of Northwest Douglas County, Oregon"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the inventory or the study’s prepared labels. The paper identifies SLIDO’s third release and the underlying mapping as the 2017 Northwest Douglas County inventory by Burns, Herinckx, and Lindsey [80] (Study Area, p. 10; Dataset section, p. 11); it also says SLIDO is maintained by DOGAMI and that the inventory was obtained from repositories maintained by USGS/DOGAMI (Acknowledgments, p. 19). The study area and the 2017 mapping boundary are shown in Figure 3, and Figure 4 shows the spatial training/testing partition. The paper specifies removing rockfalls and debris flows and rasterizing the remaining polygons at 2 m. But it only says that a small section of the training region was held aside for validation, without pinning down its boundary or selection procedure. Thus the source inventory is identifiable and the main spatial split is illustrated, but the prepared labels and validation partition cannot be reproduced precisely from the paper and sources found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links, and the landing page lists none, that provide SLIDO or the prepared labels. Researched route: dataset access is null, so no provider page or catalogue entry was identified; the assessment says the prepared labels and validation partition cannot be reproduced precisely from the sources and information found."
+    }
+  ],
+  "methods": [
+    {
+      "name": "U-Net with ResNet34 backbone",
+      "description": "The authors propose a modified U-Net for semantic segmentation, using ResNet34 blocks in the down-sampling path and skip connections to the up-sampling path. It reads 512 × 512 tiles from a stack of hillshade and other derived features, with corresponding landslide masks; training uses augmentation and a weighted combination of binary cross-entropy and focal Tversky losses. The neural network’s pixel predictions, thresholded at 0.5, make the landslide decision; an overlap-tile strategy stitches the predictions for larger areas.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration. The paper describes the main workflow: a U-Net with ResNet34 blocks in the down-sampling path and skip connections, 512 × 512 feature tiles and landslide masks, augmentation by random rotations up to ±30° and translations of 0–10%, extra sampling of tiles with more than 25% landslide pixels, a weighted loss of 0.2 BCE and 0.8 focal Tversky loss, early stopping after 10 epochs without validation-loss improvement, thresholding predictions at 0.5, and overlap-tile stitching (Sections 3.3 and Results, p. 15). But it does not give the selected focal-Tversky α and γ values, the optimizer, batch size, or enough architecture detail to reconstruct the modified network equivalently. The validation subsection is described only as a small section of the training region, without a reproducible selection procedure. These missing method-defining and training details make the workflow insufficiently specified.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The link checks are empty and the landing page lists no links, so no paper link provides the authors’ code, weights, or configuration; no cited published implementation is identified as this NEW_CODE method. The workflow assessment also finds that key architecture and training details are missing, making equivalent reconstruction unlikely."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN datasets, derived features and SLIDO (Statewide Landslide Information Database of Oregon), have no available or researched artifact and are assessed UNLIKELY to be reconstructed; the U-Net with ResNet34 backbone is likewise not clearly obtainable and assessed UNLIKELY. Thus neither the method nor the required data is available or likely to be rebuilt."
+}

@@ -1,0 +1,341 @@
+{
+  "datasets": [
+    {
+      "name": "Sentinel-1",
+      "description": "Sentinel-1 SAR acquisitions for the Gorkha, Hokkaido and Lombok case studies, on the tracks and acquisition dates shown in Fig. 1. The authors processed the data with LiCSAR and GAMMA, multilooked them, and formed interferograms and coherence estimates. The methods use pre-event and co-event acquisitions; the three new methods also use a second post-event acquisition.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Copernicus",
+      "derived_from": null,
+      "link": "https://scihub.copernicus.eu/",
+      "link_assessment": [
+        {
+          "url": "https://scihub.copernicus.eu/",
+          "status": "UNCHECKED",
+          "http_status": null,
+          "final_url": null,
+          "note": "Request failed: ConnectTimeout",
+          "name": "Sentinel-1 data",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The link was not accessible: the check reported a connection timeout. Its content could not be inspected, so whether it provides Sentinel-1 data could not be determined.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Sentinel-1 SAR satellite data are produced for the Copernicus Programme and distributed through the Copernicus Data Space Ecosystem.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The former Copernicus Open Access Hub has been replaced by the Copernicus Data Space Ecosystem. Its catalogue provides Sentinel-1 RAW, GRD, and SLC products for download; the current data-access route requires user authorization/account access.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "Artifact not given by an accessible checked link: the checked SciHub link (https://scihub.copernicus.eu/) timed out. The dataset-access information identifies the Copernicus Data Space Ecosystem Sentinel-1 collection (https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1) as an open-with-registration route. The paper identifies the case studies and tracks, and Fig. 1 gives acquisition dates; it describes processing with LiCSAR/GAMMA, multilooking, and interferogram and coherence generation. Although it does not explicitly state a product level, the specified interferometric use and acquisition details let a reader identify the relevant archive records and prepare the data as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://scihub.copernicus.eu/ is unchecked after a timeout and provides no verified artifact. Researched route: the Copernicus Data Space Ecosystem Sentinel-1 collection at https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1 offers products with registration; the assessment finds the case-study acquisitions identifiable from the paper’s locations, tracks, and dates."
+    },
+    {
+      "name": "ALOS-2 PALSAR-2",
+      "description": "ALOS-2 PALSAR-2 SAR acquisitions for the case studies, on the tracks and acquisition dates shown in Fig. 1. The study includes high-resolution stripmap data. The authors processed the data with GAMMA, multilooked them, and formed interferograms and coherence estimates. The paper says these data were obtained from JAXA and are not open-access.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "JAXA",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ALOS-2 PALSAR-2 is L-band SAR imagery collected by JAXA’s ALOS-2 satellite and distributed by JAXA and partner portals for some products.",
+        "access": "RESTRICTED",
+        "access_notes": "JAXA’s public Google Earth Engine release covers specified later StripMap observations and some archive data; NASA’s ASF release is for ScanSAR, not the high-resolution StripMap acquisitions described here. I found no public access route confirming availability of these particular case-study acquisitions; the matching high-resolution scenes appear to require a JAXA data request or other restricted access.",
+        "source_url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_1_StripMap_202401"
+      },
+      "obtainability_assessment": {
+        "reasoning": "Artifact not given by an accessible checked link; no dataset link is supplied for the case-study scenes. The paper identifies ALOS-2 PALSAR-2, says the data are high-resolution Stripmap, shows tracks and acquisition dates in Fig. 1, and says they were obtained from JAXA but are not open-access. The dataset-access assessment found no public route confirming availability of these particular scenes; the checked public catalog (https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_1_StripMap_202401) does not establish access to the case-study acquisitions. Thus the records are described, but no obtainable route for these restricted data was found.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link is supplied, and the landing page says these JAXA data are not open-access. Researched route: the cited Google Earth Engine catalog, https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_1_StripMap_202401, does not establish access to the particular case-study acquisitions, and no public route for those scenes was found."
+    },
+    {
+      "name": "1-arcsecond Shuttle Radar Topography Mission (SRTM) digital elevation model",
+      "description": "Used for geometric coregistration of the SAR data.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Farr et al. (2007)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The global 1-arcsecond SRTM elevation model was produced through the NASA–NGA Shuttle Radar Topography Mission and is distributed by NASA and USGS.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The global 1-arcsecond product is catalogued by NASA Earthdata and can be obtained through its data portal; downloading NASA Earthdata products requires a free account. USGS EarthExplorer is another download route and also requires registration.",
+        "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003"
+      },
+      "obtainability_assessment": {
+        "reasoning": "Artifact not given by an accessible checked link; no dataset record link is supplied. The paper names the 1-arcsecond SRTM DEM, cites Farr et al. (2007), and states it was used for geometric coregistration. The dataset-access information identifies NASA Earthdata’s SRTMGL1 product page (https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003) and USGS EarthExplorer as open-with-registration routes. As a standard global elevation product, the study-area subset is identifiable from the study locations; exact tile identifiers are not needed to identify the product.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset record link is supplied. Researched route: NASA Earthdata’s SRTMGL1 product page, https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003, identifies the global 1-arcsecond product, available with a free account; USGS EarthExplorer is also identified as a registered download route."
+    },
+    {
+      "name": "Landslide inventory of Roback et al. (2018)",
+      "description": "Reference labels for the 2015 Gorkha, Nepal, earthquake. The authors rasterised the vector inventory at 20 m × 22 m and aggregated it to 200 m × 220 m; aggregate pixels with over 25% landslide area were labelled landslide for validation.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "vector inventory of landslides triggered by the 2015 Gorkha, Nepal, earthquake"
+      ],
+      "link": "https://doi.org/10.5066/F7DZ06F9",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5066/F7DZ06F9",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.sciencebase.gov/catalog/item/582c74fbe4b04d580bd377e8",
+          "note": null,
+          "name": "Roback et al. landslide inventory",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Landslide inventory of Roback et al. (2018)"
+          ],
+          "specifies": [
+            "Landslide inventory of Roback et al. (2018)"
+          ],
+          "found_links": [],
+          "evidence": "The ScienceBase record is titled “Map data of landslides triggered by the 25 April 2015 Mw 7.8 Gorkha, Nepal earthquake” and lists Roback et al. among its originators. It provides a GIS shapefiles ZIP and metadata files, matching the Gorkha landslide inventory used by the paper; this is an earlier, publicly provided dataset, not an artifact produced by the study authors.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "Artifact not given as the authors’ derived raster labels. The accessible DOI link (https://doi.org/10.5066/F7DZ06F9), resolving to the ScienceBase record, provides the source Roback et al. vector inventory and metadata, not the paper’s rasterised and aggregated labels. The paper specifies rasterisation at 20 m × 22 m, aggregation to 200 m × 220 m, and a greater-than-25% landslide-area threshold for assigning validation labels. These are mechanical transformations of the accessible source inventory, so the derived labels can be rebuilt; the inventory’s extent and records are pinned down by the source record.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible DOI link https://doi.org/10.5066/F7DZ06F9 resolves to the ScienceBase record and provides the named Roback et al. inventory as a third-party dataset. It provides the source vector inventory, not the paper’s rasterised and aggregated validation labels; those labels are assessed as likely to be rebuilt. Researched route: no separate route is needed."
+    }
+  ],
+  "methods": [
+    {
+      "name": "1C_sum",
+      "description": "Uses boxcar coherence estimates from pre-event, co-event and post-event interferograms. After histogram matching, it sums the absolute pre-event-to-co-event coherence decrease and co-event-to-post-event coherence increase to form the landslide-classification surface. The paper notes that this method is equivalent to CECL + PECI and requires a second post-event SAR image.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link gives the authors’ code, weights, or configuration. The checked supplement link (https://doi.org/10.5194/nhess-20-3197-2020-supplement) resolves to a PDF, but the link assessment found no reusable code, weights, or configuration. The paper specifies the 3 × 3 pixel boxcar coherence window, the general SAR processing and masking steps, and the method’s inputs and sequence: histogram-match the pre-event and post-event coherence maps to the co-event map, then sum the absolute pre-to-co-event decrease and co-event-to-post-event increase. It also states this is equivalent to CECL + PECI. These details define the decision surface; the reported ROC evaluation varies its threshold rather than requiring a single fixed classification threshold.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible supplement link, https://doi.org/10.5194/nhess-20-3197-2020-supplement, provides no code, weights, or configuration; no other checked paper link provides an implementation of 1C_sum. No cited published implementation or other route for the authors’ new code is identified."
+    },
+    {
+      "name": "1C_max",
+      "description": "Uses boxcar coherence estimates from pre-event, co-event and post-event interferograms. After histogram matching, for each pixel it uses whichever is larger: the pre-event-to-co-event coherence decrease or the co-event-to-post-event coherence increase. It requires a second post-event SAR image.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link gives the authors’ code, weights, or configuration. The checked supplement link (https://doi.org/10.5194/nhess-20-3197-2020-supplement) resolves to a PDF, but the link assessment found no reusable code, weights, or configuration. The paper specifies the 3 × 3 pixel boxcar coherence window and general SAR processing. It describes histogram matching and states that each pixel takes the larger of the pre-event-to-co-event coherence decrease and the co-event-to-post-event coherence increase. The inputs, processing, and decision operation are therefore specified for rebuilding the reported classification surface.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible supplement link, https://doi.org/10.5194/nhess-20-3197-2020-supplement, provides no code, weights, or configuration; no other checked paper link provides an implementation of 1C_max. No cited published implementation or other route for the authors’ new code is identified."
+    },
+    {
+      "name": "post-event coherence increase (PECI)",
+      "description": "Uses boxcar coherence estimates from a co-event interferogram and a post-event interferogram formed from two post-event SAR images. After histogram matching to account for bulk coherence differences, the co-event-to-post-event coherence increase is used as the landslide-classification surface; larger increases indicate landslides.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link gives the authors’ code, weights, or configuration. The checked supplement link (https://doi.org/10.5194/nhess-20-3197-2020-supplement) resolves to a PDF, but the link assessment found no reusable code, weights, or configuration. The paper specifies use of co-event and post-event interferograms, 3 × 3 pixel boxcar coherence estimates, histogram matching to account for bulk coherence differences, and use of the co-event-to-post-event coherence increase as the classification surface. The inputs, processing sequence, and decision signal are sufficiently described to rebuild the workflow.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible supplement link, https://doi.org/10.5194/nhess-20-3197-2020-supplement, provides no code, weights, or configuration; no other checked paper link provides an implementation of post-event coherence increase (PECI). No cited published implementation or other route for the authors’ new code is identified."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Ferrario landslide inventory",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "Zhang et al. landslide inventory",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.2577300"
+      },
+      {
+        "name": "Roback et al. landslide inventory",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5066/F7DZ06F9"
+      },
+      {
+        "name": "Sentinel-1 data",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://scihub.copernicus.eu/"
+      },
+      {
+        "name": "ALOS-2 data",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": null
+      },
+      {
+        "name": "Supplement related to this article",
+        "artifact_kind": [
+          "DATA",
+          "DOCUMENTATION"
+        ],
+        "link": "https://doi.org/10.5194/nhess-20-3197-2020-supplement"
+      },
+      {
+        "name": "JAXA High-Resolution Land Use and Land Cover 30 m resolution map of Japan",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://www.eorc.jaxa.jp/ALOS/en/lulc/lulc_index.html"
+      }
+    ],
+    "author_statement": "The page states: “Three landslide datasets were used in this study”: the Ferrario inventory “is available as a Supplement to that publication”; the Zhang et al. inventory is “available at” https://doi.org/10.5281/zenodo.2577300; and the Roback et al. inventory is “available at” https://doi.org/10.5066/F7DZ06F9. It states: “Sentinel-1 data are open-access and available to download from” https://scihub.copernicus.eu/ and “The ALOS-2 data used in this study were obtained from JAXA but are not open-access.” The page also says the supplement related to this article is available online at https://doi.org/10.5194/nhess-20-3197-2020-supplement. No code availability statement or code link is shown."
+  },
+  "links": [
+    {
+      "url": "https://scihub.copernicus.eu/",
+      "status": "UNCHECKED",
+      "http_status": null,
+      "final_url": null,
+      "note": "Request failed: ConnectTimeout",
+      "name": "Sentinel-1 data",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link was not accessible: the check reported a connection timeout. Its content could not be inspected, so whether it provides Sentinel-1 data could not be determined.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5066/F7DZ06F9",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.sciencebase.gov/catalog/item/582c74fbe4b04d580bd377e8",
+      "note": null,
+      "name": "Roback et al. landslide inventory",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Landslide inventory of Roback et al. (2018)"
+      ],
+      "specifies": [
+        "Landslide inventory of Roback et al. (2018)"
+      ],
+      "found_links": [],
+      "evidence": "The ScienceBase record is titled “Map data of landslides triggered by the 25 April 2015 Mw 7.8 Gorkha, Nepal earthquake” and lists Roback et al. among its originators. It provides a GIS shapefiles ZIP and metadata files, matching the Gorkha landslide inventory used by the paper; this is an earlier, publicly provided dataset, not an artifact produced by the study authors.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.2577300",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/2577300",
+      "note": null,
+      "name": "Zhang et al. landslide inventory",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The Zenodo record is for “Characteristics of landslides triggered by the 2018 Hokkaido Eastern Iburi Earthquake, North Japan” and offers an “Iburi landslide dataset.zip,” described as including a detailed landslide inventory, so it matches the cited Hokkaido inventory. It is a third-party dataset, not data produced by the publication’s authors; it does not provide any dataset or method under the exact names in the supplied lists.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5194/nhess-20-3197-2020-supplement",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://nhess.copernicus.org/articles/20/3197/2020/nhess-20-3197-2020-supplement.pdf",
+      "note": null,
+      "name": "Supplement related to this article",
+      "artifact_kind": [
+        "DATA",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The DOI resolves to a supplementary PDF hosted on the article’s Copernicus page, which identifies it as the supplement to this paper. The PDF was retrieved, but its contents were not available as readable text for inspection; the page does not show links to reusable datasets, code, weights, or configuration files.",
+      "found_on": null
+    },
+    {
+      "url": "https://www.eorc.jaxa.jp/ALOS/en/lulc/lulc_index.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://www.eorc.jaxa.jp/ALOS/en/lulc/lulc_index.html",
+      "note": null,
+      "name": "JAXA High-Resolution Land Use and Land Cover 30 m resolution map of Japan",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The page loaded, but it displays only a JAXA notice that the website and related FTP sites are unavailable. It provides no land-cover map, dataset details, or download links, so the named map could not be verified from this page.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The artifacts for 1C_sum, 1C_max, and post-event coherence increase (PECI) are not available, though their workflows are assessed as likely to be rebuilt. Sentinel-1 and SRTM are obtainable, and the Roback inventory is linked, but ALOS-2 PALSAR-2 is assessed unlikely to be obtained; thus some methods and data are likely to be reconstructed, while the required data are not all readily available."
+}

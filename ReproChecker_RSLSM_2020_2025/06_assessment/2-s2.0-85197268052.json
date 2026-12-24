@@ -1,0 +1,647 @@
+{
+  "datasets": [
+    {
+      "name": "DB-2",
+      "description": "UAV images attributed to Ullo et al. (2021). The authors merge sets A and B, remove duplicate/similar images occurring in both, then split the prepared dataset into training (120), validation (20), and test (10) images.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV data set (Ullo et al. 2021)"
+      ],
+      "link": "https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN",
+      "link_assessment": [
+        {
+          "url": "https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN",
+          "note": null,
+          "name": "Landslide data and code (Mask R-CNN)",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "DB-2",
+            "DB-2 annotations"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible repository contains Mask R-CNN code and notebooks (`custom.py`, `mrcnn/`), plus UAV images and annotation JSON files organized under Set A, Set B, and a k-fold dataset. Those files provide the imagery and annotations used to form DB-2, but the repository does not show the paper’s described merge, duplicate removal, or final 120/20/10 split; it also does not contain code for the paper’s YOLO methods. The repository dates to 2021 and is not identified as belonging to the publication, so it is treated as a third-party source.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible GitHub repository, “Landslide data and code (Mask R-CNN)” (https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN), contains the UAV images in Sets A and B and a k-fold dataset, but the checked-link evidence says it does not provide the authors’ prepared merge, duplicate removal, or final 120/20/10 split. The paper’s §2.1 identifies the source as Ullo et al. (2021), gives 281 images (160 in A and 121 in B), and says they were downloaded from search engines; §2.2 says similar images were deleted and reports the split counts. It does not specify which images were duplicates/similar or how the final split membership was selected. Thus the accessible source data are not the prepared DB-2 as used, and the selection and partition cannot be reconstructed reliably.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN is classified THIRD_PARTY and names DB-2 in provides, with UAV images from Sets A and B. It does not show the paper’s merge, duplicate removal, or final split; researched route: none is recorded in dataset_access."
+    },
+    {
+      "name": "DB-2 annotations",
+      "description": "Reference annotations for the UAV images. After merging the two sets and removing similar images, the authors split the data into training, validation, and test sets and convert the JSON annotations to YOLO format.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV data set (Ullo et al. 2021)"
+      ],
+      "link": "https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN",
+      "link_assessment": [
+        {
+          "url": "https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN",
+          "note": null,
+          "name": "Landslide data and code (Mask R-CNN)",
+          "artifact_kind": [
+            "CODE",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "DB-2",
+            "DB-2 annotations"
+          ],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The accessible repository contains Mask R-CNN code and notebooks (`custom.py`, `mrcnn/`), plus UAV images and annotation JSON files organized under Set A, Set B, and a k-fold dataset. Those files provide the imagery and annotations used to form DB-2, but the repository does not show the paper’s described merge, duplicate removal, or final 120/20/10 split; it also does not contain code for the paper’s YOLO methods. The repository dates to 2021 and is not identified as belonging to the publication, so it is treated as a third-party source.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The same accessible GitHub repository (https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN) contains annotation JSON files for the source sets, but the checked-link evidence says it does not supply the paper’s post-merge, deduplicated annotations or final split. The paper’s §§2.1–2.2 identifies the Ullo et al. UAV source, says similar images were removed, gives training/validation/test counts of 120/20/10, and says the JSON annotations are converted to YOLO format. That conversion is mechanical, but the paper does not identify which similar images were removed or specify exact membership of the prepared splits. The linked source annotations therefore do not determine the labels and partitions as used in this study.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible GitHub repository https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN is classified THIRD_PARTY and names DB-2 annotations in provides, with source annotation JSON files. It does not show the paper’s prepared annotations and final split; researched route: none is recorded in dataset_access."
+    },
+    {
+      "name": "MS-COCO",
+      "description": "The paper says YOLOv5 uses MS-COCO weights and biases and that YOLOv7 is trained using MS-COCO rather than ImageNet. This is the pretraining data behind those model weights, not a landslide-mapping input dataset.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Lin et al. (2015)",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": [
+        {
+          "url": "https://github.com/ultralytics/yolov5",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/ultralytics/yolov5",
+          "note": null,
+          "name": "YOLOv5 (Ultralytics)",
+          "artifact_kind": [
+            "CODE",
+            "CONFIGURATION",
+            "MODEL_WEIGHTS",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "MS-COCO",
+            "YOLOv5n",
+            "YOLOv5s",
+            "YOLOv5m"
+          ],
+          "specifies": [
+            "MS-COCO",
+            "YOLOv5n",
+            "YOLOv5s",
+            "YOLOv5m"
+          ],
+          "found_links": [
+            "https://github.com/ultralytics/yolov5/tree/master/models",
+            "https://github.com/ultralytics/yolov5/releases",
+            "https://github.com/ultralytics/yolov5/tree/master/data",
+            "https://docs.ultralytics.com/datasets/detect/coco"
+          ],
+          "evidence": "The accessible repository is owned by Ultralytics and contains YOLOv5 training and detection code, model YAMLs for the n/s/m variants, COCO configuration and download scripts, and releases with pretrained weights; its README also describes COCO training. This is the third-party framework and pretrained-model resource used by the paper, not the authors’ landslide-specific implementation or trained weights; its documented example settings do not establish the paper’s 412-pixel, batch-size-12, 500-epoch setup.",
+          "found_on": null
+        },
+        {
+          "url": "https://github.com/WongKinYiu/yolov7",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://github.com/WongKinYiu/yolov7",
+          "note": null,
+          "name": "Official YOLOv7 GitHub repository",
+          "artifact_kind": [
+            "CODE",
+            "MODEL_WEIGHTS",
+            "CONFIGURATION",
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "MS-COCO",
+            "YOLOv7-T-MR",
+            "YOLOv7-T-FR",
+            "YOLOv7-FR"
+          ],
+          "specifies": [
+            "MS-COCO",
+            "YOLOv7-T-MR",
+            "YOLOv7-T-FR",
+            "YOLOv7-FR"
+          ],
+          "found_links": [
+            "https://images.cocodataset.org/zips/train2017.zip",
+            "https://images.cocodataset.org/zips/val2017.zip",
+            "https://images.cocodataset.org/zips/test2017.zip",
+            "https://github.com/WongKinYiu/yolov7/releases/download/v0.1/coco2017labels-segments.zip",
+            "https://github.com/WongKinYiu/yolov7/releases/download/v0.1/yolov7-tiny.pt",
+            "https://github.com/WongKinYiu/yolov7/releases/download/v0.1/yolov7.pt"
+          ],
+          "evidence": "The repository is accessible and identifies itself as the implementation of the cited YOLOv7 paper; it contains training and detection code, model configuration files, and released checkpoints. Its README links COCO image archives and labels, and its configs include YOLOv7-tiny and YOLOv7, so it provides the upstream code/configuration basis for the listed YOLOv7 methods and access to MS-COCO. It is a third-party base implementation, not the publication authors’ landslide-specific code or weights; the page does not identify the study’s MR/FR setups or its DB-2 data and annotations.",
+          "found_on": "http://arxiv.org/abs/2207.02696"
+        },
+        {
+          "url": "https://docs.ultralytics.com/datasets/detect/coco",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://docs.ultralytics.com/datasets/detect/coco",
+          "note": null,
+          "name": "COCO Dataset",
+          "artifact_kind": [
+            "DATA",
+            "CONFIGURATION",
+            "DOCUMENTATION"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "MS-COCO"
+          ],
+          "specifies": [
+            "MS-COCO"
+          ],
+          "found_links": [
+            "https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/datasets/coco.yaml",
+            "http://images.cocodataset.org/zips/train2017.zip",
+            "http://images.cocodataset.org/zips/val2017.zip"
+          ],
+          "evidence": "The page loaded and describes COCO, shows a dataset YAML with Train2017, Val2017, and Test2017 splits, and includes download URLs for the training and validation images. It is Ultralytics documentation for the third-party MS-COCO dataset, not an artifact produced for this landslide paper; it does not provide the paper’s YOLOv5 or YOLOv8 implementations or their experimental settings.",
+          "found_on": "https://github.com/ultralytics/yolov5"
+        }
+      ],
+      "dataset_access": {
+        "summary": "MS-COCO is a common-object image dataset maintained by the COCO project and its research collaborators.",
+        "access": "OPEN",
+        "access_notes": "The standard dataset archives are available for direct download from the COCO website, including the commonly distributed 2017 train, validation, and test files.",
+        "source_url": "https://cocodataset.org/#download"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible COCO Dataset page (https://docs.ultralytics.com/datasets/detect/coco) describes Train2017, Val2017, and Test2017 and links the image archives; the accessible official YOLOv7 repository (https://github.com/WongKinYiu/yolov7) also links COCO image archives and labels. These checked links provide the dataset itself, so its likelihood is null. The paper identifies MS-COCO as the pretraining dataset for YOLOv5 and says YOLOv7 uses COCO rather than ImageNet; it does not identify a particular COCO release, but the accessible linked dataset route supplies the standard archives.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible checked links https://docs.ultralytics.com/datasets/detect/coco and https://github.com/WongKinYiu/yolov7 name MS-COCO in provides and link to its archives; the YOLOv5 repository also provides COCO resources. Researched route: dataset_access identifies the open COCO download page, https://cocodataset.org/#download."
+    }
+  ],
+  "methods": [
+    {
+      "name": "YOLOv5n",
+      "description": "The authors implement and train the YOLOv5 nano variant to detect landslide objects, predicting bounding boxes and classes from the satellite and UAV image datasets. YOLOv5 is described as pretrained with MS-COCO weights; the reported setup uses 412-pixel images, batch size 12, and 500 epochs.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; YOLOv5 introduced by Ultralytics",
+      "link": "https://github.com/ultralytics/yolov5",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link gives the authors’ landslide-specific implementation, configuration, or trained weights. The accessible Ultralytics YOLOv5 repository and models directory (https://github.com/ultralytics/yolov5; https://github.com/ultralytics/yolov5/tree/master/models) provide upstream YOLOv5 code and the nano architecture, not the study’s implementation. The paper gives the model family, COCO pretraining, image size (412 in the shared setup; 416 in §2.3.1), batch size 12, 500 epochs, and says the first eleven layers are frozen. It also describes the loss and general workflow. But it does not specify optimizer, learning rate, or augmentation settings, and the conflicting image-size statements hinder exact configuration. DB-2’s duplicate selection and split membership are also unspecified. These missing training and data-preparation details prevent rebuilding an equivalent run with confidence.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Ultralytics links https://github.com/ultralytics/yolov5, https://github.com/ultralytics/yolov5/tree/master/models, and https://github.com/ultralytics/yolov5/releases provide upstream code, configurations, and weights, but not the authors’ landslide-specific implementation or trained weights. No route to that author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv5s",
+      "description": "The authors implement and train the YOLOv5 small variant to detect landslide objects, predicting bounding boxes and classes from the satellite and UAV image datasets. YOLOv5 is described as pretrained with MS-COCO weights; the reported setup uses 412-pixel images, batch size 12, and 500 epochs.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; YOLOv5 introduced by Ultralytics",
+      "link": "https://github.com/ultralytics/yolov5",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ landslide-specific implementation, configuration, or trained weights. The accessible Ultralytics YOLOv5 repository and models directory (https://github.com/ultralytics/yolov5; https://github.com/ultralytics/yolov5/tree/master/models) provide the upstream small model and framework only. The paper describes YOLOv5’s backbone/neck, COCO pretraining, shared input and training settings (412 pixels in the shared setup, batch size 12, 500 epochs), and freezing of the first eleven layers. It does not give optimizer, learning rate, or augmentation settings; §2.3.1 also states an image size of 416, conflicting with the shared 412-pixel setup. The DB-2 duplicate-removal and split-membership procedure is not reproducible from the paper. The method therefore lacks sufficient training and data-preparation detail.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Ultralytics links https://github.com/ultralytics/yolov5, https://github.com/ultralytics/yolov5/tree/master/models, and https://github.com/ultralytics/yolov5/releases provide upstream code, configurations, and weights, but not the authors’ landslide-specific implementation or trained weights. No route to that author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv5m",
+      "description": "The authors implement and train the YOLOv5 medium variant to detect landslide objects, predicting bounding boxes and classes from the satellite and UAV image datasets. YOLOv5 is described as pretrained with MS-COCO weights; the reported setup uses 412-pixel images, batch size 12, and 500 epochs. The paper also says its initial layers were frozen for experimentation.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; YOLOv5 introduced by Ultralytics",
+      "link": "https://github.com/ultralytics/yolov5",
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link supplies the authors’ landslide-specific implementation, configuration, or trained weights. The Ultralytics YOLOv5 repository and model directory (https://github.com/ultralytics/yolov5; https://github.com/ultralytics/yolov5/tree/master/models) provide only the upstream medium architecture/code and generic resources. The paper reports COCO pretraining, image size (412 in the common setup but 416 in §2.3.1), batch size 12, 500 epochs, and freezing the first eleven layers, and describes YOLOv5’s general architecture and loss. It omits optimizer, learning rate, and augmentation settings. The paper also does not specify which DB-2 images were removed as similar or the exact split membership. Those gaps leave the run insufficiently determined.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Ultralytics links https://github.com/ultralytics/yolov5, https://github.com/ultralytics/yolov5/tree/master/models, and https://github.com/ultralytics/yolov5/releases provide upstream code, configurations, and weights, but not the authors’ landslide-specific implementation or trained weights. No route to that author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv6-N",
+      "description": "The authors train the nano YOLOv6 variant on the prepared satellite and UAV datasets and use its bounding-box predictions to detect landslides. The paper describes YOLOv6’s anchor-free detection and updated backbone, neck, and head.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Li et al. (2022), YOLOv6: A single-stage object detection framework for industrial applications",
+      "link": "http://arxiv.org/abs/2209.02976",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ adapted implementation, configuration, or trained weights. The cited arXiv page (http://arxiv.org/abs/2209.02976) is documentation for the upstream YOLOv6 framework, not this landslide experiment’s implementation. The paper describes the general YOLOv6 backbone, neck, head, anchor-free approach, and VFLoss/DFLoss, and gives shared image-size, batch-size, and epoch settings. It does not specify the exact nano configuration as used, optimizer, learning rate, augmentation settings, or experiment-specific training configuration. The DB-2 duplicate selection and split membership are also not given. The framework description and reported general settings are not enough to reconstruct this variant’s workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible cited link http://arxiv.org/abs/2209.02976 provides documentation for upstream YOLOv6, not the authors’ adapted landslide implementation, configuration, or weights. No route to the author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv6-T",
+      "description": "The authors train the tiny YOLOv6 variant on the prepared satellite and UAV datasets and use its bounding-box predictions to detect landslides. The paper describes YOLOv6’s anchor-free detection and updated backbone, neck, and head.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Li et al. (2022), YOLOv6: A single-stage object detection framework for industrial applications",
+      "link": "http://arxiv.org/abs/2209.02976",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ adapted implementation, configuration, or trained weights. The cited arXiv page (http://arxiv.org/abs/2209.02976) documents upstream YOLOv6 but does not give this study’s experiment setup. The paper describes the general YOLOv6 architecture, anchor-free method, and classification/regression losses, and reports shared input size, batch size, and epochs. It does not specify the exact tiny-model configuration used, optimizer, learning rate, augmentation settings, or other experiment-specific training details. The paper also leaves DB-2 duplicate selection and final split membership unspecified. These omissions prevent a practitioner from rebuilding the described run adequately.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible cited link http://arxiv.org/abs/2209.02976 provides documentation for upstream YOLOv6, not the authors’ adapted landslide implementation, configuration, or weights. No route to the author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv6-S",
+      "description": "The authors train the small YOLOv6 variant on the prepared satellite and UAV datasets and use its bounding-box predictions to detect landslides. The paper describes YOLOv6’s anchor-free detection and updated backbone, neck, and head.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Li et al. (2022), YOLOv6: A single-stage object detection framework for industrial applications",
+      "link": "http://arxiv.org/abs/2209.02976",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ adapted implementation, configuration, or trained weights. The cited YOLOv6 arXiv page (http://arxiv.org/abs/2209.02976) is upstream documentation rather than the authors’ study-specific artifact. The paper explains YOLOv6’s general backbone, neck, head, anchor-free approach, and losses, and gives shared image-size, batch-size, and epoch values. It does not state the exact small-model configuration used or provide optimizer, learning rate, augmentation settings, and other run-specific training values. DB-2’s duplicate removal and final split membership are not specified either. The described method is consequently underdetermined for reproduction.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible cited link http://arxiv.org/abs/2209.02976 provides documentation for upstream YOLOv6, not the authors’ adapted landslide implementation, configuration, or weights. No route to the author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv7-T-MR",
+      "description": "The authors train the tiny YOLOv7 variant in the multiresolution scenario on the prepared satellite and UAV datasets, then use its bounding-box predictions to detect landslides. This is the tiny multiresolution configuration, distinct from the fixed-resolution configurations.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Wang et al. (2022a), YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors",
+      "link": "http://arxiv.org/abs/2207.02696",
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ adapted implementation, configuration, or trained weights. The official upstream YOLOv7 repository (https://github.com/WongKinYiu/yolov7), reached through the cited arXiv page, provides base code, configurations, and checkpoints, not the study’s multiresolution setup. The paper explains major YOLOv7 components and reports general training settings, but does not define what resolutions or multiresolution sampling schedule “MR” uses; this is especially unclear alongside the shared single image-size value. It also omits optimizer, learning rate, and augmentation settings. DB-2’s duplicate selection and exact prepared split are not specified. The missing MR configuration and training details make the method unlikely to be rebuilt as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible cited link http://arxiv.org/abs/2207.02696 and the linked repository https://github.com/WongKinYiu/yolov7 provide upstream YOLOv7 resources, not the authors’ multiresolution configuration or adapted implementation. No route to that author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv7-T-FR",
+      "description": "The authors train the tiny YOLOv7 variant in the fixed-resolution scenario on the prepared satellite and UAV datasets, then use its bounding-box predictions to detect landslides.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Wang et al. (2022a), YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors",
+      "link": "http://arxiv.org/abs/2207.02696",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ fixed-resolution landslide implementation, experiment configuration, or trained weights. The official YOLOv7 repository (https://github.com/WongKinYiu/yolov7) supplies the upstream implementation and model resources only. The paper describes the general YOLOv7 architecture and training concepts, and reports common input-size, batch-size, and epoch settings, but does not state the experiment’s optimizer, learning rate, or augmentation settings, nor sufficiently detail the fixed-resolution training configuration. The DB-2 duplicate-removal and final split membership are also unspecified. The upstream code does not fill in these study-specific choices, so the workflow is not reproducible from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible cited link http://arxiv.org/abs/2207.02696 and the linked repository https://github.com/WongKinYiu/yolov7 provide upstream YOLOv7 resources, not the authors’ fixed-resolution configuration or adapted implementation. No route to that author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv7-FR",
+      "description": "The authors train YOLOv7 in the fixed-resolution scenario on the prepared satellite and UAV datasets, then use its bounding-box predictions to detect landslides. This is distinct from the tiny fixed-resolution and tiny multiresolution configurations.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Wang et al. (2022a), YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors",
+      "link": "http://arxiv.org/abs/2207.02696",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ adapted fixed-resolution implementation, configuration, or trained weights. The official upstream YOLOv7 repository (https://github.com/WongKinYiu/yolov7) provides generic code, configurations, and checkpoints, not the study-specific run. The paper describes YOLOv7’s major modules and general training ideas and gives shared input-size, batch-size, and epoch values, but omits optimizer, learning rate, augmentation settings, and sufficient details of the fixed-resolution experiment configuration. It also does not specify DB-2 duplicate selection or final split membership. Those missing choices leave the described workflow insufficiently defined.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible cited link http://arxiv.org/abs/2207.02696 and the linked repository https://github.com/WongKinYiu/yolov7 provide upstream YOLOv7 resources, not the authors’ fixed-resolution configuration or adapted implementation. No route to that author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv8n",
+      "description": "The authors implement and train the YOLOv8 nano variant to detect landslide objects, predicting bounding boxes and classes from the satellite and UAV image datasets. The paper identifies YOLOv8 object-detection models as pretrained on the COCO detection dataset; the reported shared setup uses 412-pixel images, batch size 12, and 500 epochs.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; Ultralytics",
+      "link": "https://docs.ultralytics.com/",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ YOLOv8 landslide implementation, configuration, or trained weights. The checked Ultralytics documentation page (https://docs.ultralytics.com/) is general documentation and explicitly does not provide this study’s implementation or setup. The paper identifies YOLOv8n, describes its backbone changes, anchor-free detection, distribution focal loss, and mosaic augmentation, and reports shared image size, batch size, and epochs. It does not specify optimizer, learning rate, or concrete augmentation settings, and it gives no study-specific code/configuration. DB-2 duplicate selection and final split membership also remain unclear. These omissions mean the described run cannot be rebuilt reliably from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible link https://docs.ultralytics.com/ is general documentation and provides no authors’ YOLOv8n implementation, weights, or configuration. No route to the author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv8s",
+      "description": "The authors implement and train the YOLOv8 small variant to detect landslide objects, predicting bounding boxes and classes from the satellite and UAV image datasets. The paper identifies YOLOv8 object-detection models as pretrained on the COCO detection dataset; the reported shared setup uses 412-pixel images, batch size 12, and 500 epochs.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; Ultralytics",
+      "link": "https://docs.ultralytics.com/",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ YOLOv8 landslide implementation, configuration, or trained weights. The accessible Ultralytics documentation page (https://docs.ultralytics.com/) provides general guidance only, not this study’s implementation or experiment configuration. The paper describes the YOLOv8 model changes and loss, mentions mosaic augmentation, and gives common image-size, batch-size, and epoch values. It omits optimizer, learning rate, and specific augmentation settings, and provides no exact study-specific configuration. The DB-2 duplicate-selection and split-membership details are also absent. The described workflow is not sufficiently determined for reproduction.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible link https://docs.ultralytics.com/ is general documentation and provides no authors’ YOLOv8s implementation, weights, or configuration. No route to the author-specific artifact was found."
+    },
+    {
+      "name": "YOLOv8m",
+      "description": "The authors implement and train the YOLOv8 medium variant to detect landslide objects, predicting bounding boxes and classes from the satellite and UAV image datasets. The paper identifies YOLOv8 object-detection models as pretrained on the COCO detection dataset; the reported shared setup uses 412-pixel images, batch size 12, and 500 epochs.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors; Ultralytics",
+      "link": "https://docs.ultralytics.com/",
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ YOLOv8 landslide implementation, configuration, or trained weights. The checked Ultralytics documentation page (https://docs.ultralytics.com/) gives general YOLO guidance, not the study’s implementation or settings. The paper describes the YOLOv8 architecture changes, distribution focal loss, and mosaic augmentation, and reports common image size, batch size, and epoch settings. It does not state optimizer, learning rate, or exact augmentation settings, and lacks a study-specific configuration. The paper also leaves DB-2 duplicate removal and final split membership unspecified. Those missing training and data details make the method unlikely to be rebuilt as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible link https://docs.ultralytics.com/ is general documentation and provides no authors’ YOLOv8m implementation, weights, or configuration. No route to the author-specific artifact was found."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/amritamohan61/Landslide-data-and-code_Mask-R-CNN",
+      "note": null,
+      "name": "Landslide data and code (Mask R-CNN)",
+      "artifact_kind": [
+        "CODE",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "DB-2",
+        "DB-2 annotations"
+      ],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible repository contains Mask R-CNN code and notebooks (`custom.py`, `mrcnn/`), plus UAV images and annotation JSON files organized under Set A, Set B, and a k-fold dataset. Those files provide the imagery and annotations used to form DB-2, but the repository does not show the paper’s described merge, duplicate removal, or final 120/20/10 split; it also does not contain code for the paper’s YOLO methods. The repository dates to 2021 and is not identified as belonging to the publication, so it is treated as a third-party source.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/ultralytics/yolov5",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ultralytics/yolov5",
+      "note": null,
+      "name": "YOLOv5 (Ultralytics)",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "MODEL_WEIGHTS",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "MS-COCO",
+        "YOLOv5n",
+        "YOLOv5s",
+        "YOLOv5m"
+      ],
+      "specifies": [
+        "MS-COCO",
+        "YOLOv5n",
+        "YOLOv5s",
+        "YOLOv5m"
+      ],
+      "found_links": [
+        "https://github.com/ultralytics/yolov5/tree/master/models",
+        "https://github.com/ultralytics/yolov5/releases",
+        "https://github.com/ultralytics/yolov5/tree/master/data",
+        "https://docs.ultralytics.com/datasets/detect/coco"
+      ],
+      "evidence": "The accessible repository is owned by Ultralytics and contains YOLOv5 training and detection code, model YAMLs for the n/s/m variants, COCO configuration and download scripts, and releases with pretrained weights; its README also describes COCO training. This is the third-party framework and pretrained-model resource used by the paper, not the authors’ landslide-specific implementation or trained weights; its documented example settings do not establish the paper’s 412-pixel, batch-size-12, 500-epoch setup.",
+      "found_on": null
+    },
+    {
+      "url": "https://docs.ultralytics.com/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://docs.ultralytics.com/",
+      "note": null,
+      "name": "YOLOv8 documentation (Ultralytics)",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible page is Ultralytics’ general YOLO documentation, not material produced by the paper’s authors. It contains general usage guidance and mentions YOLOv8, but does not provide the paper’s YOLOv8n, YOLOv8s, or YOLOv8m implementation, weights, or configurations, or specify the paper’s reported training setup.",
+      "found_on": null
+    },
+    {
+      "url": "http://arxiv.org/abs/2209.02976",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2209.02976",
+      "note": null,
+      "name": "YOLOv6: A Single-Stage Object Detection Framework for Industrial Applications",
+      "artifact_kind": [
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible arXiv page identifies a technical report by Li et al. on YOLOv6, the third-party framework cited for the paper’s YOLOv6-N, YOLOv6-T, and YOLOv6-S methods. The page provides documentation, not the study’s implementation code, trained weights, configuration, or data; it does not show details specific to those variants as used in this study.",
+      "found_on": null
+    },
+    {
+      "url": "http://arxiv.org/abs/2207.02696",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2207.02696",
+      "note": null,
+      "name": "YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors",
+      "artifact_kind": [
+        "DOCUMENTATION",
+        "CODE",
+        "MODEL_WEIGHTS"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "YOLOv7-T-MR",
+        "YOLOv7-T-FR",
+        "YOLOv7-FR"
+      ],
+      "specifies": [],
+      "found_links": [
+        "https://github.com/WongKinYiu/yolov7"
+      ],
+      "evidence": "The arXiv page is Wang et al.'s YOLOv7 paper and links to the official implementation at https://github.com/WongKinYiu/yolov7. That repository contains detection and training code, YOLOv7/tiny configurations, and released checkpoints, providing upstream resources for the cited adapted methods; it is third-party material, not the landslide study's own adapted code or trained weights.",
+      "found_on": null
+    },
+    {
+      "url": "https://github.com/ultralytics/yolov5/tree/master/models",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ultralytics/yolov5/tree/master/models",
+      "note": null,
+      "name": "Ultralytics YOLOv5 models directory",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "YOLOv5n",
+        "YOLOv5s",
+        "YOLOv5m"
+      ],
+      "specifies": [
+        "YOLOv5n",
+        "YOLOv5s",
+        "YOLOv5m"
+      ],
+      "found_links": null,
+      "evidence": "The accessible directory in the ultralytics/yolov5 repository contains model implementation files, including models/yolo.py, and architecture configuration files models/yolov5n.yaml, models/yolov5s.yaml, and models/yolov5m.yaml. It provides and specifies the upstream YOLOv5 code/configurations used by the paper, but is Ultralytics’ third-party repository, not an author-produced artifact; it does not provide the paper’s landslide datasets or trained weights.",
+      "found_on": "https://github.com/ultralytics/yolov5"
+    },
+    {
+      "url": "https://github.com/ultralytics/yolov5/releases",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ultralytics/yolov5/releases",
+      "note": null,
+      "name": "Ultralytics YOLOv5 releases",
+      "artifact_kind": [
+        "MODEL_WEIGHTS",
+        "DOCUMENTATION"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "YOLOv5n",
+        "YOLOv5s",
+        "YOLOv5m"
+      ],
+      "specifies": [
+        "YOLOv5n",
+        "YOLOv5s",
+        "YOLOv5m"
+      ],
+      "found_links": null,
+      "evidence": "The accessible releases page is maintained by Ultralytics and lists YOLOv5 checkpoint downloads, including nano, small, and medium variants, along with release notes and generic training details. It provides third-party YOLOv5 model weights relevant to the methods in the paper, but does not provide this study’s landslide data, experiment-specific settings, or paper-trained weights.",
+      "found_on": "https://github.com/ultralytics/yolov5"
+    },
+    {
+      "url": "https://github.com/ultralytics/yolov5/tree/master/data",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/ultralytics/yolov5/tree/master/data",
+      "note": null,
+      "name": "YOLOv5 data directory",
+      "artifact_kind": [
+        "CODE",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": [],
+      "evidence": "The accessible directory belongs to the Ultralytics YOLOv5 repository, not the publication’s authors. It contains generic dataset YAML files, hyperparameter YAMLs, dataset-download scripts, and sample images; it does not show the paper’s landslide datasets, annotations, or experiment-specific settings, so it provides none of the named analysis datasets or methods.",
+      "found_on": "https://github.com/ultralytics/yolov5"
+    },
+    {
+      "url": "https://github.com/WongKinYiu/yolov7",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://github.com/WongKinYiu/yolov7",
+      "note": null,
+      "name": "Official YOLOv7 GitHub repository",
+      "artifact_kind": [
+        "CODE",
+        "MODEL_WEIGHTS",
+        "CONFIGURATION",
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "MS-COCO",
+        "YOLOv7-T-MR",
+        "YOLOv7-T-FR",
+        "YOLOv7-FR"
+      ],
+      "specifies": [
+        "MS-COCO",
+        "YOLOv7-T-MR",
+        "YOLOv7-T-FR",
+        "YOLOv7-FR"
+      ],
+      "found_links": [
+        "https://images.cocodataset.org/zips/train2017.zip",
+        "https://images.cocodataset.org/zips/val2017.zip",
+        "https://images.cocodataset.org/zips/test2017.zip",
+        "https://github.com/WongKinYiu/yolov7/releases/download/v0.1/coco2017labels-segments.zip",
+        "https://github.com/WongKinYiu/yolov7/releases/download/v0.1/yolov7-tiny.pt",
+        "https://github.com/WongKinYiu/yolov7/releases/download/v0.1/yolov7.pt"
+      ],
+      "evidence": "The repository is accessible and identifies itself as the implementation of the cited YOLOv7 paper; it contains training and detection code, model configuration files, and released checkpoints. Its README links COCO image archives and labels, and its configs include YOLOv7-tiny and YOLOv7, so it provides the upstream code/configuration basis for the listed YOLOv7 methods and access to MS-COCO. It is a third-party base implementation, not the publication authors’ landslide-specific code or weights; the page does not identify the study’s MR/FR setups or its DB-2 data and annotations.",
+      "found_on": "http://arxiv.org/abs/2207.02696"
+    }
+  ],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "DB-2 and DB-2 annotations are named as provided by the accessible GitHub link, so the required data artifacts are available. None of the twelve methods has an available author-specific implementation; MS-COCO is pretraining-only and excluded from required datasets."
+}

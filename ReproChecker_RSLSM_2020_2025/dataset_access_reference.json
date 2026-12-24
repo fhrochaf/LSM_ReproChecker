@@ -1,0 +1,1227 @@
+{
+  "sentinel 2 level 1c scenes": {
+    "name": "Sentinel-2 Level-1C scenes",
+    "summary": "Sentinel-2 Level-1C satellite imagery is produced under the EU Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The named scenes are freely obtainable as Sentinel-2 Level-1C products through the Copernicus Data Space Ecosystem; downloading through its portal requires a free account. The former Sentinel Scientific Data Hub is no longer operating.",
+    "source_url": "https://sentinels.copernicus.eu/web/sentinel/-/copernicus-open-access-hub-is-closing-copernicus-sentinel-data-access-is-now-fully-available-through-the-copernicus-data-space-ecosystem"
+  },
+  "geomorphological map": {
+    "name": "geomorphological map",
+    "summary": "The map is identified as Perrone et al. (2021), but the search did not establish a definitive map catalogue or distribution provider.",
+    "access": "UNKNOWN",
+    "access_notes": "No definitive public catalogue or provider for the specific map was found in the live search; the paper’s description and citation do not establish how to obtain the map itself.",
+    "source_url": null
+  },
+  "hr gldd": {
+    "name": "HR-GLDD",
+    "summary": "HR-GLDD is a high-resolution global landslide dataset created by Meena and colleagues, with PlanetScope image patches and landslide masks, hosted on Zenodo.",
+    "access": "OPEN",
+    "access_notes": "Download the dataset files from its open Zenodo record; the record identifies the dataset as open.",
+    "source_url": "https://zenodo.org/records/7189381"
+  },
+  "imagenet 22k": {
+    "name": "ImageNet-22K",
+    "summary": "ImageNet-22K is the full ImageNet image dataset spanning 21,841 classes, maintained by the ImageNet project at Stanford and Princeton.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The ImageNet project’s download route requires login or an access request and agreement to its terms. A Hugging Face copy of the full 21,841-class dataset is also gated and requires login and acceptance of ImageNet terms; no unrestricted route to the named full dataset was found.",
+    "source_url": "https://image-net.org/download.php"
+  },
+  "lidar–dtm data with a 1 m × 1 m resolution": {
+    "name": "lidar–DTM data with a 1 m × 1 m resolution",
+    "summary": "This is a 1 m digital terrain model for Thuringia, distributed as open height data by the Thuringian State Office for Land Management and Geoinformation (TLBG) through GDI-Th.",
+    "access": "OPEN",
+    "access_notes": "The Thuringian geoportal’s open height-data service provides the 1 m DTM as downloadable tiles; the portal identifies the data as open geodata and indicates no account requirement.",
+    "source_url": "https://geoportal.thueringen.de/gdi-th/download-offene-geodaten/download-hoehendaten"
+  },
+  "imagenet": {
+    "name": "ImageNet",
+    "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+    "source_url": "https://image-net.org/download.php"
+  },
+  "tin italy": {
+    "name": "TIN Italy",
+    "summary": "TINITALY/1.1 is a 10 m digital elevation model of Italy maintained and distributed by the Istituto Nazionale di Geofisica e Vulcanologia (INGV).",
+    "access": "OPEN",
+    "access_notes": "INGV provides downloadable DEM tiles and describes the 10 m product as freely available under CC BY 4.0.",
+    "source_url": "https://tinitaly.pi.ingv.it/Download_Area1_1.html"
+  },
+  "italian national land consumption map 2022": {
+    "name": "Italian national land consumption map 2022",
+    "summary": "The Italian national land-consumption map is produced by ISPRA with the National System for Environmental Protection (SNPA).",
+    "access": "OPEN",
+    "access_notes": "ISPRA’s data page links to a repository for downloading the official land-consumption cartography and associated data; the 2022 map is part of the national map series.",
+    "source_url": "https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/suolo/il-consumo-di-suolo/i-dati-sul-consumo-di-suolo"
+  },
+  "l4s 256 rgb ortho image chips": {
+    "name": "L4S-256 RGB ortho-image chips",
+    "summary": "These are RGB chips from the Landslide Segmentation from Satellite Images dataset attributed to Barman and listed on Kaggle.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The matching Landslide Segmentation from Satellite Images dataset is listed on Kaggle by Niyar R. Barman; downloading from Kaggle requires a free account. The search did not find a separate, account-free provider for the RGB chips.",
+    "source_url": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided"
+  },
+  "l4s 256 binary masks": {
+    "name": "L4S-256 binary masks",
+    "summary": "These are binary landslide masks paired with the L4S-256 RGB chips in the Landslide Segmentation from Satellite Images dataset attributed to Barman.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The matching Landslide Segmentation from Satellite Images dataset is listed on Kaggle by Niyar R. Barman; downloading from Kaggle requires a free account. The search did not find a separate, account-free provider for the paired masks.",
+    "source_url": "https://www.kaggle.com/datasets/niyarrbarman/landslide-divided"
+  },
+  "coco dataset": {
+    "name": "COCO dataset",
+    "summary": "The Common Objects in Context (COCO) image and annotation dataset is maintained by the COCO project.",
+    "access": "OPEN",
+    "access_notes": "The COCO download page provides downloadable image and annotation files; downloading is free, subject to the dataset terms of use.",
+    "source_url": "https://cocodataset.org/dataset/download.htm"
+  },
+  "google earth pro historical imagery": {
+    "name": "Google Earth Pro historical imagery",
+    "summary": "Historical satellite and aerial imagery is made viewable through Google Earth Pro, which Google provides as free desktop software.",
+    "access": "OPEN",
+    "access_notes": "Google Earth Pro provides a historical-imagery timeline for viewing available past imagery. This is access through Google Earth’s viewer, not a public download of the original imagery scenes.",
+    "source_url": "https://maps.google.com/intl/en/earth/versions"
+  },
+  "esri satellite map": {
+    "name": "ESRI Satellite (ArcGIS/World_Imagery) map",
+    "summary": "World Imagery is an Esri basemap that combines satellite and aerial imagery from commercial and contributor sources.",
+    "access": "OPEN",
+    "access_notes": "Available as a basemap through ArcGIS Online and the World Imagery service used by mapping clients such as QGIS QuickMapServices. This provides access to the map layer, not the underlying source imagery assets.",
+    "source_url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+  },
+  "database a": {
+    "name": "Database A",
+    "summary": "This is the 4,544-image Guizhou landslide crack and non-crack collection described in the paper citing Cheng et al. (2021).",
+    "access": "UNKNOWN",
+    "access_notes": "The live search found the cited Cheng et al. article but no definitive public catalogue or provider for this specific 4,544-image collection; the article citation alone does not establish a way to obtain it.",
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S0013795221002511"
+  },
+  "bijie landslide dataset": {
+    "name": "Bijie landslide dataset",
+    "summary": "The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+    "access": "OPEN",
+    "access_notes": "The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+    "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+  },
+  "hiroshima landslide inventory": {
+    "name": "Hiroshima landslide inventory",
+    "summary": "The 2018 Hiroshima landslide distribution inventory was produced by the Hiroshima University July 2018 Heavy Rain Disaster Survey Group and is hosted by the Association of Japanese Geographers.",
+    "access": "OPEN",
+    "access_notes": "The Association of Japanese Geographers’ disaster-response page offers downloadable zipped files, including KML, GeoJSON, and shapefile-format data for the final distribution map.",
+    "source_url": "https://ajg-disaster.blogspot.com/2018/07/3077.html"
+  },
+  "bijie landslide detection database": {
+    "name": "Bijie landslide detection database",
+    "summary": "The Bijie landslide detection database is the Wuhan University GPCV collection of TripleSat imagery samples, landslide boundaries, and DEMs for landslide detection.",
+    "access": "OPEN",
+    "access_notes": "The Wuhan University GPCV page identifies the Bijie collection as open and provides its dataset access/download section.",
+    "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+  },
+  "alos dem": {
+    "name": "ALOS DEM",
+    "summary": "The paper’s unspecified JAXA ALOS DEM is an elevation product; the JAXA product catalogue identifies AW3D30 as its global 30 m ALOS-derived DSM product.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The paper gives no product version or retrieval record, so the exact ALOS DEM cannot be identified definitively. For the standard global 30 m ALOS elevation product, JAXA’s AW3D30 is free but file download requires user registration.",
+    "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30"
+  },
+  "google earth": {
+    "name": "Google Earth",
+    "summary": "Google Earth provides a viewer for historical satellite and aerial imagery from multiple imagery providers, including the named commercial sources.",
+    "access": "OPEN",
+    "access_notes": "Google Earth’s historical-imagery viewer lets users inspect available historical imagery at no charge. This is viewer access; it does not provide unrestricted downloads of the original CNES/Airbus, DigitalGlobe, or SPOT scene files.",
+    "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+  },
+  "alos world 3d": {
+    "name": "ALOS World 3D (AW3D30)",
+    "summary": "AW3D30 is JAXA’s global 30 m digital surface model derived from ALOS PRISM imagery.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "JAXA distributes AW3D30 free of charge, but its official download instructions require users to create an account before downloading data files.",
+    "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30"
+  },
+  "computer vision benchmark datasets": {
+    "name": "computer vision benchmark datasets",
+    "summary": "The paper cites unspecified computer-vision benchmark datasets in connection with SAM training but does not identify a particular dataset or its maintainer.",
+    "access": "UNKNOWN",
+    "access_notes": "The cited SAM paper identifies the SA-1B dataset, but the description supplied here does not establish that this is the product meant by “computer vision benchmark datasets,” nor does it name the individual datasets. No definitive provider or catalogue for the unnamed product could be identified.",
+    "source_url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf"
+  },
+  "google imagery": {
+    "name": "Google imagery",
+    "summary": "Google imagery is satellite and aerial imagery displayed through Google Maps and Google Earth, with imagery sourced from Google and its providers.",
+    "access": "OPEN",
+    "access_notes": "Imagery can be viewed through Google Maps or Google Earth as a visual reference without an account. This is viewing access, not an open download route for the underlying imagery; Google’s satellite-tile API requires an API key and follows its service and pricing terms.",
+    "source_url": "https://developers.google.com/maps/documentation/tile/satellite"
+  },
+  "voc dataset": {
+    "name": "VOC dataset",
+    "summary": "PASCAL VOC is an object-recognition and segmentation benchmark maintained by the PASCAL Visual Object Classes project.",
+    "access": "OPEN",
+    "access_notes": "The dataset is downloadable without an account through the PASCAL VOC source and is also distributed through dataset tools such as TensorFlow Datasets. The paper does not specify a release or split, so this judgement is for the dataset as normally distributed.",
+    "source_url": "https://www.tensorflow.org/datasets/catalog/voc"
+  },
+  "shuttle radar topography mission digital elevation data": {
+    "name": "Shuttle Radar Topography Mission digital elevation data",
+    "summary": "SRTM elevation data were produced by the Shuttle Radar Topography Mission and are distributed by the U.S. Geological Survey (USGS).",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "USGS EROS provides SRTM 1 Arc-Second Global data at no cost through EarthExplorer; downloading through that portal requires a user account. The paper does not identify a version or resolution.",
+    "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+  },
+  "sentinel 2 images": {
+    "name": "Sentinel-2 images",
+    "summary": "Sentinel-2 multispectral satellite imagery is produced for the Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "Copernicus Sentinel data are free and open, with access through the Copernicus Data Space Ecosystem using a registered account. The paper does not specify a product level or retrieval record, so this judgement is for Sentinel-2 imagery as normally distributed.",
+    "source_url": "https://sentinels.copernicus.eu/sentinel-data-access/registration"
+  },
+  "nasa dem": {
+    "name": "NASA DEM",
+    "summary": "NASADEM is a global elevation model produced by NASA’s Jet Propulsion Laboratory and distributed through NASA’s Land Processes Distributed Active Archive Center.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "NASA Earthdata lists NASADEM 1-arc-second data as openly shared without restriction; downloading from NASA Earthdata requires a free Earthdata account.",
+    "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001"
+  },
+  "kodagu nrsc landslide data": {
+    "name": "Kodagu NRSC landslide data",
+    "summary": "This is NRSC landslide mapping for Kodagu, listed through the Indian Space Research Organisation’s Bhuvan geoportal.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "Bhuvan’s landslide service publicly lists landslide inventories, including Karnataka mapping, and Bhuvan describes data downloads through its services as available with login credentials. The search found the portal and inventory listing, but did not definitively confirm a downloadable file for this exact Kodagu product.",
+    "source_url": "https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/landslide/landslide.php"
+  },
+  "kotrupi nrsc landslide extent": {
+    "name": "Kotrupi NRSC landslide extent",
+    "summary": "This is the NRSC-annotated Kotrupi landslide extent referenced in Roy et al. (2018), rather than a separately identified public data release.",
+    "access": "UNKNOWN",
+    "access_notes": "Search found the cited Kotrupi study and NRSC-related mapping context, but no definitive public catalogue or download provider for the specific extent used as ground truth.",
+    "source_url": "https://www.isro.gov.in/media_isro/pdf/LandslideAtlas_2023.pdf"
+  },
+  "google earth pro imagery": {
+    "name": "Google Earth Pro imagery",
+    "summary": "Google Earth Pro provides Google Earth satellite and aerial imagery, including historical imagery where available.",
+    "access": "OPEN",
+    "access_notes": "Google Earth Pro imagery can be viewed through the free desktop application without an account. This is viewing access; the imagery is not an open archive of downloadable source scenes, and use is subject to Google’s terms.",
+    "source_url": "https://www.google.com/help/terms_maps"
+  },
+  "nrsc landslide data for kodagu": {
+    "name": "NRSC landslide data for Kodagu",
+    "summary": "This is NRSC landslide extent mapping for Kodagu, accessed through Bhuvan, the Indian Space Research Organisation’s geoportal.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "Bhuvan lists landslide inventories and describes data downloads through its services as available with login credentials. The search found the portal listing, but did not definitively confirm a downloadable file for this exact Kodagu product.",
+    "source_url": "https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/landslide/landslide.php"
+  },
+  "google earth imagery": {
+    "name": "Google Earth imagery",
+    "summary": "Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+    "access": "OPEN",
+    "access_notes": "Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+    "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+  },
+  "ssl4eo s12": {
+    "name": "SSL4EO-S12",
+    "summary": "SSL4EO-S12 is a multimodal Sentinel-1 and Sentinel-2 pretraining dataset released by the Wang et al. research team.",
+    "access": "OPEN",
+    "access_notes": "The dataset repository says the full raw dataset and compressed versions are available through mediaTUM, and provides an example subset via Google Drive. The named dataset includes Sentinel-2 TOA/Level-1C data; the repository describes Sentinel-2 TOA multispectral imagery.",
+    "source_url": "https://github.com/zhu-xlab/SSL4EO-S12"
+  },
+  "ms coco": {
+    "name": "MS-COCO",
+    "summary": "MS-COCO is a common-object image dataset maintained by the COCO project and its research collaborators.",
+    "access": "OPEN",
+    "access_notes": "The standard dataset archives are available for direct download from the COCO website, including the commonly distributed 2017 train, validation, and test files.",
+    "source_url": "https://cocodataset.org/#download"
+  },
+  "google earth images": {
+    "name": "Google Earth images",
+    "summary": "Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+    "access": "OPEN",
+    "access_notes": "Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+    "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+  },
+  "landslide distribution data provided by zhao et al.": {
+    "name": "landslide distribution data provided by Zhao et al.",
+    "summary": "This is landslide-distribution data attributed in the paper to Zhao et al. and used to cross-check an interpreted inventory.",
+    "access": "UNKNOWN",
+    "access_notes": "The citation is given only as “Zhao et al. [45]” and the description does not identify an event, location, or full reference. Live searches did not find a definitive matching dataset or public provider/catalogue, so its access route could not be established.",
+    "source_url": null
+  },
+  "landslide4sense": {
+    "name": "Landslide4Sense",
+    "summary": "Landslide4Sense is a multisensor landslide-detection benchmark dataset released by the Landslide4Sense research team.",
+    "access": "OPEN",
+    "access_notes": "The dataset is available for download from its Zenodo record, which describes the 3,799 training, 245 validation, and 800 test patches and their 14 bands.",
+    "source_url": "https://zenodo.org/records/10463239"
+  },
+  "sentinel 1a slc data": {
+    "name": "Sentinel-1A SLC data",
+    "summary": "Sentinel-1A SLC data are single-look complex radar scenes from ESA’s Sentinel-1 mission, distributed by NASA’s Alaska Satellite Facility DAAC.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "ASF DAAC provides Sentinel-1 SLC products through Vertex and related services. Download access uses a free Earthdata Login account; Copernicus Data Space also provides Sentinel-1 SLC products through its account-based service.",
+    "source_url": "https://asf.alaska.edu/notices/compressed-sentinel-1-data-files-again-available-through-asf"
+  },
+  "30 m srtm dem": {
+    "name": "30 m SRTM DEM",
+    "summary": "The 30 m SRTM DEM is a near-global elevation product from the Shuttle Radar Topography Mission, archived and distributed by NASA and USGS data services.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The 1-arc-second (~30 m) SRTM product is available through USGS EarthExplorer and NASA LP DAAC services. USGS says free registration is required for downloading global elevation data.",
+    "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm"
+  },
+  "landslide validation data": {
+    "name": "landslide validation data",
+    "summary": "This is a Luding earthquake landslide inventory attributed to Zhang et al. (2023) and the Institute of Mountain Hazards and Environment, Chinese Academy of Sciences.",
+    "access": "OPEN",
+    "access_notes": "A public catalogue record for the Zhang et al. Luding inventory directs users to download the data from the Mountain Science Data Center (MSDC). Note: the catalogue description reports 8,685 landslides covering 30.7 km², which differs from the counts in the supplied description, so the exact version match is not definitive.",
+    "source_url": "https://cnrds.imde.ac.cn/datasets/bf4c0551-80c5-53f4-94a3-a1c742e0842c"
+  },
+  "sa 1b": {
+    "name": "SA-1B",
+    "summary": "SA-1B is Meta’s large image-and-mask dataset created for training general-purpose image segmentation models.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "Meta’s official SA-1B page provides the dataset under its Data License, which users must accept and follow; access is for purposes permitted by that license.",
+    "source_url": "https://ai.meta.com/datasets/segment-anything"
+  },
+  "sentinel 2": {
+    "name": "Sentinel-2",
+    "summary": "Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+    "access": "OPEN",
+    "access_notes": "The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+    "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+  },
+  "hualien 2019": {
+    "name": "Hualien-2019",
+    "summary": "The paper identifies this as a Hualien 2019 earthquake-landslide reference catalogue from Taiwan’s Agency of Rural Development and Soil and Water Conservation, MOA.",
+    "access": "UNKNOWN",
+    "access_notes": "I found the agency’s event-based landslide inventory information and its BigGIS portal, but no definitive catalogue or download matching the specific Hualien-2019 product. The agency says some core landslide datasets are available for public download or application, but the exact route for this catalogue could not be confirmed.",
+    "source_url": "https://tech.ardswc.gov.tw/Results/EventBasedLandslideInventory"
+  },
+  "taitung 2022": {
+    "name": "Taitung-2022",
+    "summary": "The paper identifies this as a Taitung 2022 earthquake-landslide reference catalogue from Taiwan’s Agency of Rural Development and Soil and Water Conservation, MOA.",
+    "access": "UNKNOWN",
+    "access_notes": "The agency’s BigGIS portal has a Taitung earthquake event page, and the agency describes event-based landslide inventories, but I found no definitive downloadable catalogue matching the specific Taitung-2022 product. The exact product’s access route could not be confirmed.",
+    "source_url": "https://gis.ardswc.gov.tw/news/system/100"
+  },
+  "ehime 2018": {
+    "name": "Ehime-2018",
+    "summary": "This is a Japan rainfall-landslide inventory associated with Sartsin Phakdimek’s Japan case-study inventories, which include historical inventories from Japan’s Geospatial Information Authority (GSI) and material digitized by the author.",
+    "access": "OPEN",
+    "access_notes": "The 2017–2020 Japan rainfall-induced inventory is archived on Zenodo with downloadable files; the record describes its contents as GSI inventories and author-digitized data.",
+    "source_url": "https://zenodo.org/records/10369020"
+  },
+  "hiroshima 2018": {
+    "name": "Hiroshima-2018",
+    "summary": "This is a Japan rainfall-landslide inventory associated with Sartsin Phakdimek’s Japan case-study inventories, which include historical inventories from Japan’s Geospatial Information Authority (GSI) and material digitized by the author.",
+    "access": "OPEN",
+    "access_notes": "The 2017–2020 Japan rainfall-induced inventory is archived on Zenodo with downloadable files; the record describes its contents as GSI inventories and author-digitized data.",
+    "source_url": "https://zenodo.org/records/10369020"
+  },
+  "hokkaido 2018": {
+    "name": "Hokkaido-2018",
+    "summary": "This is a Japan earthquake- and rainfall-landslide inventory associated with Sartsin Phakdimek’s Japan case-study inventories, which include historical inventories from Japan’s Geospatial Information Authority (GSI) and material digitized by the author.",
+    "access": "OPEN",
+    "access_notes": "The 2017–2020 Japan landslide inventory associated with Phakdimek is archived on Zenodo with downloadable files. The record describes Japan historical inventories, though its public description does not individually enumerate every event listed in the paper.",
+    "source_url": "https://zenodo.org/records/10369020"
+  },
+  "kumamoto 2020": {
+    "name": "Kumamoto-2020",
+    "summary": "This is a Japan rainfall-landslide inventory associated with Sartsin Phakdimek’s Japan case-study inventories, which include historical inventories from Japan’s Geospatial Information Authority (GSI) and material digitized by the author.",
+    "access": "OPEN",
+    "access_notes": "The 2017–2020 Japan rainfall-induced inventory is archived on Zenodo with downloadable files; the record describes its contents as GSI inventories and author-digitized data.",
+    "source_url": "https://zenodo.org/records/10369020"
+  },
+  "kyushu 2017": {
+    "name": "Kyushu-2017",
+    "summary": "This is a Japan rainfall-landslide inventory associated with Sartsin Phakdimek’s Japan case-study inventories, which include historical inventories from Japan’s Geospatial Information Authority (GSI) and material digitized by the author.",
+    "access": "OPEN",
+    "access_notes": "The 2017–2020 Japan rainfall-induced inventory is archived on Zenodo with downloadable files; the record describes its contents as GSI inventories and author-digitized data.",
+    "source_url": "https://zenodo.org/records/10369020"
+  },
+  "kg climate": {
+    "name": "KG_climate",
+    "summary": "This is the 5-arc-minute Köppen–Geiger climate classification for 1986–2010, provided through the Köppen-Geiger map project hosted at globemap.eu.",
+    "access": "OPEN",
+    "access_notes": "The project page offers the 1986–2010 high-resolution map and raster data for download.",
+    "source_url": "https://globemap.eu/koeppen-geiger/present.html"
+  },
+  "popatpv treeheight": {
+    "name": "Popatpv_treeheight",
+    "summary": "This is the 30 m Global Forest Canopy Height, 2019 map developed by the University of Maryland’s Global Land Analysis and Discovery (GLAD) team from GEDI lidar measurements and Landsat data.",
+    "access": "OPEN",
+    "access_notes": "The GLAD product page describes the map and provides access to the dataset; the product is distributed by UMD GLAD.",
+    "source_url": "https://glad.umd.edu/dataset/gedi"
+  },
+  "copernicus dem": {
+    "name": "Copernicus DEM",
+    "summary": "Copernicus DEM GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+    "access": "OPEN",
+    "access_notes": "The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+    "source_url": "https://registry.opendata.aws/copernicus-dem"
+  },
+  "historical landslide catalogs": {
+    "name": "historical landslide catalogs",
+    "summary": "The paper describes 10,639 historical landslide points for Gansu Province but does not identify a specific catalog title or a verifiable maintaining provider beyond the generic phrase “global disaster data platform.”",
+    "access": "UNKNOWN",
+    "access_notes": "No definitive provider or catalogue for the specific Gansu point dataset was found. NASA’s Global Landslide Catalog is publicly downloadable, but the search did not establish that it is the catalog behind these 10,639 points.",
+    "source_url": null
+  },
+  "srtm dem": {
+    "name": "SRTM DEM",
+    "summary": "The Shuttle Radar Topography Mission DEM is a near-global elevation dataset produced through a NASA-led collaboration and distributed by USGS EROS and NASA Earthdata.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The 1-arc-second global product is available at no cost through USGS EarthExplorer; NASA Earthdata Search also catalogs SRTM products. The identified download routes require an account.",
+    "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+  },
+  "jrc global surface water dataset": {
+    "name": "JRC Global Surface Water dataset",
+    "summary": "JRC Global Surface Water is a Landsat-derived global surface-water mapping product produced by the European Commission Joint Research Centre with Google.",
+    "access": "OPEN",
+    "access_notes": "The product is available free of charge through the JRC Global Surface Water download portal and Google Earth Engine; the JRC states it is provided without restriction of use under the Copernicus Programme.",
+    "source_url": "https://global-surface-water.appspot.com/download"
+  },
+  "iburi event based inventory": {
+    "name": "Iburi event-based inventory (2018)",
+    "summary": "This is the 2018 Hokkaido Eastern Iburi earthquake landslide inventory associated with Yamagishi and Yamazaki and the Geospatial Information Authority of Japan (GSI).",
+    "access": "UNKNOWN",
+    "access_notes": "GSI has a publicly accessible event distribution map, and a separate Iburi inventory is available through Zenodo, but the search did not verify that either is the exact polygon inventory cited here or establish a public download of that exact vector product.",
+    "source_url": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html"
+  },
+  "high mountain asia multitemporal landslide inventories, version 1": {
+    "name": "High Mountain Asia Multitemporal Landslide Inventories, Version 1",
+    "summary": "This dataset contains annual landslide-initiation-point inventories along three Nepal highway corridors, produced by Amatya and Kirschbaum and distributed by the NASA National Snow and Ice Data Center DAAC.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "Available from NSIDC DAAC and NASA Earthdata; the dataset is free, with access through Earthdata’s registered-user download route.",
+    "source_url": "https://nsidc.org/data/hma_mtli/versions/1"
+  },
+  "copernicus glo30m digital elevation model": {
+    "name": "Copernicus GLO30m digital elevation model (DEM)",
+    "summary": "Copernicus GLO-30 is a 30 m global digital surface model produced under the Copernicus Programme from TanDEM-X data and maintained for distribution by ESA/Copernicus partners.",
+    "access": "OPEN",
+    "access_notes": "The GLO-30 Public tiles can be downloaded without an account from the public AWS Open Data bucket; some country tiles are not included. Copernicus Data Space Ecosystem also offers GLO-30 to registered users.",
+    "source_url": "https://registry.opendata.aws/copernicus-dem"
+  },
+  "esa climate change initiative land cover product": {
+    "name": "ESA Climate Change Initiative Land Cover product",
+    "summary": "The product described is ESA CCI’s 2016 20 m Sentinel-2 land-cover prototype for Africa, developed by the ESA Climate Change Initiative Land Cover project.",
+    "access": "OPEN",
+    "access_notes": "The full GeoTIFF and legend are available for public download through the ESA CCI product site without a registration requirement.",
+    "source_url": "http://2016africalandcover20m.esrin.esa.int"
+  },
+  "moxi platform unmanned aerial vehicle 1m dataset": {
+    "name": "Moxi Platform Unmanned Aerial Vehicle (UAV) 1m dataset",
+    "summary": "This is a 1 m UAV imagery subdataset from the CAS Landslide Dataset, developed by the Chinese Academy of Sciences research team and archived on Zenodo.",
+    "access": "OPEN",
+    "access_notes": "The CAS Landslide Dataset files, including the Moxi UAV 1 m subdataset, are downloadable from Zenodo without an account; the dataset publication specifies authorization terms for individual subdatasets.",
+    "source_url": "https://zenodo.org/records/10294997"
+  },
+  "landslide4sense dataset": {
+    "name": "Landslide4Sense dataset",
+    "summary": "Landslide4Sense is a multisource landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence (IARAI), with Sentinel-2 and ALOS PALSAR-derived inputs.",
+    "access": "OPEN",
+    "access_notes": "The benchmark data are publicly downloadable from the dataset’s Zenodo record; IARAI also provides the benchmark description and baseline materials on GitHub.",
+    "source_url": "https://zenodo.org/records/10463239"
+  },
+  "sentinel 2, bottom of atmosphere reflectance in cartographic geometry . b4, nir": {
+    "name": "Sentinel-2, Bottom-of-Atmosphere reflectance in cartographic geometry (L2A). B4, NIR (10 m)",
+    "summary": "Sentinel-2 L2A bottom-of-atmosphere imagery is produced by the European Union’s Copernicus programme and distributed through the Copernicus Data Space Ecosystem.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The Copernicus Data Space Ecosystem provides free access to Sentinel-2 L2A products; downloading through the Copernicus Data Space services requires a free account.",
+    "source_url": "https://sentinels.copernicus.eu/-/collection-1-level-2a"
+  },
+  "5 m dtm emila region": {
+    "name": "5 m DTM Emila-Region",
+    "summary": "This 5 m digital terrain model is maintained and distributed by the Emilia-Romagna Region Geoportale.",
+    "access": "OPEN",
+    "access_notes": "The Emilia-Romagna Geoportale offers the 5 m DTM for free download by map sheet; it identifies the product as not for sale and publishes a CC BY 4.0 licence.",
+    "source_url": "https://geoportale.regione.emilia-romagna.it/download/dati-e-prodotti-cartografici-preconfezionati/altimetria/dtm-5m-x-5m-ultima-edizione"
+  },
+  "hydrographic network": {
+    "name": "Hydrographic network",
+    "summary": "The regional hydrographic network data are maintained by the Emilia-Romagna Region and catalogued through its Geoportale.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The Geoportale provides downloadable vector data, including shapefile formats, through its data-download workflow; the workflow requires entering an email address to receive the download link. The paper does not identify a specific hydrographic-network layer, so the exact layer cannot be confirmed from the supplied description.",
+    "source_url": "https://geoportale.regione.emilia-romagna.it/supporto/domande-frequenti-faq/download"
+  },
+  "manual landslide inventory": {
+    "name": "manual landslide (ML) inventory",
+    "summary": "This manually mapped Emilia-Romagna landslide inventory was created by Maria Francesca Ferrario and is distributed through Zenodo.",
+    "access": "OPEN",
+    "access_notes": "The inventory’s Zenodo record offers the mapped files for direct download; its description identifies the 49,103 landslides and PlanetScope imagery used to map them.",
+    "source_url": "https://zenodo.org/records/13234762"
+  },
+  "nasa's digital elevation model": {
+    "name": "NASA's digital elevation model (DEM)",
+    "summary": "NASADEM is a global 1 arc-second elevation product reprocessed from SRTM data and distributed by NASA’s Land Processes Distributed Active Archive Center (LP DAAC).",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "NASA’s Earthdata catalog provides the NASADEM product through LP DAAC; downloading granules requires a free Earthdata Login account.",
+    "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001"
+  },
+  "hydrosheds": {
+    "name": "HydroSHEDS",
+    "summary": "HydroSHEDS is a global hydrography data suite developed and maintained by WWF and partner organizations.",
+    "access": "OPEN",
+    "access_notes": "The HydroSHEDS website provides direct downloads of its core products and river-network data; its HydroRIVERS product is available for scientific, educational and commercial use under the stated licence.",
+    "source_url": "https://www.hydrosheds.org/products/hydrorivers"
+  },
+  "global landslide catalog": {
+    "name": "Global Landslide Catalog (GLC)",
+    "summary": "The Global Landslide Catalog is a NASA Goddard catalog of reported rainfall-triggered landslide events.",
+    "access": "OPEN",
+    "access_notes": "A public CSV export is available through the NASA Open Data Portal and Data.gov; the catalog listing notes that this export is a one-time snapshot current as of March 7, 2016.",
+    "source_url": "https://catalog.data.gov/dataset/global-landslide-catalog-export"
+  },
+  "google earth pro three dimensional models": {
+    "name": "Google Earth Pro three-dimensional models",
+    "summary": "These streamed 3D map and terrain models are Google Earth content maintained and served by Google.",
+    "access": "OPEN",
+    "access_notes": "Google Earth allows users to view map content, including 3D imagery, through its Earth viewer; Google’s terms permit viewing but prohibit mass downloading or bulk copying of the content.",
+    "source_url": "https://www.google.com/help/terms_maps-earth"
+  },
+  "gaofen 3 image": {
+    "name": "Gaofen-3 image",
+    "summary": "This full-polarimetric C-band SAR image was acquired by China’s Gaofen-3 satellite and is distributed through China’s National Satellite Ocean Application Service (NSOAS) data platform.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "NSOAS provides GF-3 data for scientific research through its shared platform to authorized account holders; its distribution policy sets usage conditions. Search results did not establish that the particular February 18, 2019 scene is available without an account.",
+    "source_url": "http://www.nsoas.org.cn/eng/column/153.html"
+  },
+  "google earth image": {
+    "name": "Google Earth image",
+    "summary": "This image is Google Earth imagery served by Google through its Earth viewer.",
+    "access": "OPEN",
+    "access_notes": "Google Earth provides imagery for viewing through its Earth products; Google’s terms permit viewing while prohibiting mass downloading or bulk copying. The paper describes an image viewed in Google Earth, not a downloadable imagery scene.",
+    "source_url": "https://www.google.com/help/terms_maps-earth"
+  },
+  "3d models in google earth pro": {
+    "name": "3D models in Google Earth Pro",
+    "summary": "Google Earth Pro is a Google application that displays Google’s imagery, terrain and available 3D models.",
+    "access": "OPEN",
+    "access_notes": "Google Earth Pro is available from Google at no charge, and Google’s help explains how to view imagery over time. The models are accessed in the Earth viewer; I found no separate public download catalogue for the 3D models themselves.",
+    "source_url": "https://www.google.com/earth/about/versions"
+  },
+  "luding google earth images": {
+    "name": "Luding Google Earth images",
+    "summary": "These are Google Earth imagery products displayed through Google’s Earth service.",
+    "access": "OPEN",
+    "access_notes": "Google provides a free Earth viewer and instructions for selecting historical imagery. The dated Luding view can be accessed there if that date is available in the location’s timeline; I found no separate public download catalogue for the specific view.",
+    "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+  },
+  "landslide inventory": {
+    "name": "landslide inventory",
+    "summary": "This is the 2018 Hokkaido Iburi earthquake landslide inventory associated with Zhang et al. and archived on Zenodo.",
+    "access": "OPEN",
+    "access_notes": "The Zhang et al. inventory is available as a downloadable Zenodo record; the record describes the detailed landslide inventory and related data.",
+    "source_url": "https://zenodo.org/records/2577300"
+  },
+  "landslide4sense benchmark data set": {
+    "name": "Landslide4Sense (L4S) benchmark data set",
+    "summary": "Landslide4Sense is a landslide-detection benchmark maintained by the Landslide4Sense authors, with Sentinel-2 and ALOS PALSAR-derived layers and labels.",
+    "access": "OPEN",
+    "access_notes": "The benchmark’s 3,799 training, 245 validation and 800 test patches are available from the open Zenodo record without a researcher application.",
+    "source_url": "https://zenodo.org/records/10463239"
+  },
+  "sentinel 2a imagery": {
+    "name": "Sentinel-2A imagery",
+    "summary": "Sentinel-2A imagery is part of the Sentinel-2 mission, operated by the European Space Agency for the Copernicus programme.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "ESA/Copernicus Sentinel-2 products are free through the Copernicus Data Space Ecosystem; downloading through its browser/API requires a free account. The portal distributes Level-1C products as well as other Sentinel-2 products.",
+    "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+  },
+  "landsat 8 imagery": {
+    "name": "Landsat-8 imagery",
+    "summary": "Landsat 8 imagery is part of the Landsat programme, operated by the U.S. Geological Survey with NASA.",
+    "access": "OPEN",
+    "access_notes": "USGS Landsat Collection 2 scenes are available at no charge through the public Landsat data access routes. The AWS public dataset provides Landsat products without an AWS account; USGS EarthExplorer is another distribution portal.",
+    "source_url": "https://aws.amazon.com/marketplace/pp/prodview-ivr4jeq6flk7u"
+  },
+  "planetscope images": {
+    "name": "PlanetScope images",
+    "summary": "PlanetScope imagery is collected and distributed by Planet Labs.",
+    "access": "PAID",
+    "access_notes": "Planet offers access to its PlanetScope archive through Planet Access subscriptions and commercial sales. Planet’s free research programmes are limited by eligibility (for example, university affiliation or qualifying federally funded research), so they are not an open route for any researcher to obtain these scenes.",
+    "source_url": "https://www.planet.com/science"
+  },
+  "mmflood ground truth delineation data": {
+    "name": "MMFlood ground-truth delineation data",
+    "summary": "MMFlood is a flood-segmentation dataset maintained by its authors at LINKS Foundation, including ground-truth delineations.",
+    "access": "OPEN",
+    "access_notes": "The dataset and its annotations are downloadable from the public Zenodo record; the authors’ repository also points to Zenodo as a data source.",
+    "source_url": "https://zenodo.org/records/6534637"
+  },
+  "landslide4sense landslide labels": {
+    "name": "Landslide4Sense landslide labels",
+    "summary": "These are the pixel-wise landslide labels for the Landslide4Sense benchmark, maintained by the benchmark authors.",
+    "access": "OPEN",
+    "access_notes": "The labels for the benchmark’s training, validation and test partitions are included in the open Zenodo dataset record.",
+    "source_url": "https://zenodo.org/records/10463239"
+  },
+  "iarai dataset": {
+    "name": "IARAI dataset",
+    "summary": "The IARAI Landslide4Sense 2022 dataset is a landslide-detection benchmark maintained by the Institute of Advanced Research in Artificial Intelligence, combining Sentinel-2 and ALOS PALSAR-derived layers.",
+    "access": "OPEN",
+    "access_notes": "IARAI’s public competition repository describes the dataset and provides download links for its training and validation data. The benchmark dataset is also available through an open Zenodo record.",
+    "source_url": "https://github.com/iarai/Landslide4Sense-2022"
+  },
+  "iarai landslide masks": {
+    "name": "IARAI landslide masks",
+    "summary": "These are the pixel-wise landslide reference labels in the Landslide4Sense benchmark, maintained by IARAI.",
+    "access": "OPEN",
+    "access_notes": "The IARAI GitHub repository provides download links for the training and validation data, which contain the reference masks; the search results did not identify an account requirement for those links. The masks are not available for the benchmark test split.",
+    "source_url": "https://github.com/iarai/landslide4sense-2022"
+  },
+  "sentinel 2 imagery": {
+    "name": "Sentinel-2 imagery",
+    "summary": "These are the Sentinel-2 multispectral patches included in Landslide4Sense, a benchmark dataset maintained by IARAI.",
+    "access": "OPEN",
+    "access_notes": "The IARAI GitHub repository provides download links for the Landslide4Sense training and validation data, including the Sentinel-2 bands in the 128 × 128, 14-layer patches; the search results did not identify an account requirement for those links.",
+    "source_url": "https://github.com/iarai/landslide4sense-2022"
+  },
+  "imagenet 1k dataset": {
+    "name": "ImageNet-1K dataset",
+    "summary": "ImageNet-1K (ILSVRC 2012) is a 1,000-class image classification dataset maintained by the ImageNet project at Stanford and Princeton.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "Obtain the original ILSVRC 2012 images through the ImageNet download site after registering/requesting access and accepting the ImageNet terms; the access is free, but the original image archive is not an unrestricted no-account download.",
+    "source_url": "https://image-net.org/download.php"
+  },
+  "landsat 8": {
+    "name": "Landsat-8",
+    "summary": "Landsat-8 OLI/TIRS imagery is part of the Landsat archive maintained and distributed by the U.S. Geological Survey (USGS).",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "USGS EarthExplorer distributes Landsat scenes at no charge, but downloading through EarthExplorer requires an account; USGS also documents cloud access routes, which require an AWS account. The searched USGS pages did not establish a no-account route for downloading this scene.",
+    "source_url": "https://www.usgs.gov/landsat-missions/landsat-data-access"
+  },
+  "alos palsar dem": {
+    "name": "ALOS PALSAR DEM",
+    "summary": "This is elevation information associated with ALOS PALSAR products distributed by NASA’s Alaska Satellite Facility Distributed Active Archive Center (ASF DAAC).",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "ASF Data Search is the provider portal for ASF ALOS PALSAR products; ASF Earth science data access uses a free NASA Earthdata Login. The search found ASF product listings and access guidance, but not a separately named DEM-only catalog item matching the paper’s wording.",
+    "source_url": "https://asf.alaska.edu/how-to/data-basics/datasets-available-from-asf-sar-daac"
+  },
+  "google earth high resolution images": {
+    "name": "Google Earth high-resolution images",
+    "summary": "These are aerial or satellite images displayed in Google Earth, with imagery supplied by Google and its imagery partners.",
+    "access": "OPEN",
+    "access_notes": "Google Earth provides a free historical-imagery viewer, and Google Earth Pro supports saving displayed imagery as still images. This is access to rendered views, not a download of the original imagery files; exact coverage, dates, and resolution vary, and Google’s content-use rules apply.",
+    "source_url": "https://newsinitiative.withgoogle.com/resources/trainings/google-historical-imagery-google-earth-maps-and-timelapse"
+  },
+  "ortofoto a colori anno 2012": {
+    "name": "Ortofoto a colori anno 2012 (RGB orthophoto year 2012)",
+    "summary": "This is the 2012 national RGB orthophoto service, maintained by Italy’s Ministry of Environment and Energy Security (MASE) through the National Geoportal.",
+    "access": "OPEN",
+    "access_notes": "The National Geoportal exposes the orthophoto through a public WMS service, allowing access to rendered map imagery without an account. The found source documents WMS access, not a separate unrestricted download of full source files.",
+    "source_url": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&request=GetCapabilities&version=1.3.0"
+  },
+  "agea 2018 – ortofoto rgb": {
+    "name": "AGEA 2018 – Ortofoto RGB",
+    "summary": "This is the 2018 RGB orthophoto of Piemonte, acquired for AGEA and catalogued and served by Regione Piemonte.",
+    "access": "OPEN",
+    "access_notes": "Regione Piemonte’s Geoportal catalog lists public WMS and WMTS services for the 2018 orthophoto. These provide imagery for viewing/access through the services; the metadata notes that the imagery is copyright-reserved, and the searched result did not establish an unrestricted raw-file download route.",
+    "source_url": "https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:98fe6c87-2721-4193-a35a-5af883badce7"
+  },
+  "ripresa aerea ice 2009–2011 – dtm 5": {
+    "name": "RIPRESA AEREA ICE 2009–2011 – DTM 5",
+    "summary": "This is Regione Piemonte’s 5 m digital terrain model derived from the 2009–2011 ICE aerial/LiDAR survey.",
+    "access": "OPEN",
+    "access_notes": "Regione Piemonte’s Geoportal catalogs the 5 m DTM and provides a download route for its tiled data; the catalog describes regional coverage and 5 m grid spacing. The search found no registration requirement for the download route.",
+    "source_url": "https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e"
+  },
+  "dtm – modello digitale del terreno – liguria ed": {
+    "name": "DTM – MODELLO DIGITALE DEL TERRENO – LIGURIA ED",
+    "summary": "This is Regione Liguria’s digital terrain model, distributed through the regional Geoportal and open-data portal.",
+    "access": "OPEN",
+    "access_notes": "Regione Liguria’s open-data portal lists the current Liguria DTM edition, while the regional Geoportal provides its cartographic catalogue and services. The search found a public portal route and no registration requirement; the dataset name in the paper does not specify an edition.",
+    "source_url": "https://www.regione.liguria.it/open-data/item/22047-dtm-modello-digitale-terre-edizione-liguria-2017.html"
+  },
+  "coco2017": {
+    "name": "COCO2017",
+    "summary": "COCO 2017 is the Common Objects in Context image-and-annotation dataset maintained by the COCO project.",
+    "access": "OPEN",
+    "access_notes": "The official COCO download page provides 2017 image and annotation archives for direct download without an account.",
+    "source_url": "https://cocodataset.org/dataset/download.htm"
+  },
+  "landslide borders vector obtained by in field surveys": {
+    "name": "landslide borders vector obtained by in-field surveys",
+    "summary": "This is a Pomarico landslide boundary vector created from field surveys and multidisciplinary investigations by the Perrone et al. research team.",
+    "access": "UNKNOWN",
+    "access_notes": "The cited study identifies the survey-derived vector, but searches found no definitive public catalogue, provider download, or stated access route for the vector itself.",
+    "source_url": "https://www.mdpi.com/2072-4292/15/3/683"
+  },
+  "post earthquake optical remote sensing image": {
+    "name": "Post-earthquake optical remote sensing image",
+    "summary": "This is a 5 m RGB post-earthquake optical image for the 2017 China earthquake study, attributed in the paper to China’s Ministry of Land and Resources.",
+    "access": "UNKNOWN",
+    "access_notes": "The paper’s attribution identifies an originating ministry, but searches found no definitive public catalogue or portal for the specific 5 m post-event image product; access could not be confirmed.",
+    "source_url": null
+  },
+  "voc2007 dataset": {
+    "name": "VOC2007 dataset",
+    "summary": "VOC2007 is the PASCAL Visual Object Classes image and annotation benchmark released by the PASCAL VOC challenge team.",
+    "access": "OPEN",
+    "access_notes": "The Oxford-hosted PASCAL VOC site provides the VOC2007 dataset archives for download without an account.",
+    "source_url": "https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2007"
+  },
+  "ground truth of the experimental site": {
+    "name": "ground truth of the experimental site",
+    "summary": "This is Japan-site landslide reference data containing 6,287 landslides, attributed to earlier researchers and used in the DSFA study.",
+    "access": "RESTRICTED",
+    "access_notes": "The DSFA paper states that study data are available from the corresponding author upon reasonable request; this is a request-based route that may be refused, and no open download for this exact ground-truth product was found.",
+    "source_url": "https://www.tandfonline.com/doi/full/10.1080/17538947.2023.2229794"
+  },
+  "landslide inventory mapping of this region": {
+    "name": "landslide inventory mapping of this region",
+    "summary": "This is a manually mapped Brazil-site reference inventory of 832 landslides, compiled by researchers using high-resolution satellite imagery.",
+    "access": "RESTRICTED",
+    "access_notes": "The study reports that its data are available from the corresponding author upon reasonable request; no open download for this exact 832-landslide inventory was found.",
+    "source_url": "https://www.tandfonline.com/doi/full/10.1080/17538947.2023.2229794"
+  },
+  "nepal dataset": {
+    "name": "Nepal dataset",
+    "summary": "The Nepal landslide semantic-segmentation dataset contains Landsat-derived image patches and masks and is maintained by Bragagnolo and co-authors.",
+    "access": "OPEN",
+    "access_notes": "The authors provide the dataset files through its public Zenodo record, which is downloadable without registration.",
+    "source_url": "https://zenodo.org/records/3675410"
+  },
+  "u.s. landslide inventory": {
+    "name": "U.S. Landslide Inventory",
+    "summary": "The U.S. Landslide Inventory is a national compilation maintained by the USGS from contributions by local, state, and federal organizations.",
+    "access": "OPEN",
+    "access_notes": "USGS provides an interactive inventory map and links to GIS data and original digital inventory files through its landslide data pages.",
+    "source_url": "https://www.usgs.gov/programs/landslide-hazards/science/interactive-us-landslide-data-maps"
+  },
+  "places365 dataset": {
+    "name": "Places365 dataset",
+    "summary": "Places365 is a scene-recognition image dataset released by MIT’s Places research project.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The MIT Places download page releases Places365 data and provides the files subject to its terms of use; downloading entails accepting those terms.",
+    "source_url": "http://places2.csail.mit.edu/download-private.html"
+  },
+  "uc merced land use dataset": {
+    "name": "UC Merced land use dataset",
+    "summary": "The UC Merced Land Use dataset is a 21-class aerial-image benchmark released by the UC Merced computer-vision research group using USGS National Map imagery.",
+    "access": "OPEN",
+    "access_notes": "The UC Merced dataset page provides a download link for the 2,100-image dataset without requiring an account.",
+    "source_url": "http://weegee.vision.ucmerced.edu/datasets/landuse.html"
+  },
+  "rsscn7 dataset": {
+    "name": "RSSCN7 dataset",
+    "summary": "RSSCN7 is a seven-class remote-sensing scene image dataset released by Wuhan University researchers.",
+    "access": "OPEN",
+    "access_notes": "Listed for download through the FAIR-EO Hub dataset catalogue and HyperAI; the catalogue lists Wuhan University as creator and describes the 2,800 400×400 images.",
+    "source_url": "https://eodata.bvlabs.ai/ai4eo/datasets/rsscn7"
+  },
+  "30 m resolution srtm dem": {
+    "name": "30-m resolution SRTM DEM",
+    "summary": "The 30-m SRTM DEM is a global elevation product produced by the Shuttle Radar Topography Mission and distributed by the USGS EROS Center.",
+    "access": "OPEN",
+    "access_notes": "The USGS describes SRTM 1 Arc-Second Global (about 30 m) as open distribution and available at no cost, including through EarthExplorer.",
+    "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1-arc"
+  },
+  "uav optical images": {
+    "name": "UAV optical images",
+    "summary": "These are three-channel, 0.2-m-resolution UAV images of the study area supplied by the Sichuan Bureau of Surveying and Mapping (SBSM).",
+    "access": "RESTRICTED",
+    "access_notes": "The paper identifies SBSM as the provider and says the raw and processed data cannot be shared at this time because they are part of an ongoing study; no public download catalogue or generally available access route was found.",
+    "source_url": "https://ris.utwente.nl/ws/files/285670789/Fang_2022_A_novel_historical_landslide_detect.pdf"
+  },
+  "ms coco dataset": {
+    "name": "MS COCO dataset",
+    "summary": "MS COCO is a large-scale image dataset for object recognition and segmentation, maintained by the COCO project with Microsoft among its organizers.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The official COCO download page provides dataset splits for download and says users agree to the terms of use when downloading.",
+    "source_url": "https://cocodataset.org/dataset/download.htm"
+  },
+  "microsoft common objects in context": {
+    "name": "Microsoft Common Objects in Context (MS COCO)",
+    "summary": "MS COCO is a large-scale image dataset for object recognition and segmentation, maintained by the COCO project with Microsoft among its organizers.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The official COCO download page provides dataset splits for download and says users agree to the terms of use when downloading; the paper's pretrained model files are also identified as downloadable through its model-zoo link.",
+    "source_url": "https://cocodataset.org/dataset/download.htm"
+  },
+  "voc data set": {
+    "name": "VOC data set",
+    "summary": "The PASCAL Visual Object Classes (VOC) dataset is an object-recognition benchmark maintained by the PASCAL VOC challenge organizers and distributed through research and dataset portals.",
+    "access": "OPEN",
+    "access_notes": "The version is unspecified; PASCAL VOC data are publicly listed for download, including through dataset portals and commonly used dataset download tooling.",
+    "source_url": "https://hyper.ai/en/datasets/7660"
+  },
+  "pixel level labels": {
+    "name": "pixel-level labels",
+    "summary": "These are landslide reference annotations associated with Ji et al.'s Bijie landslide dataset, hosted by Wuhan University's GPCV data repository.",
+    "access": "OPEN",
+    "access_notes": "Wuhan University's GPCV catalogue describes the Bijie dataset's optical images, landslide boundary vectors and DEM, and provides a download section; the boundaries support pixel-level landslide labels.",
+    "source_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html"
+  },
+  "pre earthquake remote sensing images": {
+    "name": "pre-earthquake remote sensing images",
+    "summary": "These are historical Google Earth imagery for the study area, including the paper's December 2016 image, served by Google Earth.",
+    "access": "OPEN",
+    "access_notes": "Google Earth provides historical imagery through its web and desktop interfaces; the available dates vary by location. Search results support access for viewing, but do not establish a general raw-image download route.",
+    "source_url": "https://support.google.com/earth/community-guide/259934888/google-earth-imagery-updates-and-historical-imagery?hl=en"
+  },
+  "high resolution drone images": {
+    "name": "high-resolution drone images",
+    "summary": "These are high-resolution aerial/drone images supplied by Japan's Geospatial Information Authority (GSI) to support interpretation of the Iburi landslide inventory.",
+    "access": "OPEN",
+    "access_notes": "Search results report that GSI published aerial photographs of the Iburi earthquake-affected area on its website for public access; GSI Maps is the public portal. The search results do not establish that every particular drone image used by the authors is available as a separate original file.",
+    "source_url": "https://www.mdpi.com/2072-4292/11/20/2351"
+  },
+  "imagenet21k": {
+    "name": "ImageNet21K",
+    "summary": "ImageNet21K is a large-scale image collection organized into WordNet categories and maintained by the ImageNet project.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The ImageNet download page says access to the full dataset and other subsets requires logging in or requesting access and agreeing to the access terms; this is the available route for ImageNet21K.",
+    "source_url": "https://www.image-net.org/download.php"
+  },
+  "landslide drone images": {
+    "name": "landslide drone images",
+    "summary": "These are GSI disaster-response aerial photographs and orthophotos of the 2018 Hokkaido earthquake area, published by Japan’s Geospatial Information Authority (GSI).",
+    "access": "OPEN",
+    "access_notes": "GSI publishes the affected-area imagery through GSI Maps and its public tile catalogue; the imagery can be viewed without an account. This establishes access to the map imagery, not necessarily to original full-resolution drone files.",
+    "source_url": "https://maps.gsi.go.jp/development/ichiran.html"
+  },
+  "hokkaido landslide patches": {
+    "name": "Hokkaido landslide patches",
+    "summary": "This is GSI’s mapped inventory of landslide and deposit areas interpreted from post-earthquake aerial photographs after the 2018 Hokkaido Eastern Iburi earthquake.",
+    "access": "OPEN",
+    "access_notes": "GSI publicly provides the landslide-distribution map and states that it is available in GIS-usable form as well as PDF; the GSI map catalogue lists the layer. The source located confirms public provision, though not the exact paper’s resampled validation files.",
+    "source_url": "https://maps.gsi.go.jp/development/ichiran.html"
+  },
+  "global 30 m dem": {
+    "name": "global 30-m DEM",
+    "summary": "This is the approximately 30 m, 1-arc-second Shuttle Radar Topography Mission elevation product, produced by NASA and its SRTM partner agencies.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "NASA Earthdata/LP DAAC provides the SRTM global 1-arc-second product. NASA says Earth science data are free and openly available, but an Earthdata Login is required to download them.",
+    "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003"
+  },
+  "google earth pro version 7.3 imagery": {
+    "name": "Google Earth Pro version 7.3 imagery",
+    "summary": "This is satellite and aerial imagery displayed in Google Earth Pro, with imagery supplied by Google and third-party providers.",
+    "access": "OPEN",
+    "access_notes": "Google Earth Pro is free and provides historical imagery for viewing. The imagery is accessed in the application; this is not a route to download the original imagery scenes, which may be subject to provider rights and attribution requirements.",
+    "source_url": "https://earth.google.com/intl/earth/versions"
+  },
+  "reference co seismic landslide map": {
+    "name": "reference co-seismic landslide map",
+    "summary": "This is a polygon-based interpretation of landslides from the 2017 Milin earthquake described by Hu and co-authors in their 2019 paper.",
+    "access": "UNKNOWN",
+    "access_notes": "The Hu et al. article and its map are identifiable, but the searches found no definitive public catalogue or downloadable GIS version of the particular reference map. Access to the article’s map does not establish access to the underlying polygon dataset.",
+    "source_url": "https://link.springer.com/article/10.1007/s10346-019-01168-w"
+  },
+  "google earth archive imagery": {
+    "name": "Google Earth archive imagery",
+    "summary": "This is historical satellite and aerial imagery displayed in Google Earth, supplied by Google and third-party imagery providers.",
+    "access": "OPEN",
+    "access_notes": "Historical imagery can be viewed in the free Google Earth application. This is viewing access, not a general download route for the original imagery scenes.",
+    "source_url": "https://newsinitiative.withgoogle.com/resources/trainings/google-historical-imagery-google-earth-maps-and-timelapse"
+  },
+  "nasadem merged dem global 1 arc second v001": {
+    "name": "NASADEM Merged DEM Global 1 arc second V001",
+    "summary": "NASADEM is a global 1-arc-second elevation product derived from SRTM data and distributed by NASA’s Land Processes Distributed Active Archive Center (LP DAAC).",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "LP DAAC’s NASA Earthdata catalogue provides the named NASADEM HGT product; NASA Earthdata Login is required for downloads, but the data are free and available to the public.",
+    "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001"
+  },
+  "sentinel 1 level 1 single look complex data": {
+    "name": "Sentinel-1 Level-1 Single Look Complex (SLC) data",
+    "summary": "These are ESA Sentinel-1 Level-1 SLC radar scenes, distributed for the paper’s acquisitions through NASA’s Alaska Satellite Facility (ASF) DAAC.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "ASF provides Sentinel-1 SLC data through Vertex and requires a free Earthdata Login to download. NASA also reports Sentinel-1 SLC availability through ASF; the cited orbit and acquisition counts do not alter the access route.",
+    "source_url": "https://www.earthdata.nasa.gov/learn/webinars/access-sentinel-1-sar-data-nasa-asf-daacs-vertex"
+  },
+  "5 m resolution dem": {
+    "name": "5 m resolution DEM",
+    "summary": "This is a 5 m digital elevation model in Japan’s Fundamental Geospatial Data, maintained and distributed by GSI.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "GSI’s Fundamental Geospatial Data Download Service provides the DEM; the search results indicate free download after user registration.",
+    "source_url": "https://fgd.gsi.go.jp/download/menu.php"
+  },
+  "hrlulc ver. 16.09": {
+    "name": "HRLULC ver. 16.09",
+    "summary": "This is JAXA’s 10 m ALOS/AVNIR-2 High-Resolution Land-Use and Land-Cover Map of Japan, maintained by JAXA’s Earth Observation Research Center (EORC).",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "JAXA EORC identifies the product as the September 2016 v16.09 map and says user registration is required to download it.",
+    "source_url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/lulc/lulc_jpn_e.htm"
+  },
+  "landslide inventory published by zhang et al.": {
+    "name": "landslide inventory published by Zhang et al.",
+    "summary": "A detailed inventory of landslides triggered by the 2018 Hokkaido Eastern Iburi earthquake, published by Zhang et al. and deposited on Zenodo.",
+    "access": "OPEN",
+    "access_notes": "Download the associated inventory files directly from the Zenodo record; the record describes the database as released with the research.",
+    "source_url": "https://zenodo.org/records/2577300"
+  },
+  "ecmwf era interim “snow depth” data": {
+    "name": "ECMWF ERA-Interim “Snow depth” data",
+    "summary": "Snow-depth fields from ECMWF’s ERA-Interim atmospheric reanalysis, maintained by ECMWF and accessible through the Copernicus Climate Data Store.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "ERA-Interim can currently be retrieved through the Climate Data Store API, with a CDS account and acceptance of its conditions of use; the former ECMWF Web API route was stopped in 2023.",
+    "source_url": "https://confluence.ecmwf.int/display/CKB/How+to+download+ERA-Interim+data+from+the+ECMWF+data+archive"
+  },
+  "sentinel playground imagery": {
+    "name": "Sentinel Playground imagery",
+    "summary": "Imagery browsed through Sentinel Playground, a Sentinel Hub visualization service; the original Playground has been deprecated in favor of newer browser services.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "A Sentinel Hub/EO Browser information page reports free imagery downloads requiring an account. Sentinel Hub has deprecated Sentinel Playground; Copernicus Browser is the current public-data alternative, so access to the former interface itself may no longer be available.",
+    "source_url": "https://un-spider.org/links-and-resources/data-sources/sentinel-hub-playground-esa-sinergise"
+  },
+  "l4s benchmark dataset": {
+    "name": "L4S benchmark dataset",
+    "summary": "The Landslide4Sense benchmark combines Sentinel-2 bands with ALOS PALSAR-derived elevation and slope layers, and is maintained by the benchmark team at IARAI.",
+    "access": "OPEN",
+    "access_notes": "The official IARAI GitHub repository describes the 128×128-pixel, 14-layer benchmark and provides download links for the data.",
+    "source_url": "https://github.com/iarai/Landslide4Sense-2022"
+  },
+  "planetscope l3b images": {
+    "name": "PlanetScope L3B images",
+    "summary": "PlanetScope L3B scene imagery is a Planet Labs product, with the specified scenes described in the paper as obtained through Planet’s Education and Research Program.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "Planet’s Education and Research Program offers limited, non-commercial PlanetScope imagery to university-affiliated students, faculty, and researchers who apply. Planet documents Level 3B PlanetScope products; the program’s availability is limited and subject to its terms.",
+    "source_url": "https://www.planet.com/industries/education-and-research"
+  },
+  "sentinel 1": {
+    "name": "Sentinel-1",
+    "summary": "Sentinel-1 SAR satellite data are produced for the Copernicus Programme and distributed through the Copernicus Data Space Ecosystem.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The former Copernicus Open Access Hub has been replaced by the Copernicus Data Space Ecosystem. Its catalogue provides Sentinel-1 RAW, GRD, and SLC products for download; the current data-access route requires user authorization/account access.",
+    "source_url": "https://dataspace.copernicus.eu/data-collections/sentinel-data/sentinel-1"
+  },
+  "srtm": {
+    "name": "SRTM",
+    "summary": "The 1-arc-second Shuttle Radar Topography Mission elevation product is maintained and distributed by the USGS EROS archive.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "USGS describes the product as openly distributed and directs users to search and download it through EarthExplorer; download access is through the USGS portal.",
+    "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+  },
+  "terrasar x": {
+    "name": "TerraSAR-X",
+    "summary": "TerraSAR-X Single Look Complex imagery is produced by the TerraSAR-X mission, operated by DLR with commercial distribution by Airbus Defence and Space.",
+    "access": "PAID",
+    "access_notes": "Airbus’s OneAtlas provides SPOT and TerraSAR-X archive imagery through commercial ordering. DLR also describes a separate scientific route involving registered users and project proposals; that route is not an open entitlement to the requested scene.",
+    "source_url": "https://www.un-spider.org/links-and-resources/data-sources/oneatlas-airbus"
+  },
+  "spot 7": {
+    "name": "SPOT-7",
+    "summary": "SPOT-7 imagery is a commercial satellite product of Airbus Defence and Space; ERMEX is Mexico’s satellite reception station and was named as the provider in the paper.",
+    "access": "PAID",
+    "access_notes": "Airbus’s OneAtlas offers SPOT 6/7 archive imagery for purchase, including pay-per-order access. The search found no general public download catalogue for the particular ERMEX-provided scenes.",
+    "source_url": "https://oneatlas.airbus.com/service/one-tasking"
+  },
+  "field data provided by cenapred": {
+    "name": "field data provided by CENAPRED",
+    "summary": "Field observations and measurements attributed to Mexico’s National Center for Disaster Prevention (CENAPRED); a public catalogue for this specific field-data product was not found.",
+    "access": "UNKNOWN",
+    "access_notes": "Live search found CENAPRED publications and general hazard information but no definitive catalogue, download route, or access procedure for the specific field observations described. No definitive access status could be established.",
+    "source_url": null
+  },
+  "planetscope imagery": {
+    "name": "PlanetScope imagery",
+    "summary": "PlanetScope is Planet Labs’ near-daily, high-resolution satellite imagery product.",
+    "access": "PAID",
+    "access_notes": "Planet’s commercial platform offers PlanetScope imagery and its historical archive by subscription or purchase. Planet also has limited free research access, but it is restricted to eligible university-affiliated researchers and institutions; it is not an access route open to every researcher.",
+    "source_url": "https://www.planet.com/pricing"
+  },
+  "google earth image from 12 august 2014": {
+    "name": "Google Earth image from 12 August 2014",
+    "summary": "This is Google Earth’s historical imagery layer, which Google makes available through Google Earth.",
+    "access": "OPEN",
+    "access_notes": "Historical imagery can be viewed in Google Earth, and Google Earth Pro supports saving an image export. This is access to a rendered Google Earth view, not a download of the underlying original satellite scene.",
+    "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+  },
+  "aster images": {
+    "name": "ASTER (level AST-L1T) images",
+    "summary": "AST_L1T is the ASTER Level 1 precision terrain-corrected imagery product distributed through NASA’s LP DAAC and USGS data services.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The AST_L1T product can be downloaded through NASA Earthdata Search or LP DAAC Data Pool using a free Earthdata Login; USGS EarthExplorer is another provider route. The product guide says users need Earthdata credentials to download.",
+    "source_url": "https://lpdaac.usgs.gov/documents/647/AST__L1T_User_Guide_V3.pdf"
+  },
+  "siri whu": {
+    "name": "SIRI-WHU",
+    "summary": "SIRI-WHU is a 12-class Google Earth scene-image dataset collected and maintained by Wuhan University’s RS-IDEA Group.",
+    "access": "OPEN",
+    "access_notes": "Wuhan University’s RS-IDEA resource-sharing page lists the dataset and provides a download link for research use; no account requirement is stated there.",
+    "source_url": "https://rsidea.whu.edu.cn/e-resources.html"
+  },
+  "whu rs19": {
+    "name": "WHU-RS19",
+    "summary": "WHU-RS19 is a 19-category scene-image dataset released by Wuhan University and associated with Dai and Yang’s work.",
+    "access": "OPEN",
+    "access_notes": "A publicly accessible HyperAI dataset listing provides the dataset as a downloadable torrent. I did not find a currently definitive official Wuhan University download page; the listing identifies Wuhan University as the dataset organization.",
+    "source_url": "https://hyper.ai/en/datasets/5434"
+  },
+  "nwpu resisc45": {
+    "name": "NWPU-RESISC45",
+    "summary": "NWPU-RESISC45 is a benchmark of 31,500 remote-sensing scene images created by Northwestern Polytechnical University researchers.",
+    "access": "OPEN",
+    "access_notes": "The dataset is described as a publicly available benchmark on the creator’s page; public dataset mirrors are also listed. No account or payment requirement for obtaining the dataset was found.",
+    "source_url": "https://gcheng-nwpu.github.io"
+  },
+  "open remote sensing image datasets": {
+    "name": "open remote sensing image datasets",
+    "summary": "The paper’s wording does not identify a specific dataset or maintainer, so a particular product cannot be determined.",
+    "access": "UNKNOWN",
+    "access_notes": "No definitive dataset product, provider, or catalogue can be identified from the supplied description; access status therefore cannot be established.",
+    "source_url": null
+  },
+  "hong kong dtm": {
+    "name": "Hong Kong DTM",
+    "summary": "Hong Kong’s Lands Department maintains a territory-wide 5-metre-grid Digital Terrain Model available through Hong Kong’s open-data portals.",
+    "access": "OPEN",
+    "access_notes": "The Lands Department identifies its 5-metre-grid DTM and directs users to preview and download it through the CSDI Portal; it is also listed on DATA.GOV.HK.",
+    "source_url": "https://www.landsd.gov.hk/en/spatial-data/open-data.html"
+  },
+  "spot5 remote sensing imagery": {
+    "name": "SPOT5 remote-sensing imagery",
+    "summary": "SPOT-5 imagery is part of the SPOT archive maintained by CNES through its SPOT World Heritage programme.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "CNES makes SPOT 1–5 archive products available as open data through GEODES and the DINAMIS catalogue, with portal/API access. Important date caveat: SPOT-5 ceased operations in March 2015, so an image actually acquired on 21 October 2015 cannot be a SPOT-5 acquisition; the reported date/product combination could not be confirmed as obtainable.",
+    "source_url": "https://dinamis.data-terra.org/en/spot-world-heritage-swh-2"
+  },
+  "optical images obtained using google earth": {
+    "name": "optical images obtained using Google Earth",
+    "summary": "These are historical Google Earth imagery views, distributed through Google Earth by Google.",
+    "access": "OPEN",
+    "access_notes": "Google Earth provides historical imagery viewing; Google Earth Pro can export a rendered image. This does not provide the underlying original satellite scene as a separate downloadable product.",
+    "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+  },
+  "coco2014": {
+    "name": "COCO2014",
+    "summary": "COCO 2014 is the 2014 image-and-annotation release of the Common Objects in Context dataset, maintained by the COCO project.",
+    "access": "OPEN",
+    "access_notes": "The COCO project provides the 2014 image archives and annotations for direct download from its website and image hosting portal without registration.",
+    "source_url": "https://cocodataset.org/#download"
+  },
+  "places365": {
+    "name": "Places365",
+    "summary": "Places365 is a scene-recognition image dataset and associated pretrained scene-classification models maintained by the MIT Places team.",
+    "access": "OPEN",
+    "access_notes": "The MIT Places website publicly releases Places365 data and downloadable Places365-CNN model weights, including GoogLeNet.",
+    "source_url": "http://places2.csail.mit.edu/download-private.html"
+  },
+  "spot 5 image": {
+    "name": "SPOT-5 image",
+    "summary": "SPOT-5 image data are Earth-observation scenes from the SPOT satellite, whose archive is made available through CNES’s SPOT World Heritage program.",
+    "access": "OPEN",
+    "access_notes": "CNES’s SPOT World Heritage site says the SPOT 1–5 archive is free to the public; it distributes archived scenes at L1A level. This establishes an open route for the named, otherwise-unspecified SPOT-5 image product, not necessarily the exact processed figure image.",
+    "source_url": "https://regards.cnes.fr/html/swh/Home-swh3.html"
+  },
+  "rapideye analytic ortho tile multispectral image": {
+    "name": "RapidEye Analytic Ortho Tile multispectral image",
+    "summary": "RapidEye Analytic Ortho Tile is Planet’s radiometrically and geometrically corrected multispectral satellite-image product.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "Planet’s Education and Research Program provides eligible university-affiliated researchers free, non-commercial access to RapidEye imagery by application; Planet lists RapidEye imagery as available through the program. This is the most open route found for the Analytic Ortho Tile product.",
+    "source_url": "https://www.planet.com/industries/education-and-research"
+  },
+  "zy 3 hsr data": {
+    "name": "ZY-3 HSR data",
+    "summary": "ZY-3 HSR data are high-resolution satellite imagery from China’s Ziyuan-3 mission, distributed through China’s resource-satellite data system.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "A provider description identifies the China Centre for Resources Satellite Data and Application as the archive and distributor, with users registering for membership and receiving approval before querying and downloading ZY-3 data. The search did not establish access to the paper’s particular scenes without that registration step.",
+    "source_url": "https://geodata.pku.edu.cn/index.php?c=content&a=show&id=493"
+  },
+  "landslide inventory map": {
+    "name": "landslide inventory map",
+    "summary": "This is a regional landslide-reference map attributed to Japan’s Geospatial Information Authority (GSI), but the exact event and edition are not specified in the supplied description.",
+    "access": "OPEN",
+    "access_notes": "GSI has publicly released landslide distribution maps through GSI Maps and its website, including map data in GeoJSON for a documented event. The supplied name and citation do not identify the exact regional inventory, so this confirms a public GSI route for such map data but not the exact edition used in the paper.",
+    "source_url": "https://www.gsi.go.jp/common/000152293.pdf"
+  },
+  "imagenet database": {
+    "name": "ImageNet database",
+    "summary": "ImageNet is a large-scale image database maintained by the ImageNet project, associated with Stanford Vision Lab and Princeton University.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The ImageNet portal requires users to register and obtain download access under its terms; the search found no account-free route for the database.",
+    "source_url": "https://www.image-net.org/download.php"
+  },
+  "alos world 3d 30m": {
+    "name": "ALOS World 3D-30m (AW3D30)",
+    "summary": "AW3D30 is JAXA’s global 30-metre digital surface model derived from ALOS imagery.",
+    "access": "OPEN",
+    "access_notes": "OpenTopography provides AW3D30 files through a public S3 endpoint with no-sign-request download instructions, so registration-based access through JAXA is not the most open route.",
+    "source_url": "https://portal.opentopography.org/raster?opentopoID=OTALOS.112016.4326.2"
+  },
+  "planetscope": {
+    "name": "PlanetScope",
+    "summary": "PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper.",
+    "source_url": "https://www.planet.com/industries/education-and-research"
+  },
+  "randolph glacier inventory v6.0": {
+    "name": "Randolph Glacier Inventory v6.0",
+    "summary": "RGI v6.0 is a global inventory of glacier outlines produced by the Randolph Glacier Inventory Consortium and distributed by NSIDC.",
+    "access": "OPEN",
+    "access_notes": "NSIDC provides the RGI v6.0 files for download, including a direct public data directory.",
+    "source_url": "https://nsidc.org/data/nsidc-0770/versions/6"
+  },
+  "tier 1 landsat imagery": {
+    "name": "Tier 1 Landsat imagery",
+    "summary": "Tier 1 Landsat 4, 5, 7, and 8 scenes processed to top-of-atmosphere reflectance are USGS products available through Google Earth Engine.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The Google Earth Engine catalogue lists the USGS Landsat TOA collections; using Earth Engine requires an account. The USGS also provides Landsat scenes through EarthExplorer, where full-resolution downloads require registration.",
+    "source_url": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_TOA"
+  },
+  "planet satellite images": {
+    "name": "Planet Satellite images",
+    "summary": "These are PlanetScope imagery products maintained and distributed by Planet Labs.",
+    "access": "RESTRICTED",
+    "access_notes": "Planet’s Education and Research Program offers limited, non-commercial PlanetScope imagery to eligible university-affiliated researchers, but Planet notes that not all institutions are eligible. Commercial access is also available from Planet; the paper’s 2018 acquisition and exact L3B image are not confirmed as available through the research program.",
+    "source_url": "https://support.planet.com/hc/en-us/articles/360016570538-Registering-for-the-Education-and-Research-Basic-program"
+  },
+  "alos 2 palsar 2": {
+    "name": "ALOS-2 PALSAR-2",
+    "summary": "ALOS-2 PALSAR-2 is L-band SAR imagery collected by JAXA’s ALOS-2 satellite and distributed by JAXA and partner portals for some products.",
+    "access": "RESTRICTED",
+    "access_notes": "JAXA’s public Google Earth Engine release covers specified later StripMap observations and some archive data; NASA’s ASF release is for ScanSAR, not the high-resolution StripMap acquisitions described here. I found no public access route confirming availability of these particular case-study acquisitions; the matching high-resolution scenes appear to require a JAXA data request or other restricted access.",
+    "source_url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_1_StripMap_202401"
+  },
+  "1 arcsecond shuttle radar topography mission digital elevation model": {
+    "name": "1-arcsecond Shuttle Radar Topography Mission (SRTM) digital elevation model",
+    "summary": "The global 1-arcsecond SRTM elevation model was produced through the NASA–NGA Shuttle Radar Topography Mission and is distributed by NASA and USGS.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The global 1-arcsecond product is catalogued by NASA Earthdata and can be obtained through its data portal; downloading NASA Earthdata products requires a free account. USGS EarthExplorer is another download route and also requires registration.",
+    "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003"
+  },
+  "google earth high spatial resolution imagery from different dates": {
+    "name": "Google Earth high spatial resolution imagery from different dates",
+    "summary": "This is multi-source satellite and aerial imagery displayed in Google Earth, which is maintained by Google.",
+    "access": "OPEN",
+    "access_notes": "Google Earth and Google Earth Pro provide free access to imagery, including historical imagery where available. This is access for viewing and visual interpretation; the search did not establish a route to download the underlying original image scenes.",
+    "source_url": "https://earth.google.com/intl/en_us/versions"
+  },
+  "rgb worldview2 images": {
+    "name": "RGB WorldView2 images",
+    "summary": "WorldView-2 imagery is high-resolution satellite imagery collected by the WorldView-2 satellite and commercially distributed by Maxar, now Vantor.",
+    "access": "PAID",
+    "access_notes": "WorldView-2 archive imagery can be ordered commercially through Maxar and its distributors. ESA also lists a research-access route requiring an evaluated project proposal, but the commercial purchase route is the more open route under the requested ranking.",
+    "source_url": "https://collections.sentinel-hub.com/worldview-geoeye"
+  },
+  "worldview 3": {
+    "name": "WorldView-3",
+    "summary": "WorldView-3 is high-resolution satellite imagery collected by Maxar’s WorldView-3 satellite and commercially distributed by Maxar, now Vantor.",
+    "access": "PAID",
+    "access_notes": "WorldView-3 archive imagery can be ordered commercially from Maxar. I found no evidence that the specific pre-landslide image is included in an open download collection.",
+    "source_url": "https://pro-docs.maxar.com/en-us/Imagery/Imagery_ordering_archive.htm"
+  },
+  "remote sensing image acquired by uav of the rescue team": {
+    "name": "remote sensing image acquired by UAV of the rescue team",
+    "summary": "This is a post-landslide UAV image attributed by the paper to the rescue team; no maintaining organization or public distribution portal for the image was identified.",
+    "access": "UNKNOWN",
+    "access_notes": "Live web searches did not find a public catalogue, download link, or definitive access procedure for this particular rescue-team image.",
+    "source_url": null
+  },
+  "plĺȩiades satellite": {
+    "name": "Plĺȩiades satellite",
+    "summary": "This is Pléiades satellite imagery, collected by Airbus and, as described in the paper, viewed through Google Earth.",
+    "access": "OPEN",
+    "access_notes": "Google Earth is a free route for viewing its imagery, and Airbus Pléiades imagery has been supplied for Google Earth. This supports access to the displayed image for interpretation, not a download of the original Pléiades scene; the exact image date and scene were not identified.",
+    "source_url": "https://earth.google.com/intl/en_us/versions"
+  },
+  "sentinel 1 level 1 single look complex products": {
+    "name": "Sentinel-1 Level-1 Single Look Complex (SLC) products",
+    "summary": "Sentinel-1 Level-1 SLC products are SAR data collected by ESA’s Sentinel-1 satellites and distributed through the Copernicus Data Space Ecosystem.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The Copernicus Data Space Ecosystem lists Sentinel-1 SLC products, including archived products, for download. Access is free but requires a user account; the former Copernicus Open Access Hub has ceased operations.",
+    "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-1"
+  },
+  "optical images available on the planet explorer application": {
+    "name": "optical images available on the Planet explorer application",
+    "summary": "Planet Explorer is Planet Labs’ platform for viewing and accessing imagery from its satellite archive.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "Planet’s Education and Research Program offers limited, non-commercial access to PlanetScope and RapidEye imagery to eligible university-affiliated researchers who apply; an account/application is required. The paper does not identify scene dates or a more specific imagery product.",
+    "source_url": "https://www.planet.com/industries/education-and-research"
+  },
+  "srtm 1 s dem": {
+    "name": "SRTM 1 s DEM",
+    "summary": "SRTM 1 arc-second elevation data are a NASA–NGA Shuttle Radar Topography Mission product distributed by USGS and NASA’s LP DAAC.",
+    "access": "OPEN",
+    "access_notes": "USGS distributes the 1 arc-second global product at no cost through EarthExplorer; NASA’s LP DAAC also catalogs the 1 arc-second HGT product. The USGS page identifies the product as open distribution.",
+    "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+  },
+  "geology map": {
+    "name": "Geology map",
+    "summary": "The study-area geology raster is attributed to the Polish Geological Institute–National Research Institute (PGI-NRI), which maintains Polish geological map resources.",
+    "access": "OPEN",
+    "access_notes": "PGI-NRI’s geological cartography repository and platform provide online access to geological map resources, including raster map sheets. The paper does not identify the map title or scale, so the exact raster product cannot be determined from the supplied description.",
+    "source_url": "https://www.pgi.gov.pl/en/for-press/16716-the-new-pgi-nri-digital-repository-provides-access-to-the-complete-heritage-of-polish-geological-cartography.html"
+  },
+  "imagenet dataset": {
+    "name": "ImageNet dataset",
+    "summary": "ImageNet is a large visual-image dataset maintained by the ImageNet project at Stanford and Princeton universities.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The official ImageNet download page requires users to log in or request access and agree to its terms before downloading.",
+    "source_url": "http://imagenet.stanford.edu/download.php"
+  },
+  "spot 6 multi spectral image": {
+    "name": "SPOT-6 multi-spectral image",
+    "summary": "SPOT-6 multispectral satellite imagery is an Airbus commercial Earth-observation product.",
+    "access": "PAID",
+    "access_notes": "SPOT 6/7 archive imagery can be ordered through commercial providers such as Airbus OneAtlas and Sentinel Hub. The paper identifies a specific 1.5 m multispectral acquisition from 20 May 2016; no generally available free route for that scene was found.",
+    "source_url": "https://collections.eurodatacube.com/spot"
+  },
+  "srtm 1 sec hgt digital elevation model": {
+    "name": "SRTM 1 sec HGT Digital Elevation Model (DEM)",
+    "summary": "The SRTM 1 arc-second HGT elevation tiles are Shuttle Radar Topography Mission data distributed by NASA’s LP DAAC and USGS.",
+    "access": "OPEN",
+    "access_notes": "NASA’s LP DAAC catalogs the 1 arc-second SRTM product in HGT format and provides public product access; USGS also lists the 1 arc-second global product as available at no cost. The paper’s mention of SNAP’s automatic download does not specify a distinct provider.",
+    "source_url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003"
+  },
+  "sentinel 2 satellite imagery": {
+    "name": "Sentinel-2 satellite imagery",
+    "summary": "Sentinel-2 Level-2A imagery is Copernicus optical satellite data distributed by the European Union’s Copernicus programme.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The Copernicus Data Space Ecosystem provides Sentinel-2 Level-2A products free of charge, including scientific and commercial use; downloading through the portal requires a user account. The paper specifies a Level-2A scene dated 3 February 2019.",
+    "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+  },
+  "sentinel 1 interferometric wide swath slc": {
+    "name": "Sentinel-1 Interferometric Wide (IW) swath SLC",
+    "summary": "Sentinel-1 IW SLC products are Copernicus radar satellite data distributed by the European Union’s Copernicus programme.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "The Copernicus Data Space Ecosystem provides Sentinel-1 products, including SLC data, free of charge; portal download requires a user account. This route covers the product type and acquisition period described in the paper.",
+    "source_url": "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1"
+  },
+  "landslide areas annotated by the geospatial information authority of japan": {
+    "name": "landslide areas annotated by the Geospatial Information Authority of Japan",
+    "summary": "These are GSI landslide-location reference annotations, attributed to Japan’s Geospatial Information Authority (GSI).",
+    "access": "OPEN",
+    "access_notes": "GSI reports publicly releasing interpreted landslide locations as point data and presents landslide distribution information through its mapping services. I did not find a definitive public download record for the exact northern Kyushu annotations or for the paper’s conversion of those locations into pixel labels.",
+    "source_url": "https://www.gsi.go.jp/common/000152293.pdf"
+  },
+  "jaxa land cover classification": {
+    "name": "JAXA land cover classification",
+    "summary": "JAXA’s High-Resolution Land-Use and Land-Cover Map is produced and maintained by its Earth Observation Research Center (EORC).",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "JAXA provides the map through its HRLULC product site; its download instructions require user registration. The paper’s approximately 30 m, 11-category description is consistent with an older Japan HRLULC product, but does not identify its version.",
+    "source_url": "https://www.eorc.jaxa.jp/ALOS/jp/dataset/lulc/lulc_jindex"
+  },
+  "ajg dataset": {
+    "name": "AJG dataset",
+    "summary": "A Hiroshima 2018 landslide/debris-flow inventory compiled by the Hiroshima University disaster survey group and distributed through the Association of Japanese Geographers’ disaster-response site.",
+    "access": "OPEN",
+    "access_notes": "The AJG disaster-response page provides public download links for the final Hiroshima Prefecture distribution map and its KML, GeoJSON, and shapefile files; downloads are offered without registration.",
+    "source_url": "http://ajg-disaster.blogspot.com/2018/07/3077.html"
+  },
+  "ground truth": {
+    "name": "Ground truth",
+    "summary": "Post-event visual-interpretation landslide reference labels for two cases, attributed by the paper to the China National Commission for Disaster Reduction.",
+    "access": "UNKNOWN",
+    "access_notes": "Live searches found no public catalogue or provider page for these specific labels, nor a definitive route to obtain them; the paper’s attribution alone does not establish access.",
+    "source_url": null
+  },
+  "jure landslide satellite images": {
+    "name": "Jure landslide satellite images",
+    "summary": "Landsat 8 images of the Jure landslide dated 15 September 2013 and 18 September 2014, shown and described by NASA Earth Observatory.",
+    "access": "OPEN",
+    "access_notes": "The NASA Earth Observatory article publishes the images for public viewing and download. The corresponding Landsat scene products are also available from USGS Landsat data portals under its no-cost data policy; scene downloads may require a free account.",
+    "source_url": "https://science.nasa.gov/earth/earth-observatory/automating-the-detection-of-landslides-88319"
+  },
+  "shuttle radar topography mission dem": {
+    "name": "Shuttle Radar Topography Mission (SRTM) DEM",
+    "summary": "Global elevation data acquired by the Shuttle Radar Topography Mission and distributed by the U.S. Geological Survey and NASA data services.",
+    "access": "OPEN_REGISTRATION",
+    "access_notes": "USGS identifies SRTM 1 Arc-Second Global (30 m) as openly distributed and provides it through EarthExplorer; NASA Earthdata is another distribution route. Free user registration is used for download access, and no paid or restricted route was found for the standard global product.",
+    "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm"
+  },
+  "landslide area polygons": {
+    "name": "landslide area polygons",
+    "summary": "A Geospatial Information Authority of Japan (GSI) mapping of landslide and sediment-deposition areas interpreted from aerial photographs after the 2018 Hokkaido Eastern Iburi earthquake.",
+    "access": "OPEN",
+    "access_notes": "GSI’s official earthquake information page provides public access to its landslide/distribution mapping, including downloadable map products. I did not find a definitive public download of the original GIS polygon files, so access to the exact vector representation is unconfirmed; the publicly available map products are the confirmed route.",
+    "source_url": "https://www.gsi.go.jp/BOUSAI/H30-hokkaidoiburi-east-earthquake-index.html"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "datasets": [
+    {
+      "name": "labeled landslide dataset",
+      "description": "The authors label landslides in the study imagery. The training labels cover 366 landslides near Panda Sea, Wuhuahai, and Jianzhuhai; the test labels cover 233 landslides from Shangsizhai to Ganhaizi. The imagery and labels are cut into 256 × 256 pixel blocks. Training labels are used for fitting; test-area labels are the reference for the reported extraction results.",
+      "roles": [
+        "FIT",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV remote-sensing data"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route provides this dataset. The paper’s Data section identifies the training area near Panda Sea, Wuhuahai, and Jianzhuhai (34.6 km²; imagery at 0.14 m resolution) and the test area from Shangsizhai to Ganhaizi (12.6 km²; imagery at 0.47 m resolution), and reports 366 training and 233 test landslides. It describes the authors’ labeling, normalization and stacking of DSM, slope and aspect, 256 × 256 pixel blocks, and training augmentation. The acknowledgments say the Sichuan Earthquake Administration offered the UAV data, but provide no checked link or specific record through which the imagery can be retrieved. The paper does not give exact acquisition dates, and the hand-drawn labels and exact sample membership and partitions cannot be rebuilt from the reported counts and area descriptions. The source passage and acknowledgment therefore do not identify a route to obtain the dataset as used or reconstruct its labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed or checked for this dataset (its link and link_assessment are null, and the link checks are empty). Researched route: dataset_access is null, so no provider page or catalogue entry for the dataset as used was identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "improved U-Net model",
+      "description": "The method uses post-earthquake RGB aerial imagery with DSM, slope and aspect as a six-channel input. The spatial layers are normalized to 0–255 and stacked; the imagery and labels are cut into 256 × 256 pixel blocks. Training blocks are augmented by 90° and 270° rotations and horizontal flipping. The U-Net structure is extended with two-layer residual learning units in the down-sampling and up-sampling paths, and the network's learned segmentation output makes the landslide decision. The reported full method is the six-channel U-Net with residual units; the RGB-only and six-channel U-Net results are comparison/ablation settings, not separate proposed methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides code, weights, or configuration. The paper describes a six-channel RGB/DSM/slope/aspect input, normalization of the spatial layers to 0–255, 256 × 256 blocks, and training augmentation with 90° and 270° rotations and horizontal flips. It describes adding two-layer residual units, each with two 3 × 3 convolutions of the same channel count, to U-Net. But the integration and configuration of these units are not specified in enough detail in the text (the network structure is referred to in Figure 3), and the paper does not report the loss, optimizer, learning rate, epoch count or stopping rule, batch size, or a reproducible training and validation split protocol. With no accessible implementation, these omissions prevent a reader from rebuilding the authors’ workflow from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link is listed or checked for the improved U-Net model; the landing page has no links and the link checks are empty, so no accessible link provides the authors’ code, weights, or configuration. No published implementation route is identified for this NEW_CODE method."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required labeled landslide dataset (FIT and TEST) and the improved U-Net model have no available or otherwise identified artifacts. Their supplied likelihood assessments are both UNLIKELY, so neither the required data nor the method is likely to be obtained or rebuilt."
+}

@@ -1,0 +1,96 @@
+{
+  "datasets": [
+    {
+      "name": "Google Earth images of Tanchang County",
+      "description": "WorldView-3 images from Google Earth acquired on July 28, 2022, at 1.07 m spatial resolution, covering the training area. The authors downloaded the original images using Global Mapper, sliced them into non-overlapping 640 × 640 patches, and removed cloud-covered or landslide-free patches. The remaining training-area imagery was augmented; 2,316 samples were used for fitting and 772 for validation.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; imagery obtained from Google Earth",
+      "derived_from": [
+        "Google Earth images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Google Earth images: Google Earth images are satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth images: Google Earth provides free access to view historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; dates and coverage vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the imagery or prepared patches. The dataset_access source, https://developers.google.com/maps/documentation/earth/historical-imagery, describes Google Earth historical-imagery access; its access notes specify that this is a viewing route, not a verified way to download the underlying images as standalone files. The paper (Section 2.1 and Section 2.2) identifies WorldView-3 imagery at 1.07 m resolution, acquired July 28, 2022, and gives the approximate 225 km² training area at the intersection of Tanchang and Min counties. It says the authors downloaded images using Global Mapper, cut non-overlapping 640 × 640 patches, and removed cloud-covered or landslide-free patches. It reports 772 retained training-area images, subsequently augmented and divided 3:1 into 2,316 fitting and 772 validation samples. These details specify the date, approximate area, patching, filtering criteria, and partition counts, but neither the original image files nor the retained patch identities are provided. The Google Earth link does not establish a route to retrieve those exact source images as files. This is the case of an authors’ derived dataset for which the source route does not provide the data and exact records and selection cannot be reconstructed.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides these images, and the landing page is inaccessible with no links. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery describes Google Earth historical imagery, but the assessment says it is a viewing route, not a verified way to download the exact source images as files."
+    },
+    {
+      "name": "landslide labels for the train and validation sets",
+      "description": "The authors manually labelled landslides in the training-area imagery using Labelme, saved annotations as JSON, and converted them to TXT format. The training-area patches were augmented, increasing the samples to 3,088, then divided 3:1 into 2,316 fitting samples and 772 validation samples.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors",
+      "derived_from": [
+        "Google Earth images of Tanchang County"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the labels. The paper (Section 2.2) says the authors manually labelled landslides in the training-area imagery using Labelme, saved JSON annotations, and converted them to TXT. It reports augmentation to 3,088 samples and a 3:1 division into 2,316 fitting and 772 validation samples, but does not provide the annotation files, exact label boundaries, or exact sample membership. These labels are derived from the Google Earth images of Tanchang County; the described format conversion does not make the manual delineations reproducible. This is the case of unavailable author-created, manually labelled data: the stated counts and conversion do not reproduce the labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the labels, and the landing page is inaccessible with no links. Researched route: none is given; the annotations are author-created, and the stated formats and sample counts do not provide the manual label boundaries or exact sample membership."
+    }
+  ],
+  "methods": [
+    {
+      "name": "LandslideNet",
+      "description": "LandslideNet adapts the YOLOv8s-seg architecture for landslide segmentation from single-temporal, high-resolution optical images. It adds LSAWC, CWA-based Adaptive-DCN, DSConv, and DBB to improve feature extraction and fusion; the network produces the landslide segmentation masks. The reported component ablations are variants of this method, not separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv8",
+      "link": "https://github.com/AlchemyRookie/Land-slideNet",
+      "workflow_assessment": {
+        "reasoning": "The implementation link, https://github.com/AlchemyRookie/Land-slideNet, returned HTTP 404 and is not accessible, so it provides no code, weights, or configuration. The paper identifies YOLOv8s-seg as the base and describes LSAWC, CWA-based Adaptive-DCN, DSConv, and DBB, including their intended roles and structural details. It also gives patch size, augmentation ranges and probabilities, training/validation/test counts and geographic separation, and training settings including AdamW, 600 epochs, batch size 32, and learning-rate settings. However, the paper gives conflicting layer placements: for example, Adaptive-DCN is placed in layers 3, 5, and 7 in the architecture overview but layers 4, 6, and 8 in Section 3.4; DSConv is likewise placed in layers 2, 4, and 6 in the overview but layers 5, 7, and 9 in Section 3.5. The training loss is also not specified. Although the named YOLOv8 base may supply defaults, the paper does not resolve these inconsistencies or state the loss for this adapted network. The paper therefore does not provide enough unambiguous detail to rebuild the authors’ workflow as described. This is the case of an adapted deep-learning method with unresolved architecture placement and a missing training specification.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The paper’s link, https://github.com/AlchemyRookie/Land-slideNet, is BROKEN (HTTP 404), NOT_ACCESSIBLE, and provides no verified code, weights, or configuration. The paper describes adaptations to YOLOv8s-seg, but the supplied assessment finds unresolved architecture placements and a missing training-loss specification; no published implementation route for this adapted method is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [
+    {
+      "url": "https://github.com/AlchemyRookie/Land-slideNet",
+      "status": "BROKEN",
+      "http_status": 404,
+      "final_url": "https://github.com/AlchemyRookie/Land-slideNet",
+      "note": null,
+      "name": "LandslideNet",
+      "artifact_kind": [],
+      "access": "NOT_ACCESSIBLE",
+      "relevance": "UNDETERMINED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The link returned a 404 and was not accessible, so its contents could not be inspected. This does not establish whether the LandslideNet artifact is gone or what it provides.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The LandslideNet link is inaccessible, and its adapted workflow is assessed as unlikely to be reconstructed. Both required main-experiment datasets—Google Earth images of Tanchang County and landslide labels for the train and validation sets—are unavailable and assessed as unlikely to be reconstructed; the Google Earth route does not provide the exact image files."
+}

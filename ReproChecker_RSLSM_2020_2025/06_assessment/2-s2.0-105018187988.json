@@ -1,0 +1,229 @@
+{
+  "datasets": [
+    {
+      "name": "LMHLD",
+      "description": "The authors’ prepared dataset of four-band (blue, green, red, and near-infrared) image patches from seven study areas. SAPSS is used to select area-specific patch sizes; the images are cropped and filtered, including removal of patches with less than 10% landslide pixels and patches containing image boundaries. The sub-datasets are split 70%/20%/10% into training, validation, and test sets. These patches are used as model inputs in the main LMHLD evaluation experiments.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye",
+        "PlanetScope",
+        "IKONOS",
+        "Gaofen-2",
+        "Sentinel-2"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.11424987",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.11424987",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17258777",
+          "note": null,
+          "name": "LMHLD",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "LMHLD"
+          ],
+          "specifies": [
+            "LMHLD"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/17258777/files/LMHLD.rar?download=1"
+          ],
+          "evidence": "The DOI resolves to an open Zenodo dataset record titled LMHLD, whose description cites the paper and says the archive contains the Train, Validation, and Test data. It specifies the study areas and their patch sizes, but does not mention the uniform-128-pixel comparison dataset, so the record supports LMHLD rather than that comparison dataset.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/17258777/files/LMHLD.rar?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17258777/files/LMHLD.rar?download=1",
+          "note": null,
+          "name": "LMHLD",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "LMHLD"
+          ],
+          "specifies": [
+            "LMHLD"
+          ],
+          "found_links": [],
+          "evidence": "The link resolves to the LMHLD.rar data archive. Its Zenodo record identifies it as the authors’ dataset for the cited paper and says it contains the train, validation, and test data; it also lists the study areas and patch sizes, so it specifies LMHLD. The archive itself could not be previewed, and the record does not identify it as containing the comparison dataset or provide method code.",
+          "found_on": "https://doi.org/10.5281/zenodo.11424987"
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation. | Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper. | Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.11424987 resolves to record 17258777, and its accessible LMHLD.rar download provides the authors’ LMHLD data, including the Train, Validation, and Test data. The checked evidence says the record lists the study areas and patch sizes. This is the case of an authors’ dataset whose artifact is available through an accessible checked link, so its likelihood is null; the paper’s description is not separately judged here.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: https://doi.org/10.5281/zenodo.11424987 resolves to an accessible Zenodo record, and https://zenodo.org/records/17258777/files/LMHLD.rar?download=1 is an accessible archive; both provide LMHLD, including its train, validation, and test data. Researched route: the PlanetScope and Sentinel-2 routes are to source imagery, not needed to obtain this prepared dataset."
+    },
+    {
+      "name": "comparison dataset",
+      "description": "Authors’ comparison data using a uniform 128-pixel patch size, used in LMHLDmix to evaluate the effect of a fixed patch size against LMHLD’s area-specific patch sizes. The paper does not give further preparation or split details for this comparison data.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "RapidEye",
+        "PlanetScope",
+        "IKONOS",
+        "Gaofen-2",
+        "Sentinel-2"
+      ],
+      "link": "https://doi.org/10.5281/zenodo.11424987",
+      "link_assessment": [
+        {
+          "url": "https://doi.org/10.5281/zenodo.11424987",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/17258777",
+          "note": null,
+          "name": "LMHLD",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "OWN_ARTIFACT",
+          "provides": [
+            "LMHLD"
+          ],
+          "specifies": [
+            "LMHLD"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/17258777/files/LMHLD.rar?download=1"
+          ],
+          "evidence": "The DOI resolves to an open Zenodo dataset record titled LMHLD, whose description cites the paper and says the archive contains the Train, Validation, and Test data. It specifies the study areas and their patch sizes, but does not mention the uniform-128-pixel comparison dataset, so the record supports LMHLD rather than that comparison dataset.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope: PlanetScope is Planet’s multispectral satellite-imagery product, collected by Planet’s Dove satellite constellation. | Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "PlanetScope: Planet’s Education and Research Program offers limited, non-commercial PlanetScope access to university-affiliated applicants. Planet’s public open-data collections are not a free substitute for the unspecified PlanetScope scenes described in the paper. | Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://www.planet.com/industries/education-and-research"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://doi.org/10.5281/zenodo.11424987 provides LMHLD but, according to the checked link evidence, does not identify the uniform-128-pixel comparison dataset; no other checked link provides it. The paper says the comparison data uses 128-pixel patches and the same five sensor sources across the seven study areas, but gives no further preparation or split details. It does not identify the source scenes or exact acquisition dates; saying images were acquired soon after landslides does not pin down the temporal records. The PlanetScope access route is limited to eligible applicants, and the paper does not identify particular scenes; the Sentinel-2 route is open but likewise lacks product levels and scene identifiers. The paper also says the landslide instances were manually interpreted, so the labels cannot be rebuilt mechanically from the source imagery. This matches the case of authors’ derived, hand-labelled data not shared with enough preparation detail: the source and 128-pixel size alone do not allow the data as used to be reconstructed.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://doi.org/10.5281/zenodo.11424987 provides LMHLD, but the checked evidence says it does not identify the uniform-128-pixel comparison dataset; the linked archive therefore does not establish that it contains this dataset. Researched route: the PlanetScope and Sentinel-2 routes provide source imagery, not the prepared comparison data; the source scenes are not identified, and the assessment finds the data unlikely to be reconstructed."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SAPSS",
+      "description": "The semiadaptive patch size selection method analyzes the landslide-size histogram for a study area, uses its quartiles to define candidate patch sizes, and trains detection models on crops at those sizes. It selects the patch size associated with the best reported detection performance (using BLDS). SAPSS selects the input patch size; the U-Net-family networks used in its evaluation make the landslide segmentation decisions.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "RULE_BASED",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides SAPSS code or configuration; the Zenodo link provides LMHLD data, not the method implementation. Section II-B gives much of the workflow: make a landslide-pixel histogram, calculate Q1, median and Q3, impose a 10% minimum landslide-pixel proportion, map sizes to candidate patch sizes, train models at those sizes, and select by BLDS. But the candidate standard-size set is left open with an ellipsis, and the precise model-training choices that produce the performance used for selection are not fully specified; for example, the loss is not stated. This is the rule-based-method case where a needed rule or value is not fully specified, so a practitioner cannot reliably rebuild the described selection procedure from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible paper link https://doi.org/10.5281/zenodo.11424987 provides LMHLD data, not SAPSS code or configuration; the checked data.gov.tw link is an unrelated portal homepage and provides no method artifact. No published implementation route is identified, and the workflow assessment rates reconstruction as unlikely because key rules and training choices are unspecified."
+    },
+    {
+      "name": "LMHLDpart",
+      "description": "A serialized training strategy for training detection models across heterogeneous LMHLD sub-datasets with different patch sizes. It adds sub-datasets sequentially, carries weights forward between training stages, reinitializes input convolution weights as needed, freezes shallow layers, and fine-tunes deeper layers. The U-Net-family networks make the landslide segmentation decisions; the paper evaluates this strategy with seven such networks and different data-addition orders.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides LMHLDpart code, weights or configuration; the accessible Zenodo link provides LMHLD data only. Section III-B and Figs. 6–7 describe sequentially adding sub-datasets, carrying weights forward, reinitializing input-convolution weights, freezing shallow layers and fine-tuning deeper ones, and provide some data-addition orders. Section III-C gives SGD, initial learning rate and decay, batch size, epochs and Xavier initialization. However, the paper does not specify the loss, the exact layers frozen or when freezing occurs, or sufficiently detail the architecture and implementation of the strategy beyond naming the U-Net-family networks. This matches the deep-learning case where an implementation-specific component is described only generally and a needed training value is missing; the workflow cannot be rebuilt as described from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible paper link https://doi.org/10.5281/zenodo.11424987 provides LMHLD data only, not LMHLDpart code, weights, or configuration; the checked data.gov.tw link is an unrelated portal homepage and provides no method artifact. No published implementation route is identified, and the workflow assessment rates reconstruction as unlikely because implementation and training details are missing."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "LMHLD",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://doi.org/10.5281/zenodo.11424987"
+      }
+    ],
+    "author_statement": "LMHLD is open access and can be accessed through the link: https://doi.org/10.5281/zenodo.11424987"
+  },
+  "links": [
+    {
+      "url": "https://data.gov.tw/",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://data.gov.tw/",
+      "note": null,
+      "name": "Taiwan Council of Agriculture landslide inventory data",
+      "artifact_kind": [
+        "OTHER"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible page is the general Taiwan Open Data portal homepage, showing dataset categories and popular datasets; it does not show the named landslide inventory or its record/download page. This is a third-party portal, not the dataset itself, so it does not provide the inventory.",
+      "found_on": null
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.11424987",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/17258777",
+      "note": null,
+      "name": "LMHLD",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "OWN_ARTIFACT",
+      "provides": [
+        "LMHLD"
+      ],
+      "specifies": [
+        "LMHLD"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/17258777/files/LMHLD.rar?download=1"
+      ],
+      "evidence": "The DOI resolves to an open Zenodo dataset record titled LMHLD, whose description cites the paper and says the archive contains the Train, Validation, and Test data. It specifies the study areas and their patch sizes, but does not mention the uniform-128-pixel comparison dataset, so the record supports LMHLD rather than that comparison dataset.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "LMHLD is available through the Zenodo record and archive, but the required comparison dataset is not identified by those links and is assessed as unlikely to be reconstructed. Neither SAPSS nor LMHLDpart has an available implementation, and both are assessed as unlikely to be rebuilt; the available LMHLD data does not cover all required data and method artifacts."
+}

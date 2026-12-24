@@ -1,0 +1,102 @@
+{
+  "datasets": [
+    {
+      "name": "CLD images",
+      "description": "The CLD imagery is used as model input in the main experiment. The authors split it with the HR-GLDD and Bijie datasets into combined training, validation, and test sets at a 5:3:2 ratio. All input images are resized to 512 × 512; training uses random scaling, random cropping, horizontal flipping, and photometric distortion.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "CAS Landslide Dataset (CLD)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route is provided for this author-prepared data. The paper identifies the source as the CAS Landslide Dataset (CLD) [11] and describes it as 20,865 images from nine regions, but the checked sources include no CLD download or record. The paper says CLD was combined with HR-GLDD and Bijie and split 5:3:2, and that inputs were resized to 512 × 512, but it does not specify the individual CLD image records or any selection procedure beyond the combined split. The cited source and description therefore do not provide a found route to retrieve the images as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided. Researched route: no dataset-access route or checked source gives the CLD images as used; the cited CAS Landslide Dataset (CLD) does not provide a found route to the specific images and selection used here."
+    },
+    {
+      "name": "CLD pixel-level annotations",
+      "description": "Pixel-level landslide annotations serve as reference masks for fitting, validation, and testing in the main experiment. The authors split them alongside the CLD, HR-GLDD, and Bijie data using a combined 5:3:2 training/validation/test ratio; the paper does not separately describe label conversion or refinement.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "CAS Landslide Dataset (CLD)"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides these annotations. The paper names the CLD as their source [11] and says it has pixel-level annotations, but gives no annotation download, conversion, or refinement details for this study. It states that the annotations were split with the CLD, HR-GLDD, and Bijie data at a combined 5:3:2 ratio, without identifying the specific annotation records or the resulting membership of the partitions. The CLD citation does not have an accessible checked data record among the sources found, so the labels as used cannot be obtained from the provided sources.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided. Researched route: no dataset-access route or checked source provides these annotations or the study’s label partitions; the CLD citation does not provide a found accessible data record."
+    },
+    {
+      "name": "HR-GLDD imagery",
+      "description": "PlanetScope satellite image tiles from HR-GLDD, partitioned by the authors along with the CLD and Bijie data into training, validation, and test sets in a 5:3:2 ratio. The model inputs were resized to 512 × 512 pixels. Training used random scaling, random cropping, horizontal flipping, and photometric distortion.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "HR-GLDD"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): HR-GLDD: HR-GLDD is a high-resolution global landslide dataset created by Meena and colleagues, with PlanetScope image patches and landslide masks, hosted on Zenodo.",
+        "access": "OPEN",
+        "access_notes": "HR-GLDD: Download the dataset files from its open Zenodo record; the record identifies the dataset as open.",
+        "source_url": "https://zenodo.org/records/7189381"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The Zenodo record at https://zenodo.org/records/7189381 is identified in dataset_access as an open download for the source HR-GLDD dataset, including PlanetScope image patches and masks; it does not provide the authors’ prepared split itself. The paper identifies HR-GLDD imagery as PlanetScope tiles, gives the source dataset’s extent (10 geographic regions) and resolution (3 m), and says the source datasets were divided into combined training, validation, and test sets at 5:3:2. It also specifies resizing to 512 × 512. The named fixed-release source and stated split proportions provide enough to reconstruct an equivalent partition; exact random membership is not required under the stated criteria. The authors’ resizing and training augmentations are described in the paper.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no dataset link or checked link is provided. Researched route: the open Zenodo record at https://zenodo.org/records/7189381 provides the HR-GLDD source dataset, including PlanetScope imagery; it does not contain the authors’ prepared split, which the assessment says is likely to be reconstructed."
+    }
+  ],
+  "methods": [
+    {
+      "name": "SCGC-Net",
+      "description": "The proposed network processes optical remote-sensing images through Hybrid Multiscale Information Extraction (HMIE), which combines CNN residual blocks with a Mamba-based context branch and a multiscale dilated-convolution spatial branch. A Context-Aware Modulator (CAM) refines and aggregates multiscale context, and the Progressive Spatial-Context Calibration Strategy (PSCCS) calibrates and fuses features across resolutions. The trained network makes the pixel-level landslide/non-landslide segmentation decision. The reported module and dilation-rate ablations evaluate variants of this network, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No authors’ code, weights, or configuration are supplied by the checked method links (the checked-link list is empty), so the paper’s description alone decides this. It gives the main workflow and substantial architectural detail for HMIE, CAM, and PSCCS, and specifies input size, batch size, augmentations, optimizer, learning rate, schedule, epochs, and loss-component weights. However, key implementation-defining details remain unspecified: the CAM context depth and how its gating weights are produced; the dynamic class weights in the weighted cross-entropy loss; and the exact dilation-rate settings selected for MSLE (the text discusses the ablation but the supplied Table III has no values). The full stage/channel configuration and some operational details of the calibration/fusion are also not pinned down sufficiently to build an equivalent network unambiguously. These missing module and loss specifications make the described workflow incomplete.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-link list is empty, so no accessible paper link provides SCGC-Net code, weights, or configuration. No researched published implementation route is identified; the paper’s method description is not itself an implementation artifact."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method artifact or required dataset is marked available: SCGC-Net is unlikely to be reconstructed, and CLD images and CLD pixel-level annotations are unlikely to be obtained. HR-GLDD imagery is assessed as likely to be reconstructed from the open Zenodo source route, so some required data are likely, but are not available directly through the paper."
+}

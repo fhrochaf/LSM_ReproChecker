@@ -1,0 +1,98 @@
+{
+  "datasets": [
+    {
+      "name": "Bijie multilabel landslide dataset",
+      "description": "The method's optical-image inputs are the 2,773 remote-sensing images in the Bijie landslide dataset, captured by the TripleSat satellite in May and August 2018 at 0.8 m ground resolution. The authors use 224 × 224 model inputs and randomly divide the samples into training and test sets at a 2:1 ratio. The paper does not describe a separate validation split, although it reports using validation loss for early stopping.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Bijie landslide dataset"
+      ],
+      "link": "https://github.com/caicaiw/Multi-label-Bijie-landslidedataset.git",
+      "link_assessment": [
+        {
+          "url": "https://github.com/caicaiw/Multi-label-Bijie-landslidedataset.git",
+          "status": "BROKEN",
+          "http_status": 404,
+          "final_url": "https://github.com/caicaiw/Multi-label-Bijie-landslidedataset",
+          "note": null,
+          "name": "Bijie multilabel landslide dataset",
+          "artifact_kind": [],
+          "access": "NOT_ACCESSIBLE",
+          "relevance": "UNDETERMINED",
+          "provides": [],
+          "specifies": null,
+          "found_links": null,
+          "evidence": "The link was not accessible when checked; it returned HTTP 404. The repository contents could not be inspected, so its relationship to the publication and any artifacts it may contain could not be determined.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the authors’ multilabel dataset: the GitHub link returned HTTP 404. The Wuhan University GPCV page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) is an open route to the source Bijie data, not to the authors’ multilabel labels. The paper identifies 2,773 TripleSat images at 0.8 m resolution from May and August 2018 and describes four annotation iterations, some label-assignment rules, and a random 2:1 train/test division. But the per-image labels and the expert annotation and refinement decisions are not provided or reproducibly specified. The exact split membership is also absent. Thus, the source images can be retrieved, but the prepared dataset as used cannot be rebuilt from the paper and source page.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the GitHub link https://github.com/caicaiw/Multi-label-Bijie-landslidedataset.git returned HTTP 404 and provides no accessible artifact. Researched route: https://gpcv.whu.edu.cn/data/Bijie_pages.html is an open route to the source Bijie data, not to the multilabel labels and prepared dataset used here; the supplied assessment says those annotations and exact split cannot be rebuilt from the available information."
+    },
+    {
+      "name": "ImageNet",
+      "description": "The Swin Transformer-Tiny backbone is initialized with weights pretrained on ImageNet; the paper does not give an ImageNet retrieval link or identify its provider.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": null,
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "ImageNet is an image database organized by WordNet categories and maintained by the ImageNet project at Stanford and Princeton.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The ImageNet project provides downloads after login or an access request and acceptance of its terms, including the non-commercial research and educational-use conditions.",
+        "source_url": "https://image-net.org/download.php"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides the dataset artifact. The ImageNet project download page (https://image-net.org/download.php), listed as the access source, offers downloads subject to login or an access request and acceptance of terms; it is a route, not a record identifying the data used. The paper says only that the Swin Transformer-Tiny backbone was pretrained on “ImageNet”; it gives no release, subset, or other detail to pin down the records. Therefore the available route and paper description do not identify the ImageNet data as used in this study.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no ImageNet artifact link was provided or checked. Researched route: the ImageNet project download page, https://image-net.org/download.php, offers ImageNet downloads after login or an access request and acceptance of terms; it is a route to ImageNet, though the paper does not specify the release or subset used."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Swin-BiLSTM-FS",
+      "description": "The proposed end-to-end network takes optical remote-sensing images as input. Its feature representation (FR) module uses a Swin Transformer backbone to extract feature maps and global average pooling to convert them into feature sequences. Its category relation parsing (CRP) module maps the sequences to feature vectors and uses a BiLSTM to model interlabel dependencies and predict category probabilities. The paper evaluates this as its proposed method; comparison networks and component variants are not separate contributed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "Swin transformer [38]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the workflow must be judged from the paper. It describes the main architecture and many settings: a Swin-Tiny-like feature extractor with the classification head removed, GAP to form a sequence, mapping to 11 vectors of dimension 70, and a BiLSTM with hidden size 70 and category-aligned sigmoid outputs. It also gives the 224 × 224 input size, Adam settings, learning rate, weight decay, binary cross-entropy, random-flip augmentation, batch size, epoch limit, and an early-stopping description. However, it specifies a random 2:1 train/test split but no validation split, despite using validation loss for stopping. It does not give a precise early-stopping criterion (“did not decrease significantly”), image-normalization details, or the EMA settings; “32 cells” in the LSTM setup is also unclear. The dataset’s multilabel annotations are not reproducible from the stated expert-annotation process. These omissions prevent rebuilding the complete workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the authors’ code, weights, or configuration, and the landing page is not accessible. The cited Swin transformer [38] is a base method, not the authors’ implementation; no published implementation of Swin-BiLSTM-FS is identified as a researched route."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN input, Bijie multilabel landslide dataset, is not clearly obtainable and is assessed UNLIKELY to be rebuilt; the proposed Swin-BiLSTM-FS implementation is also not clearly obtainable and is assessed UNLIKELY to be reconstructed. ImageNet is PRETRAINING-only and does not determine the status."
+}

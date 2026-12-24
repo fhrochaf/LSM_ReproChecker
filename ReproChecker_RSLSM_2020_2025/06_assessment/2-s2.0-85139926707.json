@@ -1,0 +1,147 @@
+{
+  "datasets": [
+    {
+      "name": "DOM (Digital Orthophoto Map)",
+      "description": "The study-area orthophoto mosaic produced from UAV images and POS data with Pix4Dmapper. The paper describes superposing study-area DEM data during production and reports model results on the ortho image of the study area. Supporting data are available from the corresponding author upon reasonable request; no retrieval URL is given.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "UAV images",
+        "DEM data of the study area"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset_access route provides the DOM. Section 3.1.3 says it was produced in Pix4Dmapper from UAV images and POS data, with study-area DEM data superposed, followed by orthorectification and mosaicking; this gives a broad processing outline and an approximate study extent, but not the exact DEM source/version, detailed processing settings, or exact image records. The Data Availability Statement says supporting data are available from the corresponding author upon reasonable request, with no retrieval route supplied. The DOM is therefore not obtainable as used from the sources given, nor rebuildable from the described inputs.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the DOM; the paper offers supporting data only upon reasonable request. Researched route: no dataset-access route was identified."
+    },
+    {
+      "name": "Places365 dataset",
+      "description": "Source-domain scene imagery used for feature transfer. The paper describes it as containing 10 million images across more than 400 scene types. It is used as pretraining/source-domain data for the main landslide experiment.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "MIT",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Places365 is a scene-recognition image dataset released by MIT’s Places research project.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "The MIT Places download page releases Places365 data and provides the files subject to its terms of use; downloading entails accepting those terms.",
+        "source_url": "http://places2.csail.mit.edu/download-private.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The MIT Places download page at http://places2.csail.mit.edu/download-private.html is identified in dataset_access as a source that releases the Places365 files, subject to registration and acceptance of its terms. This source provides the dataset artifact, so no likelihood judgment is needed. The paper identifies Places365 as the source-domain dataset; it does not specify a subset or custom split, but that does not change the artifact-based judgment.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides Places365. Researched route: the MIT Places download page, http://places2.csail.mit.edu/download-private.html, releases the dataset subject to its terms of use."
+    },
+    {
+      "name": "UC Merced land use dataset",
+      "description": "Source-domain aerial remote-sensing imagery used for feature transfer. The paper describes 21 land-use categories with 100 images per category, 0.3 m resolution, and 256 × 256-pixel images. It is used as pretraining/source-domain data for the main landslide experiment.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "United States Geological Survey",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "The UC Merced Land Use dataset is a 21-class aerial-image benchmark released by the UC Merced computer-vision research group using USGS National Map imagery.",
+        "access": "OPEN",
+        "access_notes": "The UC Merced dataset page provides a download link for the 2,100-image dataset without requiring an account.",
+        "source_url": "http://weegee.vision.ucmerced.edu/datasets/landuse.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The UC Merced dataset page at http://weegee.vision.ucmerced.edu/datasets/landuse.html is identified in dataset_access as an open page with a download link for the 2,100-image dataset. This source provides the dataset artifact, so no likelihood judgment is needed. The paper identifies the 21-category dataset and its image dimensions and resolution.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the dataset. Researched route: the UC Merced dataset page, http://weegee.vision.ucmerced.edu/datasets/landuse.html, provides an open download for the 2,100-image dataset."
+    },
+    {
+      "name": "RSSCN7 dataset",
+      "description": "Source-domain remote-sensing scene imagery used for feature transfer. The paper describes seven categories with 400 images per category and 400 × 400-pixel images. It is used as pretraining/source-domain data for the main landslide experiment.",
+      "roles": [
+        "PRETRAINING"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Wuhan University",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "RSSCN7 is a seven-class remote-sensing scene image dataset released by Wuhan University researchers.",
+        "access": "OPEN",
+        "access_notes": "Listed for download through the FAIR-EO Hub dataset catalogue and HyperAI; the catalogue lists Wuhan University as creator and describes the 2,800 400×400 images.",
+        "source_url": "https://eodata.bvlabs.ai/ai4eo/datasets/rsscn7"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The FAIR-EO Hub dataset catalogue entry at https://eodata.bvlabs.ai/ai4eo/datasets/rsscn7 is identified in dataset_access as a download listing for RSSCN7. This source provides a route to the dataset artifact, so no likelihood judgment is needed. The paper identifies the release as seven categories with 400 images per category and 400 × 400-pixel images.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides RSSCN7. Researched route: the FAIR-EO Hub catalogue entry, https://eodata.bvlabs.ai/ai4eo/datasets/rsscn7, lists the dataset for download."
+    },
+    {
+      "name": "UAV image data of the Zhangmu Port area",
+      "description": "Images collected by the authors over the study area using an F200 fixed-wing UAV with a Sony ILCE-5100 camera (6000 × 4000 pixels; 20 mm focal length). Some images were used for training and others for processing and mosaicking. The paper says the study data are available from the corresponding author upon reasonable request; it gives no retrieval URL.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; available from the corresponding author upon reasonable request",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset_access route provides the images. The Data Availability Statement offers them only from the corresponding author upon reasonable request. Section 2.2 identifies the F200 fixed-wing UAV, Sony ILCE-5100 camera, 6000 × 4000 pixels, 20 mm focal length, and 1/1600 s exposure. Section 3.1.1 gives an approximate area, eight routes, overlap, flight height, and ground resolution. But the paper does not identify the acquisition date or exact image/POS records, and these author-collected inputs are not otherwise released. The collection cannot be retrieved or recreated as used from the sources provided.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the images; the paper offers them only from the corresponding author upon reasonable request and gives no retrieval URL. Researched route: no dataset-access route was identified."
+    }
+  ],
+  "methods": [
+    {
+      "name": "feature-based transfer learning algorithm",
+      "description": "The authors transfer features from source-domain datasets to the target landslide task. Their workflow uses CNN features from pretrained models, freezes layers outside the fully connected layers, retrains an output layer using target data, then uses the resulting feature vectors in an SVM categorizer. They also describe a maximum mean discrepancy domain-transfer loss. The method takes UAV images as target data; SSD is reported as a comparison, not as a contributed method.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": false,
+      "source": "TensorFlow",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors' implementation, weights, or configuration. Sections 3.3 and 4 describe feature extraction, pooling, freezing layers outside the fully connected layers, retraining an output layer, and feeding features to an SVM; they also name cross-entropy and an MMD domain-transfer loss. However, the CNN architecture and specific pretrained model are not named, the SVM settings and the MMD kernel and loss weighting are not specified, and the interaction between retraining the output layer and SVM classification is unclear. The paper also omits the target-data sample split and drawing procedure, input sizing and normalization, and key training settings such as optimizer and learning rate. These missing components prevent an equivalent workflow from being rebuilt.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: the link checks are empty, so no accessible link with relevance OWN_ARTIFACT provides the authors’ adapted code, weights, or configuration. Researched route: none is identified in the supplied assessments; the method’s workflow assessment judges an equivalent workflow unlikely to be rebuilt."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN INPUT datasets, DOM (Digital Orthophoto Map) and UAV image data of the Zhangmu Port area, are not clearly obtainable and are assessed UNLIKELY to be rebuilt; the feature-based transfer learning algorithm is also not clearly obtainable and assessed UNLIKELY to be rebuilt. The obtainable source datasets are PRETRAINING-only and do not count as required data."
+}

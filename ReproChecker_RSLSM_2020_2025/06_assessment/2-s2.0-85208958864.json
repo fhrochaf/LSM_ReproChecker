@@ -1,0 +1,124 @@
+{
+  "datasets": [
+    {
+      "name": "Planet imagery",
+      "description": "Postseismic multispectral imagery for the Iburi, Haiti, and Luding study areas. The authors apply radiometric and atmospheric correction and crop the imagery into 128 × 128 patches; the remote-sensing branch uses four bands. The paper does not state acquisition dates or a more specific Planet product name.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Planet imagery"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or access route is listed for the authors’ Planet imagery, and no checked link provides it. Section II.B says the images are postseismic multispectral Planet imagery, cloud-free and corrected radiometrically and atmospherically; Section III says they are cropped into 128 × 128 patches, and the method description specifies four bands. However, the paper does not give the Planet product name, acquisition dates, or exact image records/footprints for the Iburi, Haiti, and Luding areas. Those details are needed to identify the commercial imagery used; the stated correction and patch size do not recover the source scenes.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked link provides Planet imagery. Researched route: none is listed, and the imagery lacks product names, acquisition dates, and scene records."
+    },
+    {
+      "name": "factor data composed of NDVI, seismological, geological, topographical, and geographical data",
+      "description": "The input factors used by the implicit-knowledge branch: NDVI; MMI and PGA; lithology; elevation, slope angle, and aspect; and distance to roads and rivers. The authors derive these factors from remote-sensing imagery, seismic data, geological maps, DEM data, and road-network and water-system vectors, respectively. The paper does not specify product names or versions for these sources.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Planet imagery",
+        "seismic data",
+        "geological maps",
+        "DEM data",
+        "road network and water system vectors"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No dataset link or access route is listed for these study-prepared factors, and no checked link supplies them. Sections II.B and III identify the variables and broad source types: NDVI from imagery; MMI and PGA from seismic data; lithology from geological maps; elevation, slope, and aspect from DEM data; and distances to roads and rivers from vector layers. The paper does not name the source products, versions, or records, nor provide enough acquisition or processing detail to identify the exact input layers for each study area. The general factor list does not pin down the source data as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked link provides these factors. Researched route: none is listed, and the source products, versions, and records are not specified."
+    },
+    {
+      "name": "landslide inventory",
+      "description": "The Iburi coseismic-landslide inventory used as reference labels. The paper says it was obtained from Zhang et al. [2].",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Zhang et al. [2]",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "This is the 2018 Hokkaido Iburi earthquake landslide inventory associated with Zhang et al. and archived on Zenodo.",
+        "access": "OPEN",
+        "access_notes": "The Zhang et al. inventory is available as a downloadable Zenodo record; the record describes the detailed landslide inventory and related data.",
+        "source_url": "https://zenodo.org/records/2577300"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The paper’s Section II.B.2 says the Iburi reference labels use the inventory obtained from Zhang et al. [2]. The dataset_access entry identifies the associated 2018 Hokkaido Iburi earthquake inventory as an open, downloadable Zenodo record at https://zenodo.org/records/2577300, which describes the detailed inventory and related data. No accessible checked dataset link is listed, so the artifact is not marked as given; nevertheless, the paper’s citation and the specific Zenodo record identify the inventory and provide a route to obtain it. The paper does not detail any nonstandard label refinement or resplitting that would prevent reuse.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked link provides the inventory. Researched route: the dataset access identifies the open Zenodo record https://zenodo.org/records/2577300 for the 2018 Hokkaido Iburi earthquake landslide inventory associated with Zhang et al."
+    },
+    {
+      "name": "Haiti coseismic landslides",
+      "description": "The authors visually interpreted pre-earthquake and postearthquake images and manually extracted 2,322 coseismic landslides. The resulting binary mapping is used as reference labels for evaluation.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "pre-earthquake and postearthquake images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No link or dataset access is given for these author-created reference labels, and no checked link provides them. Section II.B.2 says the authors visually interpreted pre- and post-earthquake images and manually extracted 2,322 landslides. The Haiti study region is described in Section II.A, but the paper does not identify the precise image records, their acquisition dates, or provide the manually interpreted labels. The count and broad interpretation procedure do not allow a reader to reconstruct those hand-drawn boundaries as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none; the landing page is NOT_ACCESSIBLE and no checked link provides these author-created labels. Researched route: none is listed; the paper describes manual interpretation but does not provide the mapped labels or identify the precise image records."
+    }
+  ],
+  "methods": [
+    {
+      "name": "UC-RSIK",
+      "description": "The authors correct postseismic Planet imagery, crop the data into 128 × 128 patches, and process the four-band imagery with an autoencoder branch with skip connections. A graph-convolution branch processes NDVI and seismic, geological, topographic, and geographic factors. The branches’ features are fused and optimized through self-training clustering; Mini-batch K-means initializes cluster centers, and hierarchical clustering adaptively determines the number of clusters. The cluster categories are used for mapping, with an expert manually selecting which category represents coseismic landslides. Deep learning learns the representations, while the clustering component assigns categories.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides UC-RSIK code, weights, or configuration. The paper gives a high-level workflow and several useful details: four-band Planet imagery is corrected and patched at 128 × 128; factors are converted to pixel nodes with an eight-neighbour adjacency matrix and standardized; an autoencoder branch with skip connections and a graph-convolution branch are fused; Mini-batch K-means initializes centers; hierarchical clustering is used to update the cluster count; the loss combines Huber reconstruction terms and KL clustering loss; and Section IV.A gives PyTorch 1.10.1, Python 3.8.16, AdamW, learning rate 0.001, batch size 32, and 100 epochs. But the autoencoder configurations referred to in Table II and clustering settings referred to in Table III are not specified in the supplied paper text. The encoder/decoder layer details and skip-connection placement, graph-convolution dimensions/settings, and key clustering parameters are therefore not fully rebuildable. The source imagery and factor layers are also not pinned down, and the precise hierarchical-clustering update is not sufficiently clear to resolve from the equations. These missing architecture, parameter, and input details prevent an equivalent workflow from being rebuilt from the description alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No paper link or other checked link is provided for UC-RSIK code, weights, or configuration; the landing page is NOT_ACCESSIBLE. No researched published implementation route is identified, and the workflow assessment rates reconstruction as UNLIKELY."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "None of the required datasets or UC-RSIK is directly available through the paper’s links. The landslide inventory is obtainable from https://zenodo.org/records/2577300 and is assessed LIKELY, while the other required datasets and the method are assessed UNLIKELY."
+}

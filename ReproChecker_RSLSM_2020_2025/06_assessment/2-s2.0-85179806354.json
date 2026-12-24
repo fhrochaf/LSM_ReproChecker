@@ -1,0 +1,197 @@
+{
+  "datasets": [
+    {
+      "name": "Landsat-8",
+      "description": "Cloud-free pre-event imagery acquired on June 1, 2014. The red, green, blue, and near-infrared bands are used with the postevent imagery to derive NDVI and GLCM features and their change-vector differences. The imagery and DEM were unified to WGS 1984 and sampled at 15 m.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "U.S. Geological Survey",
+      "derived_from": null,
+      "link": "https://www.usgs.gov/",
+      "link_assessment": [
+        {
+          "url": "https://www.usgs.gov/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.usgs.gov/",
+          "note": null,
+          "name": "Landsat-8",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page is the U.S. Geological Survey’s general homepage, describing the agency and linking to broad mapping and data resources. It is a third-party provider homepage, not a Landsat-8 dataset record or download page, so it does not provide or specify the Landsat-8 imagery.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Landsat-8 OLI/TIRS imagery is part of the Landsat archive maintained and distributed by the U.S. Geological Survey (USGS).",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "USGS EarthExplorer distributes Landsat scenes at no charge, but downloading through EarthExplorer requires an account; USGS also documents cloud access routes, which require an AWS account. The searched USGS pages did not establish a no-account route for downloading this scene.",
+        "source_url": "https://www.usgs.gov/landsat-missions/landsat-data-access"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the imagery: the checked USGS homepage (https://www.usgs.gov/) is an agency homepage, not a scene record or download. The dataset-access information gives an EarthExplorer route requiring registration. The paper identifies cloud-free pre-event imagery from June 1, 2014, the Jiuzhaigou study area, the red, green, blue, and near-infrared bands, and reprojection/resampling to WGS 1984 at 15 m. The date and area make the archive scene(s) retrievable, although the paper does not give a scene ID or Landsat product level and does not fully detail image preprocessing. The date-and-area identification plus the archive route is sufficient to retrieve the imagery as used, with those processing details as limitations.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible USGS homepage (https://www.usgs.gov/) is a general provider homepage and does not provide the Landsat-8 imagery. Researched route: the dataset-access information identifies USGS EarthExplorer as a registration-required route to Landsat scenes; the date and study area make the imagery likely to be retrieved."
+    },
+    {
+      "name": "Sentinel-2",
+      "description": "Cloud-free postevent imagery acquired on September 7, 2017. Its red, green, blue, and near-infrared bands are used to derive NDVI and GLCM features and their change-vector differences. The postevent image is also supplied to UNet3+ alongside the ICA components. The imagery and DEM were unified to WGS 1984 and sampled at 15 m.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "European Space Agency",
+      "derived_from": null,
+      "link": "https://www.esa.int/",
+      "link_assessment": [
+        {
+          "url": "https://www.esa.int/",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.esa.int/",
+          "note": null,
+          "name": "European Space Agency (ESA) website",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": [],
+          "evidence": "The page was accessible and displays ESA’s general institutional homepage, not a Sentinel-2 dataset record or download page. It is the data provider’s portal, so it does not itself provide Sentinel-2.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine.",
+        "access": "OPEN",
+        "access_notes": "The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed.",
+        "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link gives the imagery: the checked ESA homepage (https://www.esa.int/) is an institutional homepage, not a scene record or download. The dataset-access information gives an open Copernicus route. The paper identifies cloud-free postevent imagery from September 7, 2017, the Jiuzhaigou study area, the red, green, blue, and near-infrared bands, and reprojection/resampling to WGS 1984 at 15 m. The date and area make the archive scene(s) identifiable enough to retrieve. The paper does not state a Sentinel-2 product level or scene ID and leaves some preprocessing details unspecified, but the acquisition date, area, and open archive route are sufficient to obtain the imagery.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: the accessible ESA homepage (https://www.esa.int/) is an institutional homepage, not a Sentinel-2 record or download. Researched route: the dataset-access information identifies the open Copernicus Data Space Ecosystem route for Sentinel-2; the acquisition date and study area make the imagery likely to be retrieved."
+    },
+    {
+      "name": "SRTM DEM-derived topographic features",
+      "description": "The DEM was reprojected to WGS 1984 and sampled at 15 m. The authors derived elevation, slope, and aspect as three of the 13 cofeatures analyzed using ICA.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "The authors; the paper does not identify a provider for the DEM.",
+      "derived_from": [
+        "SRTM DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): SRTM DEM: The Shuttle Radar Topography Mission DEM is a near-global elevation dataset produced through a NASA-led collaboration and distributed by USGS EROS and NASA Earthdata.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "SRTM DEM: The 1-arc-second global product is available at no cost through USGS EarthExplorer; NASA Earthdata Search also catalogs SRTM products. The identified download routes require an account.",
+        "source_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1"
+      },
+      "obtainability_assessment": {
+        "reasoning": "There is no accessible checked link to the prepared elevation/slope/aspect layers. The dataset-access information identifies an open-registration route to the 1-arc-second SRTM DEM. The paper names SRTM DEM, gives the Jiuzhaigou study area, says the DEM was reprojected to WGS 1984 and sampled at 15 m, and specifies derivation of elevation, slope, and aspect. The paper does not state the source resolution, but the supplied access information identifies a suitable SRTM product and the paper gives the extent and processing needed to prepare these standard derived layers. This is sufficient to obtain and prepare them as used.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked link to the prepared elevation, slope, and aspect layers. Researched route: the dataset-access information identifies USGS EarthExplorer and NASA Earthdata routes for the source SRTM DEM, not for these prepared features; the supplied assessment says the DEM and described processing are sufficient to prepare them."
+    },
+    {
+      "name": "ICA components",
+      "description": "Study-prepared model inputs: the first three independent components produced by applying ICA to 13 cofeatures—elevation, slope, aspect, NDVI-diff, and nine GLCM-diff features. NDVI and GLCM features were derived from the pre-event and postevent imagery, and their differences were computed using change vector analysis.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Landsat-8",
+        "Sentinel-2",
+        "SRTM DEM"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Landsat-8: Landsat-8 OLI/TIRS imagery is part of the Landsat archive maintained and distributed by the U.S. Geological Survey (USGS). | Sentinel-2: Sentinel-2 multispectral satellite imagery is produced by the European Union’s Copernicus programme and made available through ESA and Google Earth Engine. | SRTM DEM: The Shuttle Radar Topography Mission DEM is a near-global elevation dataset produced through a NASA-led collaboration and distributed by USGS EROS and NASA Earthdata.",
+        "access": "OPEN_REGISTRATION",
+        "access_notes": "Landsat-8: USGS EarthExplorer distributes Landsat scenes at no charge, but downloading through EarthExplorer requires an account; USGS also documents cloud access routes, which require an AWS account. The searched USGS pages did not establish a no-account route for downloading this scene. | Sentinel-2: The Copernicus Data Space Ecosystem says Sentinel data products are free and available to all users; scenes can also be accessed through the Google Earth Engine catalog. The paper does not identify a product level or specific scene IDs, so the access judgment is for Sentinel-2 scenes as normally distributed. | SRTM DEM: The 1-arc-second global product is available at no cost through USGS EarthExplorer; NASA Earthdata Search also catalogs SRTM products. The identified download routes require an account.",
+        "source_url": "https://www.usgs.gov/landsat-missions/landsat-data-access"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these study-prepared components. The paper specifies that ICA was applied to 13 cofeatures—elevation, slope, aspect, NDVI-diff, and nine GLCM-diff features—and that the first three components were used. It also gives ICA equations and describes preprocessing in general. But the source inputs are not fully pinned down: the optical products’ levels/scene IDs and the SRTM product resolution are unstated. Important feature-generation settings, including GLCM window/quantization/direction details and the exact ICA implementation/settings, are also not provided. The checked source routes for Landsat-8, Sentinel-2, and SRTM do not provide these prepared components or resolve those omissions, so the components cannot be reliably rebuilt as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked link to the study-prepared ICA components. Researched route: the identified Landsat-8, Sentinel-2, and SRTM routes provide source inputs, not the components; the supplied assessment finds the missing feature-generation and ICA settings prevent reliable reconstruction."
+    },
+    {
+      "name": "Jiuzhaigou coseismic landslide labels",
+      "description": "Reference labels for the 2017 Jiuzhaigou earthquake, based on visually interpreted coseismic landslides. The authors cropped samples from the training area using a sliding window and randomly split them into training and validation sets at an 8:2 ratio; the separate test area was used for testing. The paper says the inventory map was offered by the National Institute of Natural Hazards, Ministry of Emergency Management of China, and refers to Xu et al. [2] for the landslide interpretation.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "coseismic landslide inventory of the 2017 Jiuzhaigou earthquake"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link or dataset-access route provides the labels. The paper says the inventory map was offered by the National Institute of Natural Hazards and refers to Xu et al. [2] for visually interpreted coseismic landslides, but neither a downloadable record nor access conditions are given. The labels are based on visual interpretation and cannot be reconstructed by a mechanical conversion from the paper. The paper does describe cropping with a sliding window and a random 8:2 training/validation split, with a separate test area, but does not give the window size or exact sample membership, and the areas are shown in figures rather than provided as precise boundaries. Without the inventory map or a route to it, these labels cannot be obtained as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked link to the labels. Researched route: no dataset-access route or downloadable record is identified; the paper’s statement that the inventory was offered by the National Institute of Natural Hazards and its reference to Xu et al. [2] do not provide an access route."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MICUNet3+",
+      "description": "The method derives NDVI and nine GLCM texture features from pre-event Landsat-8 and postevent Sentinel-2 imagery, then uses change vector analysis to obtain NDVI-diff and GLCM-diff. These features, together with elevation, slope, and aspect, form 13 cofeatures; ICA is applied to them, and the first three independent components are supplied to UNet3+ along with the postevent image. UNet3+ makes the landslide-segmentation decision using multiscale full-scale skip connections and deep supervision, with focal loss. The paper’s RFI-assisted and postevent-only results are comparison configurations, not separate proposed methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "H. Huang et al., “UNet 3+: A full-scale connected UNet for medical image segmentation,” [42]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked-method-links list is empty. The paper gives the main workflow: derive NDVI and nine GLCM features from pre- and post-event imagery, calculate change features, combine them with elevation/slope/aspect, apply ICA, and feed the first three components with the postevent image to UNet3+. It describes UNet3+ full-scale skip connections and deep supervision, gives focal-loss parameters α=0.3 and γ=1.5, and states the decoder loss coefficients. However, rebuilding the full workflow is not sufficiently specified. The exact GLCM settings and ICA implementation/settings are missing; the inputs’ product levels are not pinned down; and the training description omits optimizer, learning rate, epochs/stopping rule, batch and input/patch size, and augmentation. The sliding-window size and exact training/test-area boundaries are also not given. The named UNet3+ base and its general structure do not supply the missing configuration and preparation details for the proposed MICUNet3+ workflow.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked-method-links list is empty, and the landing page is NOT_ACCESSIBLE with no links, so no paper link provides MICUNet3+ code, weights, or configuration. The cited UNet3+ source is the base method, not a published implementation of the authors’ adapted MICUNet3+ workflow; no researched route to that adapted implementation is given."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method or dataset artifact is available through the paper’s checked links; the USGS and ESA homepage links do not provide the imagery, and there are no checked method links. Landsat-8, Sentinel-2, and the SRTM-derived features are assessed as likely to be obtained or prepared, while ICA components, the Jiuzhaigou labels, and MICUNet3+ are assessed as unlikely to be reconstructed."
+}

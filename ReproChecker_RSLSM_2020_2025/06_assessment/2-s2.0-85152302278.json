@@ -1,0 +1,51 @@
+{
+  "datasets": [
+    {
+      "name": "UAV image patches",
+      "description": "Patches of the stitched and calibrated UAV orthophotos acquired on 6 September 2022 at 0.2 m resolution. The study-area imagery was divided into 500 × 500 pixel patches for FCN input.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "Sichuan Geographic Information Bureau",
+      "derived_from": [
+        "UAV image"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link or dataset-access route is provided for this artifact. The paper identifies the source as Sichuan Geographic Information Bureau and describes stitched, calibrated UAV orthophotos acquired on 6 September 2022 at 0.2 m resolution. It gives the study-area bounds (102.05°–102.26° E, 29.33°–29.70° N) and says the imagery was divided into 500 × 500 pixel patches. These details specify the date, area, and patching procedure, but do not provide the orthophotos or a record/download page from which to retrieve the exact imagery. The data availability statement says “Not applicable”; the checked-links list is empty. The source is named, but the paper and sources found do not establish a route to obtain the images used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links for this dataset; the accessible landing page has no links. Researched route: dataset access is null, and although Sichuan Geographic Information Bureau is named as the source, no route to the exact imagery is established."
+    }
+  ],
+  "methods": [
+    {
+      "name": "fully convolutional neural network (FCN)",
+      "description": "The authors use the same four-convolutional-layer FCN to detect landslides in UAV, GF-6 and Landsat 8 imagery, comparing detection results across image resolutions. They divide the study imagery into 500 × 500 pixel patches and resample the GF-6 and Landsat 8 imagery to the UAV image size before segmentation. The FCN makes the pixel-level landslide/non-landslide decision; its parameters are updated with the Adam optimizer. The three image types are input variants of one method, not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link supplies the authors’ code, weights, or configuration. The paper describes the broad workflow: imagery is divided into 500 × 500 pixel patches, GF-6 and Landsat 8 imagery are resampled to the UAV image size, inventory results are rasterized, and 70% of inventory images are randomly selected for training; it also specifies the Adam optimizer and an initial learning rate of 0.001. However, the four-convolutional-layer network is not specified sufficiently to rebuild: the text refers to Figure 3 for the model structure, but the provided figure content gives only a schematic caption, not layer settings or other architecture details. The paper also does not give the loss, batch size, number of epochs or stopping rule, augmentation settings, or a complete evaluation split/protocol. These missing architecture and training details prevent an equivalent workflow from being rebuilt from the paper alone.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked links provide the authors' code, weights, or configuration; the accessible landing page has no links. No published implementation route is identified for this NEW_CODE method, and the workflow assessment says the paper's description is insufficient to rebuild it equivalently."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "The required MAIN input, UAV image patches, is not clearly obtainable and is assessed UNLIKELY to be reconstructed. The authors' FCN implementation is not clearly obtainable and is also assessed UNLIKELY to be rebuilt."
+}

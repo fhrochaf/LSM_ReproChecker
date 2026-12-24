@@ -1,0 +1,73 @@
+{
+  "datasets": [
+    {
+      "name": "GVLM dataset training image pairs",
+      "description": "Bi-temporal very-high-resolution images from the 15 GVLM regions used for training. The images are sourced from Google Earth and have a stated spatial resolution of 0.59 m. The authors cropped them into 256 × 256-pixel patches, yielding 6,529 training pairs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; prepared from the GVLM dataset released in Zhang, X., W. Yu, M.-O. Pun, and W. Shi (2023), “Cross-domain Landslide Mapping from Large-Scale Remote Sensing Images Using Prototype-Guided Domain-Aware Progressive Representation Learning.”",
+      "derived_from": [
+        "GVLM dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these derived pairs, so the artifact was not given. Section 3.1 identifies the source as the GVLM dataset released in Zhang et al. (2023), describes it as an open-source collection of bi-temporal VHR image pairs at 0.59 m, and specifies that the 15 regions other than Kaikoura and Tbilisi were used for training. It says the images were cropped to 256 × 256 patches, yielding 6,529 training pairs. The paper does not give acquisition dates or exact crop boundaries/stride, but the named GVLM release pins down the source records, and the region selection and mechanical crop size are stated. The paper’s description is sufficient to retrieve the source data and rebuild an equivalent set of training pairs; the exact patch membership may differ.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for this dataset. Researched route: dataset_access is null, so no provider page or catalogue entry is identified; the assessment says the named GVLM source and cropping description make equivalent pairs likely to rebuild, but does not provide a route to the artifact."
+    },
+    {
+      "name": "GVLM dataset test landslide labels",
+      "description": "Reference landslide labels for the 336 Kaikoura and Tbilisi test image-patch pairs, cropped to match the 256 × 256-pixel inputs. The GVLM landslides were identified by visual interpretation.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; prepared from the GVLM dataset released in Zhang, X., W. Yu, M.-O. Pun, and W. Shi (2023), “Cross-domain Landslide Mapping from Large-Scale Remote Sensing Images Using Prototype-Guided Domain-Aware Progressive Representation Learning.”",
+      "derived_from": [
+        "GVLM dataset"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No accessible checked link provides these derived labels, so the artifact was not given. Section 3.1 identifies the source as the open-source GVLM dataset released in Zhang et al. (2023), specifies Kaikoura and Tbilisi as the test regions, and reports 336 test image-patch pairs cropped to 256 × 256. It also says the GVLM landslides were identified by visual interpretation, indicating the labels belong to the named source release rather than being newly drawn for this study. Exact crop boundaries are not stated, but the fixed GVLM source, test-region selection, and mechanical crop size are specified well enough to obtain the source labels and rebuild equivalent test patches.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: none are listed for this dataset. Researched route: dataset_access is null, so no provider page or catalogue entry is identified; the assessment says the named GVLM source and test-region and cropping details make equivalent test patches likely to rebuild, but does not provide a route to the artifact."
+    }
+  ],
+  "methods": [
+    {
+      "name": "MSDENet",
+      "description": "The proposed network takes paired pre- and post-disaster images. Its Siamese ResNet18 encoder extracts features at multiple scales; DGAM uses temporal differences, convolutional features, and a Swin Transformer block to guide attention to changes. MSFFM fuses encoder features across scales, and MSSM combines multi-scale decoder features to produce the landslide segmentation. The reported module-removal ablations are not separate methods.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the implementation artifact was not given. The paper describes the Siamese ResNet18 encoder, DGAM, MSFFM, MSSM, and BCE-plus-Dice loss, with equations and a general account of the data flow. It also gives Adam, an initial learning rate of 0.001 with exponential decay (gamma 0.9, step size 10), batch size 8, and augmentation types. However, the custom modules are not specified sufficiently to implement an equivalent network: important architectural settings and dimensions are absent, including Swin Transformer settings, channel sizes and detailed attention/MLP configuration, and the pooling scales. The training description also omits the number of epochs or a stopping rule, and does not fully parameterize the random rotations and crops. A reader therefore could not reliably rebuild the authors’ workflow as described.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The method has no paper link, and the checked-link list is empty; therefore no accessible link provides the authors’ code, weights, or configuration. No published implementation route is identified, and the workflow assessment says the custom architecture and training details are insufficient to reliably rebuild."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "Neither the required training pairs nor the test labels have a directly provided artifact, but both are assessed as likely to be reconstructed from the described GVLM source and processing. MSDENet’s implementation is not provided and is assessed as unlikely to be reliably rebuilt."
+}

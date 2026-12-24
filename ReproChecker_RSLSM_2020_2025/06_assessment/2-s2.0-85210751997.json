@@ -1,0 +1,79 @@
+{
+  "datasets": [
+    {
+      "name": "bijie landslide dataset",
+      "description": "The image inputs for the main experiment are from the Bijie landslide dataset, reported as 2,773 samples across landslide and non-landslide classes. The authors apply AWF noise reduction before the model processes the images. The paper does not state the sensor, acquisition dates, image resolution, or detailed input split.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors; prepared from the Kaggle dataset",
+      "derived_from": [
+        "bijie landslide dataset"
+      ],
+      "link": "https://www.kaggle.com/datasets/hanstankman/bijie-landslidedataset",
+      "link_assessment": [
+        {
+          "url": "https://www.kaggle.com/datasets/hanstankman/bijie-landslidedataset",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.kaggle.com/datasets/hanstankman/bijie-landslidedataset",
+          "note": null,
+          "name": "bijie landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "bijie landslide dataset"
+          ],
+          "specifies": [
+            "bijie landslide dataset"
+          ],
+          "found_links": [],
+          "evidence": "The Kaggle dataset page is accessible and lists a dataset organized into landslide and non-landslide folders, with 7,086 files; it gives no description and lists the license as unknown. Its contents match the paper’s named input dataset, but the page is owned by Hans Tankman and does not indicate that it was produced by the paper’s authors, so it is a third-party dataset. The page’s listed file total differs from the paper’s reported 2,773 samples.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): Bijie landslide dataset: The Bijie landslide dataset is a Wuhan University GPCV collection of TripleSat image samples, landslide boundary data, and DEMs.",
+        "access": "OPEN",
+        "access_notes": "Bijie landslide dataset: The Wuhan University GPCV dataset page describes it as an open dataset and provides the dataset access/download section; it includes the image samples and related vector and DEM data.",
+        "source_url": "https://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      },
+      "obtainability_assessment": {
+        "reasoning": "The accessible Kaggle page (https://www.kaggle.com/datasets/hanstankman/bijie-landslidedataset) provides the named source data, but not the study’s prepared dataset as used: the checked link lists 7,086 files, whereas the paper reports 2,773 samples, and the dataset access notes that the prepared data itself is not in the catalogue. The Wuhan University GPCV page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) offers an open route to the underlying Bijie collection, described as TripleSat image samples with landslide boundaries and DEMs. The paper does not identify how the 2,773 samples were selected from the source, nor give the image acquisition dates, resolution, or detailed input split. Thus the records and preparation of the study-specific data cannot be reconstructed from the source links and paper.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Kaggle link (https://www.kaggle.com/datasets/hanstankman/bijie-landslidedataset), assessed as THIRD_PARTY, provides the named dataset; its listed 7,086 files differ from the paper’s reported 2,773 samples. Researched route: the open Wuhan University GPCV page (https://gpcv.whu.edu.cn/data/Bijie_pages.html) gives access to the underlying collection, but not the study-prepared data."
+    }
+  ],
+  "methods": [
+    {
+      "name": "BASPP-SSCM",
+      "description": "The proposed workflow applies adaptive Wiener filtering (AWF) to the remote-sensing images, then uses DeepLabV3 with a ConvNeXtLarge backbone and the paper’s bidirectional atrous spatial pyramid pooling (BiASPP) feature processing to segment landslide regions. CapsNet performs feature extraction, and a Ridgelet neural network (called RNN in the paper) classifies landslide occurrences; the pelican optimization algorithm tunes the RNN parameters. The paper presents these stages as one integrated method. The learned segmentation and neural-network classification components make the landslide decisions; AWF and POA are preprocessing and optimization steps, not separate decision approaches.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked method link provides code, weights, or configuration. The paper gives an outline of AWF preprocessing, DeepLabV3 with a ConvNeXtLarge backbone and BiASPP, CapsNet feature extraction, Ridgelet neural-network classification, and POA parameter tuning. However, it does not specify enough to rebuild an equivalent workflow: AWF settings are absent; key CapsNet architecture and routing details are not given; the BiASPP description and equations do not fully specify an implementable component; and the Ridgelet model and optimization setup lack essential configuration details. The paper also omits the data split and preprocessing specifics, and does not provide the training protocol needed for the deep-learning stages, including optimizer, learning rate, batch and input sizes, augmentation, and segmentation loss. Naming the component models and giving some POA equations is not sufficient to fill these gaps.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "No checked publication link provides code, weights, or configuration for BASPP-SSCM; the landing page is not accessible and lists no links. No cited published implementation is identified as a route to the authors’ integrated implementation, and the workflow assessment says it is unlikely to be rebuilt from the reported details."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_3B",
+  "reproducibility_assessment": "The required main-experiment dataset, bijie landslide dataset, is provided by the accessible Kaggle link, while the open GPCV route is only to the underlying collection. BASPP-SSCM has no available implementation and is assessed as unlikely to be reconstructed, so the data—but not the method—determines the level."
+}

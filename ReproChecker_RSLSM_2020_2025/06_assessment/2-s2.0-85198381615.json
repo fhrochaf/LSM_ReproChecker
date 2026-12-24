@@ -1,0 +1,179 @@
+{
+  "datasets": [
+    {
+      "name": "PlanetScope images",
+      "description": "Three four-band images (blue, green, red, and NIR) at 3.125 m spatial resolution for the Mainling area, acquired November 14, 2017, November 17, 2017, and December 19, 2017. They serve as historical, pre-earthquake, and post-earthquake imagery; the method computes vegetation indices and tri-temporal change information from them.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "EXTERNAL",
+      "source": "Planet Labs",
+      "derived_from": null,
+      "link": "https://www.planet.com",
+      "link_assessment": [
+        {
+          "url": "https://www.planet.com",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://www.planet.com",
+          "note": null,
+          "name": "PlanetScope images",
+          "artifact_kind": [
+            "OTHER"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [],
+          "specifies": [],
+          "found_links": null,
+          "evidence": "The URL resolves to Planet Labs’ general homepage, which describes its satellite imagery and products but does not provide or identify the paper’s specific PlanetScope images. This is the third-party provider’s homepage, not a dataset access page; the images’ acquisition details are not shown here.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": {
+        "summary": "PlanetScope imagery is collected and distributed by Planet Labs.",
+        "access": "PAID",
+        "access_notes": "Planet offers access to its PlanetScope archive through Planet Access subscriptions and commercial sales. Planet’s free research programmes are limited by eligibility (for example, university affiliation or qualifying federally funded research), so they are not an open route for any researcher to obtain these scenes.",
+        "source_url": "https://www.planet.com/science"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link gives the images: https://www.planet.com resolves to Planet Labs’ general homepage and does not identify or provide the study scenes. The dataset_access information describes Planet’s paid archive route (with free research access limited by eligibility). The paper gives the sensor, four bands, 3.125 m resolution, named study areas, and acquisition dates for the Mainling images (November 14, 17, and December 19, 2017); it also gives dates for the Luding and Hokkaido scenes in Sections II-B and II-C. These dates and locations provide substantial temporal and spatial identification for retrieving the corresponding imagery, though the paper does not give exact scene identifiers or precise image footprints. As an image archive dataset, the stated dates and areas make the records identifiable through the provider route.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_OBTAINABLE",
+      "availability_reason": "Paper links: https://www.planet.com is ACCESSIBLE but provides no study imagery; it is only Planet Labs’ general homepage. Researched route: the dataset access identifies Planet’s paid PlanetScope archive (https://www.planet.com/science), and the stated dates and area make the scenes identifiable, so the imagery is obtainable through the provider route."
+    },
+    {
+      "name": "automatic samples",
+      "description": "The method selects landslide samples from logical pattern 3 and nonlandslide samples from patterns 1, 2, 4, and 6–8; pattern 5 is excluded. These samples train the SVM, random forest, and multilayer perceptron. The paper states that each classifier was trained using 4000 samples but does not specify the sample counts by class or area.",
+      "roles": [
+        "FIT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope images: PlanetScope imagery is collected and distributed by Planet Labs.",
+        "access": "PAID",
+        "access_notes": "PlanetScope images: Planet offers access to its PlanetScope archive through Planet Access subscriptions and commercial sales. Planet’s free research programmes are limited by eligibility (for example, university affiliation or qualifying federally funded research), so they are not an open route for any researcher to obtain these scenes.",
+        "source_url": "https://www.planet.com/science"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides the prepared samples. The source route leads back to PlanetScope images, for which Planet’s archive is paid and the checked https://www.planet.com page is only a provider homepage. The paper explains the sample-selection rule: pattern 3 supplies landslide samples; patterns 1, 2, 4, and 6–8 supply nonlandslide samples; pattern 5 is excluded. It also states that each classifier was trained with 4000 samples. However, it does not specify the class-specific counts, how pixels were sampled within each pattern, or the exact sample membership. The pattern rule and sample total therefore do not reconstruct the authors’ prepared samples or selection procedure.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no link providing the prepared samples. Researched route: the stated route leads to PlanetScope imagery at https://www.planet.com/science, not to the samples; the stated pattern rule and total sample count do not specify the exact sample membership or selection procedure."
+    },
+    {
+      "name": "reference labels for co-seismic landslides",
+      "description": "Reference labels for the Mainling area, established by visual interpretation and used to assess mapping results. The paper does not describe them as training labels.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope images: PlanetScope imagery is collected and distributed by Planet Labs.",
+        "access": "PAID",
+        "access_notes": "PlanetScope images: Planet offers access to its PlanetScope archive through Planet Access subscriptions and commercial sales. Planet’s free research programmes are limited by eligibility (for example, university affiliation or qualifying federally funded research), so they are not an open route for any researcher to obtain these scenes.",
+        "source_url": "https://www.planet.com/science"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides these labels. The paper’s Section II-A says they were established by visual interpretation, and Fig. 2 shows a depiction of the Mainling labels, but neither supplies the label data or a reproducible delineation procedure. The labels are author-created from interpretation of PlanetScope imagery, so the source imagery alone cannot rebuild the manually interpreted boundaries. Planet’s paid imagery route, described in dataset_access and linked through the provider homepage https://www.planet.com, does not provide the labels.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link provides these labels; the paper’s depiction does not provide the label data. Researched route: https://www.planet.com/science leads to paid PlanetScope imagery, not the authors’ visually interpreted boundaries, which the supplied assessment says cannot be recreated from the imagery alone."
+    },
+    {
+      "name": "reference images",
+      "description": "Reference images for the Hokkaido area, generated by visual interpretation and used to assess mapping results. The paper does not describe them as training labels.",
+      "roles": [
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "PlanetScope images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Route to its source (the prepared data itself is not in the catalogue): PlanetScope images: PlanetScope imagery is collected and distributed by Planet Labs.",
+        "access": "PAID",
+        "access_notes": "PlanetScope images: Planet offers access to its PlanetScope archive through Planet Access subscriptions and commercial sales. Planet’s free research programmes are limited by eligibility (for example, university affiliation or qualifying federally funded research), so they are not an open route for any researcher to obtain these scenes.",
+        "source_url": "https://www.planet.com/science"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No link provides these Hokkaido reference labels. Section II-C says visual interpretation was conducted to generate the reference images, and Fig. 4 illustrates them, but the paper does not provide the underlying labels or enough detail to recreate the manually interpreted boundaries. Although the PlanetScope source images are identified by area and acquisition dates in the paper and Planet offers a paid archive route (the checked https://www.planet.com is only its homepage), that imagery cannot reproduce the authors’ visual interpretation.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no link provides the Hokkaido reference labels; the figure is only an illustration. Researched route: https://www.planet.com/science identifies a route to PlanetScope imagery, not the visually interpreted labels, and the supplied assessment says their boundaries cannot be recreated from that imagery."
+    },
+    {
+      "name": "Google Earth imagery",
+      "description": "Used alongside other datasets during visual interpretation of co-seismic landslides to prepare the Luding reference labels. The paper does not specify imagery dates or provide a retrieval link.",
+      "roles": [
+        "SUPPORT"
+      ],
+      "experiment": "ADDITIONAL",
+      "provenance": "EXTERNAL",
+      "source": "Google Earth",
+      "derived_from": null,
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": {
+        "summary": "Google Earth imagery is satellite and aerial imagery served through Google Earth by Google.",
+        "access": "OPEN",
+        "access_notes": "Google Earth provides free access to view imagery, including historical imagery where available. This is platform viewing, not a verified route to download the underlying imagery as standalone image files; imagery dates and availability vary by location.",
+        "source_url": "https://developers.google.com/maps/documentation/earth/historical-imagery"
+      },
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the imagery used for the Luding interpretation. Section II-B says Google Earth and other datasets were used to conduct visual interpretation, but gives no imagery dates or other scene identifiers. The dataset_access source, https://developers.google.com/maps/documentation/earth/historical-imagery, describes historical imagery viewing; it is not a link to the specific imagery records used in the study. Because available imagery dates vary by location and the paper does not identify the dates, the imagery used cannot be pinned down.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there is no checked link providing the imagery used for the Luding interpretation. Researched route: https://developers.google.com/maps/documentation/earth/historical-imagery describes historical imagery viewing, but does not identify the specific imagery records used in the study."
+    }
+  ],
+  "methods": [
+    {
+      "name": "CD-TLI",
+      "description": "The method computes four vegetation indices from tri-temporal PlanetScope imagery, then applies change vector analysis to each of the three image pairs and uses Otsu thresholding to produce change maps and logical patterns. It selects landslide samples from pattern 3 and nonlandslide samples from patterns 1, 2, 4, and 6–8, then trains SVM, random forest, and multilayer perceptron classifiers on the features and combines their predictions by majority voting. A final logical-fusion step combines the ensemble prediction with the patterns to produce the landslide map.",
+      "implementation_origin": "NEW_CODE",
+      "approach": "MACHINE_LEARNING",
+      "hybrid": true,
+      "source": "the authors",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration; the checked links list is empty. The paper describes the main sequence: calculate four vegetation indices, apply change vector analysis to each of three image pairs, use Otsu thresholds to form change maps and logical patterns, select samples by pattern, train SVM, random forest, and MLP, combine their predictions by majority vote, and apply logical fusion. It gives index formulae and some settings, including the PlanetScope coefficient and SAVI L value, an RBF SVM, 500 RF trees, and scikit-learn defaults for other classifier parameters. However, key details remain insufficient for an equivalent rebuild: the stated exponential adjustment of the indices is not specified as an operational formula; preprocessing of the imagery is not documented; and the sample-count allocation and sampling procedure within the selected patterns are missing. The paper gives no clear training/evaluation split or class-specific sampling protocol for the 4000 samples. These omissions affect inputs and a method-specific training step, so the described workflow is not fully rebuildable.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The checked publication links are empty, and the landing page has no links; neither gives the authors’ code, weights, or configuration for CD-TLI. No researched route to a published implementation is provided, and the supplied assessment rates reconstruction as UNLIKELY because key workflow details are missing."
+    }
+  ],
+  "availability": {
+    "access_status": "NOT_ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "No method or required dataset artifact is directly available through the paper’s links: the accessible https://www.planet.com link is only a provider homepage, and the checked method links are empty. PlanetScope images are assessed LIKELY to be obtained through the paid route at https://www.planet.com/science, but the required prepared samples and reference labels, and CD-TLI’s implementation, are assessed UNLIKELY."
+}

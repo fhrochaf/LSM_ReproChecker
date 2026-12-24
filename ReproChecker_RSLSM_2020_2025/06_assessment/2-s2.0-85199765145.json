@@ -1,0 +1,265 @@
+{
+  "datasets": [
+    {
+      "name": "Nepal landslide detection database",
+      "description": "The main experiment uses 275 8-bit GeoTIFF Landsat images, each 416 × 416 pixels. The authors split the annotated data into training (70%), validation (20%) and test (10%) sets. These images are the model inputs.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Nepal landslide detection database"
+      ],
+      "link": "https://zenodo.org/record/3675410#.ZBv3UZBxD8",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/record/3675410#.ZBv3UZBxD8",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/3675410#.ZBv3UZBxD8",
+          "note": null,
+          "name": "Nepal landslide detection database",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Nepal landslide detection database"
+          ],
+          "specifies": [
+            "Nepal landslide detection database"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1"
+          ],
+          "evidence": "The Zenodo record is titled “Nepal landslide dataset for semantic segmentation,” credits other creators, and describes 230 training, 35 validation, and 10 test GeoTIFF images with associated PNG masks. This is the source imagery dataset used as the Nepal landslide detection database, but the record does not provide the authors’ derived YOLO-format annotations or any of the detection methods.",
+          "found_on": null
+        },
+        {
+          "url": "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1",
+          "note": null,
+          "name": "Nepal landslide dataset",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Nepal landslide detection database"
+          ],
+          "specifies": [
+            "Nepal landslide detection database"
+          ],
+          "found_links": null,
+          "evidence": "The Zenodo record identifies this 4.6 MB RAR as the open dataset “Nepal landslide dataset for semantic segmentation,” created by other authors. Its description lists 230 training, 35 validation, and 10 test GeoTIFF images with PNG masks, totaling 275 images and matching the paper’s database; it describes the source dataset’s partitions, not the paper’s later 70/20/10 split. The record lists PNG masks, not the paper’s converted YOLO-format annotations, so those annotations are not provided here.",
+          "found_on": "https://zenodo.org/record/3675410#.ZBv3UZBxD8"
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://zenodo.org/record/3675410#.ZBv3UZBxD8, including its accessible RAR download, provides 275 GeoTIFF images and associated PNG masks. The record’s 230/35/10 partitions differ from the paper’s reported 70/20/10 split, but the artifact provides the image database used as model input. Since the accessible checked link provides this dataset artifact, the likelihood is null.",
+        "likelihood": null
+      },
+      "artifact": "ARTIFACT_AVAILABLE",
+      "availability_reason": "Paper links: the accessible Zenodo record, https://zenodo.org/record/3675410#.ZBv3UZBxD8, and its RAR download provide the 275-image Nepal dataset as THIRD_PARTY; the record provides source GeoTIFFs and PNG masks, not the derived YOLO annotations. Researched route: none separately specified."
+    },
+    {
+      "name": "YOLO-format annotations",
+      "description": "Reference labels for the main experiment. The authors converted the database's binary .png masks into YOLO-format bounding-box annotations by identifying contours, deriving bounding boxes, applying non-maximum suppression, and normalizing coordinates. They split the annotated data into training, validation, and test sets of 70%, 20%, and 10%, respectively.",
+      "roles": [
+        "FIT",
+        "VALIDATION",
+        "TEST"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "Nepal landslide detection database"
+      ],
+      "link": "https://zenodo.org/record/3675410#.ZBv3UZBxD8",
+      "link_assessment": [
+        {
+          "url": "https://zenodo.org/record/3675410#.ZBv3UZBxD8",
+          "status": "RESOLVES",
+          "http_status": 200,
+          "final_url": "https://zenodo.org/records/3675410#.ZBv3UZBxD8",
+          "note": null,
+          "name": "Nepal landslide detection database",
+          "artifact_kind": [
+            "DATA"
+          ],
+          "access": "ACCESSIBLE",
+          "relevance": "THIRD_PARTY",
+          "provides": [
+            "Nepal landslide detection database"
+          ],
+          "specifies": [
+            "Nepal landslide detection database"
+          ],
+          "found_links": [
+            "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1"
+          ],
+          "evidence": "The Zenodo record is titled “Nepal landslide dataset for semantic segmentation,” credits other creators, and describes 230 training, 35 validation, and 10 test GeoTIFF images with associated PNG masks. This is the source imagery dataset used as the Nepal landslide detection database, but the record does not provide the authors’ derived YOLO-format annotations or any of the detection methods.",
+          "found_on": null
+        }
+      ],
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "The accessible Zenodo record at https://zenodo.org/record/3675410#.ZBv3UZBxD8 provides the source PNG masks, not the authors’ YOLO-format annotations. Section 3.1 and Algorithm 2 describe converting the binary masks to grayscale, finding contours, deriving bounding boxes, applying non-maximum suppression, normalizing coordinates, and writing YOLO labels. The paper also gives the training/validation/test proportions as 70/20/10. It does not state NMS settings or exact split membership, but the conversion is mechanical and the proportions are specified, so an equivalent derived dataset can be rebuilt. LIKELY.",
+        "likelihood": "LIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: https://zenodo.org/record/3675410#.ZBv3UZBxD8 provides the source dataset, not the authors’ YOLO-format annotations. Researched route: none is specified for the annotations; the supplied assessment says they are LIKELY to be rebuilt from the source masks and described conversion procedure."
+    }
+  ],
+  "methods": [
+    {
+      "name": "GELANc + ECA",
+      "description": "The authors adapt the GELANc configuration of YOLOv9 and add efficient channel attention (ECA) in the neck, after RepNCSPELAN layers. It receives 416 × 416 satellite images and predicts landslide bounding boxes; the learned network makes the detection decision.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv9 [37]; ECA [39]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration; the checked Zenodo link provides data only. The paper identifies the YOLOv9 GELANc base, places ECA in the neck after RepNCSPELAN layers, and describes the main training settings (416 × 416 inputs, batch size 4, up to 500 epochs, patience 100, SGD, learning rate 0.01, momentum 0.937, and weight decay 0.0005). However, it does not give the ECA kernel-size parameters, a complete modified network configuration, augmentation settings, or a full loss specification. The paper therefore does not provide enough detail to rebuild the workflow reliably: UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Zenodo link, https://zenodo.org/record/3675410#.ZBv3UZBxD8, is THIRD_PARTY and provides data, not this method’s code, weights, or configuration; the Bijie page is ACCESSIBLE but UNRELATED. No direct implementation artifact or separate researched route is given."
+    },
+    {
+      "name": "GELANc + CBAM",
+      "description": "The authors adapt the GELANc configuration of YOLOv9 and add the convolutional block attention module (CBAM) in the neck, after RepNCSPELAN layers. It receives 416 × 416 satellite images and predicts landslide bounding boxes; the learned network makes the detection decision.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv9 [37]; CBAM [38]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration; the checked Zenodo link provides data only. The paper identifies the YOLOv9 GELANc base, places CBAM in the neck after RepNCSPELAN layers, describes its channel and spatial attention operations, and gives the main training settings. It does not provide a complete modified network configuration, augmentation settings, or a full loss specification. These omissions leave parts of the architecture and training workflow unspecified, so a reader cannot reliably rebuild the described method from the paper alone: UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Zenodo link, https://zenodo.org/record/3675410#.ZBv3UZBxD8, is THIRD_PARTY and provides data, not this method’s code, weights, or configuration; the Bijie page is ACCESSIBLE but UNRELATED. No direct implementation artifact or separate researched route is given."
+    },
+    {
+      "name": "GELANe + ECA",
+      "description": "The authors adapt the GELANe configuration of YOLOv9 and add ECA in the neck, after RepNCSPELAN layers. It receives 416 × 416 satellite images and predicts landslide bounding boxes; the learned network makes the detection decision. This is the ECA variant using the GELANe configuration rather than GELANc.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv9 [37]; ECA [39]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration; the checked Zenodo link provides data only. The paper identifies the YOLOv9 GELANe base and says ECA is added in the neck after RepNCSPELAN layers. It gives common training settings, but omits the ECA kernel-size parameters, a complete modified network configuration, augmentation settings, and a full loss specification. These missing details prevent a reliable rebuild of the described workflow: UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Zenodo link, https://zenodo.org/record/3675410#.ZBv3UZBxD8, is THIRD_PARTY and provides data, not this method’s code, weights, or configuration; the Bijie page is ACCESSIBLE but UNRELATED. No direct implementation artifact or separate researched route is given."
+    },
+    {
+      "name": "GELANc + GAM",
+      "description": "In an additional attention-model experiment, the authors add the global attention mechanism (GAM) to the GELANc configuration. The adapted network uses satellite images and predicts landslide bounding boxes; its learned detections provide the final decision.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv9 [37]; GAM [41]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration; the checked Zenodo link provides data only. Section 5.2 reports this additional experiment and describes GAM generally, but does not specify the module’s structure and implementation settings or exactly how it is inserted into GELANc. The paper’s general training settings do not resolve those architectural omissions, and it also lacks augmentation settings and a full loss specification. The method cannot be rebuilt reliably from the description: UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Zenodo link, https://zenodo.org/record/3675410#.ZBv3UZBxD8, is THIRD_PARTY and provides data, not this method’s code, weights, or configuration; the Bijie page is ACCESSIBLE but UNRELATED. No direct implementation artifact or separate researched route is given."
+    },
+    {
+      "name": "GELANe + GAM",
+      "description": "In an additional attention-model experiment, the authors add GAM to the GELANe configuration. The adapted network uses satellite images and predicts landslide bounding boxes; its learned detections provide the final decision. This differs from GELANc + GAM by using the GELANe configuration.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv9 [37]; GAM [41]",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No accessible checked link provides code, weights, or configuration; the checked Zenodo link provides data only. Section 5.2 reports the experiment and describes GAM generally, but does not specify the module’s structure and implementation settings or exactly how it is inserted into GELANe. The general training settings do not fill these gaps, and augmentation settings and a full loss specification are also missing. The method cannot be rebuilt reliably from the description: UNLIKELY.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "The accessible Zenodo link, https://zenodo.org/record/3675410#.ZBv3UZBxD8, is THIRD_PARTY and provides data, not this method’s code, weights, or configuration; the Bijie page is ACCESSIBLE but UNRELATED. No direct implementation artifact or separate researched route is given."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [
+      {
+        "name": "Nepal landslide detection database",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "https://zenodo.org/record/3675410#.ZBv3UZBxD8"
+      },
+      {
+        "name": "Bijie landslide detection database",
+        "artifact_kind": [
+          "DATA"
+        ],
+        "link": "http://gpcv.whu.edu.cn/data/Bijie_pages.html"
+      }
+    ],
+    "author_statement": "The data presented in this study can be downloaded from https://zenodo.org/record/3675410#.ZBv3UZBxD8 and http://gpcv.whu.edu.cn/data/Bijie_pages.html."
+  },
+  "links": [
+    {
+      "url": "https://zenodo.org/record/3675410#.ZBv3UZBxD8",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "https://zenodo.org/records/3675410#.ZBv3UZBxD8",
+      "note": null,
+      "name": "Nepal landslide detection database",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "THIRD_PARTY",
+      "provides": [
+        "Nepal landslide detection database"
+      ],
+      "specifies": [
+        "Nepal landslide detection database"
+      ],
+      "found_links": [
+        "https://zenodo.org/records/3675410/files/Nepal%20landslide%20dataset.rar?download=1"
+      ],
+      "evidence": "The Zenodo record is titled “Nepal landslide dataset for semantic segmentation,” credits other creators, and describes 230 training, 35 validation, and 10 test GeoTIFF images with associated PNG masks. This is the source imagery dataset used as the Nepal landslide detection database, but the record does not provide the authors’ derived YOLO-format annotations or any of the detection methods.",
+      "found_on": null
+    },
+    {
+      "url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "status": "RESOLVES",
+      "http_status": 200,
+      "final_url": "http://gpcv.whu.edu.cn/data/Bijie_pages.html",
+      "note": null,
+      "name": "Bijie landslide detection database",
+      "artifact_kind": [
+        "DATA"
+      ],
+      "access": "ACCESSIBLE",
+      "relevance": "UNRELATED",
+      "provides": [],
+      "specifies": [],
+      "found_links": null,
+      "evidence": "The accessible page describes a Bijie landslide dataset of TripleSat images from May–August 2018, including landslide and non-landslide samples, masks, DEMs, and boundary coordinates; it attributes the dataset to work by Ji et al. (2020). Although the page has a “Download” heading, the inspected content exposes no download link. The publication’s listed analysis datasets are the Nepal landslide detection database and YOLO-format annotations, and its listed methods are GELAN variants, so this page does not provide or specify any of them.",
+      "found_on": null
+    }
+  ],
+  "reproducibility_status": "LEVEL_2",
+  "reproducibility_assessment": "The required YOLO-format annotations are not provided by the Zenodo link, but their supplied assessment rates reconstruction as LIKELY from the available source masks and described conversion. None of the listed methods has an available implementation artifact, and their supplied workflow assessments rate reconstruction as UNLIKELY."
+}

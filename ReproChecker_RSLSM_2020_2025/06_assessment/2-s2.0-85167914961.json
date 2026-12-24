@@ -1,0 +1,74 @@
+{
+  "datasets": [
+    {
+      "name": "labels for bounding box coordinates object class",
+      "description": "The authors annotated the images for landslide identification, marking 15,301 landslides with bounding-box coordinates and object classes. These labels accompany the image patches in the training and validation splits; the reported evaluation uses the validation labels. The authors say the generated/analyzed datasets are available from the corresponding author on reasonable request; no retrieval URL is provided.",
+      "roles": [
+        "FIT",
+        "VALIDATION"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "landslide remote sensing images"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link provides the labels. The Data Availability Statement says the generated/analyzed datasets are available from the corresponding author on reasonable request, which is not an accessible artifact. Section 4.1 says the authors annotated the images and marked 15,301 landslides, but does not share the hand-drawn bounding boxes or give a procedure to reproduce their locations and class assignments. The paper reports an 8:2 training/validation partition and the resulting sample counts, but does not provide the label records or exact split membership. The labels cannot be reconstructed from the description.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the labels; the paper says they are available from the corresponding author on reasonable request. Researched route: no dataset-access route is supplied, and availability only upon request does not make the artifact obtainable."
+    },
+    {
+      "name": "landslide dataset",
+      "description": "The authors obtained remote-sensing images from the Google Earth Engine platform, cropped 2000 × 2000 px images into 640 × 640 px patches using the cross-cutting method, and screened the resulting data into 5434 training and 1461 validation samples. The images are model inputs; Mosaic augmentation is applied during training. The paper reports validation-set results and does not describe an independent test split. The data are available from the corresponding author on reasonable request; no retrieval URL is printed.",
+      "roles": [
+        "INPUT"
+      ],
+      "experiment": "MAIN",
+      "provenance": "STUDY",
+      "source": "the authors",
+      "derived_from": [
+        "remote sensing images from the Google Earth Engine platform"
+      ],
+      "link": null,
+      "link_assessment": null,
+      "dataset_access": null,
+      "obtainability_assessment": {
+        "reasoning": "No checked link supplies the image data. The Data Availability Statement offers it only from the corresponding author on reasonable request. Section 4.1 names Google Earth Engine as the source and places the study area generally at the junction of southern Gansu Province and eastern Qinghai Province, but does not identify the imagery product or collection, acquisition dates, or exact extent. It describes cropping 2000 × 2000 px images into 640 × 640 px patches and reports 5,434 training and 1,461 validation samples, but does not specify the screening procedure or identify the individual source images and samples. The platform mention and processing description do not pin down the records needed to obtain the dataset as used.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: no checked link provides the images; the paper offers them from the corresponding author on reasonable request. Researched route: no dataset-access route is supplied, and the general Google Earth Engine mention does not identify a specific product or collection from which this study dataset can be obtained."
+    }
+  ],
+  "methods": [
+    {
+      "name": "LP-YOLO",
+      "description": "LP-YOLO adapts YOLOv5 for landslide object detection. It uses the authors’ PartitionNet backbone, including Partition blocks and VH blocks, and a neck with NewPAN and CSPCrossStage; it also incorporates CBAM attention and SIoU bounding-box loss. It takes 640 × 640 remote-sensing image patches as input and predicts landslide classes and bounding boxes. The reported ablations are configurations of this method, not separate methods.",
+      "implementation_origin": "ADAPTED_CODE",
+      "approach": "DEEP_LEARNING",
+      "hybrid": false,
+      "source": "YOLOv5",
+      "link": null,
+      "workflow_assessment": {
+        "reasoning": "No checked link provides the authors’ code, weights, or configuration, so the workflow must be judged from the paper. Sections 3 and 4 describe the YOLOv5 basis and the authors’ PartitionNet backbone, Partition and VH blocks, NewPAN, CSPCrossStage, CBAM, and SIoU loss. The paper gives architecture tables and diagrams, a SIoU formula with θ = 4, 640 × 640 input patches, and training values including Adam, initial learning rate 0.01, batch size 16, 150 epochs, Mosaic augmentation, and an 8:2 train/validation partition. But key details remain: the VH block’s convolution settings are not specified, the pseudocode refers to loading YOLO hyperparameters without listing them, and Mosaic’s scaling/cropping settings are not given. In addition, the image records, acquisition period, exact extent, screening procedure, and hand-drawn labels are not available or sufficiently pinned down in the paper. These omissions prevent an equivalent workflow on the described study data from being fully rebuilt; the named YOLOv5 base does not supply the authors’ missing specifications.",
+        "likelihood": "UNLIKELY"
+      },
+      "artifact": "ARTIFACT_NOT_CLEARLY_OBTAINABLE",
+      "availability_reason": "Paper links: there are no checked links providing LP-YOLO code, weights, or configuration. Researched route: none is supplied for the authors’ implementation."
+    }
+  ],
+  "availability": {
+    "access_status": "ACCESSIBLE",
+    "links": [],
+    "author_statement": null
+  },
+  "links": [],
+  "reproducibility_status": "LEVEL_1",
+  "reproducibility_assessment": "Neither LP-YOLO nor either required MAIN-experiment dataset is made available, and the supplied assessments rate their reconstruction or acquisition as unlikely. The source imagery is not excluded because the derived labels are neither available nor likely to be obtained."
+}
