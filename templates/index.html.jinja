@@ -16,10 +16,10 @@
         <span class="site-header__eyebrow">LSM ReproChecker</span>
         <h1 class="site-header__title">Landslide mapping reproducibility assessments</h1>
         <p class="site-header__subtitle">
-          Automated landslide mapping publications, from 2020 to 2025, retrieved from Scopus,
-          assessed for whether the code and data needed to reproduce their results are
-          available. All publications with available code to replicate their mapping methods
-          are marked as reproducible or partially reproducible.
+          {{ total_count }} automated landslide mapping publications, from 2020 to 2025, retrieved
+          from Scopus and assessed for how easily their methods and data can be obtained or rebuilt.
+          Verdicts range from Level&nbsp;4 (method and data made available) to Level&nbsp;1 (neither
+          available nor likely to be rebuilt). {{ reviewed_count }} of them were validated by human review.
         </p>
       </div>
       <figure class="site-header__cover">
@@ -50,8 +50,8 @@
     <main id="card-grid" class="card-grid"></main>
 
     <footer class="site-footer">
-      © 2026 Built by Flávio H. R. Fonseca. This project was developed using LSM_ReproChecker, available at <a
-        href=https://github.com/fhrochaf/LSM_ReproChecker>github.com/fhrochaf/LSM_ReproChecker</a>.
+      © 2026 Built by Flávio H. R. Fonseca. This project was developed using ReproChecker, available at <a
+        href="https://github.com/fhrochaf/ReproChecker">github.com/fhrochaf/ReproChecker</a>.
     </footer>
   </div>
 
